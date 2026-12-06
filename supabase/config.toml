@@ -1,0 +1,2 @@
+[functions.customer-request]
+verify_jwt = false
