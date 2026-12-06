@@ -46,7 +46,7 @@ header nav>.menu-open{flex:0 0 42px;margin-left:0;margin-right:auto;z-index:1}
  <form id="requestForm" class="request-form" hidden><h3>Qaysi telefon kerak?</h3><p>Kerakli model nomini yozib qoldiring. Siz bilan bog‘lanamiz.</p><label for="requestModel">Telefon modeli *</label><textarea id="requestModel" required maxlength="500" placeholder="Masalan: iPhone 15 Pro Max, 256 GB..."></textarea><label for="requestContact">Telefon raqami yoki Telegram username (ixtiyoriy)</label><input id="requestContact" maxlength="80" placeholder="+998... yoki @username"><button class="btn" id="requestSend" type="submit">So‘rovni yuborish</button><div id="requestMsg" class="request-msg"></div></form>
 </aside>
 <main class="wrap">
-<section id="catalog"><div class="heading"><div><div class="kicker">ONLAYN KATALOG</div><h2>Telefonlar</h2></div><span class="muted" id="count">Yuklanmoqda...</span></div><input class="search" id="search" placeholder="Telefon modelini qidiring..." aria-label="Telefon qidirish"><div class="filters"><button class="filter active" data-cat="Barchasi">Barchasi</button><button class="filter" data-cat="iPhone">iPhone</button><button class="filter" data-cat="Samsung">Samsung</button><button class="filter" data-cat="Xiaomi">Xiaomi</button><button class="filter" data-cat="Boshqa">Boshqa</button></div><div class="products" id="products"><div class="empty">Mahsulotlar yuklanmoqda...</div></div></section>
+<section id="catalog"><div class="heading"><div><div class="kicker">ONLAYN KATALOG</div><h2>Telefonlar</h2></div><span class="muted" id="count">Yuklanmoqda...</span></div><input class="search" id="search" placeholder="Telefon modelini qidiring..." aria-label="Telefon qidirish"><div class="filters"><button class="filter" data-cat="Barchasi">Barchasi</button><button class="filter active" data-cat="iPhone">iPhone</button><button class="filter" data-cat="Samsung">Samsung</button><button class="filter" data-cat="Xiaomi">Xiaomi</button><button class="filter" data-cat="Boshqa">Boshqa</button></div><div class="products" id="products"><div class="empty">Mahsulotlar yuklanmoqda...</div></div></section>
 <section id="soldArchive" style="display:none"><div class="heading"><div><div class="kicker">XARIDORLAR TANLOVI</div><h2>Sotilgan telefonlar</h2></div><span class="muted" id="soldCount">Yuklanmoqda...</span></div><p class="muted">Bu yerda TELCOMFORT orqali sotilgan telefonlar tarixi. Qaysi model qancha vaqtda sotilganini ko‘ring.</p><div class="products" id="soldProducts"><div class="empty">Arxiv yuklanmoqda...</div></div></section>
 
 
@@ -59,7 +59,7 @@ if(!window.supabase){let ok=await loadSupabaseLibrary('https://cdn.jsdelivr.net/
 if(!window.supabase){document.getElementById('count').textContent='Katalogni ochib bo‘lmadi';document.getElementById('products').innerHTML='<div class="empty">Saytning yuklash xizmati bilan aloqa bo‘lmadi. Internetni tekshirib, sahifani yangilang.</div>';return}
 
 const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1');
-let allProducts=[],chosen='Barchasi',visibleProductLimit=10;const $=id=>document.getElementById(id);
+let allProducts=[],chosen='iPhone',visibleProductLimit=10;const $=id=>document.getElementById(id);
 
 /* TELCOMFORT tashrif va mahsulot ko‘rish hisoblagichi */
 let tcVisitorId=localStorage.getItem('tc-visitor-id');
