@@ -52,7 +52,12 @@ header nav>.menu-open{flex:0 0 42px;margin-left:0;margin-right:auto;z-index:1}
 
 </main>
 <footer><div class="wrap">© TELCOMFORT · Namangan, O‘zbekiston · <a href="./admin.html">Boshqaruv</a></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script>
+(async()=>{
+async function loadSupabaseLibrary(src){return new Promise(resolve=>{const tag=document.createElement('script');let done=false;const finish=v=>{if(done)return;done=true;resolve(v)};tag.src=src;tag.onload=()=>finish(true);tag.onerror=()=>finish(false);document.head.appendChild(tag);setTimeout(()=>finish(false),10000)})}
+if(!window.supabase){let ok=await loadSupabaseLibrary('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');if(!ok||!window.supabase)await loadSupabaseLibrary('https://unpkg.com/@supabase/supabase-js@2')}
+if(!window.supabase){document.getElementById('count').textContent='Katalogni ochib bo‘lmadi';document.getElementById('products').innerHTML='<div class="empty">Saytning yuklash xizmati bilan aloqa bo‘lmadi. Internetni tekshirib, sahifani yangilang.</div>';return}
+
 const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1');
 let allProducts=[],chosen='Barchasi';const $=id=>document.getElementById(id);
 
@@ -117,4 +122,5 @@ $('requestForm').onsubmit=e=>{e.preventDefault();const model=$('requestModel').v
 
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
 </script></body></html>
