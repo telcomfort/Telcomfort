@@ -34,7 +34,7 @@ header nav>.menu-open{flex:0 0 42px;margin-left:0;margin-right:auto;z-index:1}
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
- <button class="drawer-item primary" id="requestOpen">✍️ Kerakli telefonni so‘rash</button>
+ <button class="drawer-item" id="requestOpen">✍️ Kerakli telefonni so‘rash</button>
  <button class="drawer-item" id="archiveOpen">🗂 Sotilgan telefonlar arxivi</button>
  <div class="drawer-label">Til</div><div class="language-row"><button data-lang="uz" class="lang active">O‘zbekcha</button><button data-lang="ru" class="lang">Русский</button><button data-lang="en" class="lang">English</button></div>
  <div class="drawer-label">Ko‘rinish</div><button class="drawer-item" id="themeToggle">🌙 Tungi rejimni yoqish</button>
@@ -152,7 +152,7 @@ const drawer=$('drawer'),backdrop=$('drawerBackdrop');
 function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false')}
 function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
 $('menuOpen').onclick=openDrawer;$('menuClose').onclick=closeDrawer;backdrop.onclick=closeDrawer;
-$('requestOpen').onclick=()=>{$('requestForm').hidden=!$('requestForm').hidden;$('requestModel').focus()};
+$('requestOpen').onclick=()=>{const opening=$('requestForm').hidden;$('requestForm').hidden=!opening;$('requestOpen').classList.toggle('primary',opening);if(opening)$('requestModel').focus()};
 $('archiveOpen').onclick=()=>{const a=$('soldArchive');a.style.display='block';closeDrawer();a.scrollIntoView({behavior:'smooth'});};
 $('socialOpen').onclick=()=>{$('socialLinks').hidden=!$('socialLinks').hidden};
 const translations={
