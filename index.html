@@ -59,7 +59,7 @@ if(!window.supabase){let ok=await loadSupabaseLibrary('https://cdn.jsdelivr.net/
 if(!window.supabase){document.getElementById('count').textContent='Katalogni ochib bo‘lmadi';document.getElementById('products').innerHTML='<div class="empty">Saytning yuklash xizmati bilan aloqa bo‘lmadi. Internetni tekshirib, sahifani yangilang.</div>';return}
 
 const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1');
-let allProducts=[],chosen='Barchasi';const $=id=>document.getElementById(id);
+let allProducts=[],chosen='Barchasi',visibleProductLimit=10;const $=id=>document.getElementById(id);
 
 /* TELCOMFORT tashrif va mahsulot ko‘rish hisoblagichi */
 let tcVisitorId=localStorage.getItem('tc-visitor-id');
@@ -101,12 +101,15 @@ function render(){
  const q=$('search').value.toLowerCase().trim();
  const list=allProducts.filter(p=>(chosen==='Barchasi'||p.category===chosen)&&[p.name,p.storage,p.sim_esim,p.battery,p.box_status,p.color,p.region,p.description].join(' ').toLowerCase().includes(q));
  $('count').textContent=list.length+' ta mahsulot';
- $('products').innerHTML=list.length?list.map(p=>{
+ const visibleList=list.slice(0,visibleProductLimit);
+ $('products').innerHTML=list.length?visibleList.map(p=>{
   const imgs=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
   const gallery=imgs.length?'<div class="photo" style="display:flex;overflow-x:auto;gap:5px">'+imgs.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(p.name)+' rasmi '+(i+1)+'" style="min-width:100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start">').join('')+'</div>':'<div class="photo">📱</div>';
   const details=[p.storage?'🧠 '+p.storage:'',p.sim_esim?'📶 '+p.sim_esim:'',p.battery?'🔋 '+p.battery:'',p.box_status?'📦 Karobka: '+p.box_status:'',p.color?'🎨 '+p.color:'',p.region?'🌍 '+p.region:'',p.condition?'✨ '+p.condition:''].filter(Boolean);
   return '<article class="product" data-track-product="'+esc(p.id)+'">'+gallery+'<div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx so‘rov asosida')+'</div><div class="small">'+details.map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<p><a class="btn" href="https://t.me/+998336902255" target="_blank" rel="noopener">'+(translations[localStorage.getItem('tc-lang')||'uz']?.buy||'Buyurtma berish')+'</a></p><div class="product-social"><button class="social-action like-button" type="button" data-like="'+esc(p.id)+'" aria-label="Yoqtirish">♡ <span class="count">0</span></button><button class="social-action share-button" type="button" data-share="'+esc(p.id)+'">↗ Jo‘natish</button><span class="social-views" data-views="'+esc(p.id)+'">👁 Yuklanmoqda</span></div></div></article>';
- }).join(''):'<div class="empty">Hozircha bu bo‘limda mahsulot yo‘q.</div>';
+ }).join('')+(list.length>visibleProductLimit?'<button id="loadMoreProducts" type="button" style="grid-column:1/-1;width:100%;padding:13px;border:1px solid #c8dcf5;border-radius:10px;background:#edf5ff;color:#2866b2;font-weight:700;cursor:pointer">Yana '+Math.min(10,list.length-visibleProductLimit)+' ta mahsulot ko‘rsatish</button>':''):'<div class="empty">Hozircha bu bo‘limda mahsulot yo‘q.</div>';
+ const moreButton=$('loadMoreProducts');
+ if(moreButton)moreButton.addEventListener('click',()=>{visibleProductLimit+=10;render()});
  observeProductViews();
 }
 async function loadProducts(){
@@ -140,7 +143,7 @@ async function loadProducts(){
  render();
  loadSoldProducts();
 }
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;render()}));$('search').addEventListener('input',render);loadProducts();
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;visibleProductLimit=10;render()}));$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();
 let installPrompt;const box=$('installBox');const installButton=$('installBtn');const isInstalled=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(isInstalled)box.style.display='none';window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;box.classList.add('show')});window.addEventListener('appinstalled',()=>{box.style.display='none';installPrompt=null});installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted')box.style.display='none';installPrompt=null;return}const ua=navigator.userAgent;let help='TELCOMFORT ilovasini o‘rnatish uchun brauzer menyusini oching va “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.';if(/iPhone|iPad|iPod/i.test(ua)){help='iPhone’da Safari orqali saytni oching. Pastdagi “Ulashish” tugmasini bosing, so‘ng “Bosh ekranga qo‘shish” bandini tanlang.'}else if(/Android/i.test(ua)){help='Android’da Chrome orqali saytni oching. Yuqoridagi uch nuqtani bosing, “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.'}alert(help)});
 const drawer=$('drawer'),backdrop=$('drawerBackdrop');
 function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false')}
