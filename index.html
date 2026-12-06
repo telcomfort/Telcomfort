@@ -122,10 +122,16 @@ async function loadProducts(){
  }
  let result;
  try{
-  result=await Promise.race([
-   db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000))
-  ]);
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    result=await Promise.race([
+     db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,999),
+     new Promise((_,reject)=>setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000))
+    ]);
+    if(!result.error)break;
+   }catch(e){result={error:e}}
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
+  }
  }catch(e){result={error:e}}
  if(result.error){
   console.error('TELCOMFORT katalog xatosi:',result.error);
