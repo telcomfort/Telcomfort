@@ -158,7 +158,6 @@ async function loadProducts(){
  const note=$('offlineNotice');if(note)note.remove();
  $('count').textContent=allProducts.length+' ta mahsulot';
  render();
- loadSoldProducts();
  productsLoading=false;
 }
 async function loadSoldProducts(){
@@ -184,7 +183,7 @@ async function loadSoldProducts(){
   const retry=$('retrySoldArchive');if(retry)retry.onclick=loadSoldProducts;
  }
 }
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;visibleProductLimit=10;render()}));$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;visibleProductLimit=10;render()}));$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();loadSoldProducts();
 window.addEventListener('online',()=>loadProducts());
 window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadProducts()});
