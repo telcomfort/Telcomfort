@@ -23,7 +23,8 @@ Deno.serve(async (req) => {
       "🛍 TELCOMFORT — yangi mijoz so‘rovi",
       "",
       "📱 Kerakli telefon: " + cleanModel,
-      cleanContact ? "☎️ Aloqa: " + cleanContact : "☎️ Aloqa: ko‘rsatilmagan",\n      access_code ? "🔐 So‘rov kodi: " + String(access_code).slice(0, 30) : "",
+      cleanContact ? "☎️ Aloqa: " + cleanContact : "☎️ Aloqa: ko‘rsatilmagan",
+      access_code ? "🔐 So‘rov kodi: " + String(access_code).slice(0, 30) : "",
       "🌐 Manba: TELCOMFORT sayti",
     ].join("\n");
 
