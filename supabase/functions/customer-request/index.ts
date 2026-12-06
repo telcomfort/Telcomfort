@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: corsHeaders });
 
   try {
-    const { model, contact } = await req.json();
+    const { model, contact, access_code } = await req.json();
     const cleanModel = String(model ?? "").trim().slice(0, 500);
     const cleanContact = String(contact ?? "").trim().slice(0, 80);
     if (!cleanModel) return new Response(JSON.stringify({ error: "Model is required" }), {
@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
       "🛍 TELCOMFORT — yangi mijoz so‘rovi",
       "",
       "📱 Kerakli telefon: " + cleanModel,
-      cleanContact ? "☎️ Aloqa: " + cleanContact : "☎️ Aloqa: ko‘rsatilmagan",
+      cleanContact ? "☎️ Aloqa: " + cleanContact : "☎️ Aloqa: ko‘rsatilmagan",\n      access_code ? "🔐 So‘rov kodi: " + String(access_code).slice(0, 30) : "",
       "🌐 Manba: TELCOMFORT sayti",
     ].join("\n");
 
