@@ -161,6 +161,29 @@ async function loadProducts(){
  loadSoldProducts();
  productsLoading=false;
 }
+async function loadSoldProducts(){
+ const box=$('soldProducts'),count=$('soldCount');
+ if(!box||!count)return;
+ box.innerHTML='<div class="empty">Arxiv yuklanmoqda...</div>';count.textContent='Yuklanmoqda...';
+ try{
+  const {data,error}=await db.from('products').select('id,name,storage,battery,price,condition,description,image_url,image_urls,sold_at,created_at,sale_reason').not('sold_at','is',null).order('sold_at',{ascending:false}).limit(200);
+  if(error)throw error;
+  const sold=data||[];
+  count.textContent=sold.length+' ta telefon';
+  if(!sold.length){box.innerHTML='<div class="empty">Hozircha sotilgan telefonlar arxivda yo‘q.</div>';return}
+  box.innerHTML=sold.map(p=>{
+   const img=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:(p.image_url||'');
+   const soldDate=p.sold_at?new Date(p.sold_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'}):'';
+   const days=p.sold_at&&p.created_at?Math.max(0,Math.floor((new Date(p.sold_at)-new Date(p.created_at))/86400000)):null;
+   return '<article class="product">'+(img?'<div class="photo"><img src="'+esc(img)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="photo">📱</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx ko‘rsatilmagan')+'</div><div class="small">'+[p.storage?'🧠 '+p.storage:'',p.battery?'🔋 '+p.battery:'',p.condition?'✨ '+p.condition:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<div class="small">🗓 Sotilgan sana: '+esc(soldDate)+(days!==null?' · '+days+' kunda sotildi':'')+'</div>'+(p.sale_reason?'<div class="small">Sababi: '+esc(p.sale_reason)+'</div>':'')+'</div></article>';
+  }).join('');
+ }catch(e){
+  console.error('TELCOMFORT arxiv xatosi:',e);
+  count.textContent='Yuklashda xatolik';
+  box.innerHTML='<div class="empty">Arxivni yuklab bo‘lmadi. Internetni tekshirib, sahifani qayta oching.</div><button id="retrySoldArchive" type="button" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';
+  const retry=$('retrySoldArchive');if(retry)retry.onclick=loadSoldProducts;
+ }
+}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;visibleProductLimit=10;render()}));$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();
 window.addEventListener('online',()=>loadProducts());
 window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
