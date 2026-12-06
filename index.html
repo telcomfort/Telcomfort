@@ -109,7 +109,37 @@ function render(){
  }).join(''):'<div class="empty">Hozircha bu bo‘limda mahsulot yo‘q.</div>';
  observeProductViews();
 }
-async function loadProducts(){let result;try{result=await Promise.race([db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),8000))])}catch(e){result={error:e}}if(result.error){let saved=[];try{saved=JSON.parse(localStorage.getItem('tc-products-cache')||'[]')}catch(e){}if(saved.length){allProducts=saved;$('count').textContent=saved.length+' ta mahsulot · saqlangan nusxa';$('products').insertAdjacentHTML('beforebegin','<p class="muted" id="offlineNotice">Internet bilan aloqa yo‘q. Oldin yuklangan mahsulotlar ko‘rsatilmoqda.</p>');render();return}$('count').textContent='Katalog vaqtincha yuklanmadi';$('products').innerHTML='<div class="empty">Internetga ulanib, sahifani bir marta oching. Mahsulotlar keyin internetsiz ham ko‘rinadi.</div>';return}allProducts=result.data||[];try{localStorage.setItem('tc-products-cache',JSON.stringify(allProducts))}catch(e){}const note=$('offlineNotice');if(note)note.remove();render();loadSoldProducts()}
+async function loadProducts(){
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem('tc-products-cache')||'[]')}catch(e){}
+ if(saved.length){
+  allProducts=saved;
+  $('count').textContent=saved.length+' ta mahsulot';
+  render();
+ }
+ let result;
+ try{
+  result=await Promise.race([
+   db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),8000))
+  ]);
+ }catch(e){result={error:e}}
+ if(result.error){
+  if(allProducts.length){
+   $('count').textContent=allProducts.length+' ta mahsulot · saqlangan nusxa';
+   if(!$('offlineNotice'))$('products').insertAdjacentHTML('beforebegin','<p class="muted" id="offlineNotice">Internet sust. Saqlangan mahsulotlar ko‘rsatilmoqda.</p>');
+   return;
+  }
+  $('count').textContent='Katalog vaqtincha yuklanmadi';
+  $('products').innerHTML='<div class="empty">Internetga ulanib, sahifani bir marta oching. Mahsulotlar keyin internetsiz ham ko‘rinadi.</div>';
+  return;
+ }
+ allProducts=result.data||[];
+ try{localStorage.setItem('tc-products-cache',JSON.stringify(allProducts))}catch(e){}
+ const note=$('offlineNotice');if(note)note.remove();
+ render();
+ loadSoldProducts();
+}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;render()}));$('search').addEventListener('input',render);loadProducts();
 let installPrompt;const box=$('installBox');const installButton=$('installBtn');const isInstalled=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(isInstalled)box.style.display='none';window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;box.classList.add('show')});window.addEventListener('appinstalled',()=>{box.style.display='none';installPrompt=null});installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted')box.style.display='none';installPrompt=null;return}const ua=navigator.userAgent;let help='TELCOMFORT ilovasini o‘rnatish uchun brauzer menyusini oching va “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.';if(/iPhone|iPad|iPod/i.test(ua)){help='iPhone’da Safari orqali saytni oching. Pastdagi “Ulashish” tugmasini bosing, so‘ng “Bosh ekranga qo‘shish” bandini tanlang.'}else if(/Android/i.test(ua)){help='Android’da Chrome orqali saytni oching. Yuqoridagi uch nuqtani bosing, “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.'}alert(help)});
 const drawer=$('drawer'),backdrop=$('drawerBackdrop');
