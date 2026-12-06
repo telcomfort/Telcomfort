@@ -124,13 +124,16 @@ async function loadProducts(){
  try{
   result=await Promise.race([
    db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),8000))
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000))
   ]);
  }catch(e){result={error:e}}
  if(result.error){
+  console.error('TELCOMFORT katalog xatosi:',result.error);
   if(allProducts.length){
    $('count').textContent=allProducts.length+' ta mahsulot · saqlangan nusxa';
-   if(!$('offlineNotice'))$('products').insertAdjacentHTML('beforebegin','<p class="muted" id="offlineNotice">Internet sust. Saqlangan mahsulotlar ko‘rsatilmoqda.</p>');
+   const detail=String(result.error.message||result.error).slice(0,220);
+   if(!$('offlineNotice'))$('products').insertAdjacentHTML('beforebegin','<p class="muted" id="offlineNotice">Yangi mahsulotlar bazadan olinmadi. Sabab: '+esc(detail)+'</p>');
+   else $('offlineNotice').textContent='Yangi mahsulotlar bazadan olinmadi. Sabab: '+detail;
    return;
   }
   $('count').textContent='Katalog vaqtincha yuklanmadi';
