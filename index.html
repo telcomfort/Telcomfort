@@ -112,12 +112,15 @@ function render(){
  if(moreButton)moreButton.addEventListener('click',()=>{visibleProductLimit+=10;render()});
  observeProductViews();
 }
+let productsLoading=false;
 async function loadProducts(){
+ if(productsLoading)return;
+ productsLoading=true;
  let saved=[];
  try{saved=JSON.parse(localStorage.getItem('tc-products-cache')||'[]')}catch(e){}
- if(saved.length){
+ if(saved.length&&!allProducts.length){
   allProducts=saved;
-  $('count').textContent=saved.length+' ta mahsulot';
+  $('count').textContent=saved.length+' ta mahsulot · saqlangan nusxa';
   render();
  }
  let result;
@@ -137,22 +140,31 @@ async function loadProducts(){
   console.error('TELCOMFORT katalog xatosi:',result.error);
   if(allProducts.length){
    $('count').textContent=allProducts.length+' ta mahsulot · saqlangan nusxa';
-   const detail=String(result.error.message||result.error).slice(0,220);
-   if(!$('offlineNotice'))$('products').insertAdjacentHTML('beforebegin','<p class="muted" id="offlineNotice">Yangi mahsulotlar bazadan olinmadi. Sabab: '+esc(detail)+'</p>');
-   else $('offlineNotice').textContent='Yangi mahsulotlar bazadan olinmadi. Sabab: '+detail;
+   const detail=String(result.error.message||result.error).slice(0,180);
+   if(!$('offlineNotice'))$('products').insertAdjacentHTML('beforebegin','<div class="muted" id="offlineNotice" style="margin:10px 0;padding:10px;border-radius:10px;background:#fff3cd;color:#765b00">Internetdagi yangi mahsulotlar olinmadi. Hozir saqlangan eski nusxa ko‘rsatilmoqda. <button type="button" id="retryProducts" style="margin-left:8px;padding:6px 10px;border:0;border-radius:8px;background:#dceeff;color:#14528a;font-weight:600">Qayta yangilash</button><div id="offlineDetail" style="font-size:12px;margin-top:4px"></div></div>');
+   $('offlineDetail').textContent='Sabab: '+detail;
+   $('retryProducts').onclick=()=>loadProducts();
+   productsLoading=false;
    return;
   }
   $('count').textContent='Katalog vaqtincha yuklanmadi';
-  $('products').innerHTML='<div class="empty">Internetga ulanib, sahifani bir marta oching. Mahsulotlar keyin internetsiz ham ko‘rinadi.</div>';
+  $('products').innerHTML='<div class="empty">Internetga ulanib, sahifani qayta oching. Mahsulotlar yangilanmasa, qayta urinish tugmasini bosing.</div><button type="button" id="retryProducts" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';
+  $('retryProducts').onclick=()=>loadProducts();
+  productsLoading=false;
   return;
  }
  allProducts=result.data||[];
  try{localStorage.setItem('tc-products-cache',JSON.stringify(allProducts))}catch(e){}
  const note=$('offlineNotice');if(note)note.remove();
+ $('count').textContent=allProducts.length+' ta mahsulot';
  render();
  loadSoldProducts();
+ productsLoading=false;
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;visibleProductLimit=10;render()}));$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();
+window.addEventListener('online',()=>loadProducts());
+window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadProducts()});
 let installPrompt;const box=$('installBox');const installButton=$('installBtn');const isInstalled=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(isInstalled)box.style.display='none';window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;box.classList.add('show')});window.addEventListener('appinstalled',()=>{box.style.display='none';installPrompt=null});installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted')box.style.display='none';installPrompt=null;return}const ua=navigator.userAgent;let help='TELCOMFORT ilovasini o‘rnatish uchun brauzer menyusini oching va “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.';if(/iPhone|iPad|iPod/i.test(ua)){help='iPhone’da Safari orqali saytni oching. Pastdagi “Ulashish” tugmasini bosing, so‘ng “Bosh ekranga qo‘shish” bandini tanlang.'}else if(/Android/i.test(ua)){help='Android’da Chrome orqali saytni oching. Yuqoridagi uch nuqtani bosing, “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.'}alert(help)});
 const drawer=$('drawer'),backdrop=$('drawerBackdrop');
 function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false')}
