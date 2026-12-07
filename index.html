@@ -58,7 +58,8 @@ async function loadSupabaseLibrary(src){return new Promise(resolve=>{const tag=d
 if(!window.supabase){let ok=await loadSupabaseLibrary('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');if(!ok||!window.supabase)await loadSupabaseLibrary('https://unpkg.com/@supabase/supabase-js@2')}
 if(!window.supabase){document.getElementById('count').textContent='Katalogni ochib bo‘lmadi';document.getElementById('products').innerHTML='<div class="empty">Saytning yuklash xizmati bilan aloqa bo‘lmadi. Internetni tekshirib, sahifani yangilang.</div>';return}
 
-const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1');
+const freshFetch=(url,options={})=>fetch(url,{...options,...((options.method||'GET').toUpperCase()==='GET'?{cache:'no-store'}:{})});
+const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1',{global:{fetch:freshFetch}});
 let allProducts=[],chosen='iPhone',visibleProductLimit=10;const $=id=>document.getElementById(id);
 
 /* TELCOMFORT tashrif va mahsulot ko‘rish hisoblagichi */
