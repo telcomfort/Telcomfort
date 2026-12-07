@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8fc"><meta name="description" content="TELCOMFORT — Namangandagi telefon va aksessuarlar do‘koni."><link rel="manifest" href="./manifest.webmanifest"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://ekkvjkuzhkrqtodpywmi.supabase.co" crossorigin><link rel="dns-prefetch" href="https://i.ibb.co">
-<title>TELCOMFORT — Onlayn do‘kon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8fc"><meta name="description" content="TELCOMFORT — Namangandagi telefon va aksessuarlar do‘koni."><link rel="manifest" href="./manifest.webmanifest"><title>TELCOMFORT — Onlayn do‘kon</title>
 <style>
 :root{color-scheme:light;--bg:#f5f8fc;--panel:#fff;--line:#e3eaf3;--blue:#5b9cf5;--muted:#68788d;--red:#e84b5d;--ink:#18283d}
 *{box-sizing:border-box}html{width:100%;overflow-x:hidden}body{margin:0;min-width:320px;width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit;max-width:100%}img,video{max-width:100%}.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}main,section,.product,.benefit,.contact{min-width:0;max-width:100%}
@@ -98,25 +97,6 @@ body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);
 </main>
 <footer><div class="wrap">© TELCOMFORT · Namangan, O‘zbekiston · <a href="./admin.html">Boshqaruv</a></div></footer>
 <div class="photo-viewer" id="photoViewer" aria-hidden="true"><button class="close" type="button" aria-label="Yopish">×</button><button class="prev" type="button" aria-label="Oldingi rasm">‹</button><img id="photoViewerImage" alt="Telefon rasmi"><button class="next" type="button" aria-label="Keyingi rasm">›</button><div class="counter" id="photoViewerCounter"></div><div class="photo-viewer-info"><div class="photo-viewer-name" id="photoViewerName"></div><div class="photo-viewer-price" id="photoViewerPrice"></div><div class="photo-viewer-details" id="photoViewerDetails"></div><a class="photo-viewer-order" id="photoViewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
-<script>
-/* Service worker'ni kutubxonalar yuklanishini kutmasdan ro‘yxatdan o‘tkazish */
-if('serviceWorker'in navigator){const tcRegisterSW=()=>navigator.serviceWorker.register('./sw.js').catch(()=>{});if(document.readyState==='complete')tcRegisterSW();else window.addEventListener('load',tcRegisterSW,{once:true});}
-</script>
-<script>
-/* TELCOMFORT: avvalgi katalog nusxasini asosiy dastur yuklanishidan oldin ko‘rsatish */
-(()=>{try{
- const saved=JSON.parse(localStorage.getItem('tc-products-cache')||'[]');
- if(!Array.isArray(saved)||!saved.length)return;
- const chosen=localStorage.getItem('tc-boot-category')||'iPhone';
- const list=saved.filter(p=>chosen==='Barchasi'||p.category===chosen).slice(0,10);
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const root=document.getElementById('products'),count=document.getElementById('count');
- if(!root||!count)return;
- count.textContent=list.length+' ta telefon';
- root.innerHTML=list.map(p=>{const imgs=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);return '<article class="product"><div class="photo">'+(imgs[0]?'<img src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">':'📱')+'</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx so‘rov asosida')+'</div><div class="small">'+esc([p.storage,p.color,p.condition].filter(Boolean).join(' · '))+'</div></div></article>'}).join('');
- root.dataset.cachedBoot='1';
-}catch(e){}})();
-</script>
 <script>
 (async()=>{
 async function loadSupabaseLibrary(src){return new Promise(resolve=>{const tag=document.createElement('script');let done=false;const finish=v=>{if(done)return;done=true;resolve(v)};tag.src=src;tag.onload=()=>finish(true);tag.onerror=()=>finish(false);document.head.appendChild(tag);setTimeout(()=>finish(false),10000)})}
@@ -300,6 +280,6 @@ setTheme(localStorage.getItem('tc-dark')==='1');setLanguage(localStorage.getItem
 $('requestForm').onsubmit=e=>{e.preventDefault();const model=$('requestModel').value.trim(),contact=$('requestContact').value.trim();if(!model)return;const message='Assalomu alaykum! TELCOMFORT saytidan murojaat.\n\nKerakli telefon: '+model+'\nAloqa: '+(contact||'Telegram orqali javob kutaman')+'\n\nIltimos, shu model bo‘yicha ma’lumot bering.';const url='https://t.me/+998336902255?text='+encodeURIComponent(message);$('requestMsg').textContent='Telegram ochilmoqda. Xabarni yuborish uchun Telegram ichida Yuborish tugmasini bosing.';window.location.href=url};
 
 
-
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script></body></html>
