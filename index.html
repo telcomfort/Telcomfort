@@ -62,6 +62,17 @@ body.dark .filter.active{background:linear-gradient(135deg,rgba(50,133,218,.96),
 body.dark .drawer{background:rgba(10,29,50,.88)!important;border-right-color:rgba(205,230,255,.16)}
 body.dark .product{box-shadow:0 8px 26px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06)}
 @media(prefers-reduced-motion:reduce){.menu-open::after,.installbox .btn::after,.filter::after,.drawer-item::after,.lang::after,.social-drawer a::after,.product-social .social-action::after,.info p .btn::after{animation:none}.menu-open,.installbox .btn,.filter,.drawer-item,.lang,.social-drawer a,.product-social .social-action,.info p .btn{transition:none}}
+
+/* Buyurtma tugmasi: kunduzgi rejimda yozuv aniq ko‘rinsin */
+.info p .btn{color:#123f70!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(197,224,255,.82))!important;border:1px solid rgba(83,145,214,.55)!important;text-shadow:none!important;font-weight:800;}
+body.dark .info p .btn{color:#fff!important;background:linear-gradient(145deg,rgba(54,126,202,.88),rgba(28,73,122,.94))!important;border-color:rgba(205,230,255,.42)!important;}
+/* Kategoriyalar orasidagi suyuq shisha almashinuvi */
+.filters{touch-action:pan-y;overscroll-behavior-x:contain;}
+.filter{transform:translateZ(0);}
+.filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);}
+@keyframes tcLiquidSelect{0%{transform:scale(.94);filter:blur(1px);box-shadow:0 0 0 0 rgba(91,156,245,.35)}45%{transform:scale(1.07);filter:blur(0);box-shadow:0 0 0 7px rgba(91,156,245,.10)}100%{transform:scale(1);box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 5px 18px rgba(60,137,220,.22)}}
+body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);}
+@media(prefers-reduced-motion:reduce){.filter.active{animation:none}}
 </style></head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
@@ -222,7 +233,13 @@ async function loadSoldProducts(){
   const retry=$('retrySoldArchive');if(retry)retry.onclick=loadSoldProducts;
  }
 }
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.cat;visibleProductLimit=10;render()}));$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();loadSoldProducts();
+function selectCategory(category){const buttons=[...document.querySelectorAll('.filter')];buttons.forEach(x=>x.classList.toggle('active',x.dataset.cat===category));chosen=category;visibleProductLimit=10;render()}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>selectCategory(b.dataset.cat)));
+// Ekranning istalgan joyida gorizontal surish: iPhone -> Samsung (o‘ngga), Xiaomi (chapga)
+let tcSwipeStart=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];tcSwipeStart={x:t.clientX,y:t.clientY};},{passive:true});
+document.addEventListener('touchend',e=>{if(!tcSwipeStart||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-tcSwipeStart.x,dy=t.clientY-tcSwipeStart.y;tcSwipeStart=null;if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.35)return;const order=['iPhone','Samsung','Xiaomi'];let index=order.indexOf(chosen);if(index<0)index=0;const next=dx<0?(index+1)%order.length:(index+order.length-1)%order.length;selectCategory(order[next]);},{passive:true});
+$('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();loadSoldProducts();
 window.addEventListener('online',()=>loadProducts());
 window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadProducts()});
