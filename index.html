@@ -74,14 +74,23 @@ body.dark .info p .btn{color:#fff!important;background:linear-gradient(145deg,rg
 body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);}
 @media(prefers-reduced-motion:reduce){.filter.active{animation:none}}
 
-/* Rasmni to‘liq ekranda ko‘rish */
-.photo-viewer{position:fixed;inset:0;z-index:100;background:rgba(3,10,20,.96);display:grid;place-items:center;padding:18px;}
+/* To‘liq ekranli rasmlar galereyasi va shaffof ma’lumot paneli */
+.photo-viewer{position:fixed;inset:0;z-index:100;background:rgba(3,10,20,.96);display:flex;flex-direction:column;padding:0;overflow:hidden}
 .photo-viewer[hidden]{display:none!important}
-.photo-viewer img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;touch-action:pan-x pan-y pinch-zoom;user-select:none;-webkit-user-drag:none}
-.photo-viewer button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;width:44px;height:44px;border:1px solid #ffffff66;border-radius:50%;background:#ffffff22;color:#fff;font-size:25px;backdrop-filter:blur(12px)}
+.viewer-gallery{display:flex;flex:1 1 auto;min-height:0;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom}
+.viewer-gallery img{flex:0 0 100%;width:100%;height:100%;min-width:100%;object-fit:contain;scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+.photo-viewer>button{position:absolute;top:max(14px,env(safe-area-inset-top));right:15px;z-index:4;width:44px;height:44px;border:1px solid #ffffff70;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:25px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.viewer-info{position:relative;z-index:3;flex:0 0 auto;max-height:43vh;overflow-y:auto;padding:14px 16px max(16px,env(safe-area-inset-bottom));color:#f7fbff;background:rgba(20,36,56,.58);border-top:1px solid rgba(255,255,255,.22);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);box-shadow:0 -12px 36px rgba(0,0,0,.2)}
+.viewer-title{font-size:18px;font-weight:800;margin:0 52px 5px 0}
+.viewer-price{font-size:19px;font-weight:900;color:#a9d4ff;margin-bottom:7px}
+.viewer-details,.viewer-description{font-size:13px;line-height:1.55;color:#e1ecf8;overflow-wrap:anywhere}
+.viewer-description{margin-top:5px}
+.viewer-order{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border:1px solid rgba(255,255,255,.62);border-radius:13px;color:#fff;font-weight:850;letter-spacing:.2px;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(127,185,245,.22));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 6px 22px rgba(90,160,230,.2);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.viewer-order:active{transform:scale(.985)}
 .drawer{touch-action:pan-y;overscroll-behavior:contain}
+@media(max-height:620px){.viewer-info{max-height:38vh;padding-top:9px;padding-bottom:9px}.viewer-title{font-size:16px}.viewer-order{min-height:40px;margin-top:8px}}
 </style></head><body>
-<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmi" hidden><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><img id="photoViewerImage" alt="Telefon rasmi"></div>
+<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
  <button class="drawer-item" id="requestOpen">✍️ Kerakli telefonni so‘rash</button>
@@ -257,9 +266,26 @@ function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove
 let drawerSwipeStart=null;
 drawer.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;drawerSwipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 drawer.addEventListener('touchend',e=>{if(!drawerSwipeStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-drawerSwipeStart.x,dy=e.changedTouches[0].clientY-drawerSwipeStart.y;drawerSwipeStart=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.2)closeDrawer()},{passive:true});
-const photoViewer=$('photoViewer'),photoViewerImage=$('photoViewerImage');
-document.addEventListener('click',e=>{const photo=e.target.closest('img[data-full-image]');if(photo){photoViewerImage.src=photo.dataset.fullImage;photoViewerImage.alt=photo.alt||'Telefon rasmi';photoViewer.hidden=false;document.body.style.overflow='hidden';return}if(e.target===photoViewer||e.target.id==='photoViewerClose'){photoViewer.hidden=true;photoViewerImage.removeAttribute('src');document.body.style.overflow=''}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!photoViewer.hidden){photoViewer.hidden=true;photoViewerImage.removeAttribute('src');document.body.style.overflow=''}});
+const photoViewer=$('photoViewer'),viewerGallery=$('viewerGallery');
+function closePhotoViewer(){photoViewer.hidden=true;viewerGallery.innerHTML='';$('viewerTitle').textContent='';$('viewerPrice').textContent='';$('viewerDetails').textContent='';$('viewerDescription').textContent='';$('viewerOrder').removeAttribute('href');document.body.style.overflow=''}
+document.addEventListener('click',e=>{
+ const photo=e.target.closest('img[data-full-image]');
+ if(photo){
+  const card=photo.closest('.product'),info=card?.querySelector('.info');
+  const images=card?[...card.querySelectorAll('img[data-full-image]')]:[photo];
+  viewerGallery.innerHTML=images.map((img,i)=>'<img src="'+esc(img.dataset.fullImage)+'" alt="'+esc(img.alt||'Telefon rasmi')+'" style="scroll-snap-align:center">').join('');
+  const title=info?.querySelector('h3'),price=info?.querySelector('.price'),small=info?.querySelector('.small'),order=info?.querySelector('a.btn');
+  $('viewerTitle').textContent=title?.textContent||photo.alt||'Telefon';
+  $('viewerPrice').textContent=price?.textContent||'';
+  $('viewerDetails').textContent=small?.textContent||'';
+  const description=info?.querySelectorAll('.small')||[];
+  $('viewerDescription').textContent=description.length>1?description[1].textContent:'';
+  const viewerOrder=$('viewerOrder');viewerOrder.href=order?.href||'#';viewerOrder.textContent=order?.textContent||'Buyurtma berish';
+  viewerGallery.scrollLeft=0;photoViewer.hidden=false;document.body.style.overflow='hidden';return;
+ }
+ if(e.target===photoViewer||e.target.id==='photoViewerClose')closePhotoViewer();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!photoViewer.hidden)closePhotoViewer()});
 $('menuOpen').onclick=openDrawer;$('menuClose').onclick=closeDrawer;backdrop.onclick=closeDrawer;
 $('requestOpen').onclick=()=>{const opening=$('requestForm').hidden;$('requestForm').hidden=!opening;$('requestOpen').classList.toggle('primary',opening);if(opening)$('requestModel').focus()};
 $('archiveOpen').onclick=()=>{const a=$('soldArchive');a.style.display='block';closeDrawer();a.scrollIntoView({behavior:'smooth'});};
