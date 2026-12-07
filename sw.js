@@ -1,4 +1,4 @@
-const CACHE='telcomfort-shell-v37';
+const CACHE='telcomfort-shell-v38';
 const MEDIA_CACHE='telcomfort-media-v1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
