@@ -99,6 +99,10 @@ body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);
 <footer><div class="wrap">© TELCOMFORT · Namangan, O‘zbekiston · <a href="./admin.html">Boshqaruv</a></div></footer>
 <div class="photo-viewer" id="photoViewer" aria-hidden="true"><button class="close" type="button" aria-label="Yopish">×</button><button class="prev" type="button" aria-label="Oldingi rasm">‹</button><img id="photoViewerImage" alt="Telefon rasmi"><button class="next" type="button" aria-label="Keyingi rasm">›</button><div class="counter" id="photoViewerCounter"></div><div class="photo-viewer-info"><div class="photo-viewer-name" id="photoViewerName"></div><div class="photo-viewer-price" id="photoViewerPrice"></div><div class="photo-viewer-details" id="photoViewerDetails"></div><a class="photo-viewer-order" id="photoViewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <script>
+/* Service worker'ni kutubxonalar yuklanishini kutmasdan ro‘yxatdan o‘tkazish */
+if('serviceWorker'in navigator){const tcRegisterSW=()=>navigator.serviceWorker.register('./sw.js').catch(()=>{});if(document.readyState==='complete')tcRegisterSW();else window.addEventListener('load',tcRegisterSW,{once:true});}
+</script>
+<script>
 /* TELCOMFORT: avvalgi katalog nusxasini asosiy dastur yuklanishidan oldin ko‘rsatish */
 (()=>{try{
  const saved=JSON.parse(localStorage.getItem('tc-products-cache')||'[]');
@@ -296,6 +300,6 @@ setTheme(localStorage.getItem('tc-dark')==='1');setLanguage(localStorage.getItem
 $('requestForm').onsubmit=e=>{e.preventDefault();const model=$('requestModel').value.trim(),contact=$('requestContact').value.trim();if(!model)return;const message='Assalomu alaykum! TELCOMFORT saytidan murojaat.\n\nKerakli telefon: '+model+'\nAloqa: '+(contact||'Telegram orqali javob kutaman')+'\n\nIltimos, shu model bo‘yicha ma’lumot bering.';const url='https://t.me/+998336902255?text='+encodeURIComponent(message);$('requestMsg').textContent='Telegram ochilmoqda. Xabarni yuborish uchun Telegram ichida Yuborish tugmasini bosing.';window.location.href=url};
 
 
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
 })();
 </script></body></html>
