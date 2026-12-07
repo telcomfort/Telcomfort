@@ -73,8 +73,15 @@ body.dark .info p .btn{color:#fff!important;background:linear-gradient(145deg,rg
 @keyframes tcLiquidSelect{0%{transform:scale(.94);filter:blur(1px);box-shadow:0 0 0 0 rgba(91,156,245,.35)}45%{transform:scale(1.07);filter:blur(0);box-shadow:0 0 0 7px rgba(91,156,245,.10)}100%{transform:scale(1);box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 5px 18px rgba(60,137,220,.22)}}
 body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);}
 @media(prefers-reduced-motion:reduce){.filter.active{animation:none}}
+
+/* Rasmni to‘liq ekranda ko‘rish */
+.photo-viewer{position:fixed;inset:0;z-index:100;background:rgba(3,10,20,.96);display:grid;place-items:center;padding:18px;}
+.photo-viewer[hidden]{display:none!important}
+.photo-viewer img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;touch-action:pan-x pan-y pinch-zoom;user-select:none;-webkit-user-drag:none}
+.photo-viewer button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;width:44px;height:44px;border:1px solid #ffffff66;border-radius:50%;background:#ffffff22;color:#fff;font-size:25px;backdrop-filter:blur(12px)}
+.drawer{touch-action:pan-y;overscroll-behavior:contain}
 </style></head><body>
-<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div>
+<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmi" hidden><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><img id="photoViewerImage" alt="Telefon rasmi"></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
  <button class="drawer-item" id="requestOpen">✍️ Kerakli telefonni so‘rash</button>
@@ -148,7 +155,7 @@ function render(){
  const visibleList=list.slice(0,visibleProductLimit);
  $('products').innerHTML=list.length?visibleList.map(p=>{
   const imgs=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
-  const gallery=imgs.length?'<div class="photo" style="display:flex;overflow-x:auto;gap:5px">'+imgs.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(p.name)+' rasmi '+(i+1)+'" style="min-width:100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start">').join('')+'</div>':'<div class="photo">📱</div>';
+  const gallery=imgs.length?'<div class="photo" style="display:flex;overflow-x:auto;gap:5px">'+imgs.map((url,i)=>'<img src="'+esc(url)+'" alt="'+esc(p.name)+' rasmi '+(i+1)+'" data-full-image="'+esc(url)+'" style="min-width:100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in">').join('')+'</div>':'<div class="photo">📱</div>';
   const imeiDigits=String(p.imei||'').replace(/\D/g,'');const imeiTail=imeiDigits.slice(-4);const details=[p.storage?'🧠 '+p.storage:'',p.sim_esim?'📶 '+p.sim_esim:'',p.battery?'🔋 '+p.battery:'',imeiTail?'IMEI: ••••'+imeiTail:'',p.box_status?'📦 Karobka: '+p.box_status:'',p.color?'🎨 '+p.color:'',p.region?'🌍 '+p.region:'',p.condition?'✨ '+p.condition:''].filter(Boolean);
   const orderDetails=[p.name?'Telefon: '+p.name:'',p.storage?'Xotira: '+p.storage:'',p.sim_esim?'SIM: '+p.sim_esim:'',p.battery?'Batareya: '+p.battery:'',p.box_status?'Karobka: '+p.box_status:'',p.color?'Rangi: '+p.color:'',p.region?'Region: '+p.region:'',p.condition?'Holati: '+p.condition:'',p.price?'Narxi: '+p.price:'',imeiTail?'IMEI oxirgi 4 raqami: '+imeiTail:''].filter(Boolean);
   const orderMessage='Assalomu alaykum! TELCOMFORT saytidan buyurtma bermoqchiman.\n\n'+orderDetails.join('\n')+'\n\nMahsulot havolasi: '+location.origin+location.pathname+'#phone-'+encodeURIComponent(p.id);
@@ -238,7 +245,7 @@ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>s
 // Ekranning istalgan joyida surish: barmoq o‘ngga yursa keyingi, chapga yursa oldingi kategoriya
 let tcSwipeStart=null;
 document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];tcSwipeStart={x:t.clientX,y:t.clientY};},{passive:true});
-document.addEventListener('touchend',e=>{if(!tcSwipeStart||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-tcSwipeStart.x,dy=t.clientY-tcSwipeStart.y;tcSwipeStart=null;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;const order=['Barchasi','iPhone','Samsung','Xiaomi','Boshqa'];let index=order.indexOf(chosen);if(index<0)index=0;const next=dx<0?(index+1)%order.length:(index+order.length-1)%order.length;selectCategory(order[next]);},{passive:true});
+document.addEventListener('touchend',e=>{if(!tcSwipeStart||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-tcSwipeStart.x,dy=t.clientY-tcSwipeStart.y;tcSwipeStart=null;if(document.getElementById('drawer')?.classList.contains('open'))return;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;const order=['Barchasi','iPhone','Samsung','Xiaomi','Boshqa'];let index=order.indexOf(chosen);if(index<0)index=0;const next=dx<0?(index+1)%order.length:(index+order.length-1)%order.length;selectCategory(order[next]);},{passive:true});
 $('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();loadSoldProducts();
 window.addEventListener('online',()=>loadProducts());
 window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
@@ -247,6 +254,12 @@ let installPrompt;const box=$('installBox');const installButton=$('installBtn');
 const drawer=$('drawer'),backdrop=$('drawerBackdrop');
 function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false')}
 function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+let drawerSwipeStart=null;
+drawer.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;drawerSwipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+drawer.addEventListener('touchend',e=>{if(!drawerSwipeStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-drawerSwipeStart.x,dy=e.changedTouches[0].clientY-drawerSwipeStart.y;drawerSwipeStart=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.2)closeDrawer()},{passive:true});
+const photoViewer=$('photoViewer'),photoViewerImage=$('photoViewerImage');
+document.addEventListener('click',e=>{const photo=e.target.closest('img[data-full-image]');if(photo){photoViewerImage.src=photo.dataset.fullImage;photoViewerImage.alt=photo.alt||'Telefon rasmi';photoViewer.hidden=false;document.body.style.overflow='hidden';return}if(e.target===photoViewer||e.target.id==='photoViewerClose'){photoViewer.hidden=true;photoViewerImage.removeAttribute('src');document.body.style.overflow=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!photoViewer.hidden){photoViewer.hidden=true;photoViewerImage.removeAttribute('src');document.body.style.overflow=''}});
 $('menuOpen').onclick=openDrawer;$('menuClose').onclick=closeDrawer;backdrop.onclick=closeDrawer;
 $('requestOpen').onclick=()=>{const opening=$('requestForm').hidden;$('requestForm').hidden=!opening;$('requestOpen').classList.toggle('primary',opening);if(opening)$('requestModel').focus()};
 $('archiveOpen').onclick=()=>{const a=$('soldArchive');a.style.display='block';closeDrawer();a.scrollIntoView({behavior:'smooth'});};
