@@ -132,7 +132,7 @@ async function loadProducts(){
   for(let attempt=0;attempt<3;attempt++){
    try{
     result=await Promise.race([
-     db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,999),
+     db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls',{count:'exact'}).eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,999),
      new Promise((_,reject)=>setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000))
     ]);
     if(!result.error)break;
@@ -160,7 +160,10 @@ async function loadProducts(){
  allProducts=result.data||[];
  try{localStorage.setItem('tc-products-cache',JSON.stringify(allProducts))}catch(e){}
  const note=$('offlineNotice');if(note)note.remove();
- $('count').textContent=allProducts.length+' ta mahsulot';
+ $('count').textContent=(result.count??allProducts.length)+' ta mahsulot';
+ const mismatch=result.count!==null&&result.count!==undefined&&result.count!==allProducts.length;
+ let diagnostic=$('catalogDiagnostic');if(diagnostic)diagnostic.remove();
+ if(mismatch){$('products').insertAdjacentHTML('beforebegin','<div id="catalogDiagnostic" class="muted" style="margin:8px 0;padding:10px;border-radius:9px;background:#fff3cd;color:#765b00">Bazada '+Number(result.count)+' ta sotuvdagi telefon bor, lekin qurilmaga '+allProducts.length+' ta ma’lumot keldi. Bu holatni tekshirish kerak.</div>')}
  render();
  productsLoading=false;
 }
