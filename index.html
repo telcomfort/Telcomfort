@@ -30,7 +30,39 @@ header nav>.install .installbox{display:block;padding:0;background:transparent;b
 header nav>.install .installbox .btn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:24px;line-height:1;border-radius:11px}
 header nav>.menu-open{flex:0 0 42px;margin-left:0;margin-right:auto;z-index:1}
 @media(max-width:380px){header nav{min-height:60px}header nav>.brand-lockup{gap:5px}header nav>.brand-lockup .brand-logo{width:34px;height:34px}header nav>.brand-lockup .logo{font-size:16px}header nav>.brand-lockup .tag{font-size:8px}header nav>.install .installbox .btn,header nav>.menu-open{width:38px;height:38px;flex-basis:38px}}
-.product-social{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 4px;padding:9px 0;border-top:1px solid #e7edf5;min-height:44px;position:relative;z-index:1}.product-social .social-action,.product-social .social-views{display:flex!important;visibility:visible!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;height:38px;min-height:38px;padding:5px 2px;border:1px solid #dce5f0;border-radius:9px;background:#f8fbff;color:#36516f;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden}.product-social .social-action{cursor:pointer;gap:4px}.product-social .social-action.liked{color:#e34863;background:#fff0f3;border-color:#f5bdc8}.product-social .social-views{margin:0;color:#71839a}.social-action{display:inline-flex;align-items:center;justify-content:center}.social-action.liked{color:#e34863;background:#fff0f3;border-color:#f5bdc8}body.dark .product-social{border-color:#ffffff20}body.dark .product-social .social-action,body.dark .product-social .social-views{background:#0b1b2d;color:#eaf2ff;border-color:#ffffff24}body.dark .product-social .social-action.liked{background:#492432;color:#ff9aad;border-color:#824052}body.dark .product-social .social-views{color:#aebfd1}</style></head><body>
+.product-social{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 4px;padding:9px 0;border-top:1px solid #e7edf5;min-height:44px;position:relative;z-index:1}.product-social .social-action,.product-social .social-views{display:flex!important;visibility:visible!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;height:38px;min-height:38px;padding:5px 2px;border:1px solid #dce5f0;border-radius:9px;background:#f8fbff;color:#36516f;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden}.product-social .social-action{cursor:pointer;gap:4px}.product-social .social-action.liked{color:#e34863;background:#fff0f3;border-color:#f5bdc8}.product-social .social-views{margin:0;color:#71839a}.social-action{display:inline-flex;align-items:center;justify-content:center}.social-action.liked{color:#e34863;background:#fff0f3;border-color:#f5bdc8}body.dark .product-social{border-color:#ffffff20}body.dark .product-social .social-action,body.dark .product-social .social-views{background:#0b1b2d;color:#eaf2ff;border-color:#ffffff24}body.dark .product-social .social-action.liked{background:#492432;color:#ff9aad;border-color:#824052}body.dark .product-social .social-views{color:#aebfd1}
+/* TELCOMFORT Liquid Glass — shaffof shisha va yumshoq harakat */
+header{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(22px) saturate(175%)!important;-webkit-backdrop-filter:blur(22px) saturate(175%)!important;border-bottom:1px solid rgba(255,255,255,.72);box-shadow:0 8px 28px rgba(42,91,150,.07)}
+.menu-open,.installbox .btn,.filter,.drawer-item,.lang,.social-drawer a,.product-social .social-action,.product-social .social-views,.info p .btn,.drawer-head button{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(255,255,255,.72)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(218,235,255,.32))!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.92),inset 0 -1px 1px rgba(93,145,205,.12),0 5px 16px rgba(48,100,160,.10);
+ backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+ transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+}
+.menu-open::after,.installbox .btn::after,.filter::after,.drawer-item::after,.lang::after,.social-drawer a::after,.product-social .social-action::after,.info p .btn::after{
+ content:"";position:absolute;z-index:-1;top:-140%;left:-55%;width:42%;height:380%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);
+ animation:tcGlassShine 5.8s ease-in-out infinite;pointer-events:none
+}
+@keyframes tcGlassShine{0%,58%{left:-60%;opacity:0}68%{opacity:.8}100%{left:130%;opacity:0}}
+.menu-open:active,.installbox .btn:active,.filter:active,.drawer-item:active,.lang:active,.social-drawer a:active,.product-social .social-action:active,.info p .btn:active{transform:scale(.96)}
+.filter.active{background:linear-gradient(135deg,rgba(82,157,245,.92),rgba(114,190,255,.72))!important;color:#123d70!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 5px 18px rgba(60,137,220,.24)}
+.drawer{background:rgba(250,253,255,.84)!important;backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);border-right:1px solid rgba(255,255,255,.7)}
+.drawer-backdrop{background:rgba(20,43,72,.30)!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.product{box-shadow:0 8px 26px rgba(34,76,125,.08),inset 0 1px 0 rgba(255,255,255,.85)}
+body.dark header{background:rgba(7,20,38,.72)!important;border-bottom-color:rgba(190,220,255,.13);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+body.dark .menu-open,body.dark .installbox .btn,body.dark .filter,body.dark .drawer-item,body.dark .lang,body.dark .social-drawer a,body.dark .product-social .social-action,body.dark .product-social .social-views,body.dark .info p .btn,body.dark .drawer-head button{
+ background:linear-gradient(145deg,rgba(72,105,145,.54),rgba(20,43,70,.60))!important;
+ border-color:rgba(205,230,255,.22)!important;color:#edf6ff;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.16),0 5px 18px rgba(0,0,0,.18)
+}
+body.dark .filter.active{background:linear-gradient(135deg,rgba(50,133,218,.96),rgba(95,176,255,.78))!important;color:#fff!important;border:1px solid rgba(215,239,255,.75)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.48),0 5px 20px rgba(40,130,225,.28)}
+body.dark .drawer{background:rgba(10,29,50,.88)!important;border-right-color:rgba(205,230,255,.16)}
+body.dark .product{box-shadow:0 8px 26px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06)}
+@media(prefers-reduced-motion:reduce){.menu-open::after,.installbox .btn::after,.filter::after,.drawer-item::after,.lang::after,.social-drawer a::after,.product-social .social-action::after,.info p .btn::after{animation:none}.menu-open,.installbox .btn,.filter,.drawer-item,.lang,.social-drawer a,.product-social .social-action,.info p .btn{transition:none}}
+</style></head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
