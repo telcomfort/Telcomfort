@@ -83,7 +83,7 @@ body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);
 .viewer-gallery{position:relative;z-index:1;display:flex;flex:1 1 auto;min-height:0;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom}
 .viewer-gallery img{flex:0 0 100%;width:100%;height:100%;min-width:100%;object-fit:contain;scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
 .photo-viewer>button{position:absolute;top:max(14px,env(safe-area-inset-top));right:15px;z-index:4;width:44px;height:44px;border:1px solid #ffffff70;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:25px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.viewer-info{position:relative;z-index:3;flex:0 0 auto;max-height:43vh;overflow-y:auto;padding:14px 16px max(16px,env(safe-area-inset-bottom));color:#f7fbff;background:rgba(20,36,56,.58);border-top:1px solid rgba(255,255,255,.22);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);box-shadow:0 -12px 36px rgba(0,0,0,.2)}
+.viewer-info{position:relative;z-index:3;flex:0 0 auto;max-height:43vh;overflow-y:auto;touch-action:pan-y;padding:14px 16px max(16px,env(safe-area-inset-bottom));color:#f7fbff;background:rgba(20,36,56,.58);border-top:1px solid rgba(255,255,255,.22);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);box-shadow:0 -12px 36px rgba(0,0,0,.2)}
 .viewer-title{font-size:18px;font-weight:800;margin:0 52px 5px 0}
 .viewer-price{font-size:19px;font-weight:900;color:#a9d4ff;margin-bottom:7px}
 .viewer-details,.viewer-description{font-size:13px;line-height:1.55;color:#e1ecf8;overflow-wrap:anywhere}
@@ -251,24 +251,41 @@ function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove
 let drawerSwipeStart=null;
 drawer.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;drawerSwipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 drawer.addEventListener('touchend',e=>{if(!drawerSwipeStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-drawerSwipeStart.x,dy=e.changedTouches[0].clientY-drawerSwipeStart.y;drawerSwipeStart=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.2)closeDrawer()},{passive:true});
-const photoViewer=$('photoViewer'),viewerGallery=$('viewerGallery');
-function closePhotoViewer(){photoViewer.hidden=true;viewerGallery.innerHTML='';$('viewerBackdropImage').removeAttribute('src');$('viewerTitle').textContent='';$('viewerPrice').textContent='';$('viewerDetails').textContent='';$('viewerDescription').textContent='';$('viewerOrder').removeAttribute('href');document.body.style.overflow=''}
+const photoViewer=$('photoViewer'),viewerGallery=$('viewerGallery'),viewerInfo=$('viewerInfo');
+let currentViewerProductId=null;
+function closePhotoViewer(){photoViewer.hidden=true;viewerGallery.innerHTML='';$('viewerBackdropImage').removeAttribute('src');$('viewerTitle').textContent='';$('viewerPrice').textContent='';$('viewerDetails').textContent='';$('viewerDescription').textContent='';$('viewerOrder').removeAttribute('href');currentViewerProductId=null;document.body.style.overflow=''}
+function openProductViewer(card){
+ if(!card)return;
+ const info=card.querySelector('.info'),images=[...card.querySelectorAll('img[data-full-image]')];
+ if(!images.length)return;
+ currentViewerProductId=card.dataset.trackProduct||null;
+ viewerGallery.innerHTML=images.map(img=>'<img src="'+esc(img.dataset.fullImage)+'" alt="'+esc(img.alt||'Telefon rasmi')+'" style="scroll-snap-align:center">').join('');
+ const title=info?.querySelector('h3'),price=info?.querySelector('.price'),small=info?.querySelector('.small'),order=info?.querySelector('a.btn');
+ $('viewerTitle').textContent=title?.textContent||'Telefon';
+ $('viewerPrice').textContent=price?.textContent||'';
+ $('viewerDetails').textContent=small?.textContent||'';
+ const description=info?.querySelectorAll('.small')||[];
+ $('viewerDescription').textContent=description.length>1?description[1].textContent:'';
+ const viewerOrder=$('viewerOrder');viewerOrder.href=order?.href||'#';viewerOrder.textContent=order?.textContent||'Buyurtma berish';
+ viewerGallery.scrollLeft=0;$('viewerBackdropImage').src=images[0].dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';
+}
 viewerGallery.addEventListener('scroll',()=>{const slide=Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth));const img=viewerGallery.children[slide];if(img&&$('viewerBackdropImage').src!==img.src)$('viewerBackdropImage').src=img.src},{passive:true});
+// Ma’lumotlar panelini chap/o‘ngga surish — keyingi yoki oldingi telefon modeli
+let viewerInfoTouch=null;
+viewerInfo.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];viewerInfoTouch={x:t.clientX,y:t.clientY}},{passive:true});
+viewerInfo.addEventListener('touchend',e=>{
+ if(!viewerInfoTouch||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-viewerInfoTouch.x,dy=t.clientY-viewerInfoTouch.y;viewerInfoTouch=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.25)return;
+ const cards=[...document.querySelectorAll('#products .product[data-track-product]')];
+ const index=cards.findIndex(card=>card.dataset.trackProduct===currentViewerProductId);
+ if(index<0)return;
+ const next=cards[index+(dx<0?1:-1)];
+ if(next)openProductViewer(next);
+},{passive:true});
 document.addEventListener('click',e=>{
  const photo=e.target.closest('img[data-full-image]');
- if(photo){
-  const card=photo.closest('.product'),info=card?.querySelector('.info');
-  const images=card?[...card.querySelectorAll('img[data-full-image]')]:[photo];
-  viewerGallery.innerHTML=images.map((img,i)=>'<img src="'+esc(img.dataset.fullImage)+'" alt="'+esc(img.alt||'Telefon rasmi')+'" style="scroll-snap-align:center">').join('');
-  const title=info?.querySelector('h3'),price=info?.querySelector('.price'),small=info?.querySelector('.small'),order=info?.querySelector('a.btn');
-  $('viewerTitle').textContent=title?.textContent||photo.alt||'Telefon';
-  $('viewerPrice').textContent=price?.textContent||'';
-  $('viewerDetails').textContent=small?.textContent||'';
-  const description=info?.querySelectorAll('.small')||[];
-  $('viewerDescription').textContent=description.length>1?description[1].textContent:'';
-  const viewerOrder=$('viewerOrder');viewerOrder.href=order?.href||'#';viewerOrder.textContent=order?.textContent||'Buyurtma berish';
-  viewerGallery.scrollLeft=0;$('viewerBackdropImage').src=images[0]?.dataset.fullImage||photo.dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';return;
- }
+ if(photo){openProductViewer(photo.closest('.product'));return}
  if(e.target===photoViewer||e.target.id==='photoViewerClose')closePhotoViewer();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!photoViewer.hidden)closePhotoViewer()});
