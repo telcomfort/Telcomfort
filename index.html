@@ -80,7 +80,7 @@ body.dark .filter.active{animation:tcLiquidSelect .48s cubic-bezier(.2,.8,.2,1);
 .viewer-backdrop{position:absolute;inset:-28px;z-index:-1;overflow:hidden;pointer-events:none}
 .viewer-backdrop img{width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.48) saturate(1.35);transform:scale(1.16);opacity:.82;transition:opacity .25s ease}
 .photo-viewer:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,15,28,.24),rgba(5,15,28,.48) 65%,rgba(5,15,28,.68));pointer-events:none}
-.viewer-gallery{position:relative;z-index:1;display:flex;flex:1 1 auto;min-height:0;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pinch-zoom}
+.viewer-gallery{position:relative;z-index:1;display:flex;flex:1 1 auto;min-height:0;width:100%;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior:contain;touch-action:none}.viewer-gallery img{transform:translate3d(0,0,0) scale(1);transform-origin:center center;will-change:transform;transition:transform .18s ease}.viewer-gallery img.zoomed{transition:none;cursor:grab}
 .viewer-gallery img{flex:0 0 100%;width:100%;height:100%;min-width:100%;object-fit:contain;scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
 .photo-viewer>button{position:absolute;top:max(14px,env(safe-area-inset-top));right:15px;z-index:4;width:44px;height:44px;border:1px solid #ffffff70;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:25px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .viewer-info{position:relative;z-index:3;flex:0 0 auto;max-height:43vh;overflow-y:auto;touch-action:pan-y;padding:14px 16px max(16px,env(safe-area-inset-bottom));color:#f7fbff;background:rgba(20,36,56,.58);border-top:1px solid rgba(255,255,255,.22);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);box-shadow:0 -12px 36px rgba(0,0,0,.2)}
@@ -282,13 +282,57 @@ function openProductViewer(card){
  const description=info?.querySelectorAll('.small')||[];
  $('viewerDescription').textContent=description.length>1?description[1].textContent:'';
  const viewerOrder=$('viewerOrder');viewerOrder.href=order?.href||'#';viewerOrder.textContent=order?.textContent||'Buyurtma berish';
- viewerGallery.scrollLeft=0;$('viewerBackdropImage').src=images[0].dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';
+ viewerGallery.scrollLeft=0;resetViewerZoom();$('viewerBackdropImage').src=images[0].dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';
 }
-viewerGallery.addEventListener('scroll',()=>{const slide=Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth));const img=viewerGallery.children[slide];if(img&&$('viewerBackdropImage').src!==img.src)$('viewerBackdropImage').src=img.src},{passive:true});
-// Rasmning o‘zida tepaga yoki pastga surish — galereyadan chiqib, katalog kategoriyasiga qaytish.
-let viewerGalleryTouch=null;
-viewerGallery.addEventListener('touchstart',e=>{if(e.touches.length!==1){viewerGalleryTouch=null;return}const t=e.touches[0];viewerGalleryTouch={x:t.clientX,y:t.clientY}},{passive:true});
-viewerGallery.addEventListener('touchend',e=>{if(!viewerGalleryTouch||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-viewerGalleryTouch.x,dy=t.clientY-viewerGalleryTouch.y;viewerGalleryTouch=null;if(Math.abs(dy)<65||Math.abs(dy)<Math.abs(dx)*1.2)return;closePhotoViewer();},{passive:true});
+viewerGallery.addEventListener('scroll',()=>{const slide=Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth));const img=viewerGallery.children[slide];if(img&&$('viewerBackdropImage').src!==img.src){resetViewerZoom();$('viewerBackdropImage').src=img.src;}},{passive:true});
+// Rasmni ikki marta bosish bilan kattalashtirish, kattalashganda bir barmoq bilan istalgan tomonga surish.
+let viewerGesture=null,viewerScale=1,viewerX=0,viewerY=0,lastViewerTap=0;
+function resetViewerZoom(){
+ viewerScale=1;viewerX=0;viewerY=0;
+ [...viewerGallery.children].forEach(img=>{img.classList.remove('zoomed');img.style.transform='translate3d(0,0,0) scale(1)'});
+}
+function applyViewerZoom(){
+ const img=viewerGallery.children[Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth))];
+ if(!img)return;
+ const maxX=(viewerScale-1)*viewerGallery.clientWidth*.48,maxY=(viewerScale-1)*viewerGallery.clientHeight*.48;
+ viewerX=Math.max(-maxX,Math.min(maxX,viewerX));viewerY=Math.max(-maxY,Math.min(maxY,viewerY));
+ img.classList.toggle('zoomed',viewerScale>1);
+ img.style.transform='translate3d('+viewerX+'px,'+viewerY+'px,0) scale('+viewerScale+')';
+}
+viewerGallery.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ viewerGesture={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};
+ if(viewerScale>1){viewerGallery.setPointerCapture(e.pointerId);e.preventDefault()}
+});
+viewerGallery.addEventListener('pointermove',e=>{
+ if(!viewerGesture||viewerGesture.id!==e.pointerId)return;
+ const dx=e.clientX-viewerGesture.lastX,dy=e.clientY-viewerGesture.lastY;
+ if(Math.abs(e.clientX-viewerGesture.x)+Math.abs(e.clientY-viewerGesture.y)>7)viewerGesture.moved=true;
+ if(viewerScale>1){viewerX+=dx;viewerY+=dy;applyViewerZoom();e.preventDefault()}
+ viewerGesture.lastX=e.clientX;viewerGesture.lastY=e.clientY;
+});
+viewerGallery.addEventListener('pointerup',e=>{
+ if(!viewerGesture||viewerGesture.id!==e.pointerId)return;
+ const g=viewerGesture;viewerGesture=null;
+ const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(viewerScale>1){
+  if(g.moved){applyViewerZoom();return}
+ }
+ if(!g.moved){
+  const now=Date.now();
+  if(now-lastViewerTap<330){
+   viewerScale=viewerScale>1?1:2.4;viewerX=0;viewerY=0;applyViewerZoom();lastViewerTap=0;
+  }else lastViewerTap=now;
+  return;
+ }
+ if(viewerScale>1)return;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
+  viewerGallery.scrollTo({left:viewerGallery.scrollLeft+(dx<0?1:-1)*viewerGallery.clientWidth,behavior:'smooth'});
+ }else if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.2){
+  closePhotoViewer();
+ }
+});
+viewerGallery.addEventListener('pointercancel',()=>{viewerGesture=null});
 // Ma’lumotlar panelini chap/o‘ngga surish — keyingi yoki oldingi telefon modeli
 let viewerInfoTouch=null;
 viewerInfo.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];viewerInfoTouch={x:t.clientX,y:t.clientY}},{passive:true});
