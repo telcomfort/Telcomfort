@@ -430,12 +430,12 @@ function applyUzbekCyrillic(root=document.body){
  });
 }
 function setLanguage(lang){localStorage.setItem('tc-lang',lang);document.documentElement.lang=lang==='uz-Cyrl'?'uz-Cyrl':lang;document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===(lang==='uz-Cyrl'?'uz':lang)));const uzButton=document.querySelector('.lang[data-lang="uz"]');if(uzButton)uzButton.textContent=lang==='uz-Cyrl'?'Ўзбекча':'O‘zbekcha';const t=translations[lang]||translations.uz;$('catalog').querySelector('h2').textContent=t.catalog;document.querySelector('[data-cat="Barchasi"]').textContent=t.all;document.querySelector('[data-cat="iPhone"]').textContent=t.iphone;document.querySelector('[data-cat="Samsung"]').textContent=t.samsung;document.querySelector('[data-cat="Xiaomi"]').textContent=t.xiaomi;document.querySelector('[data-cat="Boshqa"]').textContent=t.other;$('search').placeholder=t.search;$('soldArchive').querySelector('h2').textContent=t.archive;$('requestOpen').textContent='✍️ '+t.request;$('archiveOpen').textContent=t.archiveButton;$('socialOpen').textContent=t.social;$('installBtn').setAttribute('aria-label',t.install);$('installBtn').title=t.install;$('requestForm').querySelector('h3').textContent=t.requestTitle;$('requestForm').querySelector('p').textContent=t.requestHint;$('requestForm').querySelector('label[for="requestModel"]').textContent=t.model;$('requestForm').querySelector('label[for="requestContact"]').textContent=t.contact;$('requestSend').textContent=t.send;$('themeToggle').textContent=(document.body.classList.contains('dark')?'☀️ ':'🌙 ')+(document.body.classList.contains('dark')?(lang==='ru'?'Включить светлую тему':lang==='en'?'Enable light mode':lang==='uz-Cyrl'?'Кундузги режимни ёқиш':'Kunduzgi rejimni yoqish'):' '+t.theme);applyUzbekCyrillic();if(lang==='uz-Cyrl'){document.title=uzbekLatinToCyrillic(document.title);const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=uzbekLatinToCyrillic(meta.content)}}
-let uzTapAt=0;
+let uzTapAt=0,uzTapStartLang='uz';
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{
  if(b.dataset.lang!=='uz'){uzTapAt=0;setLanguage(b.dataset.lang);return}
  const now=Date.now();
- if(now-uzTapAt<500){uzTapAt=0;setLanguage(localStorage.getItem('tc-lang')==='uz-Cyrl'?'uz':'uz-Cyrl')}
- else{uzTapAt=now;setLanguage('uz')}
+ if(now-uzTapAt<500){uzTapAt=0;setLanguage(uzTapStartLang==='uz-Cyrl'?'uz':'uz-Cyrl')}
+ else{uzTapStartLang=localStorage.getItem('tc-lang')==='uz-Cyrl'?'uz-Cyrl':'uz';uzTapAt=now;setLanguage('uz')}
 });
 function setTheme(dark){document.body.classList.toggle('dark',dark);localStorage.setItem('tc-dark',dark?'1':'0');setLanguage(localStorage.getItem('tc-lang')||'uz')}
 $('themeToggle').onclick=()=>setTheme(!document.body.classList.contains('dark'));
