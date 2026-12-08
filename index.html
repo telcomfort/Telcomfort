@@ -112,8 +112,23 @@ body.dark .benefit-number{color:#e8f4ff;background:linear-gradient(145deg,rgba(1
 .benefit-number{flex:0 0 44px;width:44px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:22px;font-size:inherit}
 .benefit-number .benefit-digit{font-size:14px;line-height:16px;font-weight:900}
 .benefit-number .benefit-sticker{font-size:17px;line-height:19px;filter:drop-shadow(0 1px 1px rgba(40,90,150,.12))}
+
+/* O‘rnatish tugmasi: fon va belgi aniq ajralib tursin */
+header nav>.install .installbox .btn{
+ background:linear-gradient(145deg,#eaf4ff,#cfe5ff)!important;
+ color:#1766b5!important;
+ border:1px solid #8bbcf0!important;
+ box-shadow:inset 0 1px 2px #ffffff,0 4px 13px rgba(38,112,190,.22)!important;
+ font-size:21px!important;
+}
+body.dark header nav>.install .installbox .btn{
+ background:linear-gradient(145deg,#254e78,#173858)!important;
+ color:#eaf5ff!important;
+ border:1px solid #78aee4!important;
+ box-shadow:inset 0 1px 2px #ffffff30,0 4px 14px #0006!important;
+}
 </style></head><body>
-<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">⇩</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
+<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
  <button class="drawer-item" id="requestOpen">✍️ Kerakli telefonni so‘rash</button>
