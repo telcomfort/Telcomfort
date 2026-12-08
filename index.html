@@ -285,6 +285,10 @@ function openProductViewer(card){
  viewerGallery.scrollLeft=0;$('viewerBackdropImage').src=images[0].dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';
 }
 viewerGallery.addEventListener('scroll',()=>{const slide=Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth));const img=viewerGallery.children[slide];if(img&&$('viewerBackdropImage').src!==img.src)$('viewerBackdropImage').src=img.src},{passive:true});
+// Rasmning o‘zida tepaga yoki pastga surish — galereyadan chiqib, katalog kategoriyasiga qaytish.
+let viewerGalleryTouch=null;
+viewerGallery.addEventListener('touchstart',e=>{if(e.touches.length!==1){viewerGalleryTouch=null;return}const t=e.touches[0];viewerGalleryTouch={x:t.clientX,y:t.clientY}},{passive:true});
+viewerGallery.addEventListener('touchend',e=>{if(!viewerGalleryTouch||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-viewerGalleryTouch.x,dy=t.clientY-viewerGalleryTouch.y;viewerGalleryTouch=null;if(Math.abs(dy)<65||Math.abs(dy)<Math.abs(dx)*1.2)return;closePhotoViewer();},{passive:true});
 // Ma’lumotlar panelini chap/o‘ngga surish — keyingi yoki oldingi telefon modeli
 let viewerInfoTouch=null;
 viewerInfo.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];viewerInfoTouch={x:t.clientX,y:t.clientY}},{passive:true});
