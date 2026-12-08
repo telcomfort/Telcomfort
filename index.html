@@ -236,10 +236,25 @@ async function loadSoldProducts(){
 }
 function selectCategory(category){const buttons=[...document.querySelectorAll('.filter')];buttons.forEach(x=>x.classList.toggle('active',x.dataset.cat===category));chosen=category;visibleProductLimit=10;render()}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>selectCategory(b.dataset.cat)));
-// Ekranning istalgan joyida surish: barmoq o‘ngga yursa keyingi, chapga yursa oldingi kategoriya
+// Katalogda surish kategoriyani almashtiradi; mahsulot rasmi va boshqaruv elementlari o‘z surilishini saqlaydi.
 let tcSwipeStart=null;
-document.addEventListener('touchstart',e=>{if(e.target.closest('#drawer')){tcSwipeStart=null;return}if(e.touches.length!==1)return;const t=e.touches[0];tcSwipeStart={x:t.clientX,y:t.clientY};},{passive:true});
-document.addEventListener('touchend',e=>{if(!tcSwipeStart||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-tcSwipeStart.x,dy=t.clientY-tcSwipeStart.y;tcSwipeStart=null;if(document.getElementById('drawer')?.classList.contains('open'))return;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;const order=['Barchasi','iPhone','Samsung','Xiaomi','Boshqa'];let index=order.indexOf(chosen);if(index<0)index=0;const next=dx<0?(index+1)%order.length:(index+order.length-1)%order.length;selectCategory(order[next]);},{passive:true});
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){tcSwipeStart=null;return}
+ if(e.target.closest('#drawer,.photo,.photo-viewer,.filters,input,textarea,button,a,select,[contenteditable="true"]')){tcSwipeStart=null;return}
+ const t=e.touches[0];tcSwipeStart={x:t.clientX,y:t.clientY};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!tcSwipeStart||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-tcSwipeStart.x,dy=t.clientY-tcSwipeStart.y;tcSwipeStart=null;
+ if(document.getElementById('drawer')?.classList.contains('open'))return;
+ if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;
+ const order=['Barchasi','iPhone','Samsung','Xiaomi','Boshqa'];
+ let index=order.indexOf(chosen);if(index<0)index=0;
+ const nextIndex=dx<0?index+1:index-1;
+ // Birinchi va oxirgi kategoriyadan tashqariga aylanib qaytmaydi.
+ if(nextIndex<0||nextIndex>=order.length)return;
+ selectCategory(order[nextIndex]);
+},{passive:true});
 $('search').addEventListener('input',()=>{visibleProductLimit=10;render()});loadProducts();loadSoldProducts();
 window.addEventListener('online',()=>loadProducts());
 window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
