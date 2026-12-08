@@ -211,11 +211,38 @@ function render(){
   const createdDate=p.created_at?new Date(p.created_at):null;const today=new Date();const addedToday=createdDate&&createdDate.getFullYear()===today.getFullYear()&&createdDate.getMonth()===today.getMonth()&&createdDate.getDate()===today.getDate();return '<article class="product" id="phone-'+esc(p.id)+'" data-track-product="'+esc(p.id)+'">'+gallery+'<div class="info"><h3>'+esc(p.name)+'</h3>'+(addedToday?'<div class="small" style="color:#238653;font-weight:800;margin:0 0 6px">🆕 Bugun qo‘shildi</div>':'')+'<div class="price">'+esc(p.price||'Narx so‘rov asosida')+'</div><div class="small">'+details.map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<p><a class="btn" href="'+esc(orderUrl)+'" target="_blank" rel="noopener">'+(translations[localStorage.getItem('tc-lang')||'uz']?.buy||'Buyurtma berish')+'</a></p><div class="product-social"><button class="social-action like-button" type="button" data-like="'+esc(p.id)+'" aria-label="Yoqtirish">♡ <span class="count">0</span></button><button class="social-action share-button" type="button" data-share="'+esc(p.id)+'">↗ Jo‘natish</button><span class="social-views" data-views="'+esc(p.id)+'">👁 Yuklanmoqda</span></div></div></article>';
  }).join('')+(list.length>visibleProductLimit?'<button id="loadMoreProducts" type="button" style="grid-column:1/-1;width:100%;padding:13px;border:1px solid #c8dcf5;border-radius:10px;background:#edf5ff;color:#2866b2;font-weight:700;cursor:pointer">Yana '+Math.min(10,list.length-visibleProductLimit)+' ta mahsulot ko‘rsatish</button>':''):'<div class="empty">Hozircha bu bo‘limda mahsulot yo‘q.</div>';
  const moreButton=$('loadMoreProducts');
- if(moreButton)moreButton.addEventListener('click',()=>{visibleProductLimit+=10;render()});
+ if(moreButton)moreButton.addEventListener('click',tcLoadMoreProducts);
  observeProductViews();
  if(localStorage.getItem('tc-lang')==='uz-Cyrl'){applyUzbekCyrillic($('products'));applyUzbekCyrillic($('count'))}
 }
 let productsLoading=false;
+let tcMoreLoading=false;
+function tcLoadMoreProducts(){
+ const button=$('loadMoreProducts');
+ if(tcMoreLoading||!button)return;
+ tcMoreLoading=true;
+ visibleProductLimit+=10;
+ render();
+ requestAnimationFrame(()=>{tcMoreLoading=false});
+}
+// Tugma bosilmasa, tugma ko‘rinib turganda pastga yana surish ham keyingi 10 tasini ochadi.
+let tcCatalogTouchStart=null;
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1)return;
+ const b=$('loadMoreProducts');
+ if(!b||b.getBoundingClientRect().top>window.innerHeight)return;
+ tcCatalogTouchStart={y:e.touches[0].clientY};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!tcCatalogTouchStart||!e.changedTouches.length)return;
+ const dy=e.changedTouches[0].clientY-tcCatalogTouchStart.y;tcCatalogTouchStart=null;
+ const b=$('loadMoreProducts');
+ if(dy< -35&&b&&b.getBoundingClientRect().top<window.innerHeight+20&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)tcLoadMoreProducts();
+},{passive:true});
+window.addEventListener('wheel',e=>{
+ const b=$('loadMoreProducts');
+ if(e.deltaY>0&&b&&b.getBoundingClientRect().top<window.innerHeight&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)tcLoadMoreProducts();
+},{passive:true});
 async function loadProducts(){
  if(productsLoading)return;
  productsLoading=true;
