@@ -184,9 +184,9 @@ async function loadProducts(){
  productsLoading=true;
  let saved=[];
  try{saved=JSON.parse(localStorage.getItem('tc-products-cache')||'[]')}catch(e){}
- if(saved.length&&!allProducts.length){
+ if(saved.length&&!allProducts.length&&!navigator.onLine){
   allProducts=saved;
-  $('count').textContent=saved.length+' ta mahsulot · saqlangan nusxa';
+  $('count').textContent=saved.length+' ta mahsulot · oflayn saqlangan nusxa';
   render();
  }
  let result;
@@ -204,8 +204,8 @@ async function loadProducts(){
  }catch(e){result={error:e}}
  if(result.error){
   console.error('TELCOMFORT katalog xatosi:',result.error);
-  if(allProducts.length){
-   $('count').textContent=allProducts.length+' ta mahsulot · saqlangan nusxa';
+  if(allProducts.length&&!navigator.onLine){
+   $('count').textContent=allProducts.length+' ta mahsulot · oflayn saqlangan nusxa';
    const detail=String(result.error.message||result.error).slice(0,180);
    if(!$('offlineNotice'))$('products').insertAdjacentHTML('beforebegin','<div class="muted" id="offlineNotice" style="margin:10px 0;padding:10px;border-radius:10px;background:#fff3cd;color:#765b00">Internetdagi yangi mahsulotlar olinmadi. Hozir saqlangan eski nusxa ko‘rsatilmoqda. <button type="button" id="retryProducts" style="margin-left:8px;padding:6px 10px;border:0;border-radius:8px;background:#dceeff;color:#14528a;font-weight:600">Qayta yangilash</button><div id="offlineDetail" style="font-size:12px;margin-top:4px"></div></div>');
    $('offlineDetail').textContent='Sabab: '+detail;
@@ -307,6 +307,6 @@ setTheme(localStorage.getItem('tc-dark')==='1');setLanguage(localStorage.getItem
 $('requestForm').onsubmit=e=>{e.preventDefault();const model=$('requestModel').value.trim(),contact=$('requestContact').value.trim();if(!model)return;const message='Assalomu alaykum! TELCOMFORT saytidan murojaat.\n\nKerakli telefon: '+model+'\nAloqa: '+(contact||'Telegram orqali javob kutaman')+'\n\nIltimos, shu model bo‘yicha ma’lumot bering.';const url='https://t.me/+998336902255?text='+encodeURIComponent(message);$('requestMsg').textContent='Telegram ochilmoqda. Xabarni yuborish uchun Telegram ichida Yuborish tugmasini bosing.';window.location.href=url};
 
 
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});registration.update().catch(()=>{});}catch(e){console.warn('TELCOMFORT yangilanish xizmati:',e)}});
 })();
 </script></body></html>
