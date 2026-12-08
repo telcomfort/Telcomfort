@@ -285,54 +285,64 @@ function openProductViewer(card){
  viewerGallery.scrollLeft=0;resetViewerZoom();$('viewerBackdropImage').src=images[0].dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';
 }
 viewerGallery.addEventListener('scroll',()=>{const slide=Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth));const img=viewerGallery.children[slide];if(img&&$('viewerBackdropImage').src!==img.src){resetViewerZoom();$('viewerBackdropImage').src=img.src;}},{passive:true});
-// Rasmni ikki marta bosish bilan kattalashtirish, kattalashganda bir barmoq bilan istalgan tomonga surish.
-let viewerGesture=null,viewerScale=1,viewerX=0,viewerY=0,lastViewerTap=0;
+// Ikki barmoq bilan pinch-zoom, kattalashganda bir barmoq bilan rasmni siljitish.
+let viewerScale=1,viewerX=0,viewerY=0,lastViewerTap=0,viewerTouch=null,pinchActive=false;
 function resetViewerZoom(){
- viewerScale=1;viewerX=0;viewerY=0;
+ viewerScale=1;viewerX=0;viewerY=0;pinchActive=false;viewerTouch=null;
  [...viewerGallery.children].forEach(img=>{img.classList.remove('zoomed');img.style.transform='translate3d(0,0,0) scale(1)'});
 }
 function applyViewerZoom(){
  const img=viewerGallery.children[Math.round(viewerGallery.scrollLeft/Math.max(1,viewerGallery.clientWidth))];
  if(!img)return;
- const maxX=(viewerScale-1)*viewerGallery.clientWidth*.48,maxY=(viewerScale-1)*viewerGallery.clientHeight*.48;
+ const maxX=(viewerScale-1)*viewerGallery.clientWidth*.5,maxY=(viewerScale-1)*viewerGallery.clientHeight*.5;
  viewerX=Math.max(-maxX,Math.min(maxX,viewerX));viewerY=Math.max(-maxY,Math.min(maxY,viewerY));
- img.classList.toggle('zoomed',viewerScale>1);
+ img.classList.toggle('zoomed',viewerScale>1.01);
  img.style.transform='translate3d('+viewerX+'px,'+viewerY+'px,0) scale('+viewerScale+')';
 }
-viewerGallery.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse'&&e.button!==0)return;
- viewerGesture={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};
- if(viewerScale>1){viewerGallery.setPointerCapture(e.pointerId);e.preventDefault()}
-});
-viewerGallery.addEventListener('pointermove',e=>{
- if(!viewerGesture||viewerGesture.id!==e.pointerId)return;
- const dx=e.clientX-viewerGesture.lastX,dy=e.clientY-viewerGesture.lastY;
- if(Math.abs(e.clientX-viewerGesture.x)+Math.abs(e.clientY-viewerGesture.y)>7)viewerGesture.moved=true;
- if(viewerScale>1){viewerX+=dx;viewerY+=dy;applyViewerZoom();e.preventDefault()}
- viewerGesture.lastX=e.clientX;viewerGesture.lastY=e.clientY;
-});
-viewerGallery.addEventListener('pointerup',e=>{
- if(!viewerGesture||viewerGesture.id!==e.pointerId)return;
- const g=viewerGesture;viewerGesture=null;
- const dx=e.clientX-g.x,dy=e.clientY-g.y;
- if(viewerScale>1){
-  if(g.moved){applyViewerZoom();return}
+function touchDistance(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+function touchMidpoint(a,b){return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}}
+viewerGallery.addEventListener('touchstart',e=>{
+ if(e.touches.length>=2){
+  const a=e.touches[0],b=e.touches[1],mid=touchMidpoint(a,b);
+  pinchActive=true;viewerTouch={mode:'pinch',distance:touchDistance(a,b),scale:viewerScale,midX:mid.x,midY:mid.y,startX:mid.x,startY:mid.y,baseX:viewerX,baseY:viewerY};
+  e.preventDefault();return;
  }
- if(!g.moved){
-  const now=Date.now();
-  if(now-lastViewerTap<330){
-   viewerScale=viewerScale>1?1:2.4;viewerX=0;viewerY=0;applyViewerZoom();lastViewerTap=0;
-  }else lastViewerTap=now;
+ if(pinchActive)return;
+ const t=e.touches[0];if(!t)return;
+ viewerTouch={mode:'single',x:t.clientX,y:t.clientY,lastX:t.clientX,lastY:t.clientY,moved:false};
+},{passive:false});
+viewerGallery.addEventListener('touchmove',e=>{
+ if(e.touches.length>=2&&viewerTouch?.mode==='pinch'){
+  const a=e.touches[0],b=e.touches[1],mid=touchMidpoint(a,b);
+  viewerScale=Math.max(1,Math.min(4.5,viewerTouch.scale*touchDistance(a,b)/Math.max(1,viewerTouch.distance)));
+  viewerX=viewerTouch.baseX+(mid.x-viewerTouch.midX);viewerY=viewerTouch.baseY+(mid.y-viewerTouch.midY);
+  applyViewerZoom();e.preventDefault();return;
+ }
+ if(e.touches.length!==1||!viewerTouch||viewerTouch.mode!=='single'||pinchActive)return;
+ const t=e.touches[0],dx=t.clientX-viewerTouch.lastX,dy=t.clientY-viewerTouch.lastY;
+ if(Math.abs(t.clientX-viewerTouch.x)+Math.abs(t.clientY-viewerTouch.y)>7)viewerTouch.moved=true;
+ if(viewerScale>1.01){viewerX+=dx;viewerY+=dy;applyViewerZoom();e.preventDefault()}
+ viewerTouch.lastX=t.clientX;viewerTouch.lastY=t.clientY;
+},{passive:false});
+viewerGallery.addEventListener('touchend',e=>{
+ if(pinchActive){
+  if(e.touches.length===0){pinchActive=false;viewerTouch=null}
+  e.preventDefault();return;
+ }
+ if(!viewerTouch||viewerTouch.mode!=='single'||!e.changedTouches.length)return;
+ const g=viewerTouch,t=e.changedTouches[0];viewerTouch=null;
+ if(viewerScale>1.01)return;
+ const dx=t.clientX-g.x,dy=t.clientY-g.y;
+ if(g.moved){
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)viewerGallery.scrollTo({left:viewerGallery.scrollLeft+(dx<0?1:-1)*viewerGallery.clientWidth,behavior:'smooth'});
+  else if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.2)closePhotoViewer();
   return;
  }
- if(viewerScale>1)return;
- if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
-  viewerGallery.scrollTo({left:viewerGallery.scrollLeft+(dx<0?1:-1)*viewerGallery.clientWidth,behavior:'smooth'});
- }else if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.2){
-  closePhotoViewer();
- }
-});
-viewerGallery.addEventListener('pointercancel',()=>{viewerGesture=null});
+ const now=Date.now();
+ if(now-lastViewerTap<330){viewerScale=viewerScale>1?1:2.4;viewerX=0;viewerY=0;applyViewerZoom();lastViewerTap=0}
+ else lastViewerTap=now;
+},{passive:false});
+viewerGallery.addEventListener('touchcancel',()=>{viewerTouch=null;pinchActive=false},{passive:true});
 // Ma’lumotlar panelini chap/o‘ngga surish — keyingi yoki oldingi telefon modeli
 let viewerInfoTouch=null;
 viewerInfo.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];viewerInfoTouch={x:t.clientX,y:t.clientY}},{passive:true});
