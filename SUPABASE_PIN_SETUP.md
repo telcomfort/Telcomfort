@@ -12,7 +12,7 @@ Funksiya nomi: `admin-pin`.
 
 ## 3. Maxfiy sozlamalarni kiritish
 Edge Functions → Secrets bo‘limida quyidagi nomlarni kiriting:
-- `TELCOMFORT_ADMIN_PIN` = siz tanlagan 4 xonali PIN (hozirgi tanlov: 0808)
+- `TELCOMFORT_ADMIN_PIN` = o‘zingiz tanlagan yangi 4 xonali PIN
 - `SUPABASE_URL` = loyiha URL
 - `SUPABASE_SERVICE_ROLE_KEY` = loyiha service_role kaliti
 
