@@ -205,6 +205,14 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function render(){
  const q=$('search').value.toLowerCase().trim();
  const list=allProducts.filter(p=>(chosen==='Barchasi'||p.category===chosen)&&[p.name,p.storage,p.sim_esim,p.battery,p.box_status,p.color,p.region,p.description,p.imei].join(' ').toLowerCase().includes(q));
+ // Bir xil model nomlarini yonma-yon chiqaramiz; bir model ichida yangilari oldin turadi.
+ list.sort((a,b)=>{
+  const modelA=String(a.name||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('uz');
+  const modelB=String(b.name||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('uz');
+  const byModel=modelA.localeCompare(modelB,'uz',{numeric:true,sensitivity:'base'});
+  if(byModel)return byModel;
+  return new Date(b.created_at||0)-new Date(a.created_at||0);
+ });
  $('count').textContent=list.length+' ta mahsulot';
  const visibleList=list.slice(0,visibleProductLimit);
  $('products').innerHTML=list.length?visibleList.map(p=>{
