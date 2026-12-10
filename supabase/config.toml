@@ -1,2 +1,5 @@
 [functions.customer-request]
 verify_jwt = false
+
+[functions.admin-pin]
+verify_jwt = false
