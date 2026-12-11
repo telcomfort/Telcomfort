@@ -50,7 +50,86 @@ async function loadItems(){const {data,error}=await db.from('products').select('
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function optimizeImage(file){if(!file.type.startsWith('image/')||file.type==='image/gif'||file.type==='image/svg+xml'||file.size<150*1024)return file;try{const bitmap=await createImageBitmap(file);const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));const width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx){bitmap.close?.();return file}ctx.drawImage(bitmap,0,0,width,height);bitmap.close?.();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));if(!blob||blob.size>=file.size)return file;const base=file.name.replace(/\.[^.]+$/,'')||'telcomfort-rasm';return new File([blob],base+'.webp',{type:'image/webp',lastModified:Date.now()})}catch(e){console.warn('Rasmni siqib bo‘lmadi, asl fayl yuboriladi:',e);return file}}
-async function optimizeExistingProductImages(){const btn=$('bulkOptimizeBtn'),msg=$('bulkOptimizeMsg');if(!confirm('Barcha telefonlar va sotilganlar arxividagi rasmlar tekshirilsinmi? Asl rasmlar o‘chirilmaydi.'))return;btn.disabled=true;let done=0,skipped=0,failed=0;try{msg.textContent='Telefonlar ro‘yxati olinmoqda...';const {data:products,error}=await db.from('products').select('id,name,image_urls,image_url').order('created_at',{ascending:true}).limit(1000);if(error)throw error;const cache=new Map();for(let pi=0;pi<products.length;pi++){const p=products[pi];const urls=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);let changed=false;const next=[];for(let ui=0;ui<urls.length;ui++){const url=urls[ui];try{if(!url||!url.includes('/storage/v1/object/public/product-images/')){next.push(url);skipped++;continue}if(cache.has(url)){const cached=await cache.get(url);next.push(cached);if(cached!==url)changed=true;continue}const task=(async()=>{const response=await fetch(url);if(!response.ok)throw new Error('Rasmni yuklab bo‘lmadi: HTTP '+response.status);const blob=await response.blob();if(!blob.type.startsWith('image/')||blob.type==='image/gif'||blob.type==='image/svg+xml')return url;const originalName=decodeURIComponent(url.split('/').pop().split('?')[0]||'telcomfort-rasm');const source=new File([blob],originalName,{type:blob.type});const optimized=await optimizeImage(source);if(optimized===source||optimized.size>=source.size)return url;const path='optimized/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.webp';const {error:uploadError}=await db.storage.from('product-images').upload(path,optimized,{upsert:false,contentType:'image/webp',cacheControl:'31536000'});if(uploadError)throw uploadError;return db.storage.from('product-images').getPublicUrl(path).data.publicUrl})();cache.set(url,task);const result=await task;next.push(result);if(result!==url)changed=true;else skipped++;}catch(e){failed++;next.push(url);console.warn('Rasm siqilmadi:',url,e)}}if(changed){const {error:updateError}=await db.from('products').update({image_urls:next,image_url:next[0]||null}).eq('id',p.id);if(updateError){failed++;console.error('Telefon yozuvi yangilanmadi:',p.name,updateError)}else done++}msg.textContent=(pi+1)+' / '+products.length+' ta telefon tekshirildi · yangilandi: '+done+' · o‘tkazildi: '+skipped+' · xato: '+failed}msg.textContent='Tugadi. Telefonlar: '+products.length+' · rasmlari yangilangan: '+done+' · o‘tkazilgan: '+skipped+' · xato: '+failed+'. Asl fayllar saqlanib qoldi.'}catch(e){msg.textContent='Xatolik: '+e.message}finally{btn.disabled=false}}\n$('bulkOptimizeBtn').onclick=optimizeExistingProductImages;\nfunction resetProductForm(){$('productForm').reset();$('editId').value='';$('editMode').classList.add('hidden');$('saveBtn').textContent='Mahsulotni saqlash';$('formMsg').textContent=''}
+async function optimizeExistingProductImages() {
+  const btn = $('bulkOptimizeBtn');
+  const msg = $('bulkOptimizeMsg');
+  if (!confirm('Barcha telefonlar va sotilganlar arxividagi rasmlar tekshirilsinmi? Asl rasmlar o‘chirilmaydi.')) return;
+  btn.disabled = true;
+  let done = 0, skipped = 0, failed = 0;
+  try {
+    msg.textContent = 'Telefonlar ro‘yxati olinmoqda...';
+    const { data: products, error } = await db.from('products')
+      .select('id,name,image_urls,image_url')
+      .order('created_at', { ascending: true })
+      .limit(1000);
+    if (error) throw error;
+    const cache = new Map();
+    for (let pi = 0; pi < products.length; pi++) {
+      const p = products[pi];
+      const urls = Array.isArray(p.image_urls) && p.image_urls.length
+        ? p.image_urls : (p.image_url ? [p.image_url] : []);
+      let changed = false;
+      const next = [];
+      for (const url of urls) {
+        try {
+          if (!url || !url.includes('/storage/v1/object/public/product-images/')) {
+            next.push(url);
+            skipped++;
+            continue;
+          }
+          if (cache.has(url)) {
+            const cached = await cache.get(url);
+            next.push(cached);
+            if (cached !== url) changed = true;
+            continue;
+          }
+          const task = (async () => {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Rasmni yuklab bo‘lmadi: HTTP ' + response.status);
+            const blob = await response.blob();
+            if (!blob.type.startsWith('image/') || blob.type === 'image/gif' || blob.type === 'image/svg+xml') return url;
+            const originalName = decodeURIComponent(url.split('/').pop().split('?')[0] || 'telcomfort-rasm');
+            const source = new File([blob], originalName, { type: blob.type });
+            const optimized = await optimizeImage(source);
+            if (optimized === source || optimized.size >= source.size) return url;
+            const path = 'optimized/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.webp';
+            const { error: uploadError } = await db.storage.from('product-images').upload(path, optimized, {
+              upsert: false, contentType: 'image/webp', cacheControl: '31536000'
+            });
+            if (uploadError) throw uploadError;
+            return db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+          })();
+          cache.set(url, task);
+          const result = await task;
+          next.push(result);
+          if (result !== url) changed = true;
+          else skipped++;
+        } catch (e) {
+          failed++;
+          next.push(url);
+          console.warn('Rasm siqilmadi:', url, e);
+        }
+      }
+      if (changed) {
+        const { error: updateError } = await db.from('products')
+          .update({ image_urls: next, image_url: next[0] || null })
+          .eq('id', p.id);
+        if (updateError) {
+          failed++;
+          console.error('Telefon yozuvi yangilanmadi:', p.name, updateError);
+        } else {
+          done++;
+        }
+      }
+      msg.textContent = (pi + 1) + ' / ' + products.length + ' ta telefon tekshirildi · yangilandi: ' + done + ' · o‘tkazildi: ' + skipped + ' · xato: ' + failed;
+    }
+    msg.textContent = 'Tugadi. Telefonlar: ' + products.length + ' · rasmlari yangilangan: ' + done + ' · o‘tkazilgan: ' + skipped + ' · xato: ' + failed + '. Asl fayllar saqlanib qoldi.';
+  } catch (e) {
+    msg.textContent = 'Xatolik: ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
 $('cancelEdit').onclick=resetProductForm;
 async function editItem(id){const {data:p,error}=await db.from('products').select('*').eq('id',id).single();if(error){alert('Mahsulotni ochib bo‘lmadi: '+error.message);return}['name','imei','category','storage','sim_esim','battery','box_status','color','region','condition','price','description'].forEach(k=>{if($(k))$(k).value=p[k]??''});$('editId').value=p.id;$('editMode').classList.remove('hidden');$('saveBtn').textContent='O‘zgarishlarni saqlash';$('formMsg').textContent='Mavjud rasm va videolar saqlanadi. Yangi tanlangan fayllar qo‘shiladi.';window.scrollTo({top:0,behavior:'smooth'})}
 $('productForm').onsubmit=async e=>{e.preventDefault();$('saveBtn').disabled=true;$('formMsg').textContent='Saqlanmoqda...';try{const files=Array.from($('photo').files||[]);if(files.length>10)throw new Error('Bir martada 10 tadan ortiq fayl tanlamang.');const editId=$('editId').value;let image_urls=[];if(editId){const {data:existing,error:readErr}=await db.from('products').select('image_urls,image_url').eq('id',editId).single();if(readErr)throw readErr;image_urls=Array.isArray(existing.image_urls)&&existing.image_urls.length?existing.image_urls:(existing.image_url?[existing.image_url]:[])}for(const file of files){const isImage=file.type.startsWith('image/');const isVideo=['video/mp4','video/webm','video/quicktime'].includes(file.type);if(!isImage&&!isVideo)throw new Error('Faqat rasm, MP4, WEBM yoki MOV video tanlang.');if(isVideo&&file.size>50*1024*1024)throw new Error('Har bir video 50 MB dan kichik bo‘lsin.');const uploadFile=isImage?await optimizeImage(file):file;const ext=(uploadFile.name.split('.').pop()||(isVideo?'mp4':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'');const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error:upErr}=await db.storage.from('product-images').upload(path,uploadFile,{upsert:false,contentType:uploadFile.type});if(upErr)throw upErr;image_urls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl)}const imei=$('imei').value.replace(/\D/g,'');if(imei&&imei.length!==4)throw new Error('IMEI ning oxirgi 4 raqamini kiriting.');const payload={name:$('name').value.trim(),imei:imei||null,category:$('category').value,storage:$('storage').value.trim(),sim_esim:$('sim_esim').value.trim(),battery:$('battery').value.trim(),box_status:$('box_status').value,color:$('color').value.trim(),region:$('region').value.trim(),price:$('price').value.trim(),condition:$('condition').value,description:$('description').value.trim(),image_url:image_urls[0]||null,image_urls};const result=editId?await db.from('products').update(payload).eq('id',editId).select('id').maybeSingle():await db.from('products').insert({...payload,is_active:true}).select('id').single();if(result.error)throw result.error;if(editId&&!result.data)throw new Error('Mahsulot bazada yangilanmadi. Administrator huquqi yoki products jadvalidagi RLS UPDATE ruxsatini tekshirish kerak.');resetProductForm();$('formMsg').textContent=editId?'Mahsulot yangilandi.':'Mahsulot muvaffaqiyatli saqlandi.';await loadItems()}catch(err){$('formMsg').textContent='Xatolik: '+err.message}finally{$('saveBtn').disabled=false}};
