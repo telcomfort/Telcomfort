@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8fc">
+<meta name="description" content="TELCOMFORT ilovasini o‘rnating.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>TELCOMFORT — Ilovani o‘rnatish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#dcecff,transparent 55%),#f5f8fc;color:#18283d;font:16px Arial,sans-serif}.card{width:min(430px,100%);padding:30px 22px;text-align:center;background:#ffffffeb;border:1px solid #dce8f6;border-radius:24px;box-shadow:0 18px 60px #24466b18}.logo{font-size:29px;font-weight:900;letter-spacing:1px}.logo span{color:#5798ed}.sub{margin:8px 0 26px;color:#68788d;font-size:13px;letter-spacing:1px}.desc{color:#53677e;line-height:1.55;font-size:15px;margin:0 0 22px}.install{width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(135deg,#65a8f5,#347bd0);color:white;font-size:17px;font-weight:800;box-shadow:0 8px 22px #4388d044;cursor:pointer}.install:active{transform:scale(.98)}.hint{min-height:48px;margin:17px 0 0;color:#647991;font-size:13px;line-height:1.5}.home{display:inline-block;margin-top:14px;color:#3979bd;font-size:13px;text-decoration:none}body.dark{background:#071426;color:#f5f8ff}body.dark .card{background:#10243c;border-color:#ffffff22}body.dark .sub,body.dark .desc,body.dark .hint{color:#b5c6d9}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="logo">TEL<span>COMFORT</span></div>
+ <div class="sub">TELEFON VA AKSESSUARLAR</div>
+ <p class="desc">TELCOMFORT ilovasini telefoningizga o‘rnating. Keyingi safar do‘konimizni bosh ekrandan bir bosishda oching.</p>
+ <button class="install" id="installBtn" type="button">📲 Ilovani o‘rnatish</button>
+ <p class="hint" id="hint">O‘rnatish tugmasini bosing.</p>
+ <a class="home" href="./">Saytga qaytish</a>
+</main>
+<script>
+let installPrompt=null;
+const button=document.getElementById('installBtn');
+const hint=document.getElementById('hint');
+const installed=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(installed()){button.textContent='✓ Ilova o‘rnatilgan';button.disabled=true;hint.textContent='TELCOMFORT ilovasi telefoningizga o‘rnatilgan.'}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;hint.textContent='Tayyor! “Ilovani o‘rnatish” tugmasini bosing.'});
+window.addEventListener('appinstalled',()=>{installPrompt=null;button.textContent='✓ Ilova o‘rnatildi';button.disabled=true;hint.textContent='TELCOMFORT ilovasi muvaffaqiyatli o‘rnatildi.'});
+button.addEventListener('click',async()=>{
+ if(installed()){hint.textContent='Ilova allaqachon o‘rnatilgan.';return}
+ if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice?.outcome==='accepted'){hint.textContent='O‘rnatish boshlandi.'}else{hint.textContent='O‘rnatish bekor qilindi. Istasangiz, yana urinib ko‘ring.'}installPrompt=null;return}
+ const ua=navigator.userAgent;
+ if(/iPhone|iPad|iPod/i.test(ua)){hint.textContent='iPhone’da Safari orqali oching: “Ulashish” → “Bosh ekranga qo‘shish”.'}
+ else if(/Android/i.test(ua)){hint.textContent='Brauzer menyusini (⋮) oching va “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang. Chrome yoki Samsung Internet’dan foydalaning.'}
+ else{hint.textContent='Brauzer menyusidan “Ilovani o‘rnatish” bandini tanlang.'}
+});
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))}
+</script>
+</body>
+</html>
