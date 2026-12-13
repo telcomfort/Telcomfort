@@ -133,9 +133,41 @@ body.dark header nav>.install .installbox .btn{
 .drawer-admin-link{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 .drawer-admin-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
 
- .sort-row{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-width:0}.sort-row label{flex:0 0 auto;color:#71839a;font-size:12px;font-weight:800;letter-spacing:.35px}.product-sort{flex:1;min-width:0;width:100%;padding:10px 12px;border:1px solid #dce7f4;border-radius:11px;background:rgba(255,255,255,.78);color:#243b56;font-family:inherit;font-size:13px;font-weight:600;outline-color:#8ab9f4;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 3px 12px rgba(46,91,145,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}body.dark .sort-row label{color:#a9bad0}body.dark .product-sort{background:rgba(18,39,63,.88);border-color:#36516f;color:#edf5ff}</style><link rel="stylesheet" href="./telcomfort-ai-polish.css?v=1">
+ .sort-row{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-width:0}.sort-row label{flex:0 0 auto;color:#71839a;font-size:12px;font-weight:800;letter-spacing:.35px}.product-sort{flex:1;min-width:0;width:100%;padding:10px 12px;border:1px solid #dce7f4;border-radius:11px;background:rgba(255,255,255,.78);color:#243b56;font-family:inherit;font-size:13px;font-weight:600;outline-color:#8ab9f4;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 3px 12px rgba(46,91,145,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}body.dark .sort-row label{color:#a9bad0}body.dark .product-sort{background:rgba(18,39,63,.88);border-color:#36516f;color:#edf5ff}
+/* Ilovani o‘rnatishga muloyim undovchi animatsiya */
+header nav>.brand-lockup>.install .installbox .btn{
+ position:relative;
+ animation:tcInstallNudge 2.4s ease-in-out infinite;
+ box-shadow:0 0 0 0 rgba(87,152,237,.42),0 4px 13px rgba(50,112,190,.22);
+}
+header nav>.brand-lockup>.install .installbox .btn::after{
+ content:"";
+ position:absolute;
+ inset:-5px;
+ border:2px solid rgba(87,152,237,.48);
+ border-radius:15px;
+ animation:tcInstallPulse 2.4s ease-out infinite;
+ pointer-events:none;
+}
+@keyframes tcInstallNudge{
+ 0%,72%,100%{transform:translateY(0) scale(1)}
+ 78%{transform:translateY(-3px) scale(1.06)}
+ 84%{transform:translateY(0) scale(1)}
+ 90%{transform:translateY(-2px) scale(1.04)}
+}
+@keyframes tcInstallPulse{
+ 0%,55%{opacity:0;transform:scale(.92)}
+ 65%{opacity:.75;transform:scale(1)}
+ 100%{opacity:0;transform:scale(1.24)}
+}
+@media(prefers-reduced-motion:reduce){
+ header nav>.brand-lockup>.install .installbox .btn,
+ header nav>.brand-lockup>.install .installbox .btn::after{animation:none}
+}
+
+</style><link rel="stylesheet" href="./telcomfort-ai-polish.css?v=1">
 \n<style>\n/* Ilovani o‘rnatish tugmasi TELCOMFORT yozuvidan keyin */\nheader nav>.brand-lockup>.install{display:block!important;width:auto;max-width:none;margin:0;padding:0;flex:0 0 auto;z-index:2}\nheader nav>.brand-lockup>.install .installbox{display:block;padding:0;background:transparent;border:0}\nheader nav>.brand-lockup>.install .installbox .btn{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:21px;line-height:1;border-radius:11px}\n@media(max-width:380px){header nav>.brand-lockup{gap:5px}header nav>.brand-lockup .brand-logo{width:32px;height:32px}header nav>.brand-lockup .logo{font-size:15px}header nav>.brand-lockup .tag{font-size:7px}header nav>.brand-lockup>.install .installbox .btn{width:32px;height:32px;font-size:18px}}\n</style>\n</head><body>
-<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
+<header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><button class="btn" id="installBtn" type="button" aria-label="TELCOMFORT ilovasini o‘rnatib oling" title="TELCOMFORT ilovasini o‘rnatib oling">📥</button></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
  <button class="drawer-item" id="requestOpen">✍️ Kerakli telefonni so‘rash</button>
