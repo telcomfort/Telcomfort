@@ -1,18 +1,20 @@
 {
+  "id": "./",
   "name": "TELCOMFORT — Onlayn do‘kon",
   "short_name": "TELCOMFORT",
   "lang": "uz",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f5f8fc",
   "theme_color": "#f5f8fc",
   "description": "TELCOMFORT telefon va aksessuarlar do‘koni",
   "icons": [
     {
-      "src": "https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg",
+      "src": "./icons/telcomfort.svg",
       "sizes": "any",
-      "type": "image/jpeg",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
