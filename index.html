@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8fc"><meta name="description" content="TELCOMFORT — Namangandagi telefon va aksessuarlar do‘koni."><link rel="manifest" href="./manifest.webmanifest"><title>TELCOMFORT — Onlayn do‘kon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8fc"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="./icons/telcomfort.svg" type="image/svg+xml"><meta name="description" content="TELCOMFORT — Namangandagi telefon va aksessuarlar do‘koni."><link rel="manifest" href="./manifest.webmanifest"><title>TELCOMFORT — Onlayn do‘kon</title>
 <style>
 :root{color-scheme:light;--bg:#f5f8fc;--panel:#fff;--line:#e3eaf3;--blue:#5b9cf5;--muted:#68788d;--red:#e84b5d;--ink:#18283d}
 *{box-sizing:border-box}html{width:100%;overflow-x:hidden}body{margin:0;min-width:320px;width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit;max-width:100%}img,video{max-width:100%}.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}main,section,.product,.benefit,.contact{min-width:0;max-width:100%}
@@ -511,6 +511,6 @@ setTheme(localStorage.getItem('tc-dark')==='1');setLanguage(localStorage.getItem
 $('requestForm').onsubmit=e=>{e.preventDefault();const model=$('requestModel').value.trim(),contact=$('requestContact').value.trim();if(!model)return;const message='Assalomu alaykum! TELCOMFORT saytidan murojaat.\n\nKerakli telefon: '+model+'\nAloqa: '+(contact||'Telegram orqali javob kutaman')+'\n\nIltimos, shu model bo‘yicha ma’lumot bering.';const url='https://t.me/+998336902255?text='+encodeURIComponent(message);$('requestMsg').textContent='Telegram ochilmoqda. Xabarni yuborish uchun Telegram ichida Yuborish tugmasini bosing.';window.location.href=url};
 
 
-if('serviceWorker'in navigator)window.addEventListener('load',async()=>{try{const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(reg=>reg.unregister()));}catch(e){}try{if('caches'in window){const keys=await caches.keys();await Promise.all(keys.map(key=>caches.delete(key)));}}catch(e){}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('TELCOMFORT PWA:',error));});
 })();
 </script></body></html>
