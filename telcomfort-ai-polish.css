@@ -1,0 +1,61 @@
+/* TELCOMFORT — yengil AI dizayn sayqallash. Asosiy funksiyalar o'zgartirilmaydi. */
+:root{
+  --tc-ease:cubic-bezier(.2,.75,.25,1);
+  --tc-shadow-soft:0 8px 26px rgba(36,76,125,.075);
+}
+html{scroll-behavior:smooth}
+button,a,.product,.benefit,.social-link,.drawer-item,.filter{
+  -webkit-tap-highlight-color:transparent;
+}
+.product,.benefit,.social-link{
+  transition:transform .22s var(--tc-ease),box-shadow .22s var(--tc-ease),border-color .22s var(--tc-ease);
+}
+.product{
+  box-shadow:var(--tc-shadow-soft);
+}
+.product .photo img{
+  transition:transform .38s var(--tc-ease),filter .38s var(--tc-ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .product:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 34px rgba(36,76,125,.13);
+    border-color:#c9def5;
+  }
+  .product:hover .photo img{transform:scale(1.035)}
+  .benefit:hover,.social-link:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(36,76,125,.11);
+  }
+}
+.btn,.menu-open,.installbox .btn,.benefits-open,.contact-menu summary{
+  transition:transform .18s var(--tc-ease),filter .18s var(--tc-ease),box-shadow .18s var(--tc-ease);
+}
+.btn:active,.menu-open:active,.installbox .btn:active,.benefits-open:active,.contact-menu summary:active{
+  transform:scale(.975);
+  filter:brightness(.98);
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid #5798ed;
+  outline-offset:3px;
+}
+.filter{transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.filter:active{transform:scale(.97)}
+/* Kirishda juda yengil paydo bo'lish; harakatni kamaytirish sozlamasi hurmat qilinadi. */
+@media (prefers-reduced-motion:no-preference){
+  .hero .kicker,.hero h1,.hero p,.hero .actions{
+    animation:tcSoftRise .55s var(--tc-ease) both;
+  }
+  .hero h1{animation-delay:.045s}
+  .hero p{animation-delay:.09s}
+  .hero .actions{animation-delay:.13s}
+}
+@keyframes tcSoftRise{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body.dark .product{box-shadow:0 8px 26px rgba(0,0,0,.14)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
