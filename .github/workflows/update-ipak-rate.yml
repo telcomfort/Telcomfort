@@ -76,5 +76,6 @@ jobs:
             echo "Rate is unchanged."
           else
             git commit -m "Update Ipak Yuli USD exchange rate"
+            git pull --rebase origin main
             git push
           fi
