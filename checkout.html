@@ -21,7 +21,7 @@
 <div class="error" id="formError">Iltimos, barcha majburiy maydonlarni to‘ldiring.</div>
 </form>
 <section class="card"><h3 class="section-title">To‘lov</h3><div class="muted">Karta raqami</div><p class="card-number" id="cardNumber">9860 1701 1310 0086</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>NURMATOV ZOKIRXON</b><button class="copy" type="button" id="copyCard">Karta raqamini nusxalash</button></div><p class="muted">To‘lovni amalga oshirgach, quyidagi tugmani bosing. Telegram’da tayyor xabar ochiladi.</p><button class="btn" type="submit" form="orderForm">To‘lov qildim — Telegram’ga o‘tish</button><p class="muted" style="margin-bottom:0">Eslatma: bu tugma to‘lovni avtomatik tekshirmaydi. To‘lovni TELCOMFORT qo‘lda tekshiradi.</p></section>
-<section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtmangiz yaratildi</h3><p class="muted">Quyidagi havolani saqlab qo‘ying. Shu orqali buyurtma holatini kuzatib borasiz.</p><a id="trackingLink" href="#" style="display:block;overflow-wrap:anywhere;color:#2866b2;font-weight:700;margin:10px 0">Buyurtmani kuzatish</a><button class="copy" id="copyTracking" type="button">Kuzatuv havolasini nusxalash</button><a class="btn" id="sendTelegram" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Buyurtmani Telegram’ga yuborish</a></section>
+<section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtma holati</h3><p class="notice" id="customerStatus">To‘lov tasdiqlanishi kutilmoqda. Buyurtmangiz TELCOMFORT tomonidan tekshiriladi.</p><div style="font-weight:800;margin:14px 0 6px" id="customerStage">1. Buyurtma qabul qilindi</div><div class="muted" id="customerPayment">To‘lov: tasdiqlash kutilmoqda</div><ol id="customerSteps" style="padding-left:22px;line-height:1.9;margin:14px 0"></ol><div class="muted" id="customerUpdated"></div><a class="btn" id="sendTelegram" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">To‘lov haqidagi xabarni Telegram’ga yuborish</a></section>
 <div class="footer">TELCOMFORT · Namangan Chorsu<br>Buyurtma xabari Telegram’da ochilgach, uni yuborish uchun Telegram ichida “Yuborish”ni bosing.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -75,17 +75,35 @@ try{
  const order={tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phone,region,district,street,delivery,payment_confirmed:false,stage:1};
  const {error}=await db.from('telcomfort_orders').insert(order);
  if(error)throw error;
- const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
- const link=trackingUrl.href;
+ const adminUrl=new URL('./admin.html',location.href);adminUrl.searchParams.set('order',order.id);adminUrl.searchParams.set('product',item.id||'');
  const uzs=priceUzs?priceUzs.toLocaleString('uz-UZ')+' so‘m':'kurs bo‘yicha hisoblanmadi';
- const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\nSo‘mda: '+uzs+'\nKurs: 1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' UZS (Ipak Yo‘li Banki naqd sotuv kursi)\n\nXaridor telefoni: '+phone+'\nManzil: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nKarta: 9860 1701 1310 0086\nKarta egasi: NURMATOV ZOKIRXON\n\nTo‘lov qildim. Iltimos, tekshirib bering.\nBuyurtmani kuzatish: '+link+'\nMahsulot ID: '+(item.id||'—');
- $('trackingLink').href=link;$('trackingLink').textContent=link;$('trackingResult').hidden=false;
+ const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\\n\\nTelefon: '+(item.name||'Telefon')+'\\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\\nSo‘mda: '+uzs+'\\nKurs: 1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' UZS (Ipak Yo‘li Banki naqd sotuv kursi)\\n\\nXaridor telefoni: '+phone+'\\nManzil: '+region+', '+district+', '+street+'\\nYetkazish: '+delivery+'\\n\\nKarta: 9860 1701 1310 0086\\nKarta egasi: NURMATOV ZOKIRXON\\n\\nTo‘lov qildim. Iltimos, tekshirib bering.\\nTo‘lovni tasdiqlash uchun boshqaruv paneli: '+adminUrl.href+'\\nMahsulot ID: '+(item.id||'—');
+ $('trackingResult').hidden=false;
  $('sendTelegram').href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);
+ const pageUrl=new URL(location.href);pageUrl.searchParams.set('order_token',token);history.replaceState({},'',pageUrl);
+ await refreshCustomerOrder(token);
+ if(window.customerOrderTimer)clearInterval(window.customerOrderTimer);
+ window.customerOrderTimer=setInterval(()=>refreshCustomerOrder(token),30000);
  $('trackingResult').scrollIntoView({behavior:'smooth',block:'center'});
  submit.textContent='Buyurtma yaratildi ✓';
 }catch(err){alert('Buyurtmani yaratishda xatolik: '+(err.message||err)+'\nIltimos, qayta urinib ko‘ring.');submit.disabled=false;submit.textContent='To‘lov qildim — Telegram’ga o‘tish'}
 };
-$('copyTracking').onclick=async()=>{try{await navigator.clipboard.writeText($('trackingLink').href);$('copyTracking').textContent='Nusxalandi ✓'}catch(e){$('copyTracking').textContent='Havolani belgilang va nusxalang'}};
+async function refreshCustomerOrder(token){
+ try{
+  const {data,error}=await db.rpc('get_telcomfort_order_status',{p_token:token});
+  if(error)throw error;
+  const row=Array.isArray(data)?data[0]:data;if(!row)throw new Error('Buyurtma topilmadi');
+  const labels=['Buyurtma qabul qilindi','To‘lov tasdiqlandi','Buyurtma tayyorlanmoqda','BTS xizmatiga topshirildi','Yo‘lda','BTS bo‘limiga yetib keldi','Mijozga topshirildi'];
+  const stage=Math.max(1,Math.min(7,Number(row.stage)||1));
+  $('customerStatus').textContent=row.payment_confirmed?'To‘lov tasdiqlandi. Buyurtmangiz keyingi bosqichga o‘tdi.':'Tasdiqlash kutilmoqda. Pul kartaga tushgani tekshirilgach, holat shu sahifada avtomatik yangilanadi.';
+  $('customerStage').textContent=stage+'. '+labels[stage-1];
+  $('customerPayment').textContent='To‘lov: '+(row.payment_confirmed?'tasdiqlandi ✓':'tasdiqlash kutilmoqda');
+  $('customerSteps').innerHTML=labels.map((s,i)=>'<li style="color:'+(i+1<=stage?'#2673ca':'#8795a6')+';font-weight:'+(i+1===stage?'800':'400')+'">'+(i+1)+'. '+s+(i+1===stage?' — hozirgi holat':'')+'</li>').join('');
+  $('customerUpdated').textContent='Oxirgi yangilanish: '+new Date(row.updated_at||row.created_at).toLocaleString('uz-UZ');
+ }catch(err){$('customerStatus').textContent='Buyurtma holatini yangilashda xatolik: '+err.message}
+}
+const savedOrderToken=params.get('order_token');
+if(savedOrderToken){$('trackingResult').hidden=false;refreshCustomerOrder(savedOrderToken);window.customerOrderTimer=setInterval(()=>refreshCustomerOrder(savedOrderToken),30000);}
 
 })();
 </script></body></html>
