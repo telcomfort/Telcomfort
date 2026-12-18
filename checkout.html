@@ -78,12 +78,12 @@ try{
  const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
  const link=trackingUrl.href;
  const uzs=priceUzs?priceUzs.toLocaleString('uz-UZ')+' so‘m':'kurs bo‘yicha hisoblanmadi';
- const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\\n\\nTelefon: '+(item.name||'Telefon')+'\\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\\nSo‘mda: '+uzs+'\\nKurs: 1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' UZS (Ipak Yo‘li Banki naqd sotuv kursi)\\n\\nXaridor telefoni: '+phone+'\\nManzil: '+region+', '+district+', '+street+'\\nYetkazish: '+delivery+'\\n\\nKarta: 9860 1701 1310 0086\\nKarta egasi: NURMATOV ZOKIRXON\\n\\nTo‘lov qildim. Iltimos, tekshirib bering.\\nBuyurtmani kuzatish: '+link+'\\nMahsulot ID: '+(item.id||'—');
+ const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\nSo‘mda: '+uzs+'\nKurs: 1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' UZS (Ipak Yo‘li Banki naqd sotuv kursi)\n\nXaridor telefoni: '+phone+'\nManzil: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nKarta: 9860 1701 1310 0086\nKarta egasi: NURMATOV ZOKIRXON\n\nTo‘lov qildim. Iltimos, tekshirib bering.\nBuyurtmani kuzatish: '+link+'\nMahsulot ID: '+(item.id||'—');
  $('trackingLink').href=link;$('trackingLink').textContent=link;$('trackingResult').hidden=false;
  $('sendTelegram').href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);
  $('trackingResult').scrollIntoView({behavior:'smooth',block:'center'});
  submit.textContent='Buyurtma yaratildi ✓';
-}catch(err){alert('Buyurtmani yaratishda xatolik: '+(err.message||err)+'\\nIltimos, qayta urinib ko‘ring.');submit.disabled=false;submit.textContent='To‘lov qildim — Telegram’ga o‘tish'}
+}catch(err){alert('Buyurtmani yaratishda xatolik: '+(err.message||err)+'\nIltimos, qayta urinib ko‘ring.');submit.disabled=false;submit.textContent='To‘lov qildim — Telegram’ga o‘tish'}
 };
 $('copyTracking').onclick=async()=>{try{await navigator.clipboard.writeText($('trackingLink').href);$('copyTracking').textContent='Nusxalandi ✓'}catch(e){$('copyTracking').textContent='Havolani belgilang va nusxalang'}};
 
