@@ -32,14 +32,14 @@ const img=$('productImage');if(item.image){img.src=item.image;img.hidden=false}
 const priceText=String(item.price||'').trim();$('productUsd').textContent=priceText||'Narx aniqlashtiriladi';
 const match=priceText.match(/(?:\$\s*)?(\d+(?:[.,]\d+)?)/);const usd=match?Number(match[1].replace(',','.')):NaN;
 const USD_RATE=12210;
-if(Number.isFinite(usd)&&usd>0){$('productUzs').textContent=(Math.round(usd*USD_RATE)).toLocaleString('uz-UZ')+' so‘m';$('rateText').textContent='1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' so‘m · Ipak Yo‘li Banki kassadagi sotuv kursi · 18.12.2026';}
+if(Number.isFinite(usd)&&usd>0){$('productUzs').textContent=(Math.round(usd*USD_RATE)).toLocaleString('uz-UZ')+' so‘m';$('rateText').textContent='1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' so‘m · Ipak Yo‘li Banki sahifasidagi sotuv kursi · 18.12.2026';}
 else{$('productUzs').textContent='So‘m qiymati narx tasdiqlangach hisoblanadi';$('rateText').textContent='Ipak Yo‘li Banki kursi';}
 $('warrantyToggle').onclick=()=>{const box=$('warrantyContent');box.hidden=!box.hidden;$('warrantyToggle').textContent=(box.hidden?'＋':'−')+' Kafolat haqida'};
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
 $('orderForm').onsubmit=e=>{e.preventDefault();const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}
 const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
 const uzs=Number.isFinite(usd)&&usd>0?Math.round(usd*USD_RATE).toLocaleString('uz-UZ')+' so‘m':'narx tasdiqlanadi';
-const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\nSo‘mda: '+uzs+'\nKurs: 1 USD = '+USD_RATE+' UZS (Ipak Yo‘li Banki, kassadagi sotuv)\n\nXaridor telefoni: '+phone+'\nManzil: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nKarta: 9860 1701 1310 0086\nKarta egasi: NURMATOV ZOKIRXON\n\nTo‘lov qildim. Iltimos, tekshirib bering.\nMahsulot ID: '+(item.id||'—');
+const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\nSo‘mda: '+uzs+'\nKurs: 1 USD = '+USD_RATE+' UZS (Ipak Yo‘li Banki sahifasidagi sotuv)\n\nXaridor telefoni: '+phone+'\nManzil: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nKarta: 9860 1701 1310 0086\nKarta egasi: NURMATOV ZOKIRXON\n\nTo‘lov qildim. Iltimos, tekshirib bering.\nMahsulot ID: '+(item.id||'—');
 location.href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);
 };
 })();
