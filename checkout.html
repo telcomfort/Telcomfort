@@ -49,7 +49,8 @@ const loadRate=async()=>{
   if(!Number.isFinite(rate)||rate<5000||rate>50000)throw new Error('Kurs noto‘g‘ri');
   USD_RATE=rate;
   const updated=data.updated_at?new Date(data.updated_at):null;
-  const when=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString('uz-UZ'):'vaqt ko‘rsatilmagan';
+  if(!updated||Number.isNaN(updated.getTime())||Date.now()-updated.getTime()>2*60*60*1000||updated.getTime()>Date.now()+5*60*1000)throw new Error('Kurs ma’lumoti eskirgan');
+  const when=updated.toLocaleString('uz-UZ');
   $('rateText').textContent='1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' so‘m · Ipak Yo‘li Banki naqd sotuv kursi · Yangilangan: '+when;
   updatePrice();
  }catch(error){
