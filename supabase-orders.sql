@@ -49,7 +49,9 @@ revoke all on public.telcomfort_orders from anon, authenticated;
 grant insert on public.telcomfort_orders to anon, authenticated;
 grant select, update on public.telcomfort_orders to authenticated;
 
-create or replace function public.get_telcomfort_order_status(p_token text)
+drop function if exists public.get_telcomfort_order_status(text);
+
+create function public.get_telcomfort_order_status(p_token text)
 returns table (
   product_name text,
   product_price text,
