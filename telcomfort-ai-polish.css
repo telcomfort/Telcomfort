@@ -71,3 +71,11 @@ body.dark .product-data-right{border-left-color:rgba(210,228,249,.38)}
 body.dark .product-data-item{color:#d5e2f2}
 .product-social .share-button{font-size:20px!important;line-height:1}
 @media(max-width:380px){.product-data-column{gap:11px;padding-right:7px}.product-data-right{padding-left:7px}.product-data-item{font-size:11px}}
+
+/* Narx va yangi mahsulot belgisi bir qatorda */
+.product-price-line{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin:0 0 8px}
+.product-price-line .price{margin:0;min-width:0}
+.product-new-label{flex:0 0 auto;color:#20b985;font-size:clamp(9px,2.6vw,12px);font-weight:800;line-height:1.2;text-align:right}
+body.dark .product-new-label{color:#20c997}
+.product-social .share-button{display:flex;align-items:center;justify-content:center}
+.product-social .share-button svg{display:block;width:19px;height:19px}
