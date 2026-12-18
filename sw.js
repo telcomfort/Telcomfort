@@ -1,5 +1,5 @@
 /* TELCOMFORT PWA — faqat ilova qobig‘i keshlanadi; Supabase ma’lumotlari keshga olinmaydi. */
-const CACHE_NAME = 'telcomfort-pwa-v2';
+const CACHE_NAME = 'telcomfort-pwa-v3';
 const APP_ROOT = new URL('./', self.registration.scope);
 const APP_SHELL = [
   APP_ROOT.href,
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetch(new Request(request, { cache: 'no-store' }));
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(APP_ROOT.href, response.clone());
