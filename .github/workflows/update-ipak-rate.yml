@@ -1,0 +1,77 @@
+name: Update Ipak Yuli exchange rate
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Read official bank rate
+        run: |
+          python - <<'PY'
+          import json, re, html
+          from datetime import datetime, timezone
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+
+          URL = "https://ipakyulibank.uz/physical/valyuta-ayirboshlash"
+
+          class TextExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.parts = []
+              def handle_data(self, data):
+                  self.parts.append(data)
+
+          req = Request(URL, headers={"User-Agent": "Mozilla/5.0 TELCOMFORT-rate-check"})
+          with urlopen(req, timeout=25) as response:
+              page = response.read().decode("utf-8", "replace")
+
+          parser = TextExtractor()
+          parser.feed(page)
+          text = re.sub(r"\\s+", " ", html.unescape(" ".join(parser.parts))).strip()
+
+          match = re.search(
+              r"\\$\\s*(?:Xarid|Buy)\\s*([0-9][0-9\\s.,]*?)\\s*(?:Sotuv|Sell)\\s*([0-9][0-9\\s.,]*)",
+              text,
+              re.IGNORECASE
+          )
+          if not match:
+              raise SystemExit("Official USD cash rate was not found; rate file was not changed.")
+
+          sell = int(re.sub(r"\\D", "", match.group(2)))
+          if not 5000 <= sell <= 50000:
+              raise SystemExit(f"Unexpected USD sell rate: {sell}; rate file was not changed.")
+
+          data = {
+              "currency": "USD",
+              "sell": sell,
+              "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "source": URL
+          }
+          with open("rate.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\\n")
+          print(f"Official Ipak Yuli cash USD sell rate: {sell}")
+          PY
+      - name: Commit updated rate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rate.json
+          if git diff --cached --quiet; then
+            echo "Rate is unchanged."
+          else
+            git commit -m "Update Ipak Yuli USD exchange rate"
+            git push
+          fi
