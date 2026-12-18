@@ -72,7 +72,7 @@ try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
  const priceUzs=Number.isFinite(usd)&&usd>0?Math.round(usd*USD_RATE):null;
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
- localStorage.setItem('tc-last-order-token',token);
+ try{localStorage.setItem('tc-last-order-token',token)}catch(e){}
  const orderId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phone,region,district,street,delivery,payment_confirmed:false,stage:1};
  const {error}=await db.from('telcomfort_orders').insert(order);
