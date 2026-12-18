@@ -31,9 +31,34 @@ $('productName').textContent=item.name||'Telefon';
 const img=$('productImage');if(item.image){img.src=item.image;img.hidden=false}
 const priceText=String(item.price||'').trim();$('productUsd').textContent=priceText||'Narx aniqlashtiriladi';
 const match=priceText.match(/(?:\$\s*)?(\d+(?:[.,]\d+)?)/);const usd=match?Number(match[1].replace(',','.')):NaN;
-const USD_RATE=12210;
-if(Number.isFinite(usd)&&usd>0){$('productUzs').textContent=(Math.round(usd*USD_RATE)).toLocaleString('uz-UZ')+' so‘m';$('rateText').textContent='1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' so‘m · Ipak Yo‘li Banki sahifasidagi sotuv kursi · 18.12.2026';}
-else{$('productUzs').textContent='So‘m qiymati narx tasdiqlangach hisoblanadi';$('rateText').textContent='Ipak Yo‘li Banki kursi';}
+let USD_RATE=null;
+const updatePrice=()=>{
+ if(Number.isFinite(usd)&&usd>0&&Number.isFinite(USD_RATE)){
+  $('productUzs').textContent=Math.round(usd*USD_RATE).toLocaleString('uz-UZ')+' so‘m';
+ }else{
+  $('productUzs').textContent='So‘mdagi narx hozircha mavjud emas';
+ }
+};
+const loadRate=async()=>{
+ $('rateText').textContent='Ipak Yo‘li Bankining rasmiy kursi olinmoqda…';
+ try{
+  const response=await fetch('./rate.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Kurs fayli olinmadi');
+  const data=await response.json();
+  const rate=Number(data.sell);
+  if(!Number.isFinite(rate)||rate<5000||rate>50000)throw new Error('Kurs noto‘g‘ri');
+  USD_RATE=rate;
+  const updated=data.updated_at?new Date(data.updated_at):null;
+  const when=updated&&!Number.isNaN(updated.getTime())?updated.toLocaleString('uz-UZ'):'vaqt ko‘rsatilmagan';
+  $('rateText').textContent='1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' so‘m · Ipak Yo‘li Banki naqd sotuv kursi · Yangilangan: '+when;
+  updatePrice();
+ }catch(error){
+  USD_RATE=null;
+  $('rateText').textContent='Rasmiy kursni olib bo‘lmadi. Keyinroq qayta urinib ko‘ring.';
+  updatePrice();
+ }
+};
+loadRate();
 $('warrantyToggle').onclick=()=>{const box=$('warrantyContent');box.hidden=!box.hidden;$('warrantyToggle').textContent=(box.hidden?'＋':'−')+' Kafolat haqida'};
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
 $('orderForm').onsubmit=e=>{e.preventDefault();const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}
