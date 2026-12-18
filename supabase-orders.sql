@@ -17,8 +17,11 @@ create table if not exists public.telcomfort_orders (
   street text not null,
   delivery text not null,
   payment_confirmed boolean not null default false,
+  cancelled boolean not null default false,
   stage smallint not null default 1 check (stage between 1 and 7)
 );
+
+alter table public.telcomfort_orders add column if not exists cancelled boolean not null default false;
 
 alter table public.telcomfort_orders enable row level security;
 
@@ -53,6 +56,7 @@ returns table (
   price_uzs bigint,
   delivery text,
   payment_confirmed boolean,
+  cancelled boolean,
   stage smallint,
   created_at timestamptz,
   updated_at timestamptz
@@ -62,7 +66,7 @@ security definer
 set search_path = public
 as $$
   select o.product_name, o.product_price, o.price_uzs, o.delivery,
-         o.payment_confirmed, o.stage, o.created_at, o.updated_at
+         o.payment_confirmed, o.cancelled, o.stage, o.created_at, o.updated_at
   from public.telcomfort_orders o
   where o.tracking_token = p_token
   limit 1;
