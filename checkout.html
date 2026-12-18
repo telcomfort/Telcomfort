@@ -96,10 +96,10 @@ async function refreshCustomerOrder(token){
   const row=Array.isArray(data)?data[0]:data;if(!row)throw new Error('Buyurtma topilmadi');
   const labels=['Buyurtma qabul qilindi','To‘lov tasdiqlandi','Buyurtma tayyorlanmoqda','BTS xizmatiga topshirildi','Yo‘lda','BTS bo‘limiga yetib keldi','Mijozga topshirildi'];
   const stage=Math.max(1,Math.min(7,Number(row.stage)||1));
-  $('customerStatus').textContent=row.payment_confirmed?'To‘lov tasdiqlandi. Buyurtmangiz keyingi bosqichga o‘tdi.':'Tasdiqlash kutilmoqda. Pul kartaga tushgani tekshirilgach, holat shu sahifada avtomatik yangilanadi.';
-  $('customerStage').textContent=stage+'. '+labels[stage-1];
-  $('customerPayment').textContent='To‘lov: '+(row.payment_confirmed?'tasdiqlandi ✓':'tasdiqlash kutilmoqda');
-  $('customerSteps').innerHTML=labels.map((s,i)=>'<li style="color:'+(i+1<=stage?'#2673ca':'#8795a6')+';font-weight:'+(i+1===stage?'800':'400')+'">'+(i+1)+'. '+s+(i+1===stage?' — hozirgi holat':'')+'</li>').join('');
+  $('customerStatus').textContent=row.cancelled?'Xaridingiz bekor qilindi. Qo‘shimcha ma’lumot uchun TELCOMFORT bilan bog‘laning.':row.payment_confirmed?'To‘lov tasdiqlandi. Buyurtmangiz keyingi bosqichga o‘tdi.':'Tasdiqlash kutilmoqda. Pul kartaga tushgani tekshirilgach, holat shu sahifada avtomatik yangilanadi.';
+  $('customerStage').textContent=row.cancelled?'Xarid bekor qilindi':stage+'. '+labels[stage-1];
+  $('customerPayment').textContent='To‘lov: '+(row.cancelled?'bekor qilindi':row.payment_confirmed?'tasdiqlandi ✓':'tasdiqlash kutilmoqda');
+  $('customerSteps').innerHTML=row.cancelled?'<li style="color:#c83b4e;font-weight:800">Xarid bekor qilindi</li>':labels.map((s,i)=>'<li style="color:'+(i+1<=stage?'#2673ca':'#8795a6')+';font-weight:'+(i+1===stage?'800':'400')+'">'+(i+1)+'. '+s+(i+1===stage?' — hozirgi holat':'')+'</li>').join('');
   $('customerUpdated').textContent='Oxirgi yangilanish: '+new Date(row.updated_at||row.created_at).toLocaleString('uz-UZ');
  }catch(err){$('customerStatus').textContent='Buyurtma holatini yangilashda xatolik: '+err.message}
 }
