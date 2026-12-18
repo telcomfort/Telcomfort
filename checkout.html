@@ -21,10 +21,14 @@
 <div class="error" id="formError">Iltimos, barcha majburiy maydonlarni to‘ldiring.</div>
 </form>
 <section class="card"><h3 class="section-title">To‘lov</h3><div class="muted">Karta raqami</div><p class="card-number" id="cardNumber">9860 1701 1310 0086</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>NURMATOV ZOKIRXON</b><button class="copy" type="button" id="copyCard">Karta raqamini nusxalash</button></div><p class="muted">To‘lovni amalga oshirgach, quyidagi tugmani bosing. Telegram’da tayyor xabar ochiladi.</p><button class="btn" type="submit" form="orderForm">To‘lov qildim — Telegram’ga o‘tish</button><p class="muted" style="margin-bottom:0">Eslatma: bu tugma to‘lovni avtomatik tekshirmaydi. To‘lovni TELCOMFORT qo‘lda tekshiradi.</p></section>
+<section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtmangiz yaratildi</h3><p class="muted">Quyidagi havolani saqlab qo‘ying. Shu orqali buyurtma holatini kuzatib borasiz.</p><a id="trackingLink" href="#" style="display:block;overflow-wrap:anywhere;color:#2866b2;font-weight:700;margin:10px 0">Buyurtmani kuzatish</a><button class="copy" id="copyTracking" type="button">Kuzatuv havolasini nusxalash</button><a class="btn" id="sendTelegram" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Buyurtmani Telegram’ga yuborish</a></section>
 <div class="footer">TELCOMFORT · Namangan Chorsu<br>Buyurtma xabari Telegram’da ochilgach, uni yuborish uchun Telegram ichida “Yuborish”ni bosing.</div>
 </main>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{
+const SUPABASE_URL='https://ekkvjkuzhkrqtodpywmi.supabase.co';
+const SUPABASE_KEY='sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const params=new URLSearchParams(location.search);let item={};try{item=JSON.parse(params.get('item')||'{}')}catch(e){}
 const $=id=>document.getElementById(id);
 $('productName').textContent=item.name||'Telefon';
@@ -62,11 +66,26 @@ const loadRate=async()=>{
 loadRate();
 $('warrantyToggle').onclick=()=>{const box=$('warrantyContent');box.hidden=!box.hidden;$('warrantyToggle').textContent=(box.hidden?'＋':'−')+' Kafolat haqida'};
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
-$('orderForm').onsubmit=e=>{e.preventDefault();const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}
-const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
-const uzs=Number.isFinite(usd)&&usd>0?Math.round(usd*USD_RATE).toLocaleString('uz-UZ')+' so‘m':'narx tasdiqlanadi';
-const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\nSo‘mda: '+uzs+'\nKurs: 1 USD = '+USD_RATE+' UZS (Ipak Yo‘li Banki sahifasidagi sotuv)\n\nXaridor telefoni: '+phone+'\nManzil: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nKarta: 9860 1701 1310 0086\nKarta egasi: NURMATOV ZOKIRXON\n\nTo‘lov qildim. Iltimos, tekshirib bering.\nMahsulot ID: '+(item.id||'—');
-location.href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);
+$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=document.querySelector('button[form="orderForm"]');if(submit.disabled)return;const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}
+submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
+try{
+ const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
+ const priceUzs=Number.isFinite(usd)&&usd>0?Math.round(usd*USD_RATE):null;
+ const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+ const order={tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phone,region,district,street,delivery,payment_confirmed:false,stage:1};
+ const {error}=await db.from('telcomfort_orders').insert(order);
+ if(error)throw error;
+ const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
+ const link=trackingUrl.href;
+ const uzs=priceUzs?priceUzs.toLocaleString('uz-UZ')+' so‘m':'kurs bo‘yicha hisoblanmadi';
+ const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\\n\\nTelefon: '+(item.name||'Telefon')+'\\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\\nSo‘mda: '+uzs+'\\nKurs: 1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' UZS (Ipak Yo‘li Banki naqd sotuv kursi)\\n\\nXaridor telefoni: '+phone+'\\nManzil: '+region+', '+district+', '+street+'\\nYetkazish: '+delivery+'\\n\\nKarta: 9860 1701 1310 0086\\nKarta egasi: NURMATOV ZOKIRXON\\n\\nTo‘lov qildim. Iltimos, tekshirib bering.\\nBuyurtmani kuzatish: '+link+'\\nMahsulot ID: '+(item.id||'—');
+ $('trackingLink').href=link;$('trackingLink').textContent=link;$('trackingResult').hidden=false;
+ $('sendTelegram').href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);
+ $('trackingResult').scrollIntoView({behavior:'smooth',block:'center'});
+ submit.textContent='Buyurtma yaratildi ✓';
+}catch(err){alert('Buyurtmani yaratishda xatolik: '+(err.message||err)+'\\nIltimos, qayta urinib ko‘ring.');submit.disabled=false;submit.textContent='To‘lov qildim — Telegram’ga o‘tish'}
 };
+$('copyTracking').onclick=async()=>{try{await navigator.clipboard.writeText($('trackingLink').href);$('copyTracking').textContent='Nusxalandi ✓'}catch(e){$('copyTracking').textContent='Havolani belgilang va nusxalang'}};
+
 })();
 </script></body></html>
