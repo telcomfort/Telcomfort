@@ -506,15 +506,16 @@ viewerGallery.addEventListener('touchend',e=>{
  }
  if(!viewerTouch||viewerTouch.mode!=='single'||!e.changedTouches.length)return;
  const g=viewerTouch,t=e.changedTouches[0];viewerTouch=null;
- if(viewerScale>1.01)return;
  const dx=t.clientX-g.x,dy=t.clientY-g.y;
  if(g.moved){
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)viewerGallery.scrollTo({left:viewerGallery.scrollLeft+(dx<0?1:-1)*viewerGallery.clientWidth,behavior:'smooth'});
-  else if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.2)closePhotoViewer();
+  if(viewerScale<=1.01){
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)viewerGallery.scrollTo({left:viewerGallery.scrollLeft+(dx<0?1:-1)*viewerGallery.clientWidth,behavior:'smooth'});
+   else if(Math.abs(dy)>65&&Math.abs(dy)>Math.abs(dx)*1.2)closePhotoViewer();
+  }
   return;
  }
  const now=Date.now();
- if(now-lastViewerTap<330){viewerScale=viewerScale>1?1:2.4;viewerX=0;viewerY=0;applyViewerZoom();lastViewerTap=0}
+ if(now-lastViewerTap<450){viewerScale=viewerScale>1.01?1:2.4;viewerX=0;viewerY=0;applyViewerZoom();lastViewerTap=0}
  else lastViewerTap=now;
 },{passive:false});
 viewerGallery.addEventListener('touchcancel',()=>{viewerTouch=null;pinchActive=false},{passive:true});
