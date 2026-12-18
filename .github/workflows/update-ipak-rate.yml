@@ -1,6 +1,9 @@
 name: Update Ipak Yuli exchange rate
 
 on:
+  push:
+    paths:
+      - ".github/workflows/update-ipak-rate.yml"
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
