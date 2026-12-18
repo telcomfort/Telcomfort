@@ -450,12 +450,12 @@ function openProductViewer(card){
  if(!images.length)return;
  currentViewerProductId=card.dataset.trackProduct||null;
  viewerGallery.innerHTML=images.map(img=>'<img src="'+esc(img.dataset.fullImage)+'" alt="'+esc(img.alt||'Telefon rasmi')+'" style="scroll-snap-align:center">').join('');
- const title=info?.querySelector('h3'),price=info?.querySelector('.price'),small=info?.querySelector('.small'),order=info?.querySelector('a.btn');
+ const title=info?.querySelector('h3'),price=info?.querySelector('.price'),details=info?.querySelector('.product-data-grid'),oldSmall=info?.querySelector('.small'),order=info?.querySelector('a.btn');
  $('viewerTitle').textContent=title?.textContent||'Telefon';
  $('viewerPrice').textContent=price?.textContent||'';
- $('viewerDetails').textContent=small?.textContent||'';
+ $('viewerDetails').textContent=details?.innerText?.trim()||oldSmall?.textContent||'';
  const description=info?.querySelectorAll('.small')||[];
- $('viewerDescription').textContent=description.length>1?description[1].textContent:'';
+ $('viewerDescription').textContent=description.length>1?description[description.length-1].textContent:'';
  const viewerOrder=$('viewerOrder');viewerOrder.href=order?.href||'#';viewerOrder.textContent=order?.textContent||'Buyurtma berish';
  viewerGallery.scrollLeft=0;resetViewerZoom();$('viewerBackdropImage').src=images[0].dataset.fullImage;photoViewer.hidden=false;document.body.style.overflow='hidden';
 }
