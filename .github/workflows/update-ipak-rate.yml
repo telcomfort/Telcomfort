@@ -39,17 +39,17 @@ jobs:
 
           parser = TextExtractor()
           parser.feed(page)
-          text = re.sub(r"\\s+", " ", html.unescape(" ".join(parser.parts))).strip()
+          text = re.sub(r"\s+", " ", html.unescape(" ".join(parser.parts))).strip()
 
           match = re.search(
-              r"\\$\\s*(?:Xarid|Buy)\\s*([0-9][0-9\\s.,]*?)\\s*(?:Sotuv|Sell)\\s*([0-9][0-9\\s.,]*)",
+              r"\$\s*(?:Xarid|Buy)\s*([0-9][0-9\s.,]*?)\s*(?:Sotuv|Sell)\s*([0-9][0-9\s.,]*)",
               text,
               re.IGNORECASE
           )
           if not match:
               raise SystemExit("Official USD cash rate was not found; rate file was not changed.")
 
-          sell = int(re.sub(r"\\D", "", match.group(2)))
+          sell = int(re.sub(r"\D", "", match.group(2)))
           if not 5000 <= sell <= 50000:
               raise SystemExit(f"Unexpected USD sell rate: {sell}; rate file was not changed.")
 
@@ -61,7 +61,7 @@ jobs:
           }
           with open("rate.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False, indent=2)
-              f.write("\\n")
+              f.write("\n")
           print(f"Official Ipak Yuli cash USD sell rate: {sell}")
           PY
       - name: Commit updated rate
