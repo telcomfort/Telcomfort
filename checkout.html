@@ -77,7 +77,7 @@ try{
  const {error}=await db.from('telcomfort_orders').insert(order);
  if(error)throw error;
  const adminUrl=new URL('./admin.html',location.href);adminUrl.searchParams.set('order',orderId);adminUrl.searchParams.set('product',item.id||'');
- const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+(priceUzs?' = '+priceUzs.toLocaleString('uz-UZ')+' so‘m':'')+'\nMahsulot ID: '+(item.id||'—')+'\nQabul qiluvchi raqami: '+phone+'\nManzili: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nTo‘lovni tasdiqlab bering.\n\nBoshqaruv panel: '+adminUrl.href;
+ const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\n\nNarxi: '+(priceText||'Aniqlashtiriladi')+(priceUzs?' = '+priceUzs.toLocaleString('uz-UZ')+' so‘m':'')+'\n\nMahsulot ID: '+(item.id||'—')+'\n\nQabul qiluvchi raqami: '+phone+'\n\nManzili: '+region+', '+district+', '+street+'\n\nYetkazish: '+delivery+'\n\nTo‘lovni tasdiqlab bering.\n\nBoshqaruv panel: '+adminUrl.href;
  if(telegramTab){telegramTab.location.href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);}else{throw new Error('Telegram ochilmadi. Brauzerda yangi oyna ochishga ruxsat bering va qayta urinib ko‘ring.');}
  $('trackingResult').hidden=false;
 
