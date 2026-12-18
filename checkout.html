@@ -73,9 +73,9 @@ try{
  const priceUzs=Number.isFinite(usd)&&usd>0?Math.round(usd*USD_RATE):null;
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  const order={tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phone,region,district,street,delivery,payment_confirmed:false,stage:1};
- const {error}=await db.from('telcomfort_orders').insert(order);
+ const {data:createdOrder,error}=await db.from('telcomfort_orders').insert(order).select('id').single();
  if(error)throw error;
- const adminUrl=new URL('./admin.html',location.href);adminUrl.searchParams.set('order',order.id);adminUrl.searchParams.set('product',item.id||'');
+ const adminUrl=new URL('./admin.html',location.href);adminUrl.searchParams.set('order',createdOrder.id);adminUrl.searchParams.set('product',item.id||'');
  const uzs=priceUzs?priceUzs.toLocaleString('uz-UZ')+' so‘m':'kurs bo‘yicha hisoblanmadi';
  const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\\n\\nTelefon: '+(item.name||'Telefon')+'\\nNarxi: '+(priceText||'Aniqlashtiriladi')+'\\nSo‘mda: '+uzs+'\\nKurs: 1 USD = '+USD_RATE.toLocaleString('uz-UZ')+' UZS (Ipak Yo‘li Banki naqd sotuv kursi)\\n\\nXaridor telefoni: '+phone+'\\nManzil: '+region+', '+district+', '+street+'\\nYetkazish: '+delivery+'\\n\\nKarta: 9860 1701 1310 0086\\nKarta egasi: NURMATOV ZOKIRXON\\n\\nTo‘lov qildim. Iltimos, tekshirib bering.\\nTo‘lovni tasdiqlash uchun boshqaruv paneli: '+adminUrl.href+'\\nMahsulot ID: '+(item.id||'—');
  $('trackingResult').hidden=false;
