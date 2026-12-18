@@ -1,10 +1,11 @@
 /* TELCOMFORT PWA — faqat ilova qobig‘i keshlanadi; Supabase ma’lumotlari keshga olinmaydi. */
-const CACHE_NAME = 'telcomfort-pwa-v2';
+const CACHE_NAME = 'telcomfort-pwa-v3';
 const APP_ROOT = new URL('./', self.registration.scope);
 const APP_SHELL = [
   APP_ROOT.href,
   new URL('manifest.webmanifest', APP_ROOT).href,
-  new URL('telcomfort-ai-polish.css', APP_ROOT).href
+  new URL('telcomfort-ai-polish.css', APP_ROOT).href,
+  new URL('telcomfort-glass-catalog.css', APP_ROOT).href
 ];
 
 self.addEventListener('install', event => {
