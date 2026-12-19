@@ -20,7 +20,7 @@
 <div class="notice">BTS yetkazib berish narxi va muddati manzilga qarab aniqlanadi. Tasdiqlanmagan narx ko‘rsatilmaydi.</div>
 <div class="error" id="formError">Iltimos, barcha majburiy maydonlarni to‘ldiring.</div>
 </form>
-<section class="card"><h3 class="section-title">To‘lov</h3><div class="muted">Karta raqami</div><p class="card-number" id="cardNumber">9860 1701 1310 0086</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>NURMATOV ZOKIRXON</b><button class="copy" type="button" id="copyCard">Karta raqamini nusxalash</button></div><p class="muted">To‘lovni amalga oshirgach, quyidagi tugmani bosing. Telegram’da tayyor xabar ochiladi.</p><button class="btn" type="submit" form="orderForm">To‘lov qildim (Telegramda tasdiqlash)</button><p class="muted" style="margin-bottom:0">Eslatma: bu tugma to‘lovni avtomatik tekshirmaydi. To‘lovni TELCOMFORT qo‘lda tekshiradi.</p></section>
+<section class="card"><h3 class="section-title">To‘lov</h3><div class="muted">To‘lanadigan aniq summa</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="muted">Karta raqami</div><p class="card-number" id="cardNumber">9860 1701 1310 0086</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>NURMATOV ZOKIRXON</b><button class="copy" type="button" id="copyCard">Karta raqamini nusxalash</button></div><div class="notice" style="margin-top:14px"><b>Qanday to‘lash kerak?</b><br>1. Karta raqamini nusxa oling.<br>2. Istalgan bank ilovasiga kiring va shu kartaga yuqorida ko‘rsatilgan summani o‘tkazing.<br>3. To‘lovdan so‘ng shu sahifaga qayting va «To‘lov qildim» tugmasini bosing. Saytni qayta ochish shart emas.</div><p class="muted">Tugmani bosganingizdan so‘ng buyurtma xabari Telegram’da ochiladi. Xabarni yuboring.</p><button class="btn" id="paymentSubmit" type="submit" form="orderForm">To‘lov qildim (Telegramda tasdiqlash)</button><p class="muted" style="margin-bottom:0">Eslatma: tugma bosilgani pul tushganini tasdiqlamaydi. To‘lovni TELCOMFORT qo‘lda tekshiradi.</p></section>
 <section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtma holati</h3><p class="notice" id="customerStatus">To‘lov tasdiqlanishi kutilmoqda. Buyurtmangiz TELCOMFORT tomonidan tekshiriladi.</p><div style="font-weight:800;margin:14px 0 6px" id="customerStage">1. Buyurtma qabul qilindi</div><div class="muted" id="customerPayment">To‘lov: tasdiqlash kutilmoqda</div><ol id="customerSteps" style="padding-left:22px;line-height:1.9;margin:14px 0"></ol><div class="muted" id="customerUpdated"></div></section>
 <div class="footer">TELCOMFORT · Namangan Chorsu<br>Buyurtma xabari Telegram’da ochilgach, uni yuborish uchun Telegram ichida “Yuborish”ni bosing.</div>
 </main>
@@ -38,9 +38,9 @@ const match=priceText.match(/(?:\$\s*)?(\d+(?:[.,]\d+)?)/);const usd=match?Numbe
 let USD_RATE=null;
 const updatePrice=()=>{
  if(Number.isFinite(usd)&&usd>0&&Number.isFinite(USD_RATE)){
-  $('productUzs').textContent=Math.round(usd*USD_RATE).toLocaleString('uz-UZ')+' so‘m';
+  const formatted=Math.round(usd*USD_RATE).toLocaleString('uz-UZ')+' so‘m';$('productUzs').textContent=formatted;$('paymentAmount').textContent=formatted;
  }else{
-  $('productUzs').textContent='So‘mdagi narx hozircha mavjud emas';
+  $('productUzs').textContent='So‘mdagi narx hozircha mavjud emas';$('paymentAmount').textContent='Hozircha hisoblab bo‘lmadi';
  }
 };
 const loadRate=async()=>{
@@ -66,7 +66,7 @@ const loadRate=async()=>{
 loadRate();
 $('warrantyToggle').onclick=()=>{const box=$('warrantyContent');box.hidden=!box.hidden;$('warrantyToggle').textContent=(box.hidden?'＋':'−')+' Kafolat haqida'};
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
-$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=document.querySelector('button[form="orderForm"]');if(submit.disabled)return;const telegramTab=window.open('about:blank','_blank');const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}
+const paymentSubmit=$('paymentSubmit');const paymentLockKey='tc-payment-submitted:'+String(item.id||item.name||'phone');try{if(sessionStorage.getItem(paymentLockKey)){paymentSubmit.disabled=true;paymentSubmit.textContent='Xabar yuborildi ✓';paymentSubmit.style.opacity='.65';paymentSubmit.style.cursor='not-allowed'}}catch(e){}$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const telegramTab=window.open('about:blank','_blank');const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
@@ -80,7 +80,7 @@ try{
  const adminUrl=new URL('./admin.html',location.href);adminUrl.searchParams.set('order',orderId);adminUrl.searchParams.set('product',item.id||'');
  const message='Assalomu alaykum! TELCOMFORT saytidan buyurtma.\n\nTelefon: '+(item.name||'Telefon')+'\nNarxi: '+(priceText||'Aniqlashtiriladi')+(priceUzs?' = '+priceUzs.toLocaleString('uz-UZ')+' so‘m':'')+'\nMahsulot ID: '+(item.id||'—')+'\nQabul qiluvchi raqami: '+phone+'\nManzili: '+region+', '+district+', '+street+'\nYetkazish: '+delivery+'\n\nTo‘lovni tasdiqlab bering.\n\nBoshqaruv panel: '+adminUrl.href;
  if(telegramTab){telegramTab.location.href='https://t.me/zokirjon2255?text='+encodeURIComponent(message);}else{throw new Error('Telegram ochilmadi. Brauzerda yangi oyna ochishga ruxsat bering va qayta urinib ko‘ring.');}
- $('trackingResult').hidden=false;
+ $('trackingResult').hidden=false;try{sessionStorage.setItem(paymentLockKey,'1')}catch(e){}submit.disabled=true;submit.textContent='Xabar yuborildi ✓';submit.style.opacity='.65';submit.style.cursor='not-allowed';
 
  const pageUrl=new URL(location.href);pageUrl.searchParams.set('order_token',token);history.replaceState({},'',pageUrl);
  await refreshCustomerOrder(token);
