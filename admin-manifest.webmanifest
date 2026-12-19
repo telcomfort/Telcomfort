@@ -1,0 +1,21 @@
+{
+  "id": "./admin-app",
+  "name": "TELCOMFORT ADMIN",
+  "short_name": "TELCOMFORT ADMIN",
+  "lang": "uz",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "TELCOMFORT do‘koni boshqaruv paneli",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg",
+      "type": "image/jpeg",
+      "sizes": "192x192",
+      "purpose": "any"
+    }
+  ]
+}
