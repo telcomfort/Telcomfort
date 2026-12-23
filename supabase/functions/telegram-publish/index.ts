@@ -25,8 +25,9 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
     const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
-    const channelId = Deno.env.get("TELEGRAM_CHANNEL_ID");
-    if (!supabaseUrl || !anonKey || !botToken || !channelId) {
+    // Channel ID is not a secret; use the confirmed TELCOMFORT channel ID.
+    const channelId = Deno.env.get("TELEGRAM_CHANNEL_ID") || "-1001376467767";
+    if (!supabaseUrl || !anonKey || !botToken) {
       return reply({ error: "Supabase yoki Telegram maxfiy sozlamalari to‘liq kiritilmagan." }, 500);
     }
 
