@@ -44,7 +44,6 @@ Deno.serve(async (req) => {
 
     const body = await req.json();
 
-    // Administrator-only one-time webhook registration, called from the TELCOMFORT admin panel.
     if (body?.action === "setup") {
       const auth = req.headers.get("Authorization");
       if (!auth) return reply({error:"Admin sessiyasi topilmadi."},401);
@@ -61,7 +60,6 @@ Deno.serve(async (req) => {
       return reply({ok:true,message:"Telegram yordamchi bot ulandi.",telegram:result.description || "Webhook o‘rnatildi."});
     }
 
-    // Reject requests that do not carry Telegram's webhook secret header.
     const expected = await sha256(botToken);
     if (req.headers.get("x-telegram-bot-api-secret-token") !== expected) return reply({error:"Ruxsatsiz so‘rov."},401);
 
@@ -113,7 +111,8 @@ Deno.serve(async (req) => {
         p.condition?"✨ Holati: "+esc(p.condition):"",
         p.color?"🎨 Rang: "+esc(p.color):"",
         p.price?"💵 Narxi: "+esc(p.price):"",
-        "🏬 TELCOMFORT · Namangan",
+        '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
+        '<a href="tel:+998336902255">📞 Aloqa uchun</a>',
       ].filter(Boolean);
       const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
       const keyboard={inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url}]]};
