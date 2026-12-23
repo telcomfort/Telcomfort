@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
       p.price ? "💵 Narxi: " + esc(p.price) : "",
       "",
       '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
-      "📞 33 690 22 55",
+      '<a href="tel:+998336902255">📞 Aloqa uchun</a>',
     ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
     const caption = lines.join("\n").slice(0, 1024);
     const keyboard = { inline_keyboard: [[{ text: "🌐 Saytda ko‘rish", url: productUrl }]] };
