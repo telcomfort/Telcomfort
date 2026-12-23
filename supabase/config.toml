@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.admin-pin]
 verify_jwt = false
+
+[functions.telegram-publish]
+verify_jwt = true
