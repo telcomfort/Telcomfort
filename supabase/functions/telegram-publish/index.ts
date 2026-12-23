@@ -56,6 +56,7 @@ Deno.serve(async (req) => {
       p.condition ? "✨ Holati: " + esc(p.condition) : "",
       p.color ? "🎨 Rang: " + esc(p.color) : "",
       p.price ? "💵 Narxi: " + esc(p.price) : "",
+      p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : "",
       "",
       '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
       '<a href="tel:+998336902255">📞 Aloqa uchun</a>',
