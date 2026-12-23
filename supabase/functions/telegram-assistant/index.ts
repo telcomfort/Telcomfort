@@ -96,7 +96,10 @@ Deno.serve(async (req) => {
     if(cheap) scored.sort((a,b)=>priceNumber(a.price)-priceNumber(b.price));
     else if(expensive) scored.sort((a,b)=>priceNumber(b.price)-priceNumber(a.price));
     else scored.sort((a,b)=>b._score-a._score || String(b.created_at||"").localeCompare(String(a.created_at||"")));
-    const found=scored.slice(0,5);
+    const countMatch=rawText.match(/(\d+)\s*(?:ta|dona)\b/i);
+    const requestedCount=/\b(bitta|bir dona)\b/i.test(normalize(rawText))?1:
+      countMatch?Math.max(1,Math.min(5,Number(countMatch[1]))):5;
+    const found=scored.slice(0,requestedCount);
     if(!found.length){
       await sendMessage("Afsuski, so‘rovingizga mos telefon hozir katalogda topilmadi. Boshqa model yoki xotirani yozib ko‘ring.\n\n🌐 <a href=\"https://telcomfort.uz\">TELCOMFORT saytini ochish</a>");
       return reply({ok:true});
@@ -112,7 +115,6 @@ Deno.serve(async (req) => {
         p.color?"🎨 Rang: "+esc(p.color):"",
         p.price?"💵 Narxi: "+esc(p.price):"",
         '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
-        '<a href="tel:+998336902255">📞 Aloqa uchun</a>',
       ].filter(Boolean);
       const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
       const keyboard={inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url}]]};
@@ -121,6 +123,11 @@ Deno.serve(async (req) => {
         catch{await sendMessage(lines.join("\n")+"\n"+url,keyboard);}
       } else await sendMessage(lines.join("\n")+"\n"+url,keyboard);
     }
+    await telegram("sendContact",{
+      chat_id:chatId,
+      phone_number:"+998336902255",
+      first_name:"TELCOMFORT Aloqa",
+    });
     return reply({ok:true});
   } catch (error) {
     return reply({error:error instanceof Error?error.message:"Noma’lum xato"},500);
