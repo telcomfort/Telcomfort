@@ -1,0 +1,99 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const reply = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...cors, "Content-Type": "application/json" },
+  });
+
+const esc = (value: unknown) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+  );
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
+
+  try {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+    const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
+    const channelId = Deno.env.get("TELEGRAM_CHANNEL_ID");
+    if (!supabaseUrl || !anonKey || !botToken || !channelId) {
+      return reply({ error: "Supabase yoki Telegram maxfiy sozlamalari to‘liq kiritilmagan." }, 500);
+    }
+
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) return reply({ error: "Admin sessiyasi topilmadi." }, 401);
+    const supabase = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) return reply({ error: "Admin sessiyasi yaroqsiz." }, 401);
+    const { data: admin, error: adminError } = await supabase
+      .from("admins").select("user_id").eq("user_id", userData.user.id).maybeSingle();
+    if (adminError || !admin) return reply({ error: "Bu amal faqat TELCOMFORT administratori uchun." }, 403);
+
+    const body = await req.json();
+    const p = body?.product;
+    if (!p?.id || !p?.name) return reply({ error: "Telefon ma’lumotlari yetarli emas." }, 400);
+
+    const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
+    const lines = [
+      "📱 <b>" + esc(p.name) + "</b>",
+      p.storage ? "💾 Xotira: " + esc(p.storage) : "",
+      p.battery ? "🔋 Batareya: " + esc(p.battery) : "",
+      p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : "",
+      p.condition ? "✨ Holati: " + esc(p.condition) : "",
+      p.color ? "🎨 Rang: " + esc(p.color) : "",
+      p.price ? "💵 Narxi: " + esc(p.price) : "",
+      "",
+      "🏬 TELCOMFORT · Namangan",
+    ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
+    const caption = lines.join("\n").slice(0, 1024);
+    const keyboard = { inline_keyboard: [[{ text: "🌐 Saytda ko‘rish", url: productUrl }]] };
+    const photo = Array.isArray(p.image_urls) && p.image_urls.length
+      ? p.image_urls[0]
+      : p.image_url;
+
+    const send = async (method: string, payload: Record<string, unknown>) => {
+      const response = await fetch("https://api.telegram.org/bot" + botToken + "/" + method, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.description || "Telegram API xatosi");
+      return result;
+    };
+
+    if (photo && /^https:\/\//i.test(photo)) {
+      try {
+        await send("sendPhoto", {
+          chat_id: channelId, photo, caption, parse_mode: "HTML", reply_markup: keyboard,
+        });
+      } catch {
+        await send("sendMessage", {
+          chat_id: channelId, text: caption, parse_mode: "HTML", reply_markup: keyboard,
+          disable_web_page_preview: false,
+        });
+      }
+    } else {
+      await send("sendMessage", {
+        chat_id: channelId, text: caption, parse_mode: "HTML", reply_markup: keyboard,
+        disable_web_page_preview: false,
+      });
+    }
+    return reply({ ok: true, message: "Telegram kanalga e’lon yuborildi." });
+  } catch (error) {
+    return reply({ error: error instanceof Error ? error.message : "Noma’lum xato" }, 500);
+  }
+});
