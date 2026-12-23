@@ -26,3 +26,5 @@ jobs:
         run: supabase functions deploy telegram-assistant --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+# Redeploy Telegram functions after assistant update.
