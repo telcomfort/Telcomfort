@@ -115,6 +115,7 @@ Deno.serve(async (req) => {
         p.color?"🎨 Rang: "+esc(p.color):"",
         p.price?"💵 Narxi: "+esc(p.price):"",
         '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
+        '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
       ].filter(Boolean);
       const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
       const keyboard={inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url}]]};
@@ -123,11 +124,6 @@ Deno.serve(async (req) => {
         catch{await sendMessage(lines.join("\n")+"\n"+url,keyboard);}
       } else await sendMessage(lines.join("\n")+"\n"+url,keyboard);
     }
-    await telegram("sendContact",{
-      chat_id:chatId,
-      phone_number:"+998336902255",
-      first_name:"TELCOMFORT Aloqa",
-    });
     return reply({ok:true});
   } catch (error) {
     return reply({error:error instanceof Error?error.message:"Noma’lum xato"},500);
