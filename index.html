@@ -244,6 +244,29 @@ header nav>.brand-lockup>.install .install-label{
 </section>
 <div class="tc-feature-modal" id="tcCompareModal" hidden><div class="tc-feature-box" role="dialog" aria-modal="true" aria-labelledby="tcCompareTitle"><button class="tc-feature-close" type="button" data-tc-close="tcCompareModal" aria-label="Yopish">×</button><h3 id="tcCompareTitle">Telefonlarni solishtirish</h3><p>Taqqoslash uchun sotuvdagi 2 yoki 3 ta telefonni tanlang.</p><div class="tc-compare-selects" id="tcCompareSelects"></div><div id="tcCompareResult"></div></div></div>
 <div class="tc-feature-modal" id="tcTradeModal" hidden><div class="tc-feature-box" role="dialog" aria-modal="true" aria-labelledby="tcTradeTitle"><button class="tc-feature-close" type="button" data-tc-close="tcTradeModal" aria-label="Yopish">×</button><h3 id="tcTradeTitle">Telefoningizni baholatish</h3><p>Bu yerda avtomatik narx va’da qilinmaydi. Ma’lumotlaringiz TELCOMFORT mutaxassisiga yuboriladi, yakuniy baho tekshiruvdan keyin aytiladi.</p><form class="tc-trade-form" id="tcTradeForm"><label>Telefon modeli<input name="model" required placeholder="Masalan: iPhone 13 Pro"></label><label>Xotirasi<input name="storage" placeholder="Masalan: 256GB"></label><label>Batareya holati<input name="battery" placeholder="Masalan: 86% yoki noma’lum"></label><label>Holati<select name="condition"><option value="Ideal">Ideal</option><option value="Yaxshi">Yaxshi</option><option value="Ta’mir kerak">Ta’mir kerak</option><option value="Aniq emas">Aniq emas</option></select></label><label>Aloqa uchun telefon raqami<input name="contact" inputmode="tel" placeholder="+998..."></label><label>Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Komplekt, nuqson yoki boshqa ma’lumot"></textarea></label><button type="submit">Telegram orqali yuborish</button></form><p class="tc-feature-note">Eslatma: hozircha rasm biriktirish va avtomatik baholash yo‘q. Narxni xodim tasdiqlaydi.</p></div></div>
+
+<style>
+/* TELCOMFORT dollar kursi va konvertor */
+.tc-currency{padding:16px 0 22px}.tc-currency-card{background:linear-gradient(145deg,#fff,#f0f7ff);border:1px solid #dce9f8;border-radius:17px;padding:16px;box-shadow:0 8px 24px #31577c0d}.tc-currency-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tc-currency-title{font-size:20px;font-weight:800;color:#1b3554}.tc-currency-date{font-size:11px;color:#71849b}.tc-currency-rate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.tc-currency-rate>div{padding:12px;border:1px solid #e0ebf7;background:#fff;border-radius:12px}.tc-currency-rate small{display:block;color:#75869b;font-size:11px;margin-bottom:5px}.tc-currency-rate strong{font-size:clamp(19px,4vw,25px);color:#236db9}.tc-currency-diff{font-size:11px;color:#71849b;margin-top:4px}.tc-currency-form{padding:13px;border:1px solid #e0ebf7;border-radius:12px;background:#fff}.tc-currency-form label{display:block;font-size:12px;font-weight:700;color:#536981;margin-bottom:6px}.tc-currency-controls{display:grid;grid-template-columns:minmax(0,1fr) 115px;gap:8px}.tc-currency-controls input,.tc-currency-controls select{width:100%;min-width:0;padding:12px;border:1px solid #dce6f1;border-radius:9px;background:#fff;color:#1b3554;font:inherit}.tc-currency-result{margin-top:10px;padding:12px;border-radius:10px;background:#eaf4ff;color:#205f9f}.tc-currency-result small{display:block;font-size:11px;color:#6482a2}.tc-currency-result strong{display:block;font-size:22px;margin-top:3px}.tc-currency-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#71849b}.tc-currency-links{display:flex;gap:8px;flex-wrap:wrap}.tc-currency-links a{display:inline-flex;align-items:center;padding:8px 10px;border:1px solid #c9def5;border-radius:9px;background:#fff;color:#2866a9;font-weight:700;text-decoration:none}.tc-currency-status{font-size:11px;color:#71849b;margin-top:9px;line-height:1.45}.tc-currency-status.warn{color:#b56b20}body.dark .tc-currency-card{background:linear-gradient(145deg,#122b46,#0d2035);border-color:#ffffff24}body.dark .tc-currency-title{color:#f4f8ff}body.dark .tc-currency-rate>div,body.dark .tc-currency-form,body.dark .tc-currency-controls input,body.dark .tc-currency-controls select,body.dark .tc-currency-links a{background:#10243c;color:#f4f8ff;border-color:#ffffff24}body.dark .tc-currency-result{background:#183b62;color:#e4f1ff}body.dark .tc-currency-rate strong{color:#8fc4ff}
+@media(max-width:420px){.tc-currency-card{padding:13px}.tc-currency-controls{grid-template-columns:minmax(0,1fr) 102px}.tc-currency-rate strong{font-size:19px}}
+</style>
+<section class="tc-currency" id="tcCurrency">
+ <div class="tc-currency-card">
+  <div class="tc-currency-top"><div><div class="kicker">VALYUTA MA’LUMOTI</div><div class="tc-currency-title">💵 Dollar kursi</div></div><div class="tc-currency-date" id="tcCurrencyDate">Kurs yuklanmoqda…</div></div>
+  <div class="tc-currency-rate">
+   <div><small>Markaziy bank rasmiy kursi</small><strong id="tcCurrencyRate">— so‘m</strong><div class="tc-currency-diff" id="tcCurrencyDiff">USD / 1 dollar</div></div>
+   <div><small>Hisoblash uchun kurs</small><strong id="tcCurrencyRate2">— so‘m</strong><div class="tc-currency-diff">Rasmiy kurs asosida</div></div>
+  </div>
+  <div class="tc-currency-form">
+   <label for="tcCurrencyAmount">Dollar–so‘m kalkulyatori</label>
+   <div class="tc-currency-controls"><input id="tcCurrencyAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Summani kiriting" value="100"><select id="tcCurrencyMode" aria-label="Hisoblash yo‘nalishi"><option value="USD">USD → UZS</option><option value="UZS">UZS → USD</option></select></div>
+   <div class="tc-currency-result"><small id="tcCurrencyResultLabel">100 USD qiymati</small><strong id="tcCurrencyResult">Hisoblanmoqda…</strong></div>
+  </div>
+  <div class="tc-currency-foot"><span id="tcCurrencyUpdated">Yangilanish tekshirilmoqda</span><div class="tc-currency-links"><a href="https://t.imem.me/namangankurs?inv=bROuna5Yvm8ErosZsayni" target="_blank" rel="noopener">Namangan bozor kursi ↗</a><a href="https://cbu.uz/uz/arkhiv-kursov-valyut/" target="_blank" rel="noopener">MB manbasi ↗</a></div></div>
+  <div class="tc-currency-status" id="tcCurrencyStatus">Rasmiy kurs Markaziy bankdan olinadi. Namangan bozoridagi olish va sotish kurslari alohida bo‘lib, yuqoridagi manbada tekshiriladi.</div>
+ </div>
+</section>
+
 <section id="soldArchive" style="display:none"><button type="button" id="soldBack" class="drawer-item" style="width:auto;margin:0 0 14px;padding:10px 14px">← Orqaga</button><div class="heading"><div><div class="kicker">XARIDORLAR TANLOVI</div><h2>Sotilgan telefonlar</h2></div><span class="muted" id="soldCount">Yuklanmoqda...</span></div><p class="muted">Bu yerda TELCOMFORT orqali sotilgan telefonlar tarixi. Qaysi model qancha vaqtda sotilganini ko‘ring.</p><div class="products" id="soldProducts"><div class="empty">Arxiv yuklanmoqda...</div></div></section>
 
 
@@ -684,6 +707,49 @@ document.querySelectorAll('[data-tc-close]').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('.tc-feature-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)tcGrowthClose(m.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tc-feature-modal:not([hidden])').forEach(m=>tcGrowthClose(m.id))});
 $('tcTradeForm')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const message='Assalomu alaykum! TELCOMFORT saytidan eski telefonimni baholatmoqchiman.\n\nModel: '+(d.get('model')||'')+'\nXotira: '+(d.get('storage')||'Ko‘rsatilmagan')+'\nBatareya: '+(d.get('battery')||'Ko‘rsatilmagan')+'\nHolati: '+(d.get('condition')||'')+'\nAloqa: '+(d.get('contact')||'Telegram orqali')+'\nQo‘shimcha: '+(d.get('note')||'Yo‘q')+'\n\nIltimos, telefonimni baholashga yordam bering.';window.location.href='https://t.me/+998336902255?text='+encodeURIComponent(message)});
+
+
+/* TELCOMFORT dollar kursi — rasmiy MB ma’lumoti va konvertor */
+(function(){
+ const $c=id=>document.getElementById(id), cacheKey='tc-usd-rate-v1';
+ let usdRate=0,rateDate='',rateDiff=null;
+ const fmt=n=>new Intl.NumberFormat('uz-UZ',{maximumFractionDigits:2}).format(n);
+ function renderCurrency(){
+  const amount=Number($c('tcCurrencyAmount')?.value||0),mode=$c('tcCurrencyMode')?.value||'USD';
+  const result=mode==='USD'?amount*usdRate:(usdRate?amount/usdRate:0);
+  $c('tcCurrencyRate').textContent=usdRate?fmt(usdRate)+' so‘m':'— so‘m';
+  $c('tcCurrencyRate2').textContent=usdRate?fmt(usdRate)+' so‘m':'— so‘m';
+  $c('tcCurrencyDiff').textContent=rateDiff===null?'1 USD uchun rasmiy kurs':'Oldingi kundan '+(Number(rateDiff)>0?'+':'')+fmt(Number(rateDiff))+' so‘m';
+  $c('tcCurrencyDate').textContent=rateDate?'Kurs sanasi: '+rateDate:'Kurs sanasi aniqlanmadi';
+  $c('tcCurrencyResultLabel').textContent=mode==='USD'?fmt(amount)+' USD qiymati':fmt(amount)+' so‘m qiymati';
+  $c('tcCurrencyResult').textContent=usdRate?fmt(result)+(mode==='USD'?' so‘m':' USD'):'Kurs mavjud emas';
+ }
+ function applyRate(data,stale){
+  usdRate=Number(data.rate)||0;rateDate=data.date||'';rateDiff=data.diff===undefined?null:data.diff;
+  renderCurrency();
+  const stamp=data.updatedAt?new Date(data.updatedAt):null;
+  $c('tcCurrencyUpdated').textContent=stamp?'Oxirgi tekshiruv: '+stamp.toLocaleString('uz-UZ'):'';
+  $c('tcCurrencyStatus').classList.toggle('warn',!!stale);
+  $c('tcCurrencyStatus').textContent=stale?'Diqqat: Markaziy bank bilan bog‘lanib bo‘lmadi. Oxirgi saqlangan kurs ko‘rsatilmoqda; u eskirgan bo‘lishi mumkin.':'Rasmiy kurs Markaziy bankdan olinadi. Namangan bozoridagi olish va sotish kurslari alohida bo‘lib, yuqoridagi manbada tekshiriladi.';
+ }
+ async function loadRate(){
+  try{
+   const response=await fetch('https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/',{cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const rows=await response.json(),row=Array.isArray(rows)?rows[0]:rows;
+   if(!row||!Number(row.Rate))throw new Error('Kurs formati topilmadi');
+   const data={rate:Number(row.Rate),date:row.Date||'',diff:row.Diff===undefined?null:Number(row.Diff),updatedAt:new Date().toISOString()};
+   localStorage.setItem(cacheKey,JSON.stringify(data));applyRate(data,false);
+  }catch(error){
+   try{const saved=JSON.parse(localStorage.getItem(cacheKey)||'null');if(saved&&Number(saved.rate)){applyRate(saved,true);return}}catch(e){}
+   usdRate=0;renderCurrency();$c('tcCurrencyStatus').classList.add('warn');$c('tcCurrencyStatus').textContent='Kursni hozir yuklab bo‘lmadi. Internetni tekshiring yoki manba havolasini oching.';
+   $c('tcCurrencyDate').textContent='Ma’lumot vaqtincha mavjud emas';
+  }
+ }
+ $c('tcCurrencyAmount')?.addEventListener('input',renderCurrency);
+ $c('tcCurrencyMode')?.addEventListener('change',renderCurrency);
+ loadRate();setInterval(loadRate,30*60*1000);
+})();
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('TELCOMFORT PWA:',error));});
 })();
