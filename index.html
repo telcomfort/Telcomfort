@@ -730,7 +730,7 @@ function tcRenderGrowthFeatures(){
 let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
 function tcLoadPhoneSpecs(){
- if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=fetch('./data/phone-specs.json?v=1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Telefonlar bazasi yuklanmadi');return r.json()}).catch(e=>{tcPhoneSpecsPromise=null;throw e});
+ if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=fetch('./data/phone-specs.json?v=9',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Telefonlar bazasi yuklanmadi');return r.json()}).catch(e=>{tcPhoneSpecsPromise=null;throw e});
  return tcPhoneSpecsPromise;
 }
 function tcNormalizePhoneName(value){
