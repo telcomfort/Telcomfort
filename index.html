@@ -203,6 +203,15 @@ header nav>.brand-lockup>.install .install-label{
     line-height:1.05;
   }
 }
+
+/* Gemini telefon taqqoslash natijalari */
+.tc-demo-track i.on{border-color:#e5bd25;background:#ffd94a}
+.tc-demo-fact{font-size:10px;line-height:1.4;color:#465568}
+.tc-ai-verdict{margin-top:12px;padding:12px;border:1px solid #e5eaf1;border-radius:12px;background:#f7faff;font-size:12px;line-height:1.5}
+.tc-ai-verdict p{margin:5px 0 0}
+.tc-ai-sources{display:grid;gap:6px;margin-top:12px;padding:10px;border:1px solid #e5eaf1;border-radius:12px;background:#fff}
+.tc-ai-sources b{font-size:12px}
+.tc-ai-sources a{font-size:11px;color:#2867b2;text-decoration:underline;overflow-wrap:anywhere}
 </style>
 
 <style>
@@ -715,27 +724,42 @@ function tcRenderGrowthFeatures(){
  selects.innerHTML=[0,1].map((n)=>'<select aria-label="Taqqoslash uchun telefon '+(n+1)+'" data-tc-compare="'+n+'"><option value="">'+(n===0?'Birinchi modelni tanlang':'Ikkinchi modelni tanlang')+'</option>'+opts+'</select>').join('');
  selects.querySelectorAll('select').forEach(el=>el.addEventListener('change',tcRenderCompare));
 }
+let tcCompareRequest = 0;
 function tcRenderCompare(){
  const out=$('tcCompareResult'),selects=$('tcCompareSelects');if(!out||!selects)return;
  const ids=[...selects.querySelectorAll('select')].map(x=>x.value);
  const items=ids.map(id=>tcGrowthProducts().find(p=>String(p.id)===String(id))).filter(Boolean);
  if(items.length<2||items[0].id===items[1].id){out.innerHTML='<p class="tc-feature-note">Ikkita turli telefon modelini tanlang.</p>';return}
- const topics=[
-  ['Protsessor','processor chipset CPU performance'],
-  ['Kamera','camera review photo video OIS'],
-  ['Batareya','battery capacity battery life'],
-  ['Ekran','display screen AMOLED OLED refresh rate'],
-  ['PUBG o‘yin tezligi','PUBG gaming FPS performance test']
- ];
- const search=(model,topic)=>'https://www.google.com/search?q='+encodeURIComponent('"'+model+'" '+topic);
- const phoneCards=items.map((p,index)=>{
-  const pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
-  const image=pics.length?'<img src="'+esc(pics[0])+'" alt="'+esc(p.name)+' rasmi" loading="lazy">':'<div class="tc-compare-no-photo">📱</div>';
-  const specs=topics.map(([label,query])=>'<div class="tc-demo-spec"><div class="tc-demo-label">'+label+'</div><div class="tc-demo-track" aria-label="'+label+' bahosi hozircha mavjud emas">'+Array.from({length:10},()=>'<i></i>').join('')+'</div><a href="'+search(p.name,query)+'" target="_blank" rel="noopener">Ma’lumotni tekshirish ↗</a></div>').join('');
-  return '<article class="tc-demo-phone"><div class="tc-demo-image">'+image+'</div><div class="tc-demo-panel"><h4>'+(index===0?'📱 ':'🍎 ')+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</h4>'+specs+'<p class="tc-demo-hint">Aniq baholar AI tekshiruvi ulanmaguncha ko‘rsatilmaydi.</p></div></article>';
- }).join('');
- const rows=[['Narxi',p=>p.price],['Xotira',p=>p.storage],['Batareya',p=>p.battery],['SIM',p=>p.sim_esim],['Holati',p=>p.condition],['Kafolat',p=>String(p.warranty||p.guarantee||'').trim()||'Katalogda ko‘rsatilmagan'],['Karobka',p=>p.box_status],['Rangi',p=>p.color],['Region',p=>p.region]];
- out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div><table class="tc-compare-table"><thead><tr><th>Ko‘rsatkich</th>'+items.map(p=>'<td><b>'+esc(p.name)+'</b></td>').join('')+'</tr></thead><tbody>'+rows.map(([label,get])=>'<tr><th>'+label+'</th>'+items.map(p=>'<td>'+esc(get(p)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="tc-compare-note">Sariq reyting chiziqlari namuna ko‘rinishida. Hozircha telefon xususiyatlariga uydirma ball berilmaydi; har bir bo‘limdagi havola orqali manbani tekshirishingiz mumkin. ChatGPT AI ulangach, tekshirilgan ma’lumot va asoslangan ballar shu oynada chiqadi.</p>';
+ const requestId=++tcCompareRequest;
+ out.innerHTML='<div class="tc-feature-note" style="padding:18px;text-align:center">✨ Gemini telefonlarning texnik ma’lumotlarini tekshirmoqda...<br><small>Odatda bir necha soniya vaqt oladi.</small></div>';
+ const payload={phones:items.map(p=>({model:p.name,storage:p.storage||'',battery:p.battery||'',price:p.price||'',condition:p.condition||''}))};
+ db.functions.invoke('phone-compare',{body:payload}).then(({data,error})=>{
+  if(requestId!==tcCompareRequest)return;
+  if(error||!data||data.error)throw new Error(data?.error||error?.message||'AI bilan bog‘lanib bo‘lmadi.');
+  const result=data.result||{},aiItems=Array.isArray(result.items)?result.items:[];
+  const labels=[['Protsessor','processor'],['Kamera','camera'],['Batareya','battery'],['Ekran','display'],['PUBG / o‘yin','gaming']];
+  const escHtml=v=>esc(String(v??''));
+  const phoneCards=items.map((p,index)=>{
+   const pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
+   const image=pics.length?'<img src="'+esc(pics[0])+'" alt="'+esc(p.name)+' rasmi" loading="lazy">':'<div class="tc-compare-no-photo">📱</div>';
+   const ai=aiItems[index]||{},specs=ai.specs||{},scores=ai.scores||{};
+   const rows=labels.map(([label,key])=>{
+    const raw=Number(scores[key]),score=Number.isFinite(raw)&&raw>=1&&raw<=10?Math.round(raw):null;
+    const fact=specs[key]&&specs[key]!=='null'?escHtml(specs[key]):'Aniq ma’lumot topilmadi';
+    const bars=Array.from({length:10},(_,i)=>'<i class="'+(score!==null&&i<score?'on':'')+'"></i>').join('');
+    return '<div class="tc-demo-spec"><div class="tc-demo-label">'+label+(score!==null?' · '+score+'/10':' · baholanmadi')+'</div><div class="tc-demo-track" aria-label="'+label+' bahosi">'+bars+'</div><div class="tc-demo-fact">'+fact+'</div></div>';
+   }).join('');
+   return '<article class="tc-demo-phone"><div class="tc-demo-image">'+image+'</div><div class="tc-demo-panel"><h4>'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</h4>'+rows+'<p class="tc-demo-hint">'+escHtml(ai.summary||'Taqqoslash ma’lumoti tayyor.')+'</p></div></article>';
+  }).join('');
+  const safeSources=(data.sources||[]).filter(s=>/^https?:\/\//i.test(s.url||'')).slice(0,8);
+  const sourceHtml=safeSources.length?'<div class="tc-ai-sources"><b>Tekshirilgan manbalar</b>'+safeSources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title||s.url)+' ↗</a>').join('')+'</div>':'';
+  const queries=(data.searchQueries||[]).length?'<p class="tc-compare-note">Google qidiruvlari: '+(data.searchQueries||[]).map(escHtml).join(' · ')+'</p>':'';
+  out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div><div class="tc-ai-verdict"><b>Qisqa xulosa</b><p>'+escHtml(result.verdict||'Aniq xulosa tayyorlanmadi.')+'</p></div><p class="tc-compare-note">'+escHtml(result.caveat||'Baholar manbalarga tayangan taxminiy taqqoslashdir, laboratoriya o‘lchovi emas.')+'</p>'+sourceHtml+queries;
+ }).catch(error=>{
+  if(requestId!==tcCompareRequest)return;
+  out.innerHTML='<p class="tc-feature-note">AI taqqoslash hozir ishlamadi: '+esc(String(error.message||error))+'</p><button type="button" class="tc-google-link" id="tcCompareRetry">Qayta urinish</button>';
+  $('tcCompareRetry')?.addEventListener('click',tcRenderCompare);
+ });
 }
 $('tcOpenCompare')?.addEventListener('click',()=>{tcGrowthOpen('tcCompareModal');tcRenderGrowthFeatures();tcRenderCompare()});
 $('tcOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
