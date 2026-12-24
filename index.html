@@ -738,11 +738,15 @@ function tcNormalizePhoneName(value){
 }
 function tcFindPhoneSpec(product, database){
  const name=tcNormalizePhoneName(product.name);
- const records=database.models||[];
- return records.find(m=>(m.aliases||[m.model]).some(a=>{
+ const candidates=[];
+ (database.models||[]).forEach(m=>(m.aliases||[m.model]).forEach(a=>{
   const key=tcNormalizePhoneName(a);
-  return key && (name===key || name.startsWith(key+' ') || name.includes(' '+key+' '));
- }))||null;
+  if(!key)return;
+  if(name===key)candidates.push({m,key,exact:true});
+  else if(name.startsWith(key+' ')||name.includes(' '+key+' '))candidates.push({m,key,exact:false});
+ }));
+ candidates.sort((a,b)=>(Number(b.exact)-Number(a.exact))||(b.key.length-a.key.length));
+ return candidates[0]?.m||null;
 }
 function tcAnimateScoreBars(){
  document.querySelectorAll('.tc-score-fill[data-score]').forEach(el=>{
