@@ -102,13 +102,18 @@ scores qiymati 1-10 yoki null bo‘lsin. items tartibi berilgan telefonlar tarti
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         tools: [{ googleSearch: {} }],
-        generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+        // Google Search grounding bilan JSON MIME majburlash ayrim Gemini endpointlarida 400 berishi mumkin.
+        // JSON format prompt ichida aniq so‘ralgan.
+        generationConfig: { temperature: 0.2 },
       }),
     });
-    const data = await response.json();
+    const responseText = await response.text();
+    let data: any = {};
+    try { data = responseText ? JSON.parse(responseText) : {}; } catch { data = {}; }
     if (!response.ok) {
-      const message = data?.error?.message || "Gemini xizmatidan javob kelmadi.";
-      return json({ error: cleanText(message, 240) }, response.status === 429 ? 429 : 502);
+      const message = data?.error?.message || responseText || "Gemini xizmatidan javob kelmadi.";
+      console.error("Gemini API xatosi:", response.status, cleanText(message, 500));
+      return json({ error: cleanText(message, 240), upstreamStatus: response.status }, response.status === 429 ? 429 : 502);
     }
     const rawText = data?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("") || "";
     const result = parseModelJson(rawText);
