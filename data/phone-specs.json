@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "description": "TELCOMFORT uchun tekshirilgan telefon texnik ma’lumotlari. To‘liq bo‘lmagan katalog; faqat kiritilgan modellargina avtomatik taqqoslanadi.",
+  "models": [
+    {
+      "id": "honor-400-lite",
+      "brand": "HONOR",
+      "model": "HONOR 400 Lite",
+      "aliases": [
+        "HONOR 400 Lite",
+        "Honor 400 Lite",
+        "400 Lite"
+      ],
+      "facts": {
+        "processor": "MediaTek Dimensity 7025-Ultra",
+        "camera": "108 MP asosiy kamera + 5 MP ultra-keng kamera; old kamera 16 MP",
+        "battery": "5230 mAh, 35 W simli quvvatlash",
+        "display": "6.7 dyuym AMOLED, 120 Hz",
+        "gaming": "Dimensity 7025-Ultra; kundalik va o‘rta darajadagi o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 6.2,
+        "battery": 7,
+        "display": 7.6,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "HONOR rasmiy taqqoslash sahifasi",
+        "url": "https://www.honor.com/uz-ru/phones/comparison/"
+      },
+      "note": "Rasmiy texnik xususiyatlar asosida. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "redmi-note-15-pro-plus-5g",
+      "brand": "Xiaomi Redmi",
+      "model": "Redmi Note 15 Pro+ 5G",
+      "aliases": [
+        "Redmi Note 15 Pro+ 5G",
+        "Redmi Note 15 Pro Plus 5G",
+        "Xiaomi Redmi Note 15 Pro+ 5G"
+      ],
+      "facts": {
+        "processor": "Qualcomm Snapdragon 7s Gen 4",
+        "camera": "200 MP asosiy kamera, OIS",
+        "battery": "6500 mAh, 100 W simli quvvatlash",
+        "display": "6.83 dyuym 1.5K AMOLED, 120 Hz",
+        "gaming": "Snapdragon 7s Gen 4; o‘rta-yuqori darajadagi o‘yin quvvati"
+      },
+      "scores": {
+        "processor": 7,
+        "camera": 8.2,
+        "battery": 9,
+        "display": 8.8,
+        "gaming": 7
+      },
+      "source": {
+        "name": "Xiaomi rasmiy texnik tavsiflari",
+        "url": "https://www.mi.com/"
+      },
+      "note": "Texnik tavsiflar rasmiy Xiaomi mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-galaxy-s10",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S10",
+      "aliases": [
+        "Samsung Galaxy S10",
+        "Galaxy S10",
+        "Samsung S10"
+      ],
+      "facts": {
+        "processor": "Qualcomm Snapdragon 855 (ayrim hududlarda Exynos varianti mavjud)",
+        "camera": "12 MP asosiy + 12 MP telefoto + 16 MP ultra-keng; 10 MP old kamera",
+        "battery": "3400 mAh; simli va simsiz tez quvvatlash",
+        "display": "6.1 dyuym Dynamic AMOLED, 3040 × 1440",
+        "gaming": "Snapdragon 855 varianti; eski avlod flagman protsessori"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 7,
+        "battery": 5.2,
+        "display": 8,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy S10 texnik varaqasi",
+        "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/spec-sheet/Galaxy-S10e-S10-S10-Plus-Unlocked-Spec-Sheet.pdf"
+      },
+      "note": "Protsessor hududga qarab farq qiladi. Bu yozuv Snapdragon 855 variantiga mos; xaridor telefonining aniq model kodi tekshirilishi kerak."
+    }
+  ]
+}
