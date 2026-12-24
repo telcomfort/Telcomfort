@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "TELCOMFORT uchun tekshirilgan telefon texnik ma’lumotlari. To‘liq bo‘lmagan katalog; faqat kiritilgan modellargina avtomatik taqqoslanadi.",
+  "version": 2,
+  "description": "TELCOMFORT uchun rasmiy manbalardan tekshirilgan telefon texnik ma’lumotlari. Katalog bosqichma-bosqich to‘ldirilmoqda; hali barcha avlodlar kiritilmagan.",
   "models": [
     {
       "id": "honor-400-lite",
@@ -42,9 +42,9 @@
       ],
       "facts": {
         "processor": "Qualcomm Snapdragon 7s Gen 4",
-        "camera": "200 MP asosiy kamera, OIS",
-        "battery": "6500 mAh, 100 W simli quvvatlash",
-        "display": "6.83 dyuym 1.5K AMOLED, 120 Hz",
+        "camera": "200 MP asosiy kamera (OIS) + 8 MP ultra-keng; old kamera 32 MP",
+        "battery": "6500 mAh, 100 W HyperCharge",
+        "display": "6.83 dyuym 1.5K CrystalRes AMOLED, 120 Hz",
         "gaming": "Snapdragon 7s Gen 4; o‘rta-yuqori darajadagi o‘yin quvvati"
       },
       "scores": {
@@ -55,8 +55,8 @@
         "gaming": 7
       },
       "source": {
-        "name": "Xiaomi rasmiy texnik tavsiflari",
-        "url": "https://www.mi.com/"
+        "name": "Xiaomi Global rasmiy texnik tavsiflari",
+        "url": "https://www.mi.com/global/product/redmi-note-15-pro-plus-5g/specs/"
       },
       "note": "Texnik tavsiflar rasmiy Xiaomi mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
     },
@@ -88,6 +88,125 @@
         "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/spec-sheet/Galaxy-S10e-S10-S10-Plus-Unlocked-Spec-Sheet.pdf"
       },
       "note": "Protsessor hududga qarab farq qiladi. Bu yozuv Snapdragon 855 variantiga mos; xaridor telefonining aniq model kodi tekshirilishi kerak."
+    },
+    {
+      "id": "samsung-galaxy-a12",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A12",
+      "aliases": [
+        "Samsung Galaxy A12",
+        "Galaxy A12",
+        "Samsung A12"
+      ],
+      "facts": {
+        "processor": "MediaTek Helio P35 (MT6765), 12 nm",
+        "camera": "16 MP asosiy + 5 MP ultra-keng + 2 MP makro + 2 MP chuqurlik",
+        "battery": "5000 mAh, 15 W quvvatlash",
+        "display": "6.5 dyuym HD+ TFT LCD, 60 Hz",
+        "gaming": "Helio P35 — oddiy kundalik foydalanish va yengil o‘yinlar"
+      },
+      "scores": {
+        "processor": 2.7,
+        "camera": 3.8,
+        "battery": 7.2,
+        "display": 3.8,
+        "gaming": 2.7
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A12 texnik varaqasi",
+        "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy_A12_Series_Datasheet_Verizon.pdf"
+      },
+      "note": "Rasmiy Samsung texnik varaqasi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-galaxy-a57",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A57 5G",
+      "aliases": [
+        "Samsung Galaxy A57 5G",
+        "Galaxy A57 5G",
+        "Samsung A57",
+        "Galaxy A57"
+      ],
+      "facts": {
+        "processor": "Octa-Core; CPU tezliklari 2.9 / 2.6 / 1.9 GHz (Samsung sahifasida chipset nomi ko‘rsatilmagan)",
+        "camera": "50 MP asosiy (OIS) + 12 MP ultra-keng + 5 MP; old kamera 12 MP",
+        "battery": "5000 mAh; video ijro etish 29 soatgacha",
+        "display": "6.7 dyuym Super AMOLED Plus, FHD+, 120 Hz",
+        "gaming": "Octa-Core 2.9/2.6/1.9 GHz; aniq chipset nomi rasmiy sahifada berilmagan"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 7,
+        "battery": 8.1,
+        "display": 8.2,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Samsung O‘zbekiston rasmiy Galaxy A57 sahifasi",
+        "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a57-5g-awesome-lilac-128gb-sm-a576bzvesoz/"
+      },
+      "note": "Samsung rasmiy texnik tavsiflari. Chipset modeli sahifada ochiq ko‘rsatilmagan; ball taxminiy."
+    },
+    {
+      "id": "samsung-galaxy-s26-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S26 Ultra",
+      "aliases": [
+        "Samsung Galaxy S26 Ultra",
+        "Galaxy S26 Ultra",
+        "Samsung S26 Ultra",
+        "S26 Ultra"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Elite Gen 5 for Galaxy",
+        "camera": "200 MP asosiy + 50 MP ultra-keng + 50 MP telefoto + 10 MP telefoto; old kamera 12 MP",
+        "battery": "5000 mAh; 60 W simli quvvatlash",
+        "display": "6.9 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Elite Gen 5 for Galaxy — yuqori darajadagi flagman o‘yin quvvati"
+      },
+      "scores": {
+        "processor": 9.7,
+        "camera": 9.7,
+        "battery": 8.2,
+        "display": 9.7,
+        "gaming": 9.7
+      },
+      "source": {
+        "name": "Samsung Global rasmiy Galaxy S26 taqdimoti",
+        "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+      },
+      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "iphone-18-pro-max",
+      "brand": "Apple",
+      "model": "Apple iPhone 18 Pro Max",
+      "aliases": [
+        "Apple iPhone 18 Pro Max",
+        "iPhone 18 Pro Max",
+        "iPhone18 Pro Max",
+        "18 Pro Max"
+      ],
+      "facts": {
+        "processor": "Apple A20 Pro; 6 yadroli CPU va 7 yadroli GPU",
+        "camera": "Apple Pro kamera tizimi; ushbu bazadagi kamera tafsilotlari hali to‘ldirilmoqda",
+        "battery": "Apple rasmiy sahifasida mAh qiymati berilmagan",
+        "display": "6.9 dyuym Super Retina XDR OLED, ProMotion 120 Hz",
+        "gaming": "A20 Pro va apparat tezlashtirilgan ray tracing"
+      },
+      "scores": {
+        "processor": 9.8,
+        "camera": 9.5,
+        "battery": 8.8,
+        "display": 9.8,
+        "gaming": 9.8
+      },
+      "source": {
+        "name": "Apple rasmiy iPhone 18 Pro Max texnik tavsiflari",
+        "url": "https://support.apple.com/en-lamr/148591"
+      },
+      "note": "Apple rasmiy texnik tavsiflari. Batareya mAh ko‘rsatkichi Apple tomonidan e’lon qilinmagan; ballar TELCOMFORTning taxminiy bahosi."
     }
   ]
 }
