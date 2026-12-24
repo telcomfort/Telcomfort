@@ -704,7 +704,7 @@ function tcAdvisorAnswer(raw){
  if(/olishdan oldin|tekshirish|tekshir|ishlatilgan|second hand|qo‘l telefon/.test(q))faq.push('Ishlatilgan telefonni olayotganda: ekran va sensor, kamera, mikrofon, dinamik, zaryad porti, Wi‑Fi, SIM, Face ID/Touch ID, IMEI, akkauntdan chiqilganligi va ta’mir izlarini tekshiring. iPhone’da iCloud/Activation Lock bo‘lmasligi shart.');
  if(/salom|assalom|rahmat|yordam/.test(q)){tcAdvisorSay('Assalomu alaykum! Men TELCOMFORT katalogi bo‘yicha telefon tanlashga yordam beraman. Budjet, brend, xotira yoki batareya talabingizni yozing.');return}
  if(faq.length&&!wantsIphone&&!wantsSamsung&&!wantsXiaomi&&!budget&&!minStorage){tcAdvisorSay(faq.join('\n\n')+'\n\nAniq model yoki budjetingizni yozing — sotuvdagi katalogdan ham topib beraman.');return}
- let found=items.filter(p=>{const name=String(p.name||'').toLowerCase(),txt=tcAdvisorText(p);if(wantsIphone&&!/iphone/.test(name))return false;if(wantsSamsung&&!/samsung/.test(name))return false;if(wantsXiaomi&&!/(xiaomi|redmi|poco)/.test(name))return false;if(budget&&tcAdvisorPrice(p)>budget)return false;if(minStorage&&!new RegExp('(?:^|\\D)'+minStorage+'\\s*(?:gb|гб)?','i').test(String(p.storage||'')+' '+name))return false;return true});
+ let found=items.filter(p=>{const name=String(p.name||'').toLowerCase(),txt=tcAdvisorText(p);if(wantsIphone&&!/iphone/.test(name))return false;if(wantsSamsung&&!/samsung/.test(name))return false;if(wantsXiaomi&&!/(xiaomi|redmi|poco)/.test(name))return false;if(budget&&tcAdvisorPrice(p)>budget)return false;if(minStorage&&!new RegExp('(?:^|\\D)'+minStorage+'\s*(?:gb|гб)?','i').test(String(p.storage||'')+' '+name))return false;return true});
  if(battery)found.sort((a,b)=>{const n=x=>Number(String(x.battery||'').replace(/[^0-9]/g,''))||0;return n(b)-n(a)});else found.sort((a,b)=>tcAdvisorPrice(a)-tcAdvisorPrice(b));
  found=found.slice(0,5);tcAdvisorResults.innerHTML='';
  if(!found.length){tcAdvisorSay('Hozir katalogda so‘rovingizga mos sotuvdagi telefon topilmadi. Boshqa budjet, xotira yoki brend bilan urinib ko‘ring. '+(faq.length?faq.join(' '):''));return}
@@ -734,7 +734,7 @@ function tcLoadPhoneSpecs(){
  return tcPhoneSpecsPromise;
 }
 function tcNormalizePhoneName(value){
- return String(value||'').toLowerCase().replace(/\\b(dual sim|single sim|global|usa|ll\\/a|za\\/a|ch\\/a|j\\/a)\\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+ return String(value||'').toLowerCase().replace(/\b(dual sim|single sim|global|usa|ll\/a|za\/a|ch\/a|j\/a)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcFindPhoneSpec(product, database){
  const name=tcNormalizePhoneName(product.name);
