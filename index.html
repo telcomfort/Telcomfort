@@ -254,8 +254,8 @@ header nav>.brand-lockup>.install .install-label{
  <div class="tc-currency-card">
   <div class="tc-currency-top"><div><div class="kicker">VALYUTA MA’LUMOTI</div><div class="tc-currency-title">💵 Dollar kursi</div></div><div class="tc-currency-date" id="tcCurrencyDate">Kurs yuklanmoqda…</div></div>
   <div class="tc-currency-rate">
-   <div><small>Markaziy bank rasmiy kursi</small><strong id="tcCurrencyRate">— so‘m</strong><div class="tc-currency-diff" id="tcCurrencyDiff">USD / 1 dollar</div></div>
-   <div><small>Hisoblash uchun kurs</small><strong id="tcCurrencyRate2">— so‘m</strong><div class="tc-currency-diff">Rasmiy kurs asosida</div></div>
+   <div><small>Markaziy bank rasmiy kursi · 1 USD</small><strong id="tcCurrencyRate">— so‘m</strong><div class="tc-currency-diff" id="tcCurrencyDiff">Rasmiy ma’lumot</div></div>
+   <div><small>Kecha bilan o‘zgarish</small><strong id="tcCurrencyRate2">—</strong><div class="tc-currency-diff">Markaziy bank ko‘rsatgan farq</div></div>
   </div>
   <div class="tc-currency-form">
    <label for="tcCurrencyAmount">Dollar–so‘m kalkulyatori</label>
@@ -718,8 +718,8 @@ $('tcTradeForm')?.addEventListener('submit',e=>{e.preventDefault();const d=new F
   const amount=Number($c('tcCurrencyAmount')?.value||0),mode=$c('tcCurrencyMode')?.value||'USD';
   const result=mode==='USD'?amount*usdRate:(usdRate?amount/usdRate:0);
   $c('tcCurrencyRate').textContent=usdRate?fmt(usdRate)+' so‘m':'— so‘m';
-  $c('tcCurrencyRate2').textContent=usdRate?fmt(usdRate)+' so‘m':'— so‘m';
-  $c('tcCurrencyDiff').textContent=rateDiff===null?'1 USD uchun rasmiy kurs':'Oldingi kundan '+(Number(rateDiff)>0?'+':'')+fmt(Number(rateDiff))+' so‘m';
+  $c('tcCurrencyRate2').textContent=rateDiff===null?'—':(Number(rateDiff)>0?'+':'')+fmt(Number(rateDiff))+' so‘m';
+  $c('tcCurrencyDiff').textContent='1 AQSH dollari uchun so‘m qiymati';
   $c('tcCurrencyDate').textContent=rateDate?'Kurs sanasi: '+rateDate:'Kurs sanasi aniqlanmadi';
   $c('tcCurrencyResultLabel').textContent=mode==='USD'?fmt(amount)+' USD qiymati':fmt(amount)+' so‘m qiymati';
   $c('tcCurrencyResult').textContent=usdRate?fmt(result)+(mode==='USD'?' so‘m':' USD'):'Kurs mavjud emas';
