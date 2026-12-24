@@ -12,3 +12,6 @@ verify_jwt = false
 
 [functions.instagram-publish]
 verify_jwt = true
+
+[functions.phone-compare]
+verify_jwt = false
