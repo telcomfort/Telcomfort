@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071426"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TELCOMFORT Admin"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><title>TELCOMFORT — Boshqaruv</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243c;--line:#ffffff24;--blue:#287df4;--muted:#aebfd1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f9ff;font:15px Arial,sans-serif}.wrap{width:min(760px,92%);margin:28px auto}h1{font-size:26px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:9px;background:#091a2d;color:white;font:inherit}textarea{min-height:80px}.btn{background:var(--blue);border:0;border-radius:9px;padding:12px 16px;color:white;font-weight:bold;cursor:pointer}.btn.red{background:#a93648}.muted{color:var(--muted);font-size:13px;line-height:1.5}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.item{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.item img{width:68px;height:68px;object-fit:cover;border-radius:9px;background:#071426}.item .meta{flex:1}.hidden{display:none!important}
+.admin-product{display:block;padding:10px 0}.admin-product-main{display:flex;align-items:center;gap:10px;min-width:0}.admin-product-main img,.admin-product-main .no-thumb{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:9px;background:#071426;display:grid;place-items:center}.admin-product-main .meta{min-width:0}.admin-product-main .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.admin-product-details{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.admin-actions{display:flex;gap:7px;margin:8px 0 0 64px}.admin-actions .btn{flex:1;padding:9px 6px;font-size:12px;white-space:nowrap}.admin-product .muted{font-size:11px;margin-top:3px}.order-head{display:flex;align-items:center;gap:10px;cursor:pointer}.order-thumb{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:9px;background:#071426}.order-summary{flex:1;min-width:0}.order-summary b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.order-details{padding-top:12px}.order-details[hidden]{display:none}.order-cancel{background:#a93648!important}a{color:#a8cbff}
+ .analytics-head{flex-wrap:nowrap}.analytics-toggle{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:7px 0;border:0;background:transparent;color:#f7f9ff;font-size:20px;font-weight:700;text-align:left;cursor:pointer}.analytics-toggle span:last-child{font-size:22px;color:#a8cbff}.analytics-body{padding-top:10px}.analytics-body.hidden{display:none!important}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px}.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-tile{min-height:92px;padding:11px 12px;border:1px solid #ffffff24;border-radius:14px;background:linear-gradient(145deg,#142e4c,#0d2037);color:#f7f9ff;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer}.admin-tile:active{transform:scale(.98)}.admin-tile span{font-size:21px}.admin-tile b{font-size:14px}.admin-tile small{color:#aebfd1;font-size:11px;line-height:1.25}.admin-tile.analytics-tile{grid-column:1/-1;min-height:76px;display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;align-content:center}.admin-tile.analytics-tile span{grid-row:1/3;align-self:center}.admin-tile.analytics-tile small{grid-column:2}.back-menu{width:100%;padding:12px 15px;margin:0 0 12px;border:1px solid #ffffff26;border-radius:12px;background:#173553;color:#fff;font-size:15px;font-weight:700;text-align:left;cursor:pointer}.admin-page>.card{margin-top:0}@media(max-width:420px){.admin-menu{gap:8px}.admin-tile{min-height:88px;padding:10px}.admin-tile b{font-size:13px}.admin-tile small{font-size:10px}}
+ .compact-form-row{flex-wrap:nowrap;align-items:stretch;gap:10px}.compact-form-row>div{min-width:0;flex:1}.compact-form-row label{display:block;min-height:22px}.compact-form-row input,.compact-form-row textarea{width:100%;margin:6px 0 12px}.compact-form-row textarea{min-height:52px;height:52px;padding:10px;font-size:13px;resize:vertical}.upload-save-row input[type=file]{height:52px;padding:7px 5px;font-size:11px;min-width:0}.upload-save-row .save-column{display:flex;flex-direction:column}.upload-save-row .btn{width:100%;height:52px;padding:8px 5px;font-size:12px;line-height:1.25;white-space:normal}.storage-wheel-wrap{position:relative;height:36px;margin:4px 0 8px;border:1px solid var(--line);border-radius:10px;background:#091a2d;overflow:hidden}.storage-wheel{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;position:relative;z-index:1}.storage-wheel::-webkit-scrollbar{display:none}.storage-wheel-list{padding:0}.storage-wheel-option{height:36px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;color:#8fa5bf;font-size:15px;opacity:.55;cursor:pointer;user-select:none}.storage-wheel-option.active{color:#fff;font-size:19px;font-weight:700;opacity:1}.storage-wheel-center{position:absolute;left:8px;right:8px;top:0;height:36px;border-top:1px solid #5c9eff88;border-bottom:1px solid #5c9eff88;border-radius:6px;background:#287df414;pointer-events:none;z-index:0}</style></head><body><main class="wrap"><a href="../">← Saytga qaytish</a><h1>TELCOMFORT boshqaruv paneli</h1><p class="muted">Bu bo‘lim faqat ruxsat berilgan administrator uchun.</p>
+<section id="login" class="card"><h2>Kirish</h2><label>Elektron pochta</label><input id="email" type="email" value="nurmatovz316@gmail.com" autocomplete="username"><label>Parol</label><input id="password" type="password" autocomplete="current-password" placeholder="Supabase hisob paroli"><button class="btn" id="loginBtn">Kirish</button><button class="btn" id="forgotBtn" type="button" style="margin-top:10px;background:#29415e">Parolni unutdingizmi?</button><p class="muted" id="loginMsg">Supabase hisobingiz paroli bilan kiring.</p></section>
+<section id="noAdmin" class="card hidden"><h2>Administrator ruxsati topilmadi</h2><p class="muted">Elektron pochta va parol to‘g‘ri. Lekin bu hisob admins jadvalida administrator sifatida ro‘yxatdan o‘tmagan yoki jadvalga murojaat qilishda xatolik bor.</p><p class="muted">Hisob ID raqami:</p><code id="userId" style="display:block;overflow-wrap:anywhere;padding:10px;background:#091a2d;border-radius:8px"></code><p class="muted" id="adminError"></p><button class="btn" id="logoutNoAdmin" type="button">Chiqish</button></section>
+<section id="resetPanel" class="card hidden"><h2>Yangi parol o‘rnatish</h2><label>Yangi parol</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Kamida 8 belgi"><label>Parolni qayta kiriting</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Yangi parolni takrorlang"><button class="btn" id="savePasswordBtn" type="button">Yangi parolni saqlash</button><p class="muted" id="resetMsg"></p></section>
+<section id="panel" class="hidden"><section id="adminHome" class="hidden">
+<div class="admin-top"><div><h1 style="margin:0">TELCOMFORT</h1><p class="muted" style="margin:5px 0 0">Boshqaruv menyusi</p></div><button class="btn red" id="logoutBtn" type="button">Chiqish</button></div>
+<div class="admin-menu">
+<button class="admin-tile analytics-tile" data-page="analytics"><span>📊</span><b>Sayt statistikasi</b><small>Tashriflar va ko‘rilgan telefonlar</small></button>
+<button class="admin-tile" data-page="orders"><span>📦</span><b>Buyurtmalar</b><small>Mijoz buyurtmalari</small></button>
+<button class="admin-tile" data-page="add"><span>➕</span><b>Telefon qo‘shish</b><small>Yangi telefon joylash</small></button>
+<button class="admin-tile" data-page="items"><span>📱</span><b>Mahsulotlar</b><small>Sotuvdagi telefonlar</small></button>
+<button class="admin-tile" data-page="sold"><span>🧾</span><b>Sotilgan mahsulotlar</b><small>Sotuvlar arxivi</small></button>
+
+</div></section><section class="admin-page hidden" id="page-orders"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><div class="row"><h2>Buyurtmalar va yetkazib berish</h2><button class="btn" id="refreshOrders" type="button">Yangilash</button></div><p class="muted">Mijoz to‘lov qilganini shu yerda tasdiqlang. Keyin yuk qaysi bosqichda bo‘lsa, o‘sha tugmani bosing. Mijoz kuzatuv havolasida o‘zgarishni ko‘radi.</p><div id="orders" class="muted">Buyurtmalar yuklanmoqda...</div></div></section><section class="admin-page hidden" id="page-analytics"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card analytics-card"><div class="row analytics-head"><button class="analytics-toggle" id="analyticsToggle" type="button" aria-expanded="false" aria-controls="analyticsBody"><span>Sayt statistikasi</span><span id="analyticsArrow">＋</span></button><button class="btn" id="refreshAnalytics" type="button">Yangilash</button></div><div id="analyticsBody" class="analytics-body hidden"><p class="muted">Tashriflar va telefon ko‘rilishlari. Bitta qurilma 30 daqiqada bir marta tashrif sifatida qayd etiladi.</p><div id="analyticsStats" class="muted">Statistika yuklanmoqda...</div><h3>Eng ko‘p ko‘rilgan telefonlar</h3><div id="topProducts" class="muted">Yuklanmoqda...<div style="margin-top:18px"><button class="admin-tile" id="connectTelegramBot" type="button"><span>🤖</span><b>Telegram yordamchini ulash</b><small>@telcomfort_aibot botini ishga tushirish</small></button></div></div></div></section><section class="admin-page hidden" id="page-add"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><div class="row"><h2>Mahsulot qo‘shish</h2></div><form id="productForm"><input id="editId" type="hidden"><p id="editMode" class="muted hidden">Mahsulot tahrirlanmoqda. Mavjud media saqlanadi. <button class="btn red" type="button" id="cancelEdit">Bekor qilish</button></p><label>Telefon modeli *</label><input id="name" required value="iPhone 13 Pro"><label>IMEI oxirgi 4 raqami</label><input id="imei" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="Masalan: 6789"><p id="imeiDuplicateMsg" class="muted hidden" style="color:#ff6677;margin-top:-8px">⚠️ Bu IMEI avval qo‘shilgan. Yana qo‘shishingiz mumkin.</p><div class="row"><div><label>Toifa</label><select id="category"><option>iPhone</option><option>Samsung</option><option>Xiaomi</option><option>Boshqa</option></select></div><div><label>🧠 Xotira</label><input id="storage" type="hidden" value="128GB"><div class="storage-wheel-wrap"><div class="storage-wheel" id="storageWheel" tabindex="0" aria-label="Xotira hajmini tanlang"><div class="storage-wheel-list" id="storageWheelList"></div></div><div class="storage-wheel-center"></div></div></div></div><div class="row"><div><label>📶 SIM karta</label><select id="sim_esim" required><option value="1">1</option><option value="2" selected>2</option></select></div><div><label>🔋 Batareya quvvati</label><input id="battery" placeholder="Masalan: 95%"></div></div><div class="row"><div><label>📦 Karobka</label><select id="box_status"><option value="">Tanlang</option><option>Bor</option><option>Yo‘q</option></select></div><div><label>🎨 Rang</label><input id="color" placeholder="Ko‘k"></div></div><div class="row"><div><label>🌍 Region</label><input id="region" value="LL/A"></div><div><label>✨ Holati</label><select id="condition"><option selected>Ideal</option><option>Yangi</option><option>O‘rta</option><option>Urilib qolgan</option></select></div></div><div class="row compact-form-row"><div><label>🤝 Narxi ($)</label><input id="price" required placeholder="$399"></div><div><label>Qo‘shimcha tavsif</label><textarea id="description" placeholder="Face ID, True Tone va boshqa tekshirilgan ma’lumotlar"></textarea></div></div><div class="row compact-form-row upload-save-row"><div><label>Mahsulot rasmlari va videolari</label><input id="photo" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple></div><div class="save-column"><label>&nbsp;</label><button class="btn" id="saveBtn" type="submit">Mahsulotni saqlash</button></div></div><p id="formMsg" class="muted"></p></form></div>
+</section><section class="admin-page hidden" id="page-items"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><h2 id="itemsTitle">Mahsulotlar</h2><p class="muted" id="itemsDescription">Sotuvdagi telefonlar. Kerakli telefonni tahrirlash yoki sotilgan deb belgilash mumkin.</p><input id="adminSearch" type="search" placeholder="Model yoki IMEI oxirgi 4 raqamini qidiring..." autocomplete="off"><div id="items" class="muted">Yuklanmoqda...</div></div></section></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL='https://ekkvjkuzhkrqtodpywmi.supabase.co';
+const SUPABASE_KEY='sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+function openAdminPage(name){const mode=name==='sold'?'sold':name==='items'?'active':null;if(mode){window.adminListMode=mode;$('itemsTitle').textContent=mode==='sold'?'Sotilgan mahsulotlar':'Mahsulotlar';$('itemsDescription').textContent=mode==='sold'?'Sotilgan telefonlar arxivi. Kerak bo‘lsa, telefonni qayta katalogga chiqarishingiz mumkin.':'Sotuvdagi telefonlar. Kerakli telefonni tahrirlash yoki sotilgan deb belgilash mumkin.'}const page=name==='sold'?'items':name;$('adminHome').classList.toggle('hidden',page!=='home');['orders','analytics','add','items'].forEach(k=>$('page-'+k).classList.toggle('hidden',page!==k));if(mode)loadItems();window.scrollTo({top:0,behavior:'instant'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openAdminPage(b.dataset.page)));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>openAdminPage('home')));
+async function checkAdmin(){const {data,error:userError}=await db.auth.getUser();const user=data?.user||null;if(userError)return {user,error:userError,isAdmin:false};if(!user)return {user:null,error:null,isAdmin:false};const {data:admin,error}=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();return {user,error,isAdmin:!!admin&&!error}}
+async function showState(){const state=await checkAdmin();const signedIn=!!state.user;const ok=state.isAdmin;$('login').classList.toggle('hidden',signedIn);$('noAdmin').classList.toggle('hidden',!signedIn||ok);$('panel').classList.toggle('hidden',!ok);if(signedIn&&!ok){$('userId').textContent=state.user.id;$('adminError').textContent=state.error?'Jadval xatosi: '+state.error.message:'Hisob admins jadvalida topilmadi. Keyingi qadamda shu ID ni admins jadvaliga qo‘shamiz.'}if(ok){openAdminPage('home');loadItems();loadAnalytics();loadOrders()}}
+$('loginBtn').onclick=async()=>{ $('loginMsg').textContent='Tekshirilmoqda...';const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginMsg').textContent=error?'Kirish xatosi: '+error.message:'Hisobga kirildi. Administrator ruxsati tekshirilmoqda...';await showState();};
+$('forgotBtn').onclick=async()=>{const email=$('email').value.trim();if(!email){$('loginMsg').textContent='Avval elektron pochtangizni kiriting.';return}$('loginMsg').textContent='Tiklash xati yuborilmoqda...';const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('loginMsg').textContent=error?'Xatolik: '+error.message:'Tiklash xati yuborildi. Pochtangizni tekshiring.';};
+$('savePasswordBtn').onclick=async()=>{const p=$('newPassword').value,c=$('confirmPassword').value;if(p.length<8){$('resetMsg').textContent='Parol kamida 8 belgidan iborat bo‘lsin.';return}if(p!==c){$('resetMsg').textContent='Parollar bir xil emas.';return}$('resetMsg').textContent='Saqlanmoqda...';const {error}=await db.auth.updateUser({password:p});$('resetMsg').textContent=error?'Xatolik: '+error.message:'Parol yangilandi. Endi yangi parol bilan kiring.';if(!error){$('resetPanel').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';}};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();await showState()};
+$('logoutNoAdmin').onclick=async()=>{await db.auth.signOut();await showState()};
+
+async function loadAnalytics(){
+ $('analyticsStats').textContent='Statistika yuklanmoqda...';$('topProducts').textContent='Yuklanmoqda...';
+ try{
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).toISOString(),week=new Date(Date.now()-7*86400000).toISOString(),month=new Date(Date.now()-30*86400000).toISOString();
+  const [total,todayCount,weekCount,views,products]=await Promise.all([
+   db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit'),
+   db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit').gte('viewed_at',today),
+   db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit').gte('viewed_at',week),
+   db.from('visitor_events').select('product_id').eq('event_type','product_view').gte('viewed_at',month).limit(10000),
+   db.from('products').select('id,name')
+  ]);
+  const err=total.error||todayCount.error||weekCount.error||views.error||products.error;if(err)throw err;
+  $('analyticsStats').innerHTML='<div class="row"><div><b>'+Number(total.count||0).toLocaleString('uz-UZ')+'</b><div class="muted">Jami tashrif</div></div><div><b>'+Number(todayCount.count||0).toLocaleString('uz-UZ')+'</b><div class="muted">Bugun</div></div><div><b>'+Number(weekCount.count||0).toLocaleString('uz-UZ')+'</b><div class="muted">Oxirgi 7 kun</div></div></div>';
+  const counts={};(views.data||[]).forEach(v=>{if(v.product_id)counts[v.product_id]=(counts[v.product_id]||0)+1});
+  const names=new Map((products.data||[]).map(p=>[String(p.id),p.name]));
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('topProducts').innerHTML=top.length?top.map(([id,n],i)=>'<div class="item"><div class="meta"><b>'+(i+1)+'. '+esc(names.get(String(id))||'O‘chirilgan mahsulot')+'</b><div class="muted">'+n+' marta ko‘rilgan</div></div></div>').join(''):'Hozircha telefonlar ko‘rilmagan.';
+ }catch(e){$('analyticsStats').textContent='Statistikani yuklashda xatolik: '+e.message;$('topProducts').textContent='Ma’lumot topilmadi.'}
+}
+$('refreshAnalytics').onclick=loadAnalytics;
+$('analyticsToggle').onclick=()=>{const body=$('analyticsBody'),open=body.classList.contains('hidden');body.classList.toggle('hidden',!open);$('analyticsToggle').setAttribute('aria-expanded',String(open));$('analyticsArrow').textContent=open?'－':'＋'};
+
+$('adminSearch').addEventListener('input',()=>{clearTimeout(window.tcAdminSearchTimer);window.tcAdminSearchTimer=setTimeout(loadItems,350)});
+let imeiCheckTimer=null, imeiCheckSerial=0;
+$('imei').addEventListener('input',()=>{
+ clearTimeout(imeiCheckTimer);
+ const value=$('imei').value.replace(/\\D/g,'');
+ const msg=$('imeiDuplicateMsg');
+ $('imei').style.borderColor='';
+ msg.classList.add('hidden');
+ if(value.length!==4)return;
+ const serial=++imeiCheckSerial;
+ imeiCheckTimer=setTimeout(async()=>{
+  try{
+   let q=db.from('products').select('id,name,imei,sold_at').eq('imei',value).limit(10);
+   const editingId=$('editId').value;
+   if(editingId)q=q.neq('id',editingId);
+   const {data,error}=await q;
+   if(serial!==imeiCheckSerial)return;
+   if(error)throw error;
+   if(data&&data.length){
+    $('imei').style.borderColor='#ff4d63';
+    msg.textContent='⚠️ Bu IMEI avval qo‘shilgan ('+data.map(p=>p.name).join(', ')+'). Yana qo‘shishingiz mumkin.';
+    msg.classList.remove('hidden');
+   }
+  }catch(e){console.warn('IMEI tekshiruvida xatolik:',e)}
+ },250);
+});
+
+async function loadItems(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){$('items').textContent=error.message;return}if(!data.length){$('items').textContent='Hozircha mahsulot yo‘q.';return}data.sort((a,b)=>{const aSold=!!a.sold_at,bSold=!!b.sold_at;if(aSold!==bSold)return aSold?1:-1;if(aSold&&bSold)return new Date(b.sold_at)-new Date(a.sold_at);return new Date(b.created_at||0)-new Date(a.created_at||0)});const mode=window.adminListMode||'active';const modeData=data.filter(p=>mode==='sold'?!!p.sold_at:!p.sold_at);const query=($('adminSearch')?.value||'').trim().toLowerCase();const visibleData=query?modeData.filter(p=>[p.name,p.storage,p.imei,p.price].join(' ').toLowerCase().includes(query)):modeData;if(!visibleData.length){$('items').textContent=query?'Qidiruv bo‘yicha telefon topilmadi.':(mode==='sold'?'Hozircha sotilgan telefon yo‘q.':'Hozircha sotuvda telefon yo‘q.');return}$('items').innerHTML=visibleData.map(p=>{const date=p.created_at?new Date(p.created_at).toLocaleString('uz-UZ',{dateStyle:'medium',timeStyle:'short'}):'Sana mavjud emas';const soldDate=p.sold_at?new Date(p.sold_at).toLocaleString('uz-UZ',{dateStyle:'medium',timeStyle:'short'}):'';const days=p.sold_at&&p.created_at?Math.max(0,Math.floor((new Date(p.sold_at)-new Date(p.created_at))/86400000)):0;const thumb=p.image_url||((p.image_urls||[])[0]||'');const battery=(p.battery||'').replace(/%/g,'').trim(),storage=(p.storage||'').replace(/GB/i,'').trim(),healthStorage=[battery,storage].filter(Boolean).join('/');const imei=p.imei||'';return '<div class="item admin-product"><div class="admin-product-main">'+(thumb?'<img loading="lazy" decoding="async" src="'+esc(thumb)+'" alt="">':'<div class="no-thumb">📱</div>')+'<div class="meta"><b>'+esc(p.name)+'</b><div class="muted admin-product-details">'+esc(healthStorage||'Xotira ko‘rsatilmagan')+' · IMEI: '+esc(imei||'Kiritilmagan')+' · '+esc(p.price||'Narx yo‘q')+'</div><div class="muted">'+(p.sold_at?'Sotilgan: '+esc(soldDate)+' · '+days+' kunda sotildi':p.is_active?'Sotuvda':'Yashirilgan')+'</div>'+(p.sold_at?'<div class="muted">Sababi: '+esc(p.sale_reason||'Ko‘rsatilmagan')+'</div>':'')+'</div></div><div class="admin-actions"><button class="btn" data-edit="'+p.id+'">Tahrirlash</button>'+(p.sold_at?'<button class="btn" data-restore="'+p.id+'">Qaytarish</button>':p.is_active?'<button class="btn" data-sold="'+p.id+'">Sotildi</button>':'')+'<button class="btn red" data-del="'+p.id+'">O‘chirish</button></div></div>'}).join('');document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteItem(b.dataset.del));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editItem(b.dataset.edit));document.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>markSold(b.dataset.sold));document.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>restoreProduct(b.dataset.restore))}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function optimizeImage(file){if(!file.type.startsWith('image/')||file.type==='image/gif'||file.type==='image/svg+xml'||file.size<150*1024)return file;try{const bitmap=await createImageBitmap(file);const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));const width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx){bitmap.close?.();return file}ctx.drawImage(bitmap,0,0,width,height);bitmap.close?.();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));if(!blob||blob.size>=file.size)return file;const base=file.name.replace(/\.[^.]+$/,'')||'telcomfort-rasm';return new File([blob],base+'.webp',{type:'image/webp',lastModified:Date.now()})}catch(e){console.warn('Rasmni siqib bo‘lmadi, asl fayl yuboriladi:',e);return file}}
+async function optimizeExistingProductImages() {
+  const btn = $('bulkOptimizeBtn');
+  const msg = $('bulkOptimizeMsg');
+  if (!confirm('Barcha telefonlar va sotilganlar arxividagi rasmlar tekshirilsinmi? Asl rasmlar o‘chirilmaydi.')) return;
+  btn.disabled = true;
+  let done = 0, skipped = 0, failed = 0;
+  try {
+    msg.textContent = 'Telefonlar ro‘yxati olinmoqda...';
+    const { data: products, error } = await db.from('products')
+      .select('id,name,image_urls,image_url')
+      .order('created_at', { ascending: true })
+      .limit(1000);
+    if (error) throw error;
+    const cache = new Map();
+    for (let pi = 0; pi < products.length; pi++) {
+      const p = products[pi];
+      const urls = Array.isArray(p.image_urls) && p.image_urls.length
+        ? p.image_urls : (p.image_url ? [p.image_url] : []);
+      let changed = false;
+      const next = [];
+      for (const url of urls) {
+        try {
+          if (!url || !url.includes('/storage/v1/object/public/product-images/')) {
+            next.push(url);
+            skipped++;
+            continue;
+          }
+          if (cache.has(url)) {
+            const cached = await cache.get(url);
+            next.push(cached);
+            if (cached !== url) changed = true;
+            continue;
+          }
+          const task = (async () => {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Rasmni yuklab bo‘lmadi: HTTP ' + response.status);
+            const blob = await response.blob();
+            if (!blob.type.startsWith('image/') || blob.type === 'image/gif' || blob.type === 'image/svg+xml') return url;
+            const originalName = decodeURIComponent(url.split('/').pop().split('?')[0] || 'telcomfort-rasm');
+            const source = new File([blob], originalName, { type: blob.type });
+            const optimized = await optimizeImage(source);
+            if (optimized === source || optimized.size >= source.size) return url;
+            const path = 'optimized/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.webp';
+            const { error: uploadError } = await db.storage.from('product-images').upload(path, optimized, {
+              upsert: false, contentType: 'image/webp', cacheControl: '31536000'
+            });
+            if (uploadError) throw uploadError;
+            return db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+          })();
+          cache.set(url, task);
+          const result = await task;
+          next.push(result);
+          if (result !== url) changed = true;
+          else skipped++;
+        } catch (e) {
+          failed++;
+          next.push(url);
+          console.warn('Rasm siqilmadi:', url, e);
+        }
+      }
+      if (changed) {
+        const { error: updateError } = await db.from('products')
+          .update({ image_urls: next, image_url: next[0] || null })
+          .eq('id', p.id);
+        if (updateError) {
+          failed++;
+          console.error('Telefon yozuvi yangilanmadi:', p.name, updateError);
+        } else {
+          done++;
+        }
+      }
+      msg.textContent = (pi + 1) + ' / ' + products.length + ' ta telefon tekshirildi · yangilandi: ' + done + ' · o‘tkazildi: ' + skipped + ' · xato: ' + failed;
+    }
+    msg.textContent = 'Tugadi. Telefonlar: ' + products.length + ' · rasmlari yangilangan: ' + done + ' · o‘tkazilgan: ' + skipped + ' · xato: ' + failed + '. Asl fayllar saqlanib qoldi.';
+  } catch (e) {
+    msg.textContent = 'Xatolik: ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+$('cancelEdit').onclick=resetProductForm;
+const PRODUCT_DRAFT_KEY='telcomfort_admin_product_draft_v1';
+let savingProduct=false;
+function saveProductDraft(){
+ const draft={};
+ ['name','imei','category','storage','sim_esim','battery','box_status','color','region','condition','price','description','editId'].forEach(k=>{if($(k))draft[k]=$(k).value});
+ try{sessionStorage.setItem(PRODUCT_DRAFT_KEY,JSON.stringify(draft))}catch(e){}
+}
+function restoreProductDraft(){
+ try{
+  const raw=sessionStorage.getItem(PRODUCT_DRAFT_KEY);if(!raw)return;
+  const draft=JSON.parse(raw);
+  Object.keys(draft).forEach(k=>{if($(k)&&typeof draft[k]==='string')$(k).value=draft[k]});
+  if(draft.editId){$('editMode').classList.remove('hidden');$('saveBtn').textContent='O‘zgarishlarni saqlash'}
+  $('formMsg').textContent='Oldingi kiritilgan ma’lumotlar tiklandi. Rasmlarni qayta tanlang.';
+ }catch(e){}
+}
+function resetProductForm(){
+ $('productForm').reset();$('editId').value='';$('photo').value='';setStorageWheel('128GB');
+ $('editMode').classList.add('hidden');$('saveBtn').textContent='Mahsulotni saqlash';
+ try{sessionStorage.removeItem(PRODUCT_DRAFT_KEY)}catch(e){}
+}
+['name','imei','category','storage','sim_esim','battery','box_status','color','region','condition','price','description'].forEach(k=>$(k).addEventListener('input',saveProductDraft));
+$('productForm').addEventListener('change',saveProductDraft);
+restoreProductDraft();
+const STORAGE_OPTIONS=['32GB','64GB','128GB','256GB','512GB','1TB'];
+const storageWheel=$('storageWheel'),storageWheelList=$('storageWheelList');
+let storageWheelTimer;
+storageWheelList.innerHTML=STORAGE_OPTIONS.map(v=>'<div class="storage-wheel-option" data-value="'+v+'">'+v+'</div>').join('');
+function setStorageWheel(value,animate=false){
+ const v=STORAGE_OPTIONS.includes(value)?value:'128GB';
+ $('storage').value=v;
+ const item=storageWheelList.querySelector('[data-value="'+v+'"]');
+ if(item){storageWheelList.querySelectorAll('.storage-wheel-option').forEach(x=>x.classList.toggle('active',x===item));storageWheel.scrollTo({top:item.offsetTop-storageWheel.clientHeight/2+item.offsetHeight/2,behavior:animate?'smooth':'instant'});}
+}
+function updateStorageWheel(){
+ const center=storageWheel.scrollTop+storageWheel.clientHeight/2;
+ let nearest=null,distance=Infinity;
+ storageWheelList.querySelectorAll('.storage-wheel-option').forEach(item=>{const d=Math.abs(item.offsetTop+item.offsetHeight/2-center);if(d<distance){distance=d;nearest=item}});
+ if(nearest){$('storage').value=nearest.dataset.value;storageWheelList.querySelectorAll('.storage-wheel-option').forEach(x=>x.classList.toggle('active',x===nearest));saveProductDraft();}
+}
+storageWheel.addEventListener('scroll',()=>{clearTimeout(storageWheelTimer);storageWheelTimer=setTimeout(updateStorageWheel,90)});
+storageWheelList.addEventListener('click',e=>{const item=e.target.closest('.storage-wheel-option');if(item)setStorageWheel(item.dataset.value,true)});
+storageWheel.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const i=STORAGE_OPTIONS.indexOf($('storage').value);setStorageWheel(STORAGE_OPTIONS[Math.max(0,Math.min(STORAGE_OPTIONS.length-1,i+(e.key==='ArrowDown'?1:-1)))],true)}});
+setStorageWheel($('storage').value);
+async function editItem(id){const {data:p,error}=await db.from('products').select('*').eq('id',id).single();if(error){alert('Mahsulotni ochib bo‘lmadi: '+error.message);return}['name','imei','category','storage','battery','box_status','color','region','condition','price','description'].forEach(k=>{if($(k))$(k).value=p[k]??''});setStorageWheel($('storage').value);const oldSim=String(p.sim_esim??'');$('sim_esim').value=/(^|\D)1(\D|$)/.test(oldSim)?'1':'2';$('editId').value=p.id;$('editMode').classList.remove('hidden');$('saveBtn').textContent='O‘zgarishlarni saqlash';$('formMsg').textContent='Mavjud rasm va videolar saqlanadi. Yangi tanlangan fayllar qo‘shiladi.';window.scrollTo({top:0,behavior:'smooth'})}
+$('productForm').onsubmit=async e=>{e.preventDefault();if(savingProduct)return;savingProduct=true;saveProductDraft();$('saveBtn').disabled=true;$('formMsg').textContent='Saqlanmoqda...';try{let {data:authData,error:authError}=await db.auth.getSession();if(authError)throw new Error('Admin sessiyasini tekshirib bo‘lmadi: '+authError.message);if(!authData.session)throw new Error('Admin sessiyasi tugagan. Kiritilgan ma’lumotlar saqlandi. Qayta kiring, forma tiklanadi.');if(authData.session.expires_at&&authData.session.expires_at*1000<Date.now()+90000){const refreshed=await db.auth.refreshSession();if(refreshed.error||!refreshed.data.session)throw new Error('Admin sessiyasini yangilab bo‘lmadi. Qayta kirib, saqlashni takrorlang. Ma’lumotlar saqlandi.')}const files=Array.from($('photo').files||[]);if(files.length>10)throw new Error('Bir martada 10 tadan ortiq fayl tanlamang.');const editId=$('editId').value;let image_urls=[];if(editId){const {data:existing,error:readErr}=await db.from('products').select('image_urls,image_url').eq('id',editId).single();if(readErr)throw readErr;image_urls=Array.isArray(existing.image_urls)&&existing.image_urls.length?existing.image_urls:(existing.image_url?[existing.image_url]:[])}for(const file of files){const isImage=file.type.startsWith('image/');const isVideo=['video/mp4','video/webm','video/quicktime'].includes(file.type);if(!isImage&&!isVideo)throw new Error('Faqat rasm, MP4, WEBM yoki MOV video tanlang.');if(isVideo&&file.size>50*1024*1024)throw new Error('Har bir video 50 MB dan kichik bo‘lsin.');const uploadFile=isImage?await optimizeImage(file):file;const ext=(uploadFile.name.split('.').pop()||(isVideo?'mp4':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'');const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error:upErr}=await db.storage.from('product-images').upload(path,uploadFile,{upsert:false,contentType:uploadFile.type});if(upErr)throw upErr;image_urls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl)}const imei=$('imei').value.replace(/\D/g,'');if(imei&&imei.length!==4)throw new Error('IMEI ning oxirgi 4 raqamini kiriting.');const payload={name:$('name').value.trim(),imei:imei||null,category:$('category').value,storage:$('storage').value.trim(),sim_esim:$('sim_esim').value.trim(),battery:$('battery').value.trim(),box_status:$('box_status').value,color:$('color').value.trim(),region:$('region').value.trim(),price:$('price').value.trim(),condition:$('condition').value,description:$('description').value.trim(),image_url:image_urls[0]||null,image_urls};const result=editId?await db.from('products').update(payload).eq('id',editId).select('id').maybeSingle():await db.from('products').insert({...payload,is_active:true}).select('id').single();if(result.error)throw result.error;if(editId&&!result.data)throw new Error('Mahsulot bazada yangilanmadi. Administrator huquqi yoki products jadvalidagi RLS UPDATE ruxsatini tekshirish kerak.');let telegramNotice='';if(!editId){const publishedProduct={...payload,id:result.data.id};try{const {error:tgError}=await db.functions.invoke('telegram-publish',{body:{product:publishedProduct}});if(tgError)telegramNotice+=' Telegramga yuborilmadi: '+tgError.message;}catch(tgErr){telegramNotice+=' Telegramga yuborilmadi: '+(tgErr?.message||'noma’lum xato');}try{const {data:igData,error:igError}=await db.functions.invoke('instagram-publish',{body:{product:publishedProduct}});if(igError)telegramNotice+=' Instagramga yuborilmadi: '+igError.message;else if(igData?.error)telegramNotice+=' Instagram: '+igData.error;else telegramNotice+=' Instagramga e’lon yuborildi.';}catch(igErr){telegramNotice+=' Instagramga yuborilmadi: '+(igErr?.message||'noma’lum xato');}}resetProductForm();$('formMsg').textContent=(editId?'Mahsulot yangilandi.':'Mahsulot muvaffaqiyatli saqlandi.')+(editId?'':(telegramNotice||' Telegram kanalga e’lon yuborildi.'));await loadItems()}catch(err){saveProductDraft();$('formMsg').textContent='Xatolik: '+err.message+' — forma ma’lumotlari saqlandi.'}finally{savingProduct=false;$('saveBtn').disabled=false}};
+async function markSold(id){const reason=prompt('Sotilish sababini kiriting (masalan: mijoz xarid qildi):','Mijoz xarid qildi');if(reason===null)return;const {error}=await db.from('products').update({is_active:false,sold_at:new Date().toISOString(),sale_reason:reason.trim()||'Ko‘rsatilmagan'}).eq('id',id);if(error){alert('Sotilganlar arxiviga o‘tkazilmadi: '+error.message);return}await loadItems()}
+async function restoreProduct(id){if(!confirm('Telefonni yana sotuvdagi katalogga qaytaramizmi?'))return;const {error}=await db.from('products').update({is_active:true,sold_at:null,sale_reason:null,created_at:new Date().toISOString()}).eq('id',id);if(error){alert('Qaytarishda xatolik: '+error.message);return}await loadItems()}
+async function deleteItem(id){if(!confirm('Mahsulotni butunlay o‘chirasizmi? Bu amalni ortga qaytarib bo‘lmaydi.'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)alert(error.message);else loadItems()}
+const ORDER_STAGES=['Buyurtma qabul qilindi','To‘lov tasdiqlandi','Buyurtma tayyorlanmoqda','BTS xizmatiga topshirildi','Yo‘lda','BTS bo‘limiga yetib keldi','Mijozga topshirildi'];
+async function loadOrders(){
+ const box=$('orders');if(!box)return;box.textContent='Buyurtmalar yuklanmoqda...';
+ const {data,error}=await db.from('telcomfort_orders').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){box.textContent='Buyurtmalar jadvalini ochib bo‘lmadi: '+error.message+' · Supabase’da supabase-orders.sql yangilanishi kerak.';return}
+ if(!data?.length){box.textContent='Hozircha buyurtma yo‘q.';return}
+ const ids=[...new Set(data.map(o=>String(o.product_id||'')).filter(Boolean))],pm=new Map();
+ if(ids.length){const q=await db.from('products').select('id,image_url,image_urls').in('id',ids);if(!q.error)(q.data||[]).forEach(p=>pm.set(String(p.id),p))}
+ box.innerHTML=data.map(o=>{
+  const p=pm.get(String(o.product_id||'')),img=p?.image_url||p?.image_urls?.[0]||'',cancelled=!!o.cancelled,dt=o.created_at?new Date(o.created_at).toLocaleString('uz-UZ'):'',stage=Number(o.stage)||1;
+  const pay=cancelled?'<b style="color:#ff9da9">Xarid bekor qilingan</b>':o.payment_confirmed?'<b style="color:#70d7a5">To‘lov tasdiqlangan ✓</b>':'<button class="btn" data-payment="'+o.id+'" style="background:#16845c">To‘lovni qabul qildim ✓</button>';
+  const stages=cancelled?'':ORDER_STAGES.map((v,i)=>{let n=i+1;return n===1?'':'<button class="btn" data-order-stage="'+o.id+'" data-stage="'+n+'" style="padding:8px;font-size:11px;background:'+(n===stage?'#16845c':'#29415e')+'" '+(!o.payment_confirmed?'disabled':'')+'>'+n+'. '+v+'</button>'}).join('');
+  const track=new URL('../tracking.html',location.href);track.searchParams.set('token',o.tracking_token);
+  return '<div data-order-card="'+o.id+'" style="border:1px solid #ffffff22;border-radius:12px;padding:13px;margin:12px 0"><div class="order-head" data-order-toggle="'+o.id+'" role="button" tabindex="0" aria-expanded="false">'+(img?'<img class="order-thumb" src="'+esc(img)+'" loading="lazy" alt="">':'<div class="order-thumb" style="display:grid;place-items:center">📱</div>')+'<div class="order-summary"><b>'+esc(o.product_name)+'</b><div class="muted">'+esc(o.product_price||'')+(o.price_uzs?' · '+Number(o.price_uzs).toLocaleString('uz-UZ')+' so‘m':'')+' · ID: '+esc(o.product_id||'—')+'</div><div class="muted">'+(cancelled?'Bekor qilingan':o.payment_confirmed?'To‘lov tasdiqlangan':'To‘lov kutilmoqda')+'</div></div><span data-order-arrow="'+o.id+'">＋</span></div><div class="order-details" data-order-details="'+o.id+'" hidden><div class="muted" style="margin-top:10px">Telefon: '+esc(o.customer_phone)+'<br>Manzil: '+esc([o.region,o.district,o.street].filter(Boolean).join(', '))+'<br>Yetkazish: '+esc(o.delivery)+'<br>Buyurtma: '+esc(dt)+'</div><div style="margin:10px 0">'+pay+'</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+stages+'</div>'+(cancelled?'':'<button class="btn red order-cancel" data-cancel-order="'+o.id+'" style="margin-top:9px">Xarid bekor qilindi</button>')+'<a href="'+track.href+'" target="_blank" rel="noopener" style="display:block;margin-top:11px">Mijoz kuzatuv sahifasini ochish ↗</a><button class="btn" data-copy-track="'+o.id+'" data-track-url="'+track.href+'" style="margin-top:8px;background:#29415e">Kuzatuv havolasini nusxalash</button></div></div>';
+ }).join('');
+ box.querySelectorAll('[data-order-toggle]').forEach(h=>{const toggle=()=>{const id=h.dataset.orderToggle,d=box.querySelector('[data-order-details="'+id+'"]'),open=d.hidden;d.hidden=!open;h.setAttribute('aria-expanded',String(open));box.querySelector('[data-order-arrow="'+id+'"]').textContent=open?'－':'＋'};h.onclick=toggle;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}}});
+ box.querySelectorAll('[data-payment]').forEach(b=>b.onclick=()=>confirmOrderPayment(b.dataset.payment,b));
+ box.querySelectorAll('[data-cancel-order]').forEach(b=>b.onclick=()=>cancelOrder(b.dataset.cancelOrder,b));
+ box.querySelectorAll('[data-order-stage]').forEach(b=>b.onclick=()=>setOrderStage(b.dataset.orderStage,Number(b.dataset.stage),b));
+ box.querySelectorAll('[data-copy-track]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.trackUrl);b.textContent='Havola nusxalandi ✓'}catch(e){alert('Havolani nusxalab bo‘lmadi: '+e.message)}});
+ const wanted=new URLSearchParams(location.search).get('order');if(wanted){const card=box.querySelector('[data-order-card="'+CSS.escape(wanted)+'"]');if(card){card.querySelector('[data-order-details]').hidden=false;card.querySelector('[data-order-toggle]').setAttribute('aria-expanded','true');card.querySelector('[data-order-arrow]').textContent='－';card.style.border='2px solid #39a8ff';card.scrollIntoView({behavior:'smooth',block:'center'})}}
+}
+async function confirmOrderPayment(id,b){
+ if(!confirm('Pul kartaga tushganini tekshirdingizmi? Tasdiqlansa telefon sotilganlar arxiviga o‘tadi.'))return;b.disabled=true;
+ const {data:o,error:r}=await db.from('telcomfort_orders').select('product_id,cancelled').eq('id',id).single();if(r||!o){alert(r?.message||'Buyurtma topilmadi');b.disabled=false;return}if(o.cancelled){alert('Buyurtma bekor qilingan');b.disabled=false;return}
+ if(o.product_id){const {error:e}=await db.from('products').update({is_active:false,sold_at:new Date().toISOString(),sale_reason:'Buyurtma orqali sotildi'}).eq('id',o.product_id);if(e){alert('Mahsulotni sotilganlarga o‘tkazib bo‘lmadi: '+e.message);b.disabled=false;return}}
+ const {error}=await db.from('telcomfort_orders').update({payment_confirmed:true,stage:2,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);b.disabled=false;return}await loadOrders();await loadItems();
+}
+async function cancelOrder(id,b){
+ if(!confirm('Xarid bekor qilinsinmi? Telefon katalogga qaytariladi.'))return;b.disabled=true;
+ const {data:o,error:r}=await db.from('telcomfort_orders').select('product_id,payment_confirmed').eq('id',id).single();if(r||!o){alert(r?.message||'Buyurtma topilmadi');b.disabled=false;return}
+ if(o.product_id&&o.payment_confirmed){const {error:e}=await db.from('products').update({is_active:true,sold_at:null,sale_reason:null,created_at:new Date().toISOString()}).eq('id',o.product_id).eq('sale_reason','Buyurtma orqali sotildi');if(e){alert('Mahsulotni qaytarib bo‘lmadi: '+e.message);b.disabled=false;return}}
+ const {error}=await db.from('telcomfort_orders').update({cancelled:true,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);b.disabled=false;return}await loadOrders();await loadItems();
+}
+async function setOrderStage(id,stage,button){
+ if(stage<2||stage>7)return;
+ if(!confirm('Buyurtma holatini “'+ORDER_STAGES[stage-1]+'” deb belgilaymizmi? Mijoz ham shu holatni ko‘radi.'))return;
+ button.disabled=true;const {error}=await db.from('telcomfort_orders').update({stage,updated_at:new Date().toISOString(),payment_confirmed:true}).eq('id',id);
+ if(error){alert('Bosqichni saqlab bo‘lmadi: '+error.message);button.disabled=false;return}
+ await loadOrders();
+}
+$('refreshOrders').onclick=loadOrders;
+$('connectTelegramBot').onclick=async()=>{const b=$('connectTelegramBot');b.disabled=true;b.querySelector('small').textContent='Ulanmoqda...';const {data,error}=await db.functions.invoke('telegram-assistant',{body:{action:'setup'}});b.disabled=false;b.querySelector('small').textContent=error?'Ulanmadi — qayta urinib ko‘ring':'Bot ulandi ✓';alert(error?'Telegram botni ulab bo‘lmadi: '+(error.message||'Xatolik'):(data?.message||'Telegram yordamchi bot ulandi.'));};
+db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('login').classList.add('hidden');$('panel').classList.add('hidden');$('resetPanel').classList.remove('hidden');}else if(event==='SIGNED_IN')setTimeout(showState,0);else if(event==='SIGNED_OUT'){if(savingProduct){$('formMsg').textContent='Admin sessiyasi saqlash vaqtida uzildi. Kiritilgan ma’lumotlar saqlab qo‘yildi; qayta kirgach forma tiklanadi.';saveProductDraft()}else setTimeout(showState,0)}});showState();
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('TELCOMFORT Admin PWA:',error));});}
+</script></body></html>
