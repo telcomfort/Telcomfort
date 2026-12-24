@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "TELCOMFORT — Boshqaruv",
+  "short_name": "TELCOMFORT",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "TELCOMFORT do‘koni uchun alohida administrator ilovasi.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}
