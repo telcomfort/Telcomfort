@@ -204,7 +204,9 @@ Deno.serve(async (request: Request) => {
           temperature: 0.2,
         },
       }),
-      signal: AbortSignal.timeout(45000),
+      // Gemini + Google Search grounding sekinroq javob berishi mumkin.
+      // Supabase Edge Runtime chegarasidan oshmaslik uchun 120 soniya.
+      signal: AbortSignal.timeout(120000),
     });
 
     const responseText = await geminiResponse.text();
@@ -300,7 +302,7 @@ Deno.serve(async (request: Request) => {
 
     return sendJson({
       error: timedOut
-        ? "Google qidiruvi 45 soniyada javob bermadi. Qayta urinib ko‘ring."
+        ? "Gemini 120 soniya ichida javob bermadi. Bu internet, Google qidiruvi yoki Gemini xizmatidagi kechikish bo‘lishi mumkin. Qayta urinib ko‘ring."
         : safeText(
             error instanceof Error ? error.message : "Noma’lum server xatosi.",
             250,
