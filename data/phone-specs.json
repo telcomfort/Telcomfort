@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung Galaxy S/Note/A va Redmi Note oilalarining asosiy modellari kiritilgan; ayrim mintaqaviy variantlar hali tekshirilmoqda.",
   "models": [
     {
@@ -190,8 +190,8 @@
       ],
       "facts": {
         "processor": "Apple A20 Pro; 6 yadroli CPU va 7 yadroli GPU",
-        "camera": "Apple Pro kamera tizimi; ushbu bazadagi kamera tafsilotlari hali to‘ldirilmoqda",
-        "battery": "Apple rasmiy sahifasida mAh qiymati berilmagan",
+        "camera": "48 MP Pro Fusion tizimi: asosiy o‘zgaruvchan diafragma + ultra-keng + 4x telefoto (8x optik sifatli zoom)",
+        "battery": "Video ijrosi 45 soatgacha (Apple rasmiy ko‘rsatkichi); mAh e’lon qilinmagan",
         "display": "6.9 dyuym Super Retina XDR OLED, ProMotion 120 Hz",
         "gaming": "A20 Pro va apparat tezlashtirilgan ray tracing"
       },
@@ -204,7 +204,7 @@
       },
       "source": {
         "name": "Apple rasmiy iPhone 18 Pro Max texnik tavsiflari",
-        "url": "https://support.apple.com/en-lamr/148591"
+        "url": "https://www.apple.com/iphone-18-pro/specs/"
       },
       "note": "Apple rasmiy texnik tavsiflari. Batareya mAh ko‘rsatkichi Apple tomonidan e’lon qilinmagan; ballar TELCOMFORTning taxminiy bahosi."
     },
@@ -3136,6 +3136,36 @@
         "url": "https://www.apple.com/iphone/17e/"
       },
       "note": "Rasmiy sahifa ma’lumotlari; ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-a27",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A27 5G",
+      "aliases": [
+        "Samsung Galaxy A27 5G",
+        "Galaxy A27 5G",
+        "Samsung A27",
+        "Galaxy A27"
+      ],
+      "facts": {
+        "processor": "Qualcomm Snapdragon 6 Gen 3, 4 nm",
+        "camera": "50 MP OIS asosiy + 5 MP ultra-keng + 2 MP makro; old kamera 12 MP",
+        "battery": "5000 mAh, 25 W tez quvvatlash",
+        "display": "6.7 dyuym FHD+ Super AMOLED, 120 Hz",
+        "gaming": "Snapdragon 6 Gen 3; kundalik va o‘rta darajadagi o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 6.8,
+        "battery": 8,
+        "display": 8.5,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Samsung Mobile Press rasmiy Galaxy A27 5G tavsiflari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy-a27-5g?tab=specs"
+      },
+      "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
     }
   ]
 }
