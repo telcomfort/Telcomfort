@@ -229,7 +229,7 @@ body.dark .tc-extra-panel{background:#0b1b2d;border-color:#ffffff24}body.dark .t
 .tc-score-wrap{display:grid;gap:10px;margin:14px 0}
 .tc-score-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
 .tc-score-title{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;margin-bottom:7px}
-.tc-score-track{height:9px;border-radius:20px;background:#e7ebf0;overflow:hidden}
+.tc-compare-searches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.tc-compare-searches a{display:block;padding:8px 10px;border:1px solid #e6edf5;border-radius:9px;background:#f7faff;color:#2866a9;font-size:12px;font-weight:700;text-decoration:none}.tc-score-card{margin:10px 0;padding:12px;border:1px solid #e5ebf2;border-radius:12px;background:#fff}.tc-score-title{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px}.tc-score-fill{background:#f2c94c!important}@media(max-width:480px){.tc-compare-searches{grid-template-columns:1fr}}.tc-score-track{height:9px;border-radius:20px;background:#e7ebf0;overflow:hidden}
 .tc-score-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#f5c400,#ffd84a)}
 .tc-score-meta{font-size:11px;color:var(--muted);margin-top:5px}
 .tc-google-link{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;margin:12px 0;border-radius:10px;background:#fff7d6;border:1px solid #f0d45b;color:#725900;font-weight:700;text-decoration:none}
@@ -726,23 +726,33 @@ function tcRenderCompare(){
  const battery=p=>num(p.battery);
  const price=p=>tcGrowthPrice(p)||null;
  const condition=p=>{const v=String(p.condition||'').toLowerCase();return v.includes('ideal')?10:v.includes('yaxshi')?8:v.includes('ta’mir')||v.includes('tamir')?4:null};
- const metrics=[
-  ['Xotira',storage,'GB',true],
-  ['Batareya',battery,'%',true],
-  ['Narx qulayligi',price,' so‘m',false],
-  ['Holati',condition,'/10',true]
+ const warranty=p=>String(p.warranty||p.guarantee||'').trim()||'Katalogda ko‘rsatilmagan';
+ const criteria=[
+  {name:'1. Protsessor',query:'processor chipset CPU performance gaming',get:()=>null},
+  {name:'2. Xotira',query:'RAM storage memory',get:storage,unit:' GB',higher:true},
+  {name:'3. Ekran',query:'display screen AMOLED OLED refresh rate brightness',get:()=>null},
+  {name:'4. Batareya va quvvatlash',query:'battery capacity charging speed battery life review',get:battery,unit:'%',higher:true},
+  {name:'5. Kamera',query:'camera review OIS photo video samples',get:()=>null},
+  {name:'6. Dasturiy yangilanishlar',query:'software update policy Android iOS years security updates',get:()=>null},
+  {name:'7. Narx va kafolat',query:'price official warranty service IMEI Uzbekistan',get:price,unit:' so‘m',higher:false}
  ];
- const bars=metrics.map(([label,get,unit,higher])=>{
-  const vals=items.map(get),known=vals.filter(v=>v!==null);
-  if(known.length!==2)return '';
-  const min=Math.min(...vals),max=Math.max(...vals);
-  const scores=vals.map(v=>max===min?8.5:(higher?1+9*(v-min)/(max-min):1+9*(max-v)/(max-min)));
-  return '<div class="tc-score-card"><div class="tc-score-title"><span>'+label+'</span><span>'+scores.map(x=>x.toFixed(1)+'/10').join(' · ')+'</span></div>'+items.map((p,i)=>'<div class="tc-score-meta">'+esc(p.name)+' · '+esc(String(vals[i]))+unit+'</div><div class="tc-score-track"><div class="tc-score-fill" style="width:'+Math.max(0,Math.min(100,scores[i]*10))+'%"></div></div>').join('')+'</div>';
- }).filter(Boolean).join('');
- const q=encodeURIComponent('"'+a.name+'" vs "'+b.name+'" phone comparison');
- const google='https://www.google.com/search?q='+q;
- const rows=[['Narxi',p=>p.price],['Xotira',p=>p.storage],['Batareya',p=>p.battery],['SIM',p=>p.sim_esim],['Holati',p=>p.condition],['Karobka',p=>p.box_status],['Rangi',p=>p.color],['Region',p=>p.region]];
- out.innerHTML='<a class="tc-google-link" href="'+google+'" target="_blank" rel="noopener">Google’da aynan shu modellarni solishtirish ↗</a><div class="tc-score-wrap">'+(bars||'<p class="tc-feature-note">Baho chiqarish uchun katalogda xotira, batareya yoki holat ma’lumoti yetarli emas.</p>')+'</div><table class="tc-compare-table"><thead><tr><th>Ko‘rsatkich</th><td><b>'+esc(a.name)+'</b></td><td><b>'+esc(b.name)+'</b></td></tr></thead><tbody>'+rows.map(([label,get])=>'<tr><th>'+label+'</th>'+items.map(p=>'<td>'+esc(get(p)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="tc-compare-note">Sariq chiziqdagi baholar faqat TELCOMFORT katalogida mavjud bo‘lgan ma’lumotlar asosida, tanlangan ikki telefon o‘rtasida nisbiy hisoblanadi. Bu Google reytingi yoki laboratoriya sinovi emas. Google havolasi tashqi qidiruvni ochadi.</p>';
+ const google=(model,topic)=>'https://www.google.com/search?q='+encodeURIComponent('"'+model+'" '+topic);
+ const cards=criteria.map(c=>{
+  const vals=items.map(c.get),known=vals.every(v=>v!==null&&v!==undefined);
+  let scoreText='Google manbasi orqali tekshirish kerak',bars='';
+  if(known){
+   const min=Math.min(...vals),max=Math.max(...vals);
+   const scores=vals.map(v=>max===min?8.5:(c.higher===false?1+9*(max-v)/(max-min):1+9*(v-min)/(max-min)));
+   scoreText=scores.map(x=>x.toFixed(1)+'/10').join(' · ');
+   bars=items.map((p,i)=>'<div class="tc-score-meta">'+esc(p.name)+' · '+esc(String(vals[i]))+(c.unit||'')+' · '+scores[i].toFixed(1)+'/10</div><div class="tc-score-track"><div class="tc-score-fill" style="width:'+Math.max(0,Math.min(100,scores[i]*10))+'%"></div></div>').join('');
+  }else{
+   bars=items.map(p=>'<div class="tc-score-meta">'+esc(p.name)+' · avtomatik baho uchun ishonchli raqamli ma’lumot topilmadi</div><div class="tc-score-track"><div class="tc-score-fill" style="width:0%"></div></div>').join('');
+  }
+  const links=items.map(p=>'<a class="tc-google-link" href="'+google(p.name,c.query)+'" target="_blank" rel="noopener">'+esc(p.name)+' — Google’da tekshirish ↗</a>').join('');
+  return '<article class="tc-score-card"><div class="tc-score-title"><span>'+c.name+'</span><span>'+scoreText+'</span></div>'+bars+'<div class="tc-compare-searches">'+links+'</div></article>';
+ }).join('');
+ const rows=[['Narxi',p=>p.price],['Xotira',p=>p.storage],['Batareya',p=>p.battery],['SIM',p=>p.sim_esim],['Holati',p=>p.condition],['Kafolat',warranty],['Karobka',p=>p.box_status],['Rangi',p=>p.color],['Region',p=>p.region]];
+ out.innerHTML='<div class="tc-score-wrap">'+cards+'</div><table class="tc-compare-table"><thead><tr><th>Ko‘rsatkich</th><td><b>'+esc(a.name)+'</b></td><td><b>'+esc(b.name)+'</b></td></tr></thead><tbody>'+rows.map(([label,get])=>'<tr><th>'+label+'</th>'+items.map(p=>'<td>'+esc(get(p)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="tc-compare-note">Sariq chiziq faqat katalogda tekshiriladigan raqamli ma’lumot bo‘lsa ball oladi. Protsessor, ekran, kamera va yangilanishlar uchun har bir model bo‘yicha alohida Google qidiruvi ochiladi. Qidiruv natijalari saytga avtomatik olinmaydi — Google yangi dasturchilar uchun bepul JSON qidiruv API sini yopgan. Shu sabab noto‘g‘ri ball ko‘rsatmaymiz.</p>';
 }
 $('tcOpenCompare')?.addEventListener('click',()=>{tcGrowthOpen('tcCompareModal');tcRenderGrowthFeatures();tcRenderCompare()});
 $('tcOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
