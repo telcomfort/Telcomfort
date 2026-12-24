@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "description": "TELCOMFORT telefonlar taqqoslash bazasi. Apple va Samsung S/Note modellari bosqichma-bosqich kiritilgan; A seriyasi va Redmi modellari hali to‘ldirilmoqda.",
+  "version": 5,
+  "description": "TELCOMFORT telefonlar taqqoslash bazasi. Apple, Samsung S/Note va Galaxy A seriyalarining asosiy modellari kiritildi; Redmi Note seriyasi keyingi bosqichda to‘ldiriladi.",
   "models": [
     {
       "id": "honor-400-lite",
@@ -1918,6 +1918,644 @@
         "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
       },
       "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a13",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A13",
+      "aliases": [
+        "Samsung Galaxy A13",
+        "Galaxy A13",
+        "Samsung Galaxy A13"
+      ],
+      "facts": {
+        "processor": "Exynos 850 (4G) / Dimensity 700 (5G)",
+        "camera": "50 MP asosiy + 5 MP ultra-keng + 2 MP makro + 2 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym PLS LCD FHD+",
+        "gaming": "Exynos 850 (4G) / Dimensity 700 (5G); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 3.8,
+        "camera": 5,
+        "battery": 7,
+        "display": 5.2,
+        "gaming": 3.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a14",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A14",
+      "aliases": [
+        "Samsung Galaxy A14",
+        "Galaxy A14",
+        "Samsung Galaxy A14"
+      ],
+      "facts": {
+        "processor": "Exynos 850 (4G) / Dimensity 700 (5G)",
+        "camera": "50 MP asosiy + 5 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym PLS LCD FHD+",
+        "gaming": "Exynos 850 (4G) / Dimensity 700 (5G); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 4,
+        "camera": 5,
+        "battery": 7.2,
+        "display": 5.5,
+        "gaming": 4
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a14-black-mist-64gb-sm-a145fzkuskz/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a15",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A15",
+      "aliases": [
+        "Samsung Galaxy A15",
+        "Galaxy A15",
+        "Samsung Galaxy A15"
+      ],
+      "facts": {
+        "processor": "Helio G99 (4G) / Dimensity 6100+ (5G)",
+        "camera": "50 MP asosiy + 5 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.5 dyuym Super AMOLED FHD+, 90 Hz",
+        "gaming": "Helio G99 (4G) / Dimensity 6100+ (5G); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5,
+        "camera": 5.5,
+        "battery": 7.5,
+        "display": 7,
+        "gaming": 5
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a16",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A16 5G",
+      "aliases": [
+        "Samsung Galaxy A16 5G",
+        "Galaxy A16 5G",
+        "Samsung Galaxy A16 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1330 (ayrim bozorlarda Dimensity 6300)",
+        "camera": "50 MP asosiy + 5 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.7 dyuym Super AMOLED FHD+, 90 Hz",
+        "gaming": "Exynos 1330 (ayrim bozorlarda Dimensity 6300); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.5,
+        "camera": 5.8,
+        "battery": 7.7,
+        "display": 7.6,
+        "gaming": 5.5
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a17",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A17 5G",
+      "aliases": [
+        "Samsung Galaxy A17 5G",
+        "Galaxy A17 5G",
+        "Samsung Galaxy A17 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1380 (variantga qarab)",
+        "camera": "50 MP asosiy + 5 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.7 dyuym Super AMOLED FHD+, 90 Hz",
+        "gaming": "Exynos 1380 (variantga qarab); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 6,
+        "camera": 6,
+        "battery": 7.8,
+        "display": 7.8,
+        "gaming": 6
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a22",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A22",
+      "aliases": [
+        "Samsung Galaxy A22",
+        "Galaxy A22",
+        "Samsung Galaxy A22"
+      ],
+      "facts": {
+        "processor": "MediaTek Helio G80",
+        "camera": "48 MP OIS asosiy + 8 MP ultra-keng + 2 MP makro + 2 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.4 dyuym Super AMOLED HD+, 90 Hz",
+        "gaming": "MediaTek Helio G80; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 4.7,
+        "camera": 5.8,
+        "battery": 7.5,
+        "display": 7,
+        "gaming": 4.7
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a22?tab=specs"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a23",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A23",
+      "aliases": [
+        "Samsung Galaxy A23",
+        "Galaxy A23",
+        "Samsung Galaxy A23"
+      ],
+      "facts": {
+        "processor": "Snapdragon 680 (4G) / Snapdragon 695 (5G)",
+        "camera": "50 MP OIS asosiy + 5 MP ultra-keng + 2 MP makro + 2 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym PLS LCD FHD+, 90 Hz",
+        "gaming": "Snapdragon 680 (4G) / Snapdragon 695 (5G); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5,
+        "camera": 6,
+        "battery": 7.5,
+        "display": 6.5,
+        "gaming": 5
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a24",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A24",
+      "aliases": [
+        "Samsung Galaxy A24",
+        "Galaxy A24",
+        "Samsung Galaxy A24"
+      ],
+      "facts": {
+        "processor": "MediaTek Helio G99",
+        "camera": "50 MP OIS asosiy + 5 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.5 dyuym Super AMOLED FHD+, 90 Hz",
+        "gaming": "MediaTek Helio G99; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.2,
+        "camera": 6.2,
+        "battery": 7.5,
+        "display": 7.5,
+        "gaming": 5.2
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a25",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A25 5G",
+      "aliases": [
+        "Samsung Galaxy A25 5G",
+        "Galaxy A25 5G",
+        "Samsung Galaxy A25 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1280",
+        "camera": "50 MP OIS asosiy + 8 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.5 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Exynos 1280; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 6,
+        "camera": 6.4,
+        "battery": 7.7,
+        "display": 7.8,
+        "gaming": 6
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a25-5g-blue-black-128gb-sm-a256ezkdskz/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a26",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A26 5G",
+      "aliases": [
+        "Samsung Galaxy A26 5G",
+        "Galaxy A26 5G",
+        "Samsung Galaxy A26 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1380",
+        "camera": "50 MP OIS asosiy + 8 MP ultra-keng + 2 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.7 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Exynos 1380; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.7,
+        "camera": 6.5,
+        "battery": 7.8,
+        "display": 8,
+        "gaming": 6.7
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-a56-5g-a36-5g-and-a26-5g/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a32",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A32",
+      "aliases": [
+        "Samsung Galaxy A32",
+        "Galaxy A32",
+        "Samsung Galaxy A32"
+      ],
+      "facts": {
+        "processor": "Helio G80 (4G) / Dimensity 720 (5G)",
+        "camera": "64 MP asosiy + 8 MP ultra-keng + 5 MP makro + 5 MP chuqurlik (4G)",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.4 dyuym Super AMOLED FHD+, 90 Hz (4G)",
+        "gaming": "Helio G80 (4G) / Dimensity 720 (5G); o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 4.8,
+        "camera": 6.2,
+        "battery": 7.8,
+        "display": 7.3,
+        "gaming": 4.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a33",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A33 5G",
+      "aliases": [
+        "Samsung Galaxy A33 5G",
+        "Galaxy A33 5G",
+        "Samsung Galaxy A33 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1280",
+        "camera": "48 MP OIS asosiy + 8 MP ultra-keng + 5 MP makro + 2 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.4 dyuym Super AMOLED FHD+, 90 Hz",
+        "gaming": "Exynos 1280; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 6.4,
+        "battery": 7.8,
+        "display": 7.6,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a34",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A34 5G",
+      "aliases": [
+        "Samsung Galaxy A34 5G",
+        "Galaxy A34 5G",
+        "Samsung Galaxy A34 5G"
+      ],
+      "facts": {
+        "processor": "MediaTek Dimensity 1080",
+        "camera": "48 MP OIS asosiy + 8 MP ultra-keng + 5 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "MediaTek Dimensity 1080; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.3,
+        "camera": 6.5,
+        "battery": 8,
+        "display": 8,
+        "gaming": 6.3
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a35",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A35 5G",
+      "aliases": [
+        "Samsung Galaxy A35 5G",
+        "Galaxy A35 5G",
+        "Samsung Galaxy A35 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1380",
+        "camera": "50 MP OIS asosiy + 8 MP ultra-keng + 5 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Exynos 1380; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 6.7,
+        "battery": 8,
+        "display": 8.2,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a36",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A36 5G",
+      "aliases": [
+        "Samsung Galaxy A36 5G",
+        "Galaxy A36 5G",
+        "Samsung Galaxy A36 5G"
+      ],
+      "facts": {
+        "processor": "Snapdragon 6 Gen 3",
+        "camera": "50 MP OIS asosiy + 8 MP ultra-keng + 5 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.7 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Snapdragon 6 Gen 3; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 7,
+        "camera": 6.8,
+        "battery": 8,
+        "display": 8.3,
+        "gaming": 7
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-a56-5g-a36-5g-and-a26-5g/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a37",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A37 5G",
+      "aliases": [
+        "Samsung Galaxy A37 5G",
+        "Galaxy A37 5G",
+        "Samsung Galaxy A37 5G"
+      ],
+      "facts": {
+        "processor": "Octa-Core; chipset variantini rasmiy mintaqaviy sahifada tekshirish kerak",
+        "camera": "50 MP OIS asosiy + 8 MP ultra-keng + 5 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.7 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Octa-Core; chipset variantini rasmiy mintaqaviy sahifada tekshirish kerak; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 6.8,
+        "battery": 8,
+        "display": 8.3,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a42",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A42 5G",
+      "aliases": [
+        "Samsung Galaxy A42 5G",
+        "Galaxy A42 5G",
+        "Samsung Galaxy A42 5G"
+      ],
+      "facts": {
+        "processor": "Snapdragon 750G",
+        "camera": "48 MP asosiy + 8 MP ultra-keng + 5 MP makro + 5 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym Super AMOLED HD+",
+        "gaming": "Snapdragon 750G; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.2,
+        "camera": 5.8,
+        "battery": 8,
+        "display": 6.7,
+        "gaming": 5.2
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a52",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A52",
+      "aliases": [
+        "Samsung Galaxy A52",
+        "Galaxy A52",
+        "Samsung Galaxy A52"
+      ],
+      "facts": {
+        "processor": "Snapdragon 720G",
+        "camera": "64 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro + 5 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.5 dyuym Super AMOLED FHD+, 90 Hz",
+        "gaming": "Snapdragon 720G; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.5,
+        "camera": 7,
+        "battery": 7.8,
+        "display": 8,
+        "gaming": 5.5
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a52s",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A52s 5G",
+      "aliases": [
+        "Samsung Galaxy A52s 5G",
+        "Galaxy A52s 5G",
+        "Samsung Galaxy A52s 5G"
+      ],
+      "facts": {
+        "processor": "Snapdragon 778G",
+        "camera": "64 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro + 5 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.5 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Snapdragon 778G; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 7,
+        "camera": 7,
+        "battery": 7.8,
+        "display": 8.2,
+        "gaming": 7
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a53",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A53 5G",
+      "aliases": [
+        "Samsung Galaxy A53 5G",
+        "Galaxy A53 5G",
+        "Samsung Galaxy A53 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1280",
+        "camera": "64 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro + 5 MP chuqurlik",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.5 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Exynos 1280; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 7.2,
+        "battery": 8,
+        "display": 8.2,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a55",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A55 5G",
+      "aliases": [
+        "Samsung Galaxy A55 5G",
+        "Galaxy A55 5G",
+        "Samsung Galaxy A55 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1480",
+        "camera": "50 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.6 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Exynos 1480; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.5,
+        "camera": 7.2,
+        "battery": 8.2,
+        "display": 8.4,
+        "gaming": 7.5
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a56",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A56 5G",
+      "aliases": [
+        "Samsung Galaxy A56 5G",
+        "Galaxy A56 5G",
+        "Samsung Galaxy A56 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 1580",
+        "camera": "50 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro",
+        "battery": "5000 mAh (odatiy qiymat) ko‘p avlodlarda; aniq model/region bo‘yicha farq qilishi mumkin",
+        "display": "6.7 dyuym Super AMOLED FHD+, 120 Hz",
+        "gaming": "Exynos 1580; o‘yin natijasi xotira va hududiy versiyaga bog‘liq"
+      },
+      "scores": {
+        "processor": 8,
+        "camera": 7.5,
+        "battery": 8.3,
+        "display": 8.6,
+        "gaming": 8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
+        "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-a56-5g-a36-5g-and-a26-5g/"
+      },
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
     }
   ]
 }
