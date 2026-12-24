@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung S/Note/A va Redmi Note 11–15 oilalarining asosiy modellari kiritildi. Ba’zi mintaqaviy variantlar hali alohida tekshiriladi.",
+  "version": 7,
+  "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung Galaxy S/Note/A va Redmi Note oilalarining asosiy modellari kiritilgan; ayrim mintaqaviy variantlar hali tekshirilmoqda.",
   "models": [
     {
       "id": "honor-400-lite",
@@ -3049,6 +3049,93 @@
         "url": "https://www.mi.com/global/product-list/phone/redmi/"
       },
       "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "iphone-18-pro",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "aliases": [
+        "iPhone 18 Pro",
+        "Apple iPhone 18 Pro",
+        "18 Pro"
+      ],
+      "facts": {
+        "processor": "Apple A20 Pro",
+        "camera": "48 MP Fusion asosiy (o‘zgaruvchan diafragma) + 48 MP ultra-keng + 48 MP telefoto; LiDAR",
+        "battery": "Apple rasmiy sahifasida mAh qiymati ko‘rsatilmagan",
+        "display": "6.3 dyuym Super Retina XDR OLED, ProMotion 120 Hz",
+        "gaming": "A20 Pro va vapor chamber sovitish"
+      },
+      "scores": {
+        "processor": 9.8,
+        "camera": 9.8,
+        "battery": 8.8,
+        "display": 9.8,
+        "gaming": 9.8
+      },
+      "source": {
+        "name": "Apple rasmiy iPhone 18 Pro texnik tavsiflari",
+        "url": "https://www.apple.com/iphone-18-pro/specs/"
+      },
+      "note": "Rasmiy texnik tavsiflar; ballar TELCOMFORTning qiyosiy bahosi."
+    },
+    {
+      "id": "iphone-16e",
+      "brand": "Apple",
+      "model": "iPhone 16e",
+      "aliases": [
+        "iPhone 16e",
+        "Apple iPhone 16e",
+        "16e"
+      ],
+      "facts": {
+        "processor": "Apple A18",
+        "camera": "48 MP Fusion asosiy kamera",
+        "battery": "Apple mAh qiymatini rasmiy sahifada e’lon qilmaydi",
+        "display": "6.1 dyuym Super Retina XDR OLED",
+        "gaming": "A18 chip, 4 yadroli GPU"
+      },
+      "scores": {
+        "processor": 8.8,
+        "camera": 7.8,
+        "battery": 8,
+        "display": 8,
+        "gaming": 8.8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/122208"
+      },
+      "note": "Rasmiy texnik tavsiflar; ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "iphone-17e",
+      "brand": "Apple",
+      "model": "iPhone 17e",
+      "aliases": [
+        "iPhone 17e",
+        "Apple iPhone 17e",
+        "17e"
+      ],
+      "facts": {
+        "processor": "Apple A19",
+        "camera": "48 MP Fusion asosiy kamera",
+        "battery": "Apple mAh qiymatini rasmiy sahifada e’lon qilmaydi",
+        "display": "6.1 dyuym Super Retina XDR OLED",
+        "gaming": "A19 chip"
+      },
+      "scores": {
+        "processor": 9.2,
+        "camera": 8,
+        "battery": 8.2,
+        "display": 8,
+        "gaming": 9.2
+      },
+      "source": {
+        "name": "Apple rasmiy iPhone 17e sahifasi",
+        "url": "https://www.apple.com/iphone/17e/"
+      },
+      "note": "Rasmiy sahifa ma’lumotlari; ballar TELCOMFORT bahosi."
     }
   ]
 }
