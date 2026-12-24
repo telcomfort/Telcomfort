@@ -6,15 +6,15 @@
   "start_url": "./admin.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone"],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#071426",
   "theme_color": "#071426",
   "description": "TELCOMFORT do‘koni uchun administrator boshqaruv paneli.",
   "icons": [
     {
-      "src": "https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg",
-      "type": "image/jpeg",
+      "src": "./admin-icon.svg",
+      "type": "image/svg+xml",
       "sizes": "192x192 512x512",
       "purpose": "any"
     }
