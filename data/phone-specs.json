@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "description": "TELCOMFORT uchun rasmiy manbalardan tekshirilgan telefon texnik ma’lumotlari. Katalog bosqichma-bosqich to‘ldirilmoqda; hali barcha avlodlar kiritilmagan.",
+  "version": 3,
+  "description": "TELCOMFORT uchun telefon texnik ma’lumotlari. Apple modellari avlodlar bo‘yicha bosqichma-bosqich to‘ldirilmoqda; barcha brend va variantlar hali yakunlanmagan.",
   "models": [
     {
       "id": "honor-400-lite",
@@ -207,6 +207,905 @@
         "url": "https://support.apple.com/en-lamr/148591"
       },
       "note": "Apple rasmiy texnik tavsiflari. Batareya mAh ko‘rsatkichi Apple tomonidan e’lon qilinmagan; ballar TELCOMFORTning taxminiy bahosi."
+    },
+    {
+      "id": "iphone-x",
+      "brand": "Apple",
+      "model": "iPhone X",
+      "aliases": [
+        "iPhone X",
+        "iPhone X",
+        "X"
+      ],
+      "facts": {
+        "processor": "A11 Bionic",
+        "camera": "12 MP keng + 12 MP telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "5.8 dyuym OLED Super Retina HD",
+        "gaming": "A11 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.3,
+        "camera": 6.8,
+        "battery": 5,
+        "display": 6.8,
+        "gaming": 5.3
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-am/111864"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-xr",
+      "brand": "Apple",
+      "model": "iPhone XR",
+      "aliases": [
+        "iPhone XR",
+        "iPhone XR",
+        "XR"
+      ],
+      "facts": {
+        "processor": "A12 Bionic",
+        "camera": "12 MP asosiy kamera",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym Liquid Retina LCD",
+        "gaming": "A12 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.5,
+        "camera": 6.5,
+        "battery": 6.5,
+        "display": 6,
+        "gaming": 5.5
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111868"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-xs",
+      "brand": "Apple",
+      "model": "iPhone XS",
+      "aliases": [
+        "iPhone XS",
+        "iPhone XS",
+        "XS"
+      ],
+      "facts": {
+        "processor": "A12 Bionic",
+        "camera": "12 MP keng + 12 MP telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "5.8 dyuym OLED Super Retina",
+        "gaming": "A12 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.6,
+        "camera": 7,
+        "battery": 5.2,
+        "display": 7.2,
+        "gaming": 5.6
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111880"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-xs-max",
+      "brand": "Apple",
+      "model": "iPhone XS Max",
+      "aliases": [
+        "iPhone XS Max",
+        "iPhone XS Max",
+        "XS Max"
+      ],
+      "facts": {
+        "processor": "A12 Bionic",
+        "camera": "12 MP keng + 12 MP telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.5 dyuym OLED Super Retina",
+        "gaming": "A12 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.6,
+        "camera": 7,
+        "battery": 6,
+        "display": 7.5,
+        "gaming": 5.6
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111880"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-11",
+      "brand": "Apple",
+      "model": "iPhone 11",
+      "aliases": [
+        "iPhone 11",
+        "iPhone 11",
+        "11"
+      ],
+      "facts": {
+        "processor": "A13 Bionic",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym Liquid Retina LCD",
+        "gaming": "A13 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6,
+        "camera": 7,
+        "battery": 6.2,
+        "display": 6,
+        "gaming": 6
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-il/111865"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-11-pro",
+      "brand": "Apple",
+      "model": "iPhone 11 Pro",
+      "aliases": [
+        "iPhone 11 Pro",
+        "iPhone 11 Pro",
+        "11 Pro"
+      ],
+      "facts": {
+        "processor": "A13 Bionic",
+        "camera": "12 MP uch kamera: keng, ultra-keng, telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "5.8 dyuym OLED Super Retina XDR",
+        "gaming": "A13 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6,
+        "camera": 7.8,
+        "battery": 5.5,
+        "display": 7.6,
+        "gaming": 6
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111879"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-11-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 11 Pro Max",
+      "aliases": [
+        "iPhone 11 Pro Max",
+        "iPhone 11 Pro Max",
+        "11 Pro Max"
+      ],
+      "facts": {
+        "processor": "A13 Bionic",
+        "camera": "12 MP uch kamera: keng, ultra-keng, telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.5 dyuym OLED Super Retina XDR",
+        "gaming": "A13 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6,
+        "camera": 7.8,
+        "battery": 6.5,
+        "display": 7.8,
+        "gaming": 6
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111879"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-12-mini",
+      "brand": "Apple",
+      "model": "iPhone 12 mini",
+      "aliases": [
+        "iPhone 12 mini",
+        "iPhone 12 mini",
+        "12 mini"
+      ],
+      "facts": {
+        "processor": "A14 Bionic",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "5.4 dyuym OLED Super Retina XDR",
+        "gaming": "A14 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 7.2,
+        "battery": 4.5,
+        "display": 7.5,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111877"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-12",
+      "brand": "Apple",
+      "model": "iPhone 12",
+      "aliases": [
+        "iPhone 12",
+        "iPhone 12",
+        "12"
+      ],
+      "facts": {
+        "processor": "A14 Bionic",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR",
+        "gaming": "A14 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 7.2,
+        "battery": 5.8,
+        "display": 7.8,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111876"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-12-pro",
+      "brand": "Apple",
+      "model": "iPhone 12 Pro",
+      "aliases": [
+        "iPhone 12 Pro",
+        "iPhone 12 Pro",
+        "12 Pro"
+      ],
+      "facts": {
+        "processor": "A14 Bionic",
+        "camera": "12 MP uch kamera + LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR",
+        "gaming": "A14 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 8,
+        "battery": 5.8,
+        "display": 7.8,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111875"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-12-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 12 Pro Max",
+      "aliases": [
+        "iPhone 12 Pro Max",
+        "iPhone 12 Pro Max",
+        "12 Pro Max"
+      ],
+      "facts": {
+        "processor": "A14 Bionic",
+        "camera": "12 MP uch kamera + LiDAR; sensor-shift OIS",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR",
+        "gaming": "A14 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.8,
+        "camera": 8.4,
+        "battery": 6.5,
+        "display": 8,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111874"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-13-mini",
+      "brand": "Apple",
+      "model": "iPhone 13 mini",
+      "aliases": [
+        "iPhone 13 mini",
+        "iPhone 13 mini",
+        "13 mini"
+      ],
+      "facts": {
+        "processor": "A15 Bionic",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "5.4 dyuym OLED Super Retina XDR",
+        "gaming": "A15 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 7.5,
+        "battery": 5.5,
+        "display": 7.8,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111873"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-13",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "aliases": [
+        "iPhone 13",
+        "iPhone 13",
+        "13"
+      ],
+      "facts": {
+        "processor": "A15 Bionic",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR",
+        "gaming": "A15 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 7.5,
+        "battery": 6.5,
+        "display": 8,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111872"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-13-pro",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro",
+      "aliases": [
+        "iPhone 13 Pro",
+        "iPhone 13 Pro",
+        "13 Pro"
+      ],
+      "facts": {
+        "processor": "A15 Bionic (5 yadroli GPU)",
+        "camera": "12 MP uch kamera: keng, ultra-keng, telefoto + LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A15 Bionic (5 yadroli GPU) platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.5,
+        "camera": 8.5,
+        "battery": 6.5,
+        "display": 8.5,
+        "gaming": 7.5
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111871"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-13-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro Max",
+      "aliases": [
+        "iPhone 13 Pro Max",
+        "iPhone 13 Pro Max",
+        "13 Pro Max"
+      ],
+      "facts": {
+        "processor": "A15 Bionic (5 yadroli GPU)",
+        "camera": "12 MP uch kamera: keng, ultra-keng, telefoto + LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A15 Bionic (5 yadroli GPU) platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.5,
+        "camera": 8.7,
+        "battery": 8,
+        "display": 8.7,
+        "gaming": 7.5
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111870"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-14",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "aliases": [
+        "iPhone 14",
+        "iPhone 14",
+        "14"
+      ],
+      "facts": {
+        "processor": "A15 Bionic (5 yadroli GPU)",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR",
+        "gaming": "A15 Bionic (5 yadroli GPU) platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 7.6,
+        "battery": 6.8,
+        "display": 8,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111850"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-14-plus",
+      "brand": "Apple",
+      "model": "iPhone 14 Plus",
+      "aliases": [
+        "iPhone 14 Plus",
+        "iPhone 14 Plus",
+        "14 Plus"
+      ],
+      "facts": {
+        "processor": "A15 Bionic (5 yadroli GPU)",
+        "camera": "12 MP keng + 12 MP ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR",
+        "gaming": "A15 Bionic (5 yadroli GPU) platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 7.6,
+        "battery": 7.8,
+        "display": 8.2,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111854"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-14-pro",
+      "brand": "Apple",
+      "model": "iPhone 14 Pro",
+      "aliases": [
+        "iPhone 14 Pro",
+        "iPhone 14 Pro",
+        "14 Pro"
+      ],
+      "facts": {
+        "processor": "A16 Bionic",
+        "camera": "48 MP asosiy + 12 MP ultra-keng + 12 MP telefoto; LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A16 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 8,
+        "camera": 8.8,
+        "battery": 7,
+        "display": 8.7,
+        "gaming": 8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111849"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-14-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 14 Pro Max",
+      "aliases": [
+        "iPhone 14 Pro Max",
+        "iPhone 14 Pro Max",
+        "14 Pro Max"
+      ],
+      "facts": {
+        "processor": "A16 Bionic",
+        "camera": "48 MP asosiy + 12 MP ultra-keng + 12 MP telefoto; LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A16 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 8,
+        "camera": 9,
+        "battery": 8.5,
+        "display": 8.9,
+        "gaming": 8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111846"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-15",
+      "brand": "Apple",
+      "model": "iPhone 15",
+      "aliases": [
+        "iPhone 15",
+        "iPhone 15",
+        "15"
+      ],
+      "facts": {
+        "processor": "A16 Bionic",
+        "camera": "48 MP asosiy + 12 MP ultra-keng; 2x telefoto crop",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR",
+        "gaming": "A16 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 8,
+        "camera": 8,
+        "battery": 7,
+        "display": 8.2,
+        "gaming": 8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111831"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-15-plus",
+      "brand": "Apple",
+      "model": "iPhone 15 Plus",
+      "aliases": [
+        "iPhone 15 Plus",
+        "iPhone 15 Plus",
+        "15 Plus"
+      ],
+      "facts": {
+        "processor": "A16 Bionic",
+        "camera": "48 MP asosiy + 12 MP ultra-keng; 2x telefoto crop",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR",
+        "gaming": "A16 Bionic platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 8,
+        "camera": 8,
+        "battery": 8.2,
+        "display": 8.4,
+        "gaming": 8
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111830"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-15-pro",
+      "brand": "Apple",
+      "model": "iPhone 15 Pro",
+      "aliases": [
+        "iPhone 15 Pro",
+        "iPhone 15 Pro",
+        "15 Pro"
+      ],
+      "facts": {
+        "processor": "A17 Pro",
+        "camera": "48 MP asosiy + ultra-keng + 3x telefoto; LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A17 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.8,
+        "camera": 9,
+        "battery": 7.2,
+        "display": 8.9,
+        "gaming": 9
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111829"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-15-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "aliases": [
+        "iPhone 15 Pro Max",
+        "iPhone 15 Pro Max",
+        "15 Pro Max"
+      ],
+      "facts": {
+        "processor": "A17 Pro",
+        "camera": "48 MP asosiy + ultra-keng + 5x tetraprism telefoto; LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A17 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.8,
+        "camera": 9.3,
+        "battery": 8.7,
+        "display": 9.1,
+        "gaming": 9
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/111828"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-16",
+      "brand": "Apple",
+      "model": "iPhone 16",
+      "aliases": [
+        "iPhone 16",
+        "iPhone 16",
+        "16"
+      ],
+      "facts": {
+        "processor": "A18",
+        "camera": "48 MP asosiy + 12 MP ultra-keng/makro",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.1 dyuym OLED Super Retina XDR",
+        "gaming": "A18 platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9,
+        "camera": 8.3,
+        "battery": 7.5,
+        "display": 8.5,
+        "gaming": 9
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/121029"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-16-plus",
+      "brand": "Apple",
+      "model": "iPhone 16 Plus",
+      "aliases": [
+        "iPhone 16 Plus",
+        "iPhone 16 Plus",
+        "16 Plus"
+      ],
+      "facts": {
+        "processor": "A18",
+        "camera": "48 MP asosiy + 12 MP ultra-keng/makro",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.7 dyuym OLED Super Retina XDR",
+        "gaming": "A18 platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9,
+        "camera": 8.3,
+        "battery": 8.7,
+        "display": 8.7,
+        "gaming": 9
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/121030"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-16-pro",
+      "brand": "Apple",
+      "model": "iPhone 16 Pro",
+      "aliases": [
+        "iPhone 16 Pro",
+        "iPhone 16 Pro",
+        "16 Pro"
+      ],
+      "facts": {
+        "processor": "A18 Pro",
+        "camera": "48 MP asosiy + 48 MP ultra-keng + 5x telefoto; LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.3 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A18 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.3,
+        "camera": 9.4,
+        "battery": 8,
+        "display": 9.3,
+        "gaming": 9.4
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/121031"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-16-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 16 Pro Max",
+      "aliases": [
+        "iPhone 16 Pro Max",
+        "iPhone 16 Pro Max",
+        "16 Pro Max"
+      ],
+      "facts": {
+        "processor": "A18 Pro",
+        "camera": "48 MP asosiy + 48 MP ultra-keng + 5x telefoto; LiDAR",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.9 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A18 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.3,
+        "camera": 9.5,
+        "battery": 9.3,
+        "display": 9.5,
+        "gaming": 9.4
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/121032"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-17",
+      "brand": "Apple",
+      "model": "iPhone 17",
+      "aliases": [
+        "iPhone 17",
+        "iPhone 17",
+        "17"
+      ],
+      "facts": {
+        "processor": "A19",
+        "camera": "48 MP Fusion asosiy + 48 MP Fusion ultra-keng",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.3 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A19 platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.5,
+        "camera": 9,
+        "battery": 8,
+        "display": 9.2,
+        "gaming": 9.5
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/125089"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-17-air",
+      "brand": "Apple",
+      "model": "iPhone Air",
+      "aliases": [
+        "iPhone Air",
+        "iPhone Air",
+        "Air"
+      ],
+      "facts": {
+        "processor": "A19 Pro",
+        "camera": "48 MP Fusion asosiy kamera",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.5 dyuym OLED, ProMotion 120 Hz",
+        "gaming": "A19 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.4,
+        "camera": 8.4,
+        "battery": 6,
+        "display": 9.3,
+        "gaming": 9.4
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://www.apple.com/iphone-air/specs/"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-17-pro",
+      "brand": "Apple",
+      "model": "iPhone 17 Pro",
+      "aliases": [
+        "iPhone 17 Pro",
+        "iPhone 17 Pro",
+        "17 Pro"
+      ],
+      "facts": {
+        "processor": "A19 Pro",
+        "camera": "48 MP uch kamera: asosiy, ultra-keng, telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.3 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A19 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.7,
+        "camera": 9.6,
+        "battery": 8.5,
+        "display": 9.5,
+        "gaming": 9.7
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/125090"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "iphone-17-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 17 Pro Max",
+      "aliases": [
+        "iPhone 17 Pro Max",
+        "iPhone 17 Pro Max",
+        "17 Pro Max"
+      ],
+      "facts": {
+        "processor": "A19 Pro",
+        "camera": "48 MP uch kamera: asosiy, ultra-keng, telefoto",
+        "battery": "Apple rasmiy texnik sahifasida mAh sig‘imi ko‘rsatilmagan; real ishlash holatga bog‘liq",
+        "display": "6.9 dyuym OLED Super Retina XDR, ProMotion 120 Hz",
+        "gaming": "A19 Pro platformasi; o‘yin quvvati avlod va modelga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.7,
+        "camera": 9.7,
+        "battery": 9.5,
+        "display": 9.7,
+        "gaming": 9.7
+      },
+      "source": {
+        "name": "Apple rasmiy texnik tavsiflari",
+        "url": "https://support.apple.com/en-us/125091"
+      },
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
     }
   ]
 }
