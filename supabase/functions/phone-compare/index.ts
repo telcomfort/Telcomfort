@@ -204,6 +204,7 @@ Deno.serve(async (request: Request) => {
           temperature: 0.2,
         },
       }),
+      signal: AbortSignal.timeout(45000),
     });
 
     const responseText = await geminiResponse.text();
@@ -293,11 +294,17 @@ Deno.serve(async (request: Request) => {
   } catch (error) {
     console.error("phone-compare funksiyasi xatosi:", error);
 
+    const timedOut =
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError");
+
     return sendJson({
-      error: safeText(
-        error instanceof Error ? error.message : "Noma’lum server xatosi.",
-        250,
-      ),
+      error: timedOut
+        ? "Google qidiruvi 45 soniyada javob bermadi. Qayta urinib ko‘ring."
+        : safeText(
+            error instanceof Error ? error.message : "Noma’lum server xatosi.",
+            250,
+          ),
     }, 502);
   }
 });
