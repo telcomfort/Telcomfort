@@ -728,41 +728,61 @@ function tcRenderGrowthFeatures(){
  selects.querySelectorAll('select').forEach(el=>el.addEventListener('change',tcRenderCompare));
 }
 let tcCompareRequest = 0;
-function tcRenderCompare(){
+let tcPhoneSpecsPromise = null;
+function tcLoadPhoneSpecs(){
+ if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=fetch('./data/phone-specs.json?v=1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Telefonlar bazasi yuklanmadi');return r.json()}).catch(e=>{tcPhoneSpecsPromise=null;throw e});
+ return tcPhoneSpecsPromise;
+}
+function tcNormalizePhoneName(value){
+ return String(value||'').toLowerCase().replace(/\\b(dual sim|single sim|global|usa|ll\\/a|za\\/a|ch\\/a|j\\/a)\\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+}
+function tcFindPhoneSpec(product, database){
+ const name=tcNormalizePhoneName(product.name);
+ const records=database.models||[];
+ return records.find(m=>(m.aliases||[m.model]).some(a=>{
+  const key=tcNormalizePhoneName(a);
+  return key && (name===key || name.startsWith(key+' ') || name.includes(' '+key+' '));
+ }))||null;
+}
+function tcAnimateScoreBars(){
+ document.querySelectorAll('.tc-score-fill[data-score]').forEach(el=>{
+  const score=Math.max(0,Math.min(10,Number(el.dataset.score)||0));
+  requestAnimationFrame(()=>{el.style.width=(score*10)+'%'});
+ });
+}
+async function tcRenderCompare(){
  const out=$('tcCompareResult'),selects=$('tcCompareSelects');if(!out||!selects)return;
  const ids=[...selects.querySelectorAll('select')].map(x=>x.value);
  const items=ids.map(id=>tcGrowthProducts().find(p=>String(p.id)===String(id))).filter(Boolean);
  if(items.length<2||items[0].id===items[1].id){out.innerHTML='<p class="tc-feature-note">Ikkita turli telefon modelini tanlang.</p>';return}
  const requestId=++tcCompareRequest;
- out.innerHTML='<div class="tc-gemini-loading" role="status" aria-live="polite"><div class="tc-gemini-orbit"><span></span><span></span><span></span></div><strong>Gemini telefonlarni taqqoslamoqda</strong><p>Texnik ma’lumotlar va manbalar tekshirilmoqda.</p><small>Qidiruvga qarab biroz vaqt olishi mumkin. Sahifani yopmang.</small></div>';
- const payload={phones:items.map(p=>({model:p.name,storage:p.storage||'',battery:p.battery||'',price:p.price||'',condition:p.condition||''}))};
- db.functions.invoke('phone-compare',{body:payload}).then(({data,error})=>{
+ out.innerHTML='<div class="tc-gemini-loading" role="status" aria-live="polite"><div class="tc-gemini-orbit"><span></span><span></span><span></span></div><strong>Telefonlar bazadan olinmoqda</strong><p>Oldindan saqlangan rasmiy texnik ma’lumotlar yuklanmoqda.</p><small>Bu taqqoslashda Gemini qidiruvi ishlatilmaydi.</small></div>';
+ try{
+  const database=await tcLoadPhoneSpecs();
   if(requestId!==tcCompareRequest)return;
-  if(error||!data||data.error)throw new Error(data?.error||error?.message||'AI bilan bog‘lanib bo‘lmadi.');
-  const result=data.result||{},aiItems=Array.isArray(result.items)?result.items:[];
-  const labels=[['Protsessor','processor'],['Kamera','camera'],['Batareya','battery'],['Ekran','display'],['PUBG / o‘yin','gaming']];
-  const escHtml=v=>esc(String(v??''));
-  const phoneCards=items.map((p,index)=>{
+  const matched=items.map(p=>({product:p,spec:tcFindPhoneSpec(p,database)}));
+  const labels=[['Protsessor','processor'],['Kamera','camera'],['Batareya','battery'],['Ekran','display'],['O‘yin quvvati','gaming']];
+  const phoneCards=matched.map(({product:p,spec},index)=>{
    const pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
    const image=pics.length?'<img src="'+esc(pics[0])+'" alt="'+esc(p.name)+' rasmi" loading="lazy">':'<div class="tc-compare-no-photo">📱</div>';
-   const ai=aiItems[index]||{},specs=ai.specs||{},scores=ai.scores||{};
    const rows=labels.map(([label,key])=>{
-    const raw=Number(scores[key]),score=Number.isFinite(raw)&&raw>=1&&raw<=10?Math.round(raw):null;
-    const fact=specs[key]&&specs[key]!=='null'?escHtml(specs[key]):'Aniq ma’lumot topilmadi';
-    const bars=Array.from({length:10},(_,i)=>'<i class="'+(score!==null&&i<score?'on':'')+'"></i>').join('');
-    return '<div class="tc-demo-spec"><div class="tc-demo-label">'+label+(score!==null?' · '+score+'/10':' · baholanmadi')+'</div><div class="tc-demo-track" aria-label="'+label+' bahosi">'+bars+'</div><div class="tc-demo-fact">'+fact+'</div></div>';
+    const score=spec&&Number.isFinite(Number(spec.scores?.[key]))?Math.max(0,Math.min(10,Number(spec.scores[key]))):null;
+    const fact=spec?.facts?.[key]||'Bu model bo‘yicha ma’lumot bazaga hali kiritilmagan';
+    const bar=score===null?'<div class="tc-score-track tc-score-empty"><span>Baholanmagan</span></div>':'<div class="tc-score-track"><div class="tc-score-fill" data-score="'+score+'"></div></div>';
+    return '<div class="tc-demo-spec"><div class="tc-demo-label">'+label+(score!==null?' · '+score.toFixed(1)+'/10':'')+'</div>'+bar+'<div class="tc-demo-fact">'+esc(fact)+'</div></div>';
    }).join('');
-   return '<article class="tc-demo-phone"><div class="tc-demo-image">'+image+'</div><div class="tc-demo-panel"><h4>'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</h4>'+rows+'<p class="tc-demo-hint">'+escHtml(ai.summary||'Taqqoslash ma’lumoti tayyor.')+'</p></div></article>';
+   const title=esc(p.name)+(p.storage?' · '+esc(p.storage):'');
+   return '<article class="tc-demo-phone"><div class="tc-demo-image">'+image+'</div><div class="tc-demo-panel"><h4>'+title+'</h4>'+rows+'<p class="tc-demo-hint">'+(spec?esc(spec.note||'Ma’lumot ishlab chiqaruvchi texnik tavsiflariga tayangan. Ballar TELCOMFORTning qiyosiy bahosidir.'):'Model bazada topilmadi. Hozircha bu modelga taxminiy ma’lumot ko‘rsatilmadi.')+'</p></div></article>';
   }).join('');
-  const safeSources=(data.sources||[]).filter(s=>/^https?:\/\//i.test(s.url||'')).slice(0,8);
-  const sourceHtml=safeSources.length?'<div class="tc-ai-sources"><b>Tekshirilgan manbalar</b>'+safeSources.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title||s.url)+' ↗</a>').join('')+'</div>':'';
-  const queries=(data.searchQueries||[]).length?'<p class="tc-compare-note">Google qidiruvlari: '+(data.searchQueries||[]).map(escHtml).join(' · ')+'</p>':'';
-  out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div><div class="tc-ai-verdict"><b>Qisqa xulosa</b><p>'+escHtml(result.verdict||'Aniq xulosa tayyorlanmadi.')+'</p></div><p class="tc-compare-note">'+escHtml(result.caveat||'Baholar manbalarga tayangan taxminiy taqqoslashdir, laboratoriya o‘lchovi emas.')+'</p>'+sourceHtml+queries;
- }).catch(error=>{
+  const found=matched.filter(x=>x.spec).length;
+  const verdict=found===2?'Taqqoslash tayyor. Har bir ko‘rsatkichdagi sariq chiziq 0–10 oralig‘idagi TELCOMFORT bahosini ko‘rsatadi.':found===1?'Bitta model bazadan topildi. Ikkinchi modelning rasmiy ma’lumotlari bazaga kiritilmagan.':'Tanlangan modellar bazada hozircha topilmadi. Ularning ma’lumotlari tekshirilgach avtomatik taqqoslanadi.';
+  out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div><div class="tc-ai-verdict"><b>Qisqa xulosa</b><p>'+verdict+'</p></div><p class="tc-compare-note">Texnik faktlar ishlab chiqaruvchi manbalaridan olinadi. 0–10 ball esa rasmiy ishlab chiqaruvchi reytingi emas, TELCOMFORTning qiyosiy bahosidir. Model varianti yoki hududiga qarab ayrim xususiyatlar farq qilishi mumkin.</p>';
+  tcAnimateScoreBars();
+ }catch(error){
   if(requestId!==tcCompareRequest)return;
-  out.innerHTML='<p class="tc-feature-note">AI taqqoslash hozir ishlamadi: '+esc(String(error.message||error))+'</p><button type="button" class="tc-google-link" id="tcCompareRetry">Qayta urinish</button>';
+  out.innerHTML='<p class="tc-feature-note">Telefonlar bazasini yuklab bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.</p><button type="button" class="tc-google-link" id="tcCompareRetry">Qayta yuklash</button>';
   $('tcCompareRetry')?.addEventListener('click',tcRenderCompare);
- });
+ }
 }
 $('tcOpenCompare')?.addEventListener('click',()=>{tcGrowthOpen('tcCompareModal');tcRenderGrowthFeatures();tcRenderCompare()});
 $('tcOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
@@ -841,4 +861,12 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{navigator.ser
 .tc-demo-hint{font-size:10px;line-height:1.4;color:#697586;margin:8px 0 0}
 @media(max-width:430px){.tc-demo-phone{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:7px}.tc-demo-image,.tc-demo-image img{min-height:220px}.tc-demo-panel{padding:9px}.tc-demo-panel h4{font-size:12px}.tc-demo-label{font-size:11px}.tc-demo-spec{margin-bottom:11px}.tc-demo-track{height:11px;gap:1px}}
 body.dark .tc-demo-panel{background:#fff;color:#18212b;border-color:#e5e9ef}
+</style>
+
+<style>
+/* TELCOMFORT — sariq 0–10 ball chizig‘i */
+.tc-score-track{height:9px;width:100%;overflow:hidden;border-radius:99px;background:#eceff2;margin:5px 0 6px;box-shadow:inset 0 1px 2px #00000010}
+.tc-score-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f2c300,#ffdf48);box-shadow:0 0 8px #f4c90055;transition:width 1.15s cubic-bezier(.2,.75,.25,1)}
+.tc-score-empty{display:flex;align-items:center;padding-left:8px;color:#8a929c;font-size:9px}
+@media(prefers-reduced-motion:reduce){.tc-score-fill{transition:none}}
 </style>
