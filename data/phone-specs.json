@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "description": "TELCOMFORT uchun telefon texnik ma’lumotlari. Apple modellari avlodlar bo‘yicha bosqichma-bosqich to‘ldirilmoqda; barcha brend va variantlar hali yakunlanmagan.",
+  "version": 4,
+  "description": "TELCOMFORT telefonlar taqqoslash bazasi. Apple va Samsung S/Note modellari bosqichma-bosqich kiritilgan; A seriyasi va Redmi modellari hali to‘ldirilmoqda.",
   "models": [
     {
       "id": "honor-400-lite",
@@ -1106,6 +1106,818 @@
         "url": "https://support.apple.com/en-us/125091"
       },
       "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+    },
+    {
+      "id": "samsung-note8",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note8",
+      "aliases": [
+        "Samsung Galaxy Note8",
+        "Galaxy Note8",
+        "Samsung Note8"
+      ],
+      "facts": {
+        "processor": "Exynos 8895 / Snapdragon 835 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP telefoto, OIS; 8 MP old kamera",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.3 dyuym QHD+ Super AMOLED",
+        "gaming": "Exynos 8895 / Snapdragon 835 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 4.8,
+        "camera": 7,
+        "battery": 5,
+        "display": 8,
+        "gaming": 4.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://news.samsung.com/global/do-bigger-things-with-samsung-galaxy-note8-the-next-level-note"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-note9",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note9",
+      "aliases": [
+        "Samsung Galaxy Note9",
+        "Galaxy Note9",
+        "Samsung Note9"
+      ],
+      "facts": {
+        "processor": "Exynos 9810 / Snapdragon 845 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP telefoto, Dual OIS; 8 MP old kamera",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.4 dyuym QHD+ Super AMOLED",
+        "gaming": "Exynos 9810 / Snapdragon 845 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 5,
+        "camera": 7.2,
+        "battery": 6,
+        "display": 8.2,
+        "gaming": 5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://images.samsung.com/is/content/samsung/p5/sg/smartphones/galaxy-note9/GalaxyNote9_eBrochure.pdf"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-note10",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note10",
+      "aliases": [
+        "Samsung Galaxy Note10",
+        "Galaxy Note10",
+        "Samsung Note10"
+      ],
+      "facts": {
+        "processor": "Exynos 9825 / Snapdragon 855 (hududga qarab)",
+        "camera": "12 MP keng + 16 MP ultra-keng + 12 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.3 dyuym FHD+ Dynamic AMOLED",
+        "gaming": "Exynos 9825 / Snapdragon 855 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 7.6,
+        "battery": 5.8,
+        "display": 8.2,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_note10?tab=specs"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-note10-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note10+",
+      "aliases": [
+        "Samsung Galaxy Note10+",
+        "Galaxy Note10+",
+        "Samsung Note10+"
+      ],
+      "facts": {
+        "processor": "Exynos 9825 / Snapdragon 855 (hududga qarab)",
+        "camera": "12 MP keng + 16 MP ultra-keng + 12 MP telefoto + ToF",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.8 dyuym QHD+ Dynamic AMOLED",
+        "gaming": "Exynos 9825 / Snapdragon 855 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 8,
+        "battery": 6.8,
+        "display": 8.7,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://news.samsung.com/us/introducing-galaxy-note10-unpacked-2019/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-note20",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note20",
+      "aliases": [
+        "Samsung Galaxy Note20",
+        "Galaxy Note20",
+        "Samsung Note20"
+      ],
+      "facts": {
+        "processor": "Exynos 990 / Snapdragon 865+ (hududga qarab)",
+        "camera": "12 MP keng + 12 MP ultra-keng + 64 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.7 dyuym FHD+ Super AMOLED Plus",
+        "gaming": "Exynos 990 / Snapdragon 865+ (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.5,
+        "camera": 8,
+        "battery": 6.2,
+        "display": 8,
+        "gaming": 6.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_note20?tab=specs"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-note20-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note20 Ultra",
+      "aliases": [
+        "Samsung Galaxy Note20 Ultra",
+        "Galaxy Note20 Ultra",
+        "Samsung Note20 Ultra"
+      ],
+      "facts": {
+        "processor": "Exynos 990 / Snapdragon 865+ (hududga qarab)",
+        "camera": "108 MP keng + 12 MP ultra-keng + 12 MP periskop telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.9 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 990 / Snapdragon 865+ (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.5,
+        "camera": 9,
+        "battery": 6.5,
+        "display": 9,
+        "gaming": 6.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://news.samsung.com/global/samsung-unveils-five-new-power-devices-in-the-galaxy-ecosystem-to-empower-your-work-and-play"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s10e",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S10e",
+      "aliases": [
+        "Samsung Galaxy S10e",
+        "Galaxy S10e",
+        "Samsung S10e"
+      ],
+      "facts": {
+        "processor": "Exynos 9820 / Snapdragon 855 (hududga qarab)",
+        "camera": "12 MP keng + 16 MP ultra-keng",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "5.8 dyuym Dynamic AMOLED FHD+",
+        "gaming": "Exynos 9820 / Snapdragon 855 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 6.8,
+        "battery": 5.2,
+        "display": 7.8,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s10-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S10+",
+      "aliases": [
+        "Samsung Galaxy S10+",
+        "Galaxy S10+",
+        "Samsung S10+"
+      ],
+      "facts": {
+        "processor": "Exynos 9820 / Snapdragon 855 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP telefoto + 16 MP ultra-keng; dual selfie",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.4 dyuym Dynamic AMOLED QHD+",
+        "gaming": "Exynos 9820 / Snapdragon 855 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 5.8,
+        "camera": 7.4,
+        "battery": 6.2,
+        "display": 8.2,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s20",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S20",
+      "aliases": [
+        "Samsung Galaxy S20",
+        "Galaxy S20",
+        "Samsung S20"
+      ],
+      "facts": {
+        "processor": "Exynos 990 / Snapdragon 865 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP ultra-keng + 64 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.2 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 990 / Snapdragon 865 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.5,
+        "camera": 7.8,
+        "battery": 5.8,
+        "display": 8.5,
+        "gaming": 6.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s20-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S20+",
+      "aliases": [
+        "Samsung Galaxy S20+",
+        "Galaxy S20+",
+        "Samsung S20+"
+      ],
+      "facts": {
+        "processor": "Exynos 990 / Snapdragon 865 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP ultra-keng + 64 MP telefoto + DepthVision",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.7 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 990 / Snapdragon 865 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.5,
+        "camera": 8,
+        "battery": 6.5,
+        "display": 8.7,
+        "gaming": 6.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s20-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S20 Ultra",
+      "aliases": [
+        "Samsung Galaxy S20 Ultra",
+        "Galaxy S20 Ultra",
+        "Samsung S20 Ultra"
+      ],
+      "facts": {
+        "processor": "Exynos 990 / Snapdragon 865 (hududga qarab)",
+        "camera": "108 MP keng + 12 MP ultra-keng + 48 MP periskop telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.9 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 990 / Snapdragon 865 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 6.5,
+        "camera": 8.8,
+        "battery": 6,
+        "display": 8.8,
+        "gaming": 6.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s21",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S21 5G",
+      "aliases": [
+        "Samsung Galaxy S21 5G",
+        "Galaxy S21 5G",
+        "Samsung S21 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 2100 / Snapdragon 888 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP ultra-keng + 64 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.2 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2100 / Snapdragon 888 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 7.8,
+        "battery": 6,
+        "display": 8.6,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s21-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S21+ 5G",
+      "aliases": [
+        "Samsung Galaxy S21+ 5G",
+        "Galaxy S21+ 5G",
+        "Samsung S21+ 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 2100 / Snapdragon 888 (hududga qarab)",
+        "camera": "12 MP keng + 12 MP ultra-keng + 64 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.7 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2100 / Snapdragon 888 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 7.8,
+        "battery": 7,
+        "display": 8.8,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s21-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S21 Ultra 5G",
+      "aliases": [
+        "Samsung Galaxy S21 Ultra 5G",
+        "Galaxy S21 Ultra 5G",
+        "Samsung S21 Ultra 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 2100 / Snapdragon 888 (hududga qarab)",
+        "camera": "108 MP keng + 12 MP ultra-keng + 10 MP 3x + 10 MP 10x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.8 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2100 / Snapdragon 888 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.2,
+        "camera": 9,
+        "battery": 7,
+        "display": 9,
+        "gaming": 7.2
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s22",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S22 5G",
+      "aliases": [
+        "Samsung Galaxy S22 5G",
+        "Galaxy S22 5G",
+        "Samsung S22 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab)",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.1 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.8,
+        "camera": 8,
+        "battery": 5.5,
+        "display": 8.8,
+        "gaming": 7.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s22-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S22+ 5G",
+      "aliases": [
+        "Samsung Galaxy S22+ 5G",
+        "Galaxy S22+ 5G",
+        "Samsung S22+ 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab)",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.6 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.8,
+        "camera": 8,
+        "battery": 6.8,
+        "display": 9,
+        "gaming": 7.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s22-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S22 Ultra 5G",
+      "aliases": [
+        "Samsung Galaxy S22 Ultra 5G",
+        "Galaxy S22 Ultra 5G",
+        "Samsung S22 Ultra 5G"
+      ],
+      "facts": {
+        "processor": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab)",
+        "camera": "108 MP keng + 12 MP ultra-keng + 10 MP 3x + 10 MP 10x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.8 dyuym Dynamic AMOLED 2X, 120 Hz; S Pen",
+        "gaming": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 7.8,
+        "camera": 9.2,
+        "battery": 7,
+        "display": 9.2,
+        "gaming": 7.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s23",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S23",
+      "aliases": [
+        "Samsung Galaxy S23",
+        "Galaxy S23",
+        "Samsung S23"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Gen 2 for Galaxy",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.1 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Gen 2 for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.5,
+        "camera": 8.2,
+        "battery": 6.2,
+        "display": 9,
+        "gaming": 8.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s23-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S23+",
+      "aliases": [
+        "Samsung Galaxy S23+",
+        "Galaxy S23+",
+        "Samsung S23+"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Gen 2 for Galaxy",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.6 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Gen 2 for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.5,
+        "camera": 8.2,
+        "battery": 7.5,
+        "display": 9.1,
+        "gaming": 8.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s23-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S23 Ultra",
+      "aliases": [
+        "Samsung Galaxy S23 Ultra",
+        "Galaxy S23 Ultra",
+        "Samsung S23 Ultra"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Gen 2 for Galaxy",
+        "camera": "200 MP keng + 12 MP ultra-keng + 10 MP 3x + 10 MP 10x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.8 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz; S Pen",
+        "gaming": "Snapdragon 8 Gen 2 for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.7,
+        "camera": 9.5,
+        "battery": 8,
+        "display": 9.3,
+        "gaming": 8.7
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s24",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S24",
+      "aliases": [
+        "Samsung Galaxy S24",
+        "Galaxy S24",
+        "Samsung S24"
+      ],
+      "facts": {
+        "processor": "Exynos 2400 / Snapdragon 8 Gen 3 (hududga qarab)",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.2 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2400 / Snapdragon 8 Gen 3 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.8,
+        "camera": 8.5,
+        "battery": 7,
+        "display": 9.2,
+        "gaming": 8.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s24-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S24+",
+      "aliases": [
+        "Samsung Galaxy S24+",
+        "Galaxy S24+",
+        "Samsung S24+"
+      ],
+      "facts": {
+        "processor": "Exynos 2400 / Snapdragon 8 Gen 3 (hududga qarab)",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.7 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2400 / Snapdragon 8 Gen 3 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 8.8,
+        "camera": 8.5,
+        "battery": 8,
+        "display": 9.3,
+        "gaming": 8.8
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s24-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S24 Ultra",
+      "aliases": [
+        "Samsung Galaxy S24 Ultra",
+        "Galaxy S24 Ultra",
+        "Samsung S24 Ultra"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Gen 3 for Galaxy",
+        "camera": "200 MP keng + 12 MP ultra-keng + 10 MP 3x + 50 MP 5x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.8 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz; S Pen",
+        "gaming": "Snapdragon 8 Gen 3 for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 9,
+        "camera": 9.7,
+        "battery": 8.2,
+        "display": 9.5,
+        "gaming": 9
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s25",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S25",
+      "aliases": [
+        "Samsung Galaxy S25",
+        "Galaxy S25",
+        "Samsung S25"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Elite for Galaxy",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.2 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Elite for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.3,
+        "camera": 8.7,
+        "battery": 7.5,
+        "display": 9.3,
+        "gaming": 9.3
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s25-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S25+",
+      "aliases": [
+        "Samsung Galaxy S25+",
+        "Galaxy S25+",
+        "Samsung S25+"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Elite for Galaxy",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP 3x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.7 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Elite for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.3,
+        "camera": 8.7,
+        "battery": 8.5,
+        "display": 9.4,
+        "gaming": 9.3
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s25-ultra",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S25 Ultra",
+      "aliases": [
+        "Samsung Galaxy S25 Ultra",
+        "Galaxy S25 Ultra",
+        "Samsung S25 Ultra"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Elite for Galaxy",
+        "camera": "200 MP keng + 50 MP ultra-keng + 10 MP 3x + 50 MP 5x telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.9 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz; S Pen",
+        "gaming": "Snapdragon 8 Elite for Galaxy platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.5,
+        "camera": 9.7,
+        "battery": 8.8,
+        "display": 9.6,
+        "gaming": 9.5
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://www.samsung.com/"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s26",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S26",
+      "aliases": [
+        "Samsung Galaxy S26",
+        "Galaxy S26",
+        "Samsung S26"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Elite Gen 5 for Galaxy / Exynos 2600 (bozorga qarab)",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.3 dyuym Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Elite Gen 5 for Galaxy / Exynos 2600 (bozorga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.7,
+        "camera": 9,
+        "battery": 7.8,
+        "display": 9.5,
+        "gaming": 9.7
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s26-plus",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S26+",
+      "aliases": [
+        "Samsung Galaxy S26+",
+        "Galaxy S26+",
+        "Samsung S26+"
+      ],
+      "facts": {
+        "processor": "Snapdragon 8 Elite Gen 5 for Galaxy / Exynos 2600 (bozorga qarab)",
+        "camera": "50 MP keng + 12 MP ultra-keng + 10 MP telefoto",
+        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
+        "display": "6.7 dyuym QHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Snapdragon 8 Elite Gen 5 for Galaxy / Exynos 2600 (bozorga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+      },
+      "scores": {
+        "processor": 9.7,
+        "camera": 9,
+        "battery": 8.8,
+        "display": 9.6,
+        "gaming": 9.7
+      },
+      "source": {
+        "name": "Samsung rasmiy mahsulot ma’lumotlari",
+        "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+      },
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
     }
   ]
 }
