@@ -59,10 +59,9 @@ Deno.serve(async (req) => {
       p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : "",
       "",
       '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
-      '<a href="tel:+998336902255">📞 Aloqa uchun</a>',
     ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
     const caption = lines.join("\n").slice(0, 1024);
-    const keyboard = { inline_keyboard: [[{ text: "🌐 Saytda ko‘rish", url: productUrl }]] };
+    const keyboard = { inline_keyboard: [[{ text: "🌐 Saytda ko‘rish", url: productUrl }, { text: "📞 Tel qilish", url: "tel:+998336902255" }]] };
     const photo = Array.isArray(p.image_urls) && p.image_urls.length
       ? p.image_urls[0]
       : p.image_url;
