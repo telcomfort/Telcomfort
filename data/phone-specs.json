@@ -3166,6 +3166,36 @@
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy-a27-5g?tab=specs"
       },
       "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-s26-fe",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S26 FE",
+      "aliases": [
+        "Samsung Galaxy S26 FE",
+        "Galaxy S26 FE",
+        "Samsung S26 FE",
+        "S26 FE"
+      ],
+      "facts": {
+        "processor": "Samsung Exynos 2500, 3 nm, 10 yadroli",
+        "camera": "50 MP OIS asosiy + 12 MP ultra-keng + 8 MP 3x telefoto; old kamera 12 MP",
+        "battery": "4900 mAh, 45 W simli va 15 W simsiz quvvatlash",
+        "display": "6.7 dyuym FHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2500; flagman darajasiga yaqin yuqori unumdorlik"
+      },
+      "scores": {
+        "processor": 9,
+        "camera": 8.8,
+        "battery": 8.2,
+        "display": 9,
+        "gaming": 9
+      },
+      "source": {
+        "name": "Samsung Mobile Press rasmiy Galaxy S26 FE tavsiflari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s26-fe?tab=specs"
+      },
+      "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
     }
   ]
 }
