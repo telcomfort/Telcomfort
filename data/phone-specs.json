@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung Galaxy S/Note/A va Redmi Note oilalarining asosiy modellari kiritilgan; ayrim mintaqaviy variantlar hali tekshirilmoqda.",
   "models": [
     {
@@ -1491,14 +1491,18 @@
       "aliases": [
         "Samsung Galaxy S21 Ultra 5G",
         "Galaxy S21 Ultra 5G",
-        "Samsung S21 Ultra 5G"
+        "Samsung S21 Ultra 5G",
+        "Samsung Galaxy S21 Ultra",
+        "Galaxy S21 Ultra",
+        "Samsung S21 Ultra",
+        "S21 Ultra"
       ],
       "facts": {
-        "processor": "Exynos 2100 / Snapdragon 888 (hududga qarab)",
-        "camera": "108 MP keng + 12 MP ultra-keng + 10 MP 3x + 10 MP 10x telefoto",
-        "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
-        "display": "6.8 dyuym Dynamic AMOLED 2X, 120 Hz",
-        "gaming": "Exynos 2100 / Snapdragon 888 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+        "processor": "Exynos 2100 yoki Qualcomm Snapdragon 888 (hududiy versiyaga qarab)",
+        "camera": "Orqa: 108 MP asosiy OIS + 12 MP ultra-keng + 10 MP 3x optik telefoto OIS + 10 MP 10x optik telefoto OIS; old: 40 MP",
+        "battery": "5000 mAh; 25W simli tez quvvatlash, 15W simsiz quvvatlash",
+        "display": "6.8 dyuym QHD+ (3200×1440) Dynamic AMOLED 2X, adaptiv 10–120 Hz",
+        "gaming": "Exynos 2100 yoki Snapdragon 888; o‘yin unumdorligi hududiy chipset va qurilma holatiga bog‘liq"
       },
       "scores": {
         "processor": 7.2,
@@ -1508,10 +1512,10 @@
         "gaming": 7.2
       },
       "source": {
-        "name": "Samsung rasmiy mahsulot ma’lumotlari",
-        "url": "https://www.samsung.com/"
+        "name": "Samsung Mobile Press — Galaxy S21 Ultra rasmiy texnik xususiyatlari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s21-ultra?tab=specs"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset hududga qarab farq qiladi. S Pen qo‘llab-quvvatlanadi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi, ishlab chiqaruvchi reytingi emas."
     },
     {
       "id": "samsung-s22",
