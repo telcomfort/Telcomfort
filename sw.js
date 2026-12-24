@@ -52,6 +52,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  if (url.pathname.endsWith('/data/phone-specs.json')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(new Request(request, { cache: 'no-store' }));
+        if (response && response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch (error) {
+        const cached = await cache.match(request) || await cache.match(new URL('data/phone-specs.json', APP_ROOT).href);
+        if (cached) return cached;
+        throw error;
+      }
+    })());
+    return;
+  }
+
   if (APP_SHELL.includes(url.href)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
