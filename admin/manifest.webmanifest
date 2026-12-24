@@ -1,12 +1,15 @@
 {
-  "id": "./",
+  "id": "https://telcomfort.uz/admin/",
   "name": "TELCOMFORT — Boshqaruv",
   "short_name": "TELCOMFORT",
   "lang": "uz",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "https://telcomfort.uz/admin/",
+  "scope": "https://telcomfort.uz/admin/",
   "display": "standalone",
-  "display_override": ["standalone"],
+  "display_override": [
+    "standalone"
+  ],
+  "prefer_related_applications": false,
   "orientation": "portrait",
   "background_color": "#071426",
   "theme_color": "#071426",
@@ -22,7 +25,13 @@
       "src": "./icon-512.png",
       "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     },
     {
       "src": "./icon.svg",
