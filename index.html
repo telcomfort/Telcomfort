@@ -739,6 +739,7 @@ function tcNormalizePhoneName(value){
   .replace(/\b\d+\s*(gb|tb)\b/g,' ')
   .replace(/\b(dual sim|single sim|global|usa|ll\/a|za\/a|ch\/a|j\/a|ram|rom)\b/g,' ')
   .replace(/\bnote\s+(\d+)/g,'note$1')
+  .replace(/\+/g,' plus ')
   .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcFindPhoneSpec(product, database){
