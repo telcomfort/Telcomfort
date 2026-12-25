@@ -874,7 +874,19 @@ function tcRenderValuation(data,token){
   if(v.storage){const storage=document.createElement('p');storage.textContent='Xotira: '+v.storage;box.appendChild(storage)}
   const status=document.createElement('p');status.textContent=statusText;box.appendChild(status);
   if(v.price_min!==null&&v.price_max!==null&&v.price_min!==undefined&&v.price_max!==undefined){
-   const price=document.createElement('p');price.style.fontWeight='800';price.textContent='TELCOMFORT bahosi: try{const data=await tcValuationApi({action:'get-status',request_token:token});tcRenderValuation(data,token);return data}catch(error){const box=$('tcValuationResult');if(box)box.textContent=error.message;return null}}
+   const price=document.createElement('p');price.style.fontWeight='800';price.textContent='TELCOMFORT bahosi: $'+v.price_min+' – $'+v.price_max;box.appendChild(price);
+   if(v.customer_choice==='sell'||v.customer_choice==='later'){const choice=document.createElement('p');choice.textContent='Sizning javobingiz: '+(v.customer_choice==='sell'?'Sotaman':'Keyinroq');box.appendChild(choice)}
+   else{const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';[['sell','Sotaman'],['later','Keyinroq']].forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await tcValuationApi({action:'customer-choice',request_token:token,choice:value});await tcLoadValuation(token)}catch(e){alert(e.message);b.disabled=false}};actions.appendChild(b)});box.appendChild(actions)}
+  }
+  const tgNote=document.createElement('p');tgNote.textContent='Telegramdan xabar kelishi uchun botni ulang: Telegram ochilgach, START tugmasini bir marta bosing.';tgNote.style.cssText='margin:12px 0 7px;color:#68788d;font-size:13px;line-height:1.45';box.appendChild(tgNote);
+  const tg=document.createElement('a');tg.href='https://t.me/telcomfort_aibot?start='+encodeURIComponent(token);tg.target='_blank';tg.rel='noopener';tg.textContent='✈️ Telegramni ulash';tg.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin:4px 0 8px;padding:11px 15px;border-radius:10px;background:#279bd8;color:#fff;font-weight:700;text-decoration:none;min-height:42px';box.appendChild(tg);
+  if(box.id==='tcHomeValuation'){
+   const close=document.createElement('button');close.type='button';close.className='tc-home-valuation-close';close.textContent='Baholashni yopish';close.onclick=()=>{localStorage.removeItem('tc-valuation-token');tcCurrentValuationToken=null;box.hidden=true;box.innerHTML='';const modal=$('tcValuationResult');if(modal)modal.innerHTML=''};box.appendChild(close);
+  }
+ });
+ const home=$('tcHomeValuation');if(home)home.hidden=false;
+}
+async function tcLoadValuation(token){try{const data=await tcValuationApi({action:'get-status',request_token:token});tcRenderValuation(data,token);return data}catch(error){const box=$('tcValuationResult');if(box)box.textContent=error.message;return null}}
 let tcCurrentValuationToken=localStorage.getItem('tc-valuation-token');
 $('tcHomeOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
 if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);setInterval(()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)},20000)}
@@ -997,26 +1009,6 @@ body.dark .tc-demo-panel{background:#fff;color:#18212b;border-color:#e5e9ef}
 </style>
 
 <style>.tc-trade-photo-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tc-trade-photo-preview:empty{display:none}.tc-trade-photo-preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.tc-trade-photo-count{grid-column:1/-1;font-size:11px;color:var(--muted)}#tcTradePhotos{padding:9px;background:var(--panel)}#tcTradeSubmit:disabled{opacity:.65;cursor:wait}</style>
-+v.price_min+' – try{const data=await tcValuationApi({action:'get-status',request_token:token});tcRenderValuation(data,token);return data}catch(error){const box=$('tcValuationResult');if(box)box.textContent=error.message;return null}}
-let tcCurrentValuationToken=localStorage.getItem('tc-valuation-token');
-if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);setInterval(()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)},20000)}
-$('tcOpenTrade')?.addEventListener('click',()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)});
-tcTradeForm?.addEventListener('submit',async e=>{
- e.preventDefault();const d=new FormData(tcTradeForm),chosen=[...(tcTradePhotos?.files||[])];
- if(chosen.length<1){tcTradeStatus.textContent='Kamida 1 ta telefon rasmi tanlang.';return}
- if(chosen.length>10){tcTradeStatus.textContent='Eng ko‘pi bilan 10 ta rasm yuborish mumkin.';return}
- tcTradeSubmit.disabled=true;tcTradeStatus.textContent='Rasmlar tayyorlanmoqda va so‘rov saqlanmoqda…';
- try{
-  const photos=[];for(const file of chosen)photos.push(await tcCompressTradePhoto(file));
-  const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/customer-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},body:JSON.stringify({action:'trade-valuation',model:d.get('model'),storage:d.get('storage'),battery:d.get('battery'),condition:d.get('condition'),contact:d.get('contact'),note:d.get('note'),photos})});
-  const responseText=await response.text();let result={};try{result=responseText?JSON.parse(responseText):{}}catch{result={error:responseText.slice(0,500)||'Server javobi o‘qilmadi.'}}if(!response.ok||!result.ok)throw new Error('Server ('+response.status+'): '+(result.error||result.message||'Noma’lum xatolik'));
-  if(!result.request_token)throw new Error('Ariza kaliti serverdan kelmadi.');
-  localStorage.setItem('tc-valuation-token',result.request_token);tcCurrentValuationToken=result.request_token;tcTradeStatus.textContent='So‘rovingiz qabul qilindi! TELCOMFORT xodimi 5 daqiqadan 2 soatgacha vaqt ichida javob beradi.';
-  tcTradeForm.reset();tcTradePreview.innerHTML='';await tcLoadValuation(result.request_token);
- }catch(error){tcTradeStatus.textContent=error.message||'Xatolik yuz berdi. Qayta urinib ko‘ring.'}
- finally{tcTradeSubmit.disabled=false}
-});
-
 /* TELCOMFORT dollar kursi — rasmiy MB ma’lumoti va konvertor */
 (function(){
  const $c=id=>document.getElementById(id), cacheKey='tc-usd-rate-v1';
