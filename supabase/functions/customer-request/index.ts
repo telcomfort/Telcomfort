@@ -62,8 +62,10 @@ Deno.serve(async req => {
       uploaded.push(path);
     }
 
+    const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
+    const requestToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
     const { data: row, error: insertError } = await adminDb.from("customer_phone_valuations").insert({
-      model, storage, battery, condition, contact, note, photos: uploaded, status: "new",
+      request_token: requestToken, model, storage, battery, condition, contact, note, photos: uploaded, status: "new",
     }).select("id, created_at").single();
     if (insertError) throw insertError;
 
@@ -96,7 +98,7 @@ Deno.serve(async req => {
       console.error("Telegram xabari yuborilmadi:", e);
     }
 
-    return json({ ok: true, id: row.id, telegram_sent: telegramSent });
+    return json({ ok: true, id: row.id, request_token: requestToken, telegram_sent: telegramSent });
   } catch (error) {
     console.error("customer-request:", error);
     const detail = error instanceof Error
