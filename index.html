@@ -832,6 +832,11 @@ async function tcRenderCompare(){
 }
 $('tcOpenCompare')?.addEventListener('click',()=>{tcGrowthOpen('tcCompareModal');tcRenderGrowthFeatures();tcRenderCompare()});
 $('tcOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
+// Telegram kanalidagi maxsus havola: qo‘shimcha funksiyalardagi Telefon narxlatish oynasini ochadi.
+if(new URLSearchParams(location.search).get('open')==='valuation'){
+ const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('open');history.replaceState({},'',cleanUrl.pathname+cleanUrl.hash);
+ tcCloseExtraFeatures();tcGrowthOpen('tcTradeModal');
+}
 const tcExtraOverlay=$('tcExtraFeatures');
 function tcCloseExtraFeatures(){if(tcExtraOverlay){tcExtraOverlay.hidden=true;document.body.style.overflow=''}}
 $('tcExtraOpen')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden'});
