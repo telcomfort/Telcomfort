@@ -171,12 +171,16 @@ Deno.serve(async (req) => {
           "📱 <b>" + esc(p.name) + "</b>",
           p.storage ? "💾 Xotira: " + esc(p.storage) : "",
           p.battery ? "🔋 Batareya: " + esc(p.battery) : "",
+          p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : "",
           p.condition ? "✨ Holati: " + esc(p.condition) : "",
-          p.price !== null && p.price !== undefined && String(p.price) !== "" ? "💵 Narxi: " + esc(p.price) : "",
+          p.color ? "🎨 Rang: " + esc(p.color) : "",
+          p.region ? "🌍 Hudud: " + esc(p.region) : "",
+          p.price !== null && p.price !== undefined && String(p.price) !== "" ? "💰 Narxi: " + esc(p.price) : "",
         ].filter(Boolean);
         const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
         const photo = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls[0] : p.image_url;
-        const keyboard = { inline_keyboard: [[{ text: "🌐 Saytda ko‘rish", url: productUrl }]] };
+        const valuationUrl = "https://telcomfort.uz/?open=valuation";
+        const keyboard = { inline_keyboard: [[{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlatish", url: valuationUrl }]] };
 
         if (typeof photo === "string" && /^https:\/\//i.test(photo)) {
           try {
@@ -357,14 +361,17 @@ Deno.serve(async (req) => {
         "📱 <b>"+esc(p.name)+"</b>",
         p.storage?"💾 Xotira: "+esc(p.storage):"",
         p.battery?"🔋 Batareya: "+esc(p.battery):"",
+        p.sim_esim?"📶 SIM: "+esc(p.sim_esim):"",
         p.condition?"✨ Holati: "+esc(p.condition):"",
         p.color?"🎨 Rang: "+esc(p.color):"",
-        p.price?"💵 Narxi: "+esc(p.price):"",
+        p.region?"🌍 Hudud: "+esc(p.region):"",
+        p.price?"💰 Narxi: "+esc(p.price):"",
         '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
         '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
       ].filter(Boolean);
       const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
-      const keyboard={inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url}]]};
+      const valuationUrl="https://telcomfort.uz/?open=valuation";
+      const keyboard={inline_keyboard:[[{text:"🛍 Katalog",url},{text:"💰 Narxlatish",url:valuationUrl}]]};
       if(photo && /^https:\/\//i.test(photo)){
         try{await telegram("sendPhoto",{chat_id:chatId,photo,caption:lines.join("\n").slice(0,1024),parse_mode:"HTML",reply_markup:keyboard});}
         catch{await sendMessage(lines.join("\n")+"\n"+url,keyboard);}
