@@ -16,3 +16,6 @@ verify_jwt = true
 [functions.phone-compare]
 verify_jwt = false
 
+
+[functions.valuation-portal]
+verify_jwt = false
