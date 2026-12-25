@@ -59,6 +59,8 @@ Deno.serve(async (req) => {
       p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : "",
       "",
       '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
+      '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">📍 Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon</a>',
+      '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
     ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
     const caption = lines.join("\n").slice(0, 1024);
     const valuationUrl = "https://telcomfort.uz/?open=valuation";
