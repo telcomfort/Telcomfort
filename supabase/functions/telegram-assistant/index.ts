@@ -26,6 +26,7 @@ const sha256 = async (value: string) => {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
+  let updateBody: any = null;
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
@@ -43,6 +44,7 @@ Deno.serve(async (req) => {
     };
 
     const body = await req.json();
+    updateBody = body;
 
     if (body?.action === "setup") {
       const auth = req.headers.get("Authorization");
@@ -371,7 +373,7 @@ Deno.serve(async (req) => {
   } catch (error) {
     console.error("TELCOMFORT telegram-assistant:", error);
     try {
-      const failedMessage = body?.message || body?.callback_query?.message;
+      const failedMessage = updateBody?.message || updateBody?.callback_query?.message;
       const failedChatId = failedMessage?.chat?.id;
       if (failedChatId) {
         await fetch("https://api.telegram.org/bot" + (Deno.env.get("TELEGRAM_BOT_TOKEN") || "") + "/sendMessage", {
