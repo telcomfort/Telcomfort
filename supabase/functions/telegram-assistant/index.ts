@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
       chat_id:chatId,text,parse_mode:"HTML",...(markup?{reply_markup:markup}:{}),disable_web_page_preview:true,
     });
 
-    const valuationStart = rawText.match(/^\\/start(?:@\\w+)?\\s+([A-Za-z0-9_-]{40,60})$/i);
+    const valuationStart = rawText.match(/^\/start(?:@\w+)?\s+([A-Za-z0-9_-]{40,60})$/i);
     if (valuationStart) {
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (serviceKey) {
@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
           const {error:bindError}=await adminDb.from("customer_phone_valuations")
             .update({telegram_chat_id:String(chatId),updated_at:new Date().toISOString()}).eq("id",valuation.id);
           if (bindError) throw bindError;
-          await sendMessage("✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\\n📱 "+esc(valuation.model)+"\\n\\nXodim narxni belgilagach, shu bot orqali xabar olasiz.");
+          await sendMessage("✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 "+esc(valuation.model)+"\n\nXodim narxni belgilagach, shu bot orqali xabar olasiz.");
           return reply({ok:true,valuation_linked:true});
         }
       }
