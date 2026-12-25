@@ -210,10 +210,10 @@ Deno.serve(async (req) => {
       const total = Number(count || 0);
       const lastPage = Math.max(0, Math.ceil(total / safeSize) - 1);
       const nav: Array<Array<Record<string, string>>> = [];
-      if (safePage > 0) {
+      if (safeSize === 5 && safePage > 0) {
         nav.push([{ text: "⬅️ Oldingi", callback_data: "tc_page_" + (category || "all") + "_" + (safePage - 1) }]);
       }
-      if (safePage < lastPage) {
+      if (safeSize === 5 && safePage < lastPage) {
         nav.push([{ text: "Keyingi ➡️", callback_data: "tc_page_" + (category || "all") + "_" + (safePage + 1) }]);
       }
       nav.push([{ text: "⬅️ Bosh menyu", callback_data: "tc_home" }]);
@@ -250,7 +250,7 @@ Deno.serve(async (req) => {
     }
 
     if(/^\/yangila(?:@\w+)?$/i.test(rawText)){
-      if(String(message?.from?.id)!=="1227764924") return reply({error:"Faqat bot administratori."},403);
+      if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
       const webhookUrl=supabaseUrl+"/functions/v1/telegram-assistant";
       const result=await telegram("setWebhook",{url:webhookUrl,secret_token:expected,allowed_updates:["message","callback_query"]});
       await sendMessage("✅ Bot yangilandi. Endi menyu tugmalari va katalog bo‘limlari ishlashi kerak.\n"+(result.description||"Webhook sozlandi."),homeKeyboard);
@@ -258,7 +258,7 @@ Deno.serve(async (req) => {
     }
 
     if(/^\/kanalmenyu(?:@\w+)?$/i.test(rawText)){
-      if(String(message?.from?.id)!=="1227764924") return reply({error:"Faqat bot administratori."},403);
+      if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
       const channel="@telcomfort";
       const post=await telegram("sendMessage",{
         chat_id:channel,
@@ -278,22 +278,6 @@ Deno.serve(async (req) => {
         : "✅ Menyu kanalga joylandi. ⚠️ Lekin postni mahkamlash amalga oshmadi. Botga postlarni mahkamlash huquqini bering.", homeKeyboard);
       return reply({ok:true});
     }
-
-    const startPayload=(rawText.match(/^\/start(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?/i)||[])[1]||"";
-    if(/^\/start(?:@\w+)?(?:\s+[A-Za-z0-9_-]+)?$/i.test(rawText)){
-      if(startPayload==="catalog"){await sendHome();await sendProducts();return reply({ok:true});}
-      if(startPayload==="short"){await sendHome();await sendProducts(chatId,"",0,3);return reply({ok:true});}
-      if(startPayload==="rate"){await sendHome();await sendRate();return reply({ok:true});}
-      if(startPayload==="valuation"){await sendHome();await sendValuation();return reply({ok:true});}
-      if(!startPayload){await sendHome();return reply({ok:true});}
-    }
-    if(rawText==="📱 Telefon katalogi"){await sendProducts();return reply({ok:true});}
-    if(rawText==="📋 Qisqa katalog"){await sendProducts(chatId,"",0,3);return reply({ok:true});}
-    if(rawText==="♻️ Telefon narxlatish"){await sendValuation();return reply({ok:true});}
-    if(rawText==="💵 Dollar kursi"){await sendRate();return reply({ok:true});}
-    if(rawText==="🌐 Saytga kirish"){await telegram("sendMessage",{chat_id:chatId,text:"🌐 TELCOMFORT onlayn do‘koni:",reply_markup:{inline_keyboard:[[{text:"TELCOMFORT.UZ",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
-    if(rawText==="📍 Do‘kon manzili"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
-
 
     const valuationStart = rawText.match(/^\/start(?:@\w+)?\s+([A-Za-z0-9_-]{40,60})$/i);
     if (valuationStart) {
@@ -315,6 +299,23 @@ Deno.serve(async (req) => {
         }
       }
     }
+
+
+    const startPayload=(rawText.match(/^\/start(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?/i)||[])[1]||"";
+    if(/^\/start(?:@\w+)?(?:\s+[A-Za-z0-9_-]+)?$/i.test(rawText)){
+      if(startPayload==="catalog"){await sendHome();await sendProducts();return reply({ok:true});}
+      if(startPayload==="short"){await sendHome();await sendProducts(chatId,"",0,3);return reply({ok:true});}
+      if(startPayload==="rate"){await sendHome();await sendRate();return reply({ok:true});}
+      if(startPayload==="valuation"){await sendHome();await sendValuation();return reply({ok:true});}
+      if(!startPayload){await sendHome();return reply({ok:true});}
+    }
+    if(rawText==="📱 Telefon katalogi"){await sendProducts();return reply({ok:true});}
+    if(rawText==="📋 Qisqa katalog"){await sendProducts(chatId,"",0,3);return reply({ok:true});}
+    if(rawText==="♻️ Telefon narxlatish"){await sendValuation();return reply({ok:true});}
+    if(rawText==="💵 Dollar kursi"){await sendRate();return reply({ok:true});}
+    if(rawText==="🌐 Saytga kirish"){await telegram("sendMessage",{chat_id:chatId,text:"🌐 TELCOMFORT onlayn do‘koni:",reply_markup:{inline_keyboard:[[{text:"TELCOMFORT.UZ",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
+    if(rawText==="📍 Do‘kon manzili"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
+
 
     if (/^\/(help)(@\w+)?/i.test(rawText)) {
       await sendHome();
