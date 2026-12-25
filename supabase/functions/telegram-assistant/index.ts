@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
     const expected = await sha256(botToken);
     if (req.headers.get("x-telegram-bot-api-secret-token") !== expected) return reply({error:"Ruxsatsiz so‘rov."},401);
 
-    const message = body?.message;
+    const message = body?.message || body?.callback_query?.message;
     const chatId = message?.chat?.id;
     const rawText = String(message?.text || "").trim();
     if (!chatId || (!rawText && !body?.callback_query)) return reply({ok:true});
