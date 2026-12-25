@@ -99,39 +99,152 @@ Deno.serve(async (req) => {
       text:"♻️ <b>Telefoningizni TELCOMFORT’da baholating</b>\n\nSayt orqali telefon modeli, xotirasi, batareya holati va 1–10 ta rasmini yuboring. Xodim odatda 5 daqiqadan 2 soatgacha javob beradi.\n\n👇 Baholash sahifasini oching:",
       parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"📲 Telefonni narxlatish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true,
     });
-    const sendProducts = async (target: string | number = chatId, category = "") => {
-      let query=supabase.from("products").select("id,name,category,storage,battery,condition,price,image_url,image_urls,created_at").eq("is_active",true).is("sold_at",null).order("created_at",{ascending:false}).limit(5);
-      if(category==="iphone") query=query.or("category.ilike.%iphone%,name.ilike.%iphone%");
-      else if(category==="samsung") query=query.or("category.ilike.%samsung%,name.ilike.%samsung%");
-      else if(category==="xiaomi") query=query.or("category.ilike.%xiaomi%,category.ilike.%redmi%,name.ilike.%xiaomi%,name.ilike.%redmi%");
-      else if(category==="other") query=query.not("name","ilike","%iphone%").not("name","ilike","%samsung%").not("name","ilike","%xiaomi%").not("name","ilike","%redmi%");
-      const {data,error}=await query;
-      if(error) throw error;
-      const rows=data||[];
-      if(!rows.length){await telegram("sendMessage",{chat_id:target,text:"Hozir bu bo‘limda faol telefon topilmadi. To‘liq katalogni saytdan ko‘ring.",reply_markup:homeKeyboard});return;}
-      const label=category?({iphone:"iPhone",samsung:"Samsung",xiaomi:"Xiaomi",other:"Boshqa telefonlar"}[category]||"Telefonlar"):"So‘nggi telefonlar";
-      await telegram("sendMessage",{chat_id:target,text:"📱 <b>TELCOMFORT katalogi — "+label+"</b>\nQuyida saytdagi mavjud telefonlardan namunalar:",parse_mode:"HTML",reply_markup:categoriesKeyboard});
-      for(const p of rows){
-        const lines=["📱 <b>"+esc(p.name)+"</b>",p.storage?"💾 Xotira: "+esc(p.storage):"",p.battery?"🔋 Batareya: "+esc(p.battery):"",p.condition?"✨ Holati: "+esc(p.condition):"",p.price?"💵 Narxi: "+esc(p.price):""].filter(Boolean);
-        const productUrl="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
-        const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
-        const kb={inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url:productUrl}]]};
-        if(photo&&/^https:\/\//i.test(photo)){
-          try{await telegram("sendPhoto",{chat_id:target,photo,caption:lines.join("\n").slice(0,1024),parse_mode:"HTML",reply_markup:kb});}
-          catch{await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+productUrl,parse_mode:"HTML",reply_markup:kb});}
-        } else await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+productUrl,parse_mode:"HTML",reply_markup:kb});
+    const sendProducts = async (
+      target: string | number = chatId,
+      category = "",
+      page = 0,
+      pageSize = 5,
+    ) => {
+      const safePage = Math.max(0, Math.min(100, Math.floor(page)));
+      const safeSize = Math.max(1, Math.min(5, Math.floor(pageSize)));
+      const columns = "id,name,category,storage,battery,condition,price,image_url,image_urls,created_at";
+      let query = supabase.from("products")
+        .select(columns, { count: "exact" })
+        .eq("is_active", true)
+        .is("sold_at", null)
+        .order("created_at", { ascending: false });
+
+      if (category === "iphone") {
+        query = query.or("category.ilike.%iphone%,name.ilike.%iphone%");
+      } else if (category === "samsung") {
+        query = query.or("category.ilike.%samsung%,name.ilike.%samsung%");
+      } else if (category === "xiaomi") {
+        query = query.or("category.ilike.%xiaomi%,category.ilike.%redmi%,name.ilike.%xiaomi%,name.ilike.%redmi%");
+      } else if (category === "other") {
+        for (const word of ["iphone", "samsung", "xiaomi", "redmi"]) {
+          query = query.not("name", "ilike", "%" + word + "%");
+          query = query.not("category", "ilike", "%" + word + "%");
+        }
       }
+
+      const from = safePage * safeSize;
+      const { data, error, count } = await query.range(from, from + safeSize - 1);
+      if (error) throw new Error("Katalogni yuklashda xatolik: " + error.message);
+
+      const rows = data || [];
+      const labels: Record<string, string> = {
+        iphone: "iPhone",
+        samsung: "Samsung",
+        xiaomi: "Xiaomi / Redmi",
+        other: "Boshqa telefonlar",
+      };
+      const label = category ? (labels[category] || "Telefonlar") : "Barcha telefonlar";
+
+      if (safePage === 0) {
+        await telegram("sendMessage", {
+          chat_id: target,
+          text: "📱 <b>TELCOMFORT katalogi — " + esc(label) + "</b>\nMavjud telefonlardan namunalar. Bo‘limni tanlash uchun quyidagi tugmalardan foydalaning.",
+          parse_mode: "HTML",
+          reply_markup: {
+            inline_keyboard: [
+              [{ text: "iPhone", callback_data: "tc_cat_iphone_0" }, { text: "Samsung", callback_data: "tc_cat_samsung_0" }],
+              [{ text: "Xiaomi", callback_data: "tc_cat_xiaomi_0" }, { text: "Boshqa", callback_data: "tc_cat_other_0" }],
+            ],
+          },
+          disable_web_page_preview: true,
+        });
+      }
+
+      if (!rows.length) {
+        await telegram("sendMessage", {
+          chat_id: target,
+          text: safePage ? "Bu bo‘limda boshqa telefon topilmadi." : "Hozir bu bo‘limda faol telefon topilmadi. To‘liq katalogni saytdan ko‘ring.",
+          reply_markup: homeKeyboard,
+        });
+        return;
+      }
+
+      for (const p of rows) {
+        const lines = [
+          "📱 <b>" + esc(p.name) + "</b>",
+          p.storage ? "💾 Xotira: " + esc(p.storage) : "",
+          p.battery ? "🔋 Batareya: " + esc(p.battery) : "",
+          p.condition ? "✨ Holati: " + esc(p.condition) : "",
+          p.price !== null && p.price !== undefined && String(p.price) !== "" ? "💵 Narxi: " + esc(p.price) : "",
+        ].filter(Boolean);
+        const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
+        const photo = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls[0] : p.image_url;
+        const keyboard = { inline_keyboard: [[{ text: "🌐 Saytda ko‘rish", url: productUrl }]] };
+
+        if (typeof photo === "string" && /^https:\/\//i.test(photo)) {
+          try {
+            await telegram("sendPhoto", {
+              chat_id: target,
+              photo,
+              caption: lines.join("\n").slice(0, 1024),
+              parse_mode: "HTML",
+              reply_markup: keyboard,
+            });
+          } catch (_photoError) {
+            await telegram("sendMessage", {
+              chat_id: target,
+              text: lines.join("\n") + "\n" + productUrl,
+              parse_mode: "HTML",
+              reply_markup: keyboard,
+              disable_web_page_preview: true,
+            });
+          }
+        } else {
+          await telegram("sendMessage", {
+            chat_id: target,
+            text: lines.join("\n") + "\n" + productUrl,
+            parse_mode: "HTML",
+            reply_markup: keyboard,
+            disable_web_page_preview: true,
+          });
+        }
+      }
+
+      const total = Number(count || 0);
+      const lastPage = Math.max(0, Math.ceil(total / safeSize) - 1);
+      const nav: Array<Array<Record<string, string>>> = [];
+      if (safePage > 0) {
+        nav.push([{ text: "⬅️ Oldingi", callback_data: "tc_page_" + (category || "all") + "_" + (safePage - 1) }]);
+      }
+      if (safePage < lastPage) {
+        nav.push([{ text: "Keyingi ➡️", callback_data: "tc_page_" + (category || "all") + "_" + (safePage + 1) }]);
+      }
+      nav.push([{ text: "⬅️ Bosh menyu", callback_data: "tc_home" }]);
+      await telegram("sendMessage", {
+        chat_id: target,
+        text: "Ko‘rsatilmoqda: " + (from + 1) + "–" + (from + rows.length) + " / " + total + " ta telefon.",
+        reply_markup: { inline_keyboard: nav },
+        disable_web_page_preview: true,
+      });
     };
 
-    if(body?.callback_query){
-      const cb=body.callback_query,action=String(cb.data||""),target=cb.message?.chat?.id||cb.from?.id;
-      await telegram("answerCallbackQuery",{callback_query_id:cb.id});
-      if(action==="tc_home") await sendHome(target);
-      else if(action==="tc_cat_iphone") await sendProducts(target,"iphone");
-      else if(action==="tc_cat_samsung") await sendProducts(target,"samsung");
-      else if(action==="tc_cat_xiaomi") await sendProducts(target,"xiaomi");
-      else if(action==="tc_cat_other") await sendProducts(target,"other");
-      return reply({ok:true});
+    if (body?.callback_query) {
+      const cb = body.callback_query;
+      const action = String(cb.data || "");
+      const target = cb.message?.chat?.id || cb.from?.id;
+      try {
+        await telegram("answerCallbackQuery", { callback_query_id: cb.id });
+      } catch (_callbackError) {
+        // Eski callback javoblari Telegram tomonidan rad etilishi mumkin.
+      }
+
+      if (action === "tc_home") {
+        await sendHome(target);
+      } else {
+        const categoryMatch = action.match(/^tc_cat_(iphone|samsung|xiaomi|other)_(\d+)$/);
+        const pageMatch = action.match(/^tc_page_(all|iphone|samsung|xiaomi|other)_(\d+)$/);
+        if (categoryMatch) {
+          await sendProducts(target, categoryMatch[1], Number(categoryMatch[2]));
+        } else if (pageMatch) {
+          await sendProducts(target, pageMatch[1] === "all" ? "" : pageMatch[1], Number(pageMatch[2]));
+        }
+      }
+      return reply({ ok: true });
     }
 
     if(/^\/yangila(?:@\w+)?$/i.test(rawText)){
@@ -155,21 +268,25 @@ Deno.serve(async (req) => {
           [{text:"🌐 TELCOMFORT sayti",url:"https://telcomfort.uz"},{text:"📍 Do‘kon manzili",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]
         ]}
       });
-      try{await telegram("pinChatMessage",{chat_id:channel,message_id:post.result.message_id,disable_notification:true});}catch(_e){}
-      await sendMessage("✅ TELCOMFORT xizmatlar menyusi kanalga joylandi va mahkamlandi.",homeKeyboard);
+      let pinned = true;
+      try { await telegram("pinChatMessage", { chat_id: channel, message_id: post.result.message_id, disable_notification: true }); }
+      catch (_pinError) { pinned = false; }
+      await sendMessage(pinned
+        ? "✅ TELCOMFORT xizmatlar menyusi kanalga joylandi va mahkamlandi."
+        : "✅ Menyu kanalga joylandi. ⚠️ Lekin postni mahkamlash amalga oshmadi. Botga postlarni mahkamlash huquqini bering.", homeKeyboard);
       return reply({ok:true});
     }
 
     const startPayload=(rawText.match(/^\/start(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?/i)||[])[1]||"";
     if(/^\/start(?:@\w+)?(?:\s+[A-Za-z0-9_-]+)?$/i.test(rawText)){
       if(startPayload==="catalog"){await sendHome();await sendProducts();return reply({ok:true});}
-      if(startPayload==="short"){await sendHome();await sendProducts();return reply({ok:true});}
+      if(startPayload==="short"){await sendHome();await sendProducts(chatId,"",0,3);return reply({ok:true});}
       if(startPayload==="rate"){await sendHome();await sendRate();return reply({ok:true});}
       if(startPayload==="valuation"){await sendHome();await sendValuation();return reply({ok:true});}
       if(!startPayload){await sendHome();return reply({ok:true});}
     }
     if(rawText==="📱 Telefon katalogi"){await sendProducts();return reply({ok:true});}
-    if(rawText==="📋 Qisqa katalog"){await sendProducts();return reply({ok:true});}
+    if(rawText==="📋 Qisqa katalog"){await sendProducts(chatId,"",0,3);return reply({ok:true});}
     if(rawText==="♻️ Telefon narxlatish"){await sendValuation();return reply({ok:true});}
     if(rawText==="💵 Dollar kursi"){await sendRate();return reply({ok:true});}
     if(rawText==="🌐 Saytga kirish"){await telegram("sendMessage",{chat_id:chatId,text:"🌐 TELCOMFORT onlayn do‘koni:",reply_markup:{inline_keyboard:[[{text:"TELCOMFORT.UZ",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
@@ -252,6 +369,23 @@ Deno.serve(async (req) => {
     }
     return reply({ok:true});
   } catch (error) {
-    return reply({error:error instanceof Error?error.message:"Noma’lum xato"},500);
+    console.error("TELCOMFORT telegram-assistant:", error);
+    try {
+      const failedMessage = body?.message || body?.callback_query?.message;
+      const failedChatId = failedMessage?.chat?.id;
+      if (failedChatId) {
+        await fetch("https://api.telegram.org/bot" + (Deno.env.get("TELEGRAM_BOT_TOKEN") || "") + "/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: failedChatId,
+            text: "Kechirasiz, so‘rovni bajarishda xatolik yuz berdi. Iltimos, birozdan keyin qayta urinib ko‘ring.",
+          }),
+        });
+      }
+    } catch (_notifyError) {
+      console.error("Foydalanuvchiga xato xabari yuborilmadi.");
+    }
+    return reply({ ok: true, error: error instanceof Error ? error.message : "Noma’lum xato" });
   }
 });
