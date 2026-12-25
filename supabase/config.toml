@@ -16,5 +16,3 @@ verify_jwt = true
 [functions.phone-compare]
 verify_jwt = false
 
-[functions.customer-request]
-verify_jwt = false
