@@ -22,8 +22,8 @@ Deno.serve(async req => {
     const token = Deno.env.get("TELEGRAM_BOT_TOKEN");
     const url = Deno.env.get("SUPABASE_URL");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!token || !url || !serviceKey) {
-      return json({ error: "Server sozlamalari to‘liq emas. TELEGRAM_BOT_TOKEN va SUPABASE_SERVICE_ROLE_KEY tekshirilsin." }, 500);
+    if (!url || !serviceKey) {
+      return json({ error: "Server sozlamalari to‘liq emas. Supabase server kalitlari tekshirilsin." }, 500);
     }
 
     if (body?.action !== "trade-valuation") {
@@ -83,7 +83,7 @@ Deno.serve(async req => {
     ].join("\n");
 
     let telegramSent = false;
-    try {
+    if (token) try {
       const tg = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
