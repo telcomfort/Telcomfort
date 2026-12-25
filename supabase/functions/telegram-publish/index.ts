@@ -58,7 +58,6 @@ Deno.serve(async (req) => {
       p.price ? "💰 Narxi: " + esc(p.price) : "",
       p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : "",
       "",
-      '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
       '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT Namangan</a>',
       '<a href="tel:+998336902255">📞 Tel qilish: +998336902255</a>',
     ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
