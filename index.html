@@ -734,16 +734,21 @@ function tcLoadPhoneSpecs(){
  return tcPhoneSpecsPromise;
 }
 function tcNormalizePhoneName(value){
- return String(value||'').toLowerCase().replace(/\b(dual sim|single sim|global|usa|ll\/a|za\/a|ch\/a|j\/a)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+ return String(value||'').toLowerCase()
+  .replace(/\b\d+\s*\/\s*\d+\s*(gb|tb)\b/g,' ')
+  .replace(/\b\d+\s*(gb|tb)\b/g,' ')
+  .replace(/\b(dual sim|single sim|global|usa|ll\/a|za\/a|ch\/a|j\/a|ram|rom)\b/g,' ')
+  .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcFindPhoneSpec(product, database){
  const name=tcNormalizePhoneName(product.name);
+ const paddedName=' '+name+' ';
  const candidates=[];
  (database.models||[]).forEach(m=>(m.aliases||[m.model]).forEach(a=>{
   const key=tcNormalizePhoneName(a);
   if(!key)return;
   if(name===key)candidates.push({m,key,exact:true});
-  else if(name.startsWith(key+' ')||name.includes(' '+key+' '))candidates.push({m,key,exact:false});
+  else if(paddedName.includes(' '+key+' '))candidates.push({m,key,exact:false});
  }));
  candidates.sort((a,b)=>(Number(b.exact)-Number(a.exact))||(b.key.length-a.key.length));
  return candidates[0]?.m||null;
