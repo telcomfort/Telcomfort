@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung Galaxy S/Note/A va Redmi Note oilalarining asosiy modellari kiritilgan; ayrim mintaqaviy variantlar hali tekshirilmoqda.",
   "models": [
     {
@@ -3200,6 +3200,372 @@
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s26-fe?tab=specs"
       },
       "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a21s",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A21s",
+      "aliases": [
+        "Samsung Galaxy A21s",
+        "Galaxy A21s",
+        "Samsung A21s",
+        "A21s"
+      ],
+      "facts": {
+        "processor": "Samsung Exynos 850",
+        "camera": "48 MP asosiy + 8 MP ultra-keng + 2 MP makro + 2 MP chuqurlik; old 13 MP",
+        "battery": "5000 mAh; 15W tez quvvatlash",
+        "display": "6.5 dyuym HD+ PLS TFT, 60 Hz",
+        "gaming": "Exynos 850; kundalik va yengil o‘yinlar uchun, og‘ir o‘yinlarda cheklangan"
+      },
+      "scores": {
+        "processor": 4.5,
+        "camera": 5.8,
+        "battery": 8.5,
+        "display": 5.5,
+        "gaming": 4.3
+      },
+      "source": {
+        "name": "Samsung Newsroom — Galaxy A21s",
+        "url": "https://news.samsung.com/uk/samsung-adds-the-new-galaxy-a21s-to-the-galaxy-a-family"
+      },
+      "note": "Rasmiy Samsung ma’lumotlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a31",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A31",
+      "aliases": [
+        "Samsung Galaxy A31",
+        "Galaxy A31",
+        "Samsung A31",
+        "A31"
+      ],
+      "facts": {
+        "processor": "MediaTek Helio P65 (MT6768)",
+        "camera": "48 MP asosiy + 8 MP ultra-keng + 5 MP makro + 5 MP chuqurlik; old 20 MP",
+        "battery": "5000 mAh; 15W tez quvvatlash",
+        "display": "6.4 dyuym FHD+ Super AMOLED, 60 Hz",
+        "gaming": "Helio P65; kundalik va o‘rtacha yengil o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 5,
+        "camera": 6.3,
+        "battery": 8.5,
+        "display": 7.5,
+        "gaming": 4.8
+      },
+      "source": {
+        "name": "Samsung rasmiy Galaxy A31 ma’lumotlari",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a31"
+      },
+      "note": "Texnik xususiyatlar Samsung e-katalogi va rasmiy mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-a41",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A41",
+      "aliases": [
+        "Samsung Galaxy A41",
+        "Galaxy A41",
+        "Samsung A41",
+        "A41"
+      ],
+      "facts": {
+        "processor": "MediaTek Helio P65 (MT6768)",
+        "camera": "48 MP asosiy + 8 MP ultra-keng + 5 MP chuqurlik; old 25 MP",
+        "battery": "3500 mAh; 15W tez quvvatlash",
+        "display": "6.1 dyuym FHD+ Super AMOLED, 60 Hz",
+        "gaming": "Helio P65; kundalik va yengil o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 5,
+        "camera": 6,
+        "battery": 5.8,
+        "display": 7.5,
+        "gaming": 4.8
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy A41",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a41"
+      },
+      "note": "Chipset va ayrim xususiyatlar bozor versiyasiga qarab farq qilishi mumkin. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-a51",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A51",
+      "aliases": [
+        "Samsung Galaxy A51",
+        "Galaxy A51",
+        "Samsung A51",
+        "A51",
+        "Galaxy A51 4G"
+      ],
+      "facts": {
+        "processor": "Samsung Exynos 9611",
+        "camera": "48 MP asosiy + 12 MP ultra-keng + 5 MP makro + 5 MP chuqurlik; old 32 MP",
+        "battery": "4000 mAh; 15W tez quvvatlash",
+        "display": "6.5 dyuym FHD+ Super AMOLED, 60 Hz",
+        "gaming": "Exynos 9611; kundalik va o‘rtacha yengil o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 5.5,
+        "camera": 6.7,
+        "battery": 6.2,
+        "display": 7.8,
+        "gaming": 5.2
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy A51",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a51?tab=specs"
+      },
+      "note": "A51 4G versiyasi. A51 5G alohida chipset va xususiyatlarga ega. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-a54",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A54 5G",
+      "aliases": [
+        "Samsung Galaxy A54 5G",
+        "Galaxy A54 5G",
+        "Samsung A54 5G",
+        "Galaxy A54",
+        "Samsung A54",
+        "A54"
+      ],
+      "facts": {
+        "processor": "Samsung Exynos 1380",
+        "camera": "50 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro; old 32 MP",
+        "battery": "5000 mAh; 25W simli quvvatlash",
+        "display": "6.4 dyuym FHD+ Super AMOLED, 120 Hz",
+        "gaming": "Exynos 1380; o‘rtacha va ko‘plab ommabop o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 7,
+        "camera": 7.8,
+        "battery": 8,
+        "display": 8.5,
+        "gaming": 6.8
+      },
+      "source": {
+        "name": "Samsung Uzbekistan — Galaxy A54 5G",
+        "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a54-5g-awesome-white-256gb-sm-a546ezwdskz/"
+      },
+      "note": "Samsung Uzbekistan texnik xususiyatlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+    },
+    {
+      "id": "samsung-a71",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy A71",
+      "aliases": [
+        "Samsung Galaxy A71",
+        "Galaxy A71",
+        "Samsung A71",
+        "A71"
+      ],
+      "facts": {
+        "processor": "Qualcomm Snapdragon 730",
+        "camera": "64 MP asosiy + 12 MP ultra-keng + 5 MP makro + 5 MP chuqurlik; old 32 MP",
+        "battery": "4500 mAh; 25W tez quvvatlash",
+        "display": "6.7 dyuym FHD+ Super AMOLED Plus, 60 Hz",
+        "gaming": "Snapdragon 730; kundalik va o‘rtacha o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 6.3,
+        "camera": 7.2,
+        "battery": 7.5,
+        "display": 8,
+        "gaming": 6
+      },
+      "source": {
+        "name": "Samsung Newsroom — Galaxy A71 va A51",
+        "url": "https://news.samsung.com/global/samsung-announces-new-galaxy-a71-and-galaxy-a51"
+      },
+      "note": "Rasmiy Samsung ma’lumotlari. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-s10-lite",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S10 Lite",
+      "aliases": [
+        "Samsung Galaxy S10 Lite",
+        "Galaxy S10 Lite",
+        "Samsung S10 Lite",
+        "S10 Lite"
+      ],
+      "facts": {
+        "processor": "Qualcomm Snapdragon 855",
+        "camera": "48 MP OIS asosiy + 12 MP ultra-keng + 5 MP makro; old 32 MP",
+        "battery": "4500 mAh; 45W tez quvvatlash",
+        "display": "6.7 dyuym FHD+ Super AMOLED Plus, 60 Hz",
+        "gaming": "Snapdragon 855; ko‘plab o‘yinlarni yaxshi ishlatadi, lekin eski avlod platformasi"
+      },
+      "scores": {
+        "processor": 7,
+        "camera": 7.4,
+        "battery": 8,
+        "display": 8,
+        "gaming": 7
+      },
+      "source": {
+        "name": "Samsung Newsroom — S10 Lite va Note10 Lite",
+        "url": "https://news.samsung.com/global/samsung-brings-galaxy-to-more-people-introducing-galaxy-s10-lite-and-note10-lite"
+      },
+      "note": "Rasmiy global versiya ma’lumotlari. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-s20-fe",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S20 FE",
+      "aliases": [
+        "Samsung Galaxy S20 FE",
+        "Galaxy S20 FE",
+        "Samsung S20 FE",
+        "S20 FE",
+        "Galaxy S20 Fan Edition"
+      ],
+      "facts": {
+        "processor": "Exynos 990 yoki Snapdragon 865 (LTE/5G va hududga qarab)",
+        "camera": "12 MP OIS asosiy + 12 MP ultra-keng + 8 MP 3x optik telefoto; old 32 MP",
+        "battery": "4500 mAh; 25W simli va 15W simsiz quvvatlash",
+        "display": "6.5 dyuym FHD+ Super AMOLED, 120 Hz",
+        "gaming": "Exynos 990 yoki Snapdragon 865; Snapdragon varianti odatda kuchliroq"
+      },
+      "scores": {
+        "processor": 7.5,
+        "camera": 8,
+        "battery": 7.5,
+        "display": 8.5,
+        "gaming": 7.5
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy S20 FE",
+        "url": "https://www.samsungmobilepress.com/articles/unveiling-samsung-galaxy-s20-fe-fan-favorite-features-at-an-accessible-price-point"
+      },
+      "note": "Chipset LTE/5G va hududiy variantga qarab farq qiladi. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-s21-fe",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S21 FE 5G",
+      "aliases": [
+        "Samsung Galaxy S21 FE 5G",
+        "Galaxy S21 FE 5G",
+        "Samsung S21 FE 5G",
+        "Galaxy S21 FE",
+        "Samsung S21 FE",
+        "S21 FE"
+      ],
+      "facts": {
+        "processor": "Exynos 2100 yoki Qualcomm Snapdragon 888 (hududga qarab)",
+        "camera": "12 MP OIS asosiy + 12 MP ultra-keng + 8 MP 3x optik telefoto; old 32 MP",
+        "battery": "4500 mAh; 25W simli va 15W simsiz quvvatlash",
+        "display": "6.4 dyuym FHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2100 yoki Snapdragon 888; flagman darajasidagi o‘yin unumdorligi"
+      },
+      "scores": {
+        "processor": 7.8,
+        "camera": 8,
+        "battery": 7.2,
+        "display": 8.7,
+        "gaming": 7.8
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy S21 FE 5G",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_s21_fe_5g?tab=specs"
+      },
+      "note": "Chipset hudud va operatorga qarab farq qiladi. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-s25-edge",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S25 Edge",
+      "aliases": [
+        "Samsung Galaxy S25 Edge",
+        "Galaxy S25 Edge",
+        "Samsung S25 Edge",
+        "S25 Edge"
+      ],
+      "facts": {
+        "processor": "Qualcomm Snapdragon 8 Elite for Galaxy",
+        "camera": "200 MP OIS asosiy + 12 MP ultra-keng; old 12 MP",
+        "battery": "3900 mAh; 25W simli quvvatlash",
+        "display": "6.7 dyuym QHD+ Dynamic AMOLED 2X, adaptiv 1–120 Hz",
+        "gaming": "Snapdragon 8 Elite for Galaxy; yuqori darajadagi o‘yin unumdorligi, yupqa korpusda qizish va batareya sarfi kuzatilishi mumkin"
+      },
+      "scores": {
+        "processor": 9.5,
+        "camera": 9,
+        "battery": 6.2,
+        "display": 9.3,
+        "gaming": 9.2
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy S25 Edge",
+        "url": "https://www.samsungmobilepress.com/articles/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation"
+      },
+      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-s25-fe",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S25 FE",
+      "aliases": [
+        "Samsung Galaxy S25 FE",
+        "Galaxy S25 FE",
+        "Samsung S25 FE",
+        "S25 FE"
+      ],
+      "facts": {
+        "processor": "Samsung Exynos 2400",
+        "camera": "50 MP OIS asosiy + 12 MP ultra-keng + 8 MP 3x optik telefoto; old 12 MP",
+        "battery": "4900 mAh; 45W simli va 15W simsiz quvvatlash",
+        "display": "6.7 dyuym FHD+ Dynamic AMOLED 2X, 120 Hz",
+        "gaming": "Exynos 2400; flagman darajasiga yaqin o‘yin unumdorligi"
+      },
+      "scores": {
+        "processor": 8.7,
+        "camera": 8.3,
+        "battery": 8.2,
+        "display": 8.8,
+        "gaming": 8.4
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy S25 FE",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s25-fe?tab=specs"
+      },
+      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORT bahosi."
+    },
+    {
+      "id": "samsung-note10-lite",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Note10 Lite",
+      "aliases": [
+        "Samsung Galaxy Note10 Lite",
+        "Galaxy Note10 Lite",
+        "Samsung Note10 Lite",
+        "Note10 Lite"
+      ],
+      "facts": {
+        "processor": "Exynos 9810",
+        "camera": "12 MP OIS asosiy + 12 MP ultra-keng + 12 MP OIS telefoto; old 32 MP",
+        "battery": "4500 mAh; 25W tez quvvatlash",
+        "display": "6.7 dyuym FHD+ Super AMOLED, 60 Hz",
+        "gaming": "Exynos 9810; eski flagman chipseti, kundalik va o‘rtacha o‘yinlar uchun"
+      },
+      "scores": {
+        "processor": 6.2,
+        "camera": 7.2,
+        "battery": 8,
+        "display": 8,
+        "gaming": 5.8
+      },
+      "source": {
+        "name": "Samsung Mobile Press — Galaxy Note10 Lite",
+        "url": "https://www.samsungmobilepress.com/media-assets/galaxy_note10_lite?tab=specs"
+      },
+      "note": "Rasmiy Samsung Mobile Press ma’lumotlari. Ballar TELCOMFORT bahosi."
     }
   ]
 }
