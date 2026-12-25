@@ -99,6 +99,9 @@ Deno.serve(async req => {
     return json({ ok: true, id: row.id, telegram_sent: telegramSent });
   } catch (error) {
     console.error("customer-request:", error);
-    return json({ error: error instanceof Error ? error.message : "Server xatosi" }, 500);
+    const detail = error instanceof Error
+      ? error.message
+      : (typeof error === "string" ? error : JSON.stringify(error) || "Noma’lum server xatosi");
+    return json({ error: detail }, 500);
   }
 });
