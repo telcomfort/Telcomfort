@@ -138,7 +138,7 @@ Deno.serve(async (req) => {
       if(String(message?.from?.id)!=="1227764924") return reply({error:"Faqat bot administratori."},403);
       const webhookUrl=supabaseUrl+"/functions/v1/telegram-assistant";
       const result=await telegram("setWebhook",{url:webhookUrl,secret_token:expected,allowed_updates:["message","callback_query"]});
-      await sendMessage("✅ Bot yangilandi. Endi menyu tugmalari va katalog bo‘limlari ishlashi kerak.\\n"+(result.description||"Webhook sozlandi."),homeKeyboard);
+      await sendMessage("✅ Bot yangilandi. Endi menyu tugmalari va katalog bo‘limlari ishlashi kerak.\n"+(result.description||"Webhook sozlandi."),homeKeyboard);
       return reply({ok:true});
     }
 
