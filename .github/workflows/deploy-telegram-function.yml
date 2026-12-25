@@ -7,6 +7,7 @@ on:
       - "supabase/functions/telegram-publish/**"
       - "supabase/functions/telegram-assistant/**"
       - "supabase/functions/customer-request/**"
+      - "supabase/functions/valuation-portal/**"
       - "supabase/config.toml"
       - ".github/workflows/deploy-telegram-function.yml"
   workflow_dispatch:
@@ -21,6 +22,10 @@ jobs:
           version: latest
       - name: Deploy customer request and phone valuation
         run: supabase functions deploy customer-request --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - name: Deploy customer valuation portal
+        run: supabase functions deploy valuation-portal --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       - name: Deploy Telegram publisher
