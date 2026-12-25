@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung Galaxy S/Note/A va Redmi Note oilalarining asosiy modellari kiritilgan; ayrim mintaqaviy variantlar hali tekshirilmoqda.",
   "models": [
     {
@@ -1582,7 +1582,10 @@
       "aliases": [
         "Samsung Galaxy S22 Ultra 5G",
         "Galaxy S22 Ultra 5G",
-        "Samsung S22 Ultra 5G"
+        "Samsung S22 Ultra 5G",
+        "Samsung Galaxy S22 Ultra",
+        "Galaxy S22 Ultra",
+        "Samsung S22 Ultra"
       ],
       "facts": {
         "processor": "Exynos 2200 / Snapdragon 8 Gen 1 (hududga qarab)",
