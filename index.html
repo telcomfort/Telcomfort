@@ -756,7 +756,7 @@ function tcFindPhoneSpec(product, database){
    let score=0;
    if(variants.includes(key))score=1000+key.length;
    else if(variants.some(v=>(' '+v+' ').includes(' '+key+' ')))score=500+key.length;
-   else if(aliasVariants.some(k=>k&&variants.some(v=>(' '+v+' ').includes(' '+k+' '))))score=300+k.length;
+   else { const matchedAlias=aliasVariants.filter(k=>k&&variants.some(v=>(' '+v+' ').includes(' '+k+' '))).sort((x,y)=>y.length-x.length)[0]; if(matchedAlias)score=300+matchedAlias.length; }
    if(score)candidates.push({model:m,score});
   });
  });
