@@ -348,15 +348,17 @@ Deno.serve(async (req) => {
     if(cheap) scored.sort((a,b)=>priceNumber(a.price)-priceNumber(b.price));
     else if(expensive) scored.sort((a,b)=>priceNumber(b.price)-priceNumber(a.price));
     else scored.sort((a,b)=>b._score-a._score || String(b.created_at||"").localeCompare(String(a.created_at||"")));
-    const countMatch=rawText.match(/(\d+)\s*(?:ta|dona)\b/i);
-    const requestedCount=/\b(bitta|bir dona)\b/i.test(normalize(rawText))?1:
-      countMatch?Math.max(1,Math.min(5,Number(countMatch[1]))):5;
-    const found=scored.slice(0,requestedCount);
+    // Har bir erkin matnli qidiruvda faqat bitta telefon yuboriladi.
+    // Telegram chatidagi xabar raqami bo‘yicha natija navbatma-navbat aylantiriladi.
+    const rotationIndex = scored.length
+      ? Math.floor(Number(message?.message_id || 0) / 2) % scored.length
+      : 0;
+    const found = scored.length ? [scored[rotationIndex]] : [];
     if(!found.length){
       await sendMessage("Afsuski, so‘rovingizga mos telefon hozir katalogda topilmadi. Boshqa model yoki xotirani yozib ko‘ring.\n\n🌐 <a href=\"https://telcomfort.uz\">TELCOMFORT saytini ochish</a>");
       return reply({ok:true});
     }
-    await sendMessage("🔎 So‘rovingiz bo‘yicha <b>"+found.length+" ta</b> mavjud telefon topildi:");
+    await sendMessage("🔎 So‘rovingizga mos telefon:");
     for(const p of found){
       const url="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
       const lines=[
