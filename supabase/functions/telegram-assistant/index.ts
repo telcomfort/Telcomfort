@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
     ) => {
       const safePage = Math.max(0, Math.min(100, Math.floor(page)));
       const safeSize = Math.max(1, Math.min(5, Math.floor(pageSize)));
-      const columns = "id,name,category,storage,battery,condition,price,image_url,image_urls,created_at";
+      const columns = "id,name,category,storage,sim_esim,battery,condition,color,region,price,image_url,image_urls,created_at";
       let query = supabase.from("products")
         .select(columns, { count: "exact" })
         .eq("is_active", true)
