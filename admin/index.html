@@ -266,14 +266,14 @@ async function loadValuations(){
  const {data,error}=await db.from('customer_phone_valuations').select('*').order('created_at',{ascending:false}).limit(100);
  if(error){box.textContent='So‘rovlarni yuklab bo‘lmadi: '+error.message;return}
  if(!data?.length){box.textContent='Hozircha baholash so‘rovi yo‘q.';return}
- box.innerHTML=data.map(v=>{
+ box.innerHTML=(await Promise.all(data.map(async v=>{
   const photos=Array.isArray(v.photos)?v.photos:[];
   const signed=await Promise.all(photos.map(async p=>{const r=await db.storage.from('valuation-photos').createSignedUrl(p,3600);return r.data?.signedUrl||''}));
   const imgs=signed.map((p,i)=>p?'<a href="'+tcValEsc(p)+'" target="_blank" rel="noopener"><img src="'+tcValEsc(p)+'" alt="Telefon rasmi '+(i+1)+'" style="width:92px;height:92px;object-fit:cover;border-radius:9px;margin:4px"></a>':'').join('');
   const dt=v.created_at?new Date(v.created_at).toLocaleString('uz-UZ'):'';
   const quoted=v.price_min!==null&&v.price_max!==null;
   return '<article data-valuation="'+tcValEsc(v.id)+'" style="border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0;background:var(--panel)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+tcValEsc(v.model)+'</b><span class="muted">'+tcValEsc(dt)+'</span></div><p class="muted" style="margin:7px 0">Xotira: '+tcValEsc(v.storage||'—')+' · Batareya: '+tcValEsc(v.battery||'—')+' · Holati: '+tcValEsc(v.condition||'—')+'<br>Aloqa: <a href="tel:'+tcValEsc(v.contact)+'">'+tcValEsc(v.contact)+'</a><br>Izoh: '+tcValEsc(v.note||'—')+'<br>Holat: '+tcValEsc(v.status||'new')+'</p><div style="display:flex;flex-wrap:wrap;gap:4px">'+imgs+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><label>Eng past narx ($)<input type="number" min="0" step="1" data-min value="'+(v.price_min??'')+'" placeholder="200"></label><label>Eng yuqori narx ($)<input type="number" min="0" step="1" data-max value="'+(v.price_max??'')+'" placeholder="250"></label></div><button class="btn" type="button" data-save-valuation="'+tcValEsc(v.id)+'" style="margin-top:9px;width:100%">Narx oralig‘ini saqlash</button>'+(quoted?'<p style="color:#25804d;font-weight:bold;margin:8px 0 0">Taxminiy baho: $'+tcValEsc(v.price_min)+' – $'+tcValEsc(v.price_max)+'</p>':'')+'</article>';
- }).join('');
+ }))).join('');
  box.querySelectorAll('[data-save-valuation]').forEach(b=>b.onclick=async()=>{
   const card=b.closest('[data-valuation]'),min=Number(card.querySelector('[data-min]').value),max=Number(card.querySelector('[data-max]').value);
   if(!Number.isFinite(min)||!Number.isFinite(max)||min<=0||max<min){alert('Narxlarni to‘g‘ri kiriting. Eng yuqori narx eng past narxdan kam bo‘lmasin.');return}
