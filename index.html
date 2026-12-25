@@ -803,13 +803,13 @@ async function tcRenderCompare(){
    const gameScore=spec&&Number.isFinite(Number(spec.scores?.gaming))?Math.max(0,Math.min(10,Number(spec.scores.gaming))):null;
    const gameBar=gameScore===null?'<div class="tc-score-track tc-score-empty"><span>Baholanmagan</span></div>':'<div class="tc-score-track"><div class="tc-score-fill" data-score="'+gameScore+'"></div></div>';
    const displayFact=spec?.facts?.display||'';
-   const hz=(displayFact.match(/\\b\\d{2,3}\\s*Hz\\b/i)||[])[0]||'Ma’lumot kiritilmagan';
+   const hz=(displayFact.match(/\b\d{2,3}\s*Hz\b/i)||[])[0]||'Ma’lumot kiritilmagan';
    const gameBlock='<div class="tc-demo-spec tc-demo-game"><div class="tc-demo-label">O‘yin quvvati'+(gameScore!==null?' · '+gameScore.toFixed(1)+'/10':'')+'</div>'+gameBar+'<div class="tc-demo-fact">Ekran yangilanishi: '+esc(hz)+'. Bu Hz ko‘rsatkichi, o‘yindagi FPS emas.</div></div>';
    const rows=labels.map(([label,key])=>{
     const score=spec&&Number.isFinite(Number(spec.scores?.[key]))?Math.max(0,Math.min(10,Number(spec.scores[key]))):null;
     const fact=spec?.facts?.[key]||'Bu model bo‘yicha ma’lumot bazaga hali kiritilmagan';
     const bar=score===null?'<div class="tc-score-track tc-score-empty"><span>Baholanmagan</span></div>':'<div class="tc-score-track"><div class="tc-score-fill" data-score="'+score+'"></div></div>';
-    const conciseFact=key==='display'?fact.replace(/,?\\s*\\d{2,3}\\s*Hz\\b/i,''):fact;
+    const conciseFact=key==='display'?fact.replace(/,?\s*\d{2,3}\s*Hz\b/i,''):fact;
     return '<div class="tc-demo-spec"><div class="tc-demo-label">'+label+(score!==null?' · '+score.toFixed(1)+'/10':'')+'</div>'+bar+'<div class="tc-demo-fact">'+esc(conciseFact)+'</div></div>';
    }).join('');
    const title=esc(p.name)+(p.storage?' · '+esc(p.storage):'');
