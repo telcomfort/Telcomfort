@@ -63,7 +63,7 @@ Deno.serve(async req => {
     }
 
     const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
-    const requestToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+    const requestToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     const { data: row, error: insertError } = await adminDb.from("customer_phone_valuations").insert({
       request_token: requestToken, model, storage, battery, condition, contact, note, photos: uploaded, status: "new",
     }).select("id, created_at").single();
