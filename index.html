@@ -864,7 +864,7 @@ tcTradeForm?.addEventListener('submit',async e=>{
  try{
   const photos=[];for(const file of chosen)photos.push(await tcCompressTradePhoto(file));
   const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/customer-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},body:JSON.stringify({action:'trade-valuation',model:d.get('model'),storage:d.get('storage'),battery:d.get('battery'),condition:d.get('condition'),contact:d.get('contact'),note:d.get('note'),photos})});
-  const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Telegramga yuborishda xatolik yuz berdi.');
+  const responseText=await response.text();let result={};try{result=responseText?JSON.parse(responseText):{}}catch{result={error:responseText.slice(0,500)||'Server javobi o‘qilmadi.'}}if(!response.ok||!result.ok)throw new Error('Server ('+response.status+'): '+(result.error||result.message||'Noma’lum xatolik'));
   tcTradeStatus.textContent=result.telegram_sent?'So‘rovingiz qabul qilindi! TELCOMFORT xodimi 5 daqiqadan 2 soatgacha vaqt ichida javob beradi.':'So‘rovingiz saqlandi. Telegram xabari yuborilmadi, ammo xodim admin paneldan ko‘ra oladi.';tcTradeForm.reset();tcTradePreview.innerHTML='';
  }catch(error){tcTradeStatus.textContent=error.message||'Xatolik yuz berdi. Qayta urinib ko‘ring.'}
  finally{tcTradeSubmit.disabled=false}
