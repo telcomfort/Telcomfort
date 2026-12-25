@@ -59,7 +59,7 @@ Deno.serve(async req => {
         upsert: false,
       });
       if (uploadError) throw new Error("Rasmni saqlashda xatolik: " + uploadError.message);
-      uploaded.push(adminDb.storage.from("valuation-photos").getPublicUrl(path).data.publicUrl);
+      uploaded.push(path);
     }
 
     const { data: row, error: insertError } = await adminDb.from("customer_phone_valuations").insert({
@@ -78,7 +78,7 @@ Deno.serve(async req => {
       "☎️ Aloqa: " + esc(contact),
       "📝 Izoh: " + esc(note || "Yo‘q"),
       "📸 Rasmlar: " + uploaded.length + " ta",
-      ...uploaded.map((p, i) => "Rasm " + (i + 1) + ": " + p),
+      "📸 Rasmlar admin panelda saqlangan.",
       "🌐 TELCOMFORT boshqaruv: https://telcomfort.uz/admin/",
     ].join("\n");
 
