@@ -1,5 +1,5 @@
 /* TELCOMFORT PWA — faqat ilova qobig‘i keshlanadi; Supabase ma’lumotlari keshga olinmaydi. */
-const CACHE_NAME = 'telcomfort-pwa-v7';
+const CACHE_NAME = 'telcomfort-pwa-v8';
 const APP_ROOT = new URL('./', self.registration.scope);
 const APP_SHELL = [
   APP_ROOT.href,
