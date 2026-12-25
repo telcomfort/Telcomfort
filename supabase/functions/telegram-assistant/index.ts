@@ -255,13 +255,30 @@ Deno.serve(async (req) => {
       return reply({ ok: true });
     }
 
+    const botCommands = [
+      {command:"start",description:"Boshlash"},
+      {command:"taqqoslash",description:"Taqqoslash"},
+      {command:"telefon_katalogi",description:"Telefon katalogi — saytga kirish"},
+      {command:"telefon_qidirish",description:"Telefon qidirish"},
+      {command:"narxlatish",description:"Telefoningiz narxlatish"},
+      {command:"manzil",description:"Do‘kon manzili"},
+      {command:"sotuvchi_raqami",description:"Sotuvchi raqami"},
+    ];
     if(/^\/yangila(?:@\w+)?$/i.test(rawText)){
       if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
       const webhookUrl=supabaseUrl+"/functions/v1/telegram-assistant";
-      const result=await telegram("setWebhook",{url:webhookUrl,secret_token:expected,allowed_updates:["message","callback_query"]});
-      await sendMessage("✅ Bot yangilandi. Endi menyu tugmalari va katalog bo‘limlari ishlashi kerak.\n"+(result.description||"Webhook sozlandi."),homeKeyboard);
+      await telegram("setWebhook",{url:webhookUrl,secret_token:expected,allowed_updates:["message","callback_query"]});
+      await telegram("setMyCommands",{commands:botCommands});
+      await sendMessage("✅ Bot yangilandi. Buyruqlar menyusi ham sozlandi.",homeKeyboard);
       return reply({ok:true});
     }
+
+    if(rawText === "/telefon_katalogi"){await telegram("sendMessage",{chat_id:chatId,text:"📱 TELCOMFORT telefon katalogi:",reply_markup:{inline_keyboard:[[{text:"Telefon katalogini ochish",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
+    if(rawText === "/telefon_qidirish"){await sendMessage("🔎 Qidirayotgan telefoningiz modelini yozing. Masalan: iPhone 13 Pro 128GB.");return reply({ok:true});}
+    if(rawText === "/taqqoslash"){await sendMessage("⚖️ Taqqoslamoqchi bo‘lgan ikki telefon modelini yozing. Masalan: iPhone 15 Pro va iPhone 16 Pro.");return reply({ok:true});}
+    if(rawText === "/narxlatish"){await sendValuation();return reply({ok:true});}
+    if(rawText === "/manzil"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
+    if(rawText === "/sotuvchi_raqami"){await telegram("sendMessage",{chat_id:chatId,text:"📞 TELCOMFORT sotuvchisi: +998 33 690 22 55",reply_markup:{inline_keyboard:[[{text:"Qo‘ng‘iroq qilish",url:"tel:+998336902255"}]]}});return reply({ok:true});}
 
     if(/^\/kanalmenyu(?:@\w+)?$/i.test(rawText)){
       if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
