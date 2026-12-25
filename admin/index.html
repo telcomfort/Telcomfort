@@ -278,9 +278,11 @@ async function loadValuations(){
   const card=b.closest('[data-valuation]'),min=Number(card.querySelector('[data-min]').value),max=Number(card.querySelector('[data-max]').value);
   if(!Number.isFinite(min)||!Number.isFinite(max)||min<=0||max<min){alert('Narxlarni to‘g‘ri kiriting. Eng yuqori narx eng past narxdan kam bo‘lmasin.');return}
   b.disabled=true;b.textContent='Saqlanmoqda...';
-  const {error}=await db.from('customer_phone_valuations').update({price_min:min,price_max:max,status:'quoted'}).eq('id',b.dataset.saveValuation);
-  if(error){alert('Saqlanmadi: '+error.message);b.disabled=false;b.textContent='Narx oralig‘ini saqlash';return}
-  b.textContent='Saqlandi ✓';await loadValuations();
+  const {data,error}=await db.functions.invoke('valuation-portal',{body:{action:'admin-quote',id:b.dataset.saveValuation,price_min:min,price_max:max}});
+  if(error||!data?.ok){alert('Saqlanmadi: '+(data?.error||error?.message||'Xatolik'));b.disabled=false;b.textContent='Narx oralig‘ini saqlash';return}
+  b.textContent='Saqlandi ✓';
+  alert(data.telegram_sent?'Narx saqlandi va mijozga Telegram orqali yuborildi.':data.telegram_linked?'Narx saqlandi. Telegramga yuborishda xatolik bo‘ldi; mijoz saytda ko‘ra oladi.':'Narx saqlandi. Mijoz Telegram botni hali Start qilmagan; narxni saytda ko‘ra oladi.');
+  await loadValuations();
  });
 }
 $('refreshValuations')?.addEventListener('click',loadValuations);
