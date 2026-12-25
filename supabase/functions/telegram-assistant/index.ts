@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
     ]};
     const sendHome = async (target: string | number = chatId) => telegram("sendMessage",{
       chat_id:target,
-      text:"Assalomu alaykum! 👋\\n<b>TELCOMFORT yordamchi</b>ga xush kelibsiz.\\nKerakli xizmatni pastdagi menyudan tanlang.",
+      text:"Assalomu alaykum! 👋\n<b>TELCOMFORT yordamchi</b>ga xush kelibsiz.\nKerakli xizmatni pastdagi menyudan tanlang.",
       parse_mode:"HTML",reply_markup:homeKeyboard,disable_web_page_preview:true,
     });
     const sendRate = async (target: string | number = chatId) => {
@@ -92,11 +92,11 @@ Deno.serve(async (req) => {
       const rows=await r.json(),row=Array.isArray(rows)?rows[0]:rows;
       if(!row || !Number(row.Rate)) throw new Error("Rasmiy dollar kursi topilmadi.");
       const rate=new Intl.NumberFormat("uz-UZ").format(Number(row.Rate));
-      await telegram("sendMessage",{chat_id:target,text:"💵 <b>TELCOMFORT — dollar kursi</b>\\n\\n1 USD = <b>"+rate+" so‘m</b>\\nKurs sanasi: "+esc(row.Date||"—")+"\\n\\nManba: O‘zbekiston Respublikasi Markaziy banki.",parse_mode:"HTML",reply_markup:homeKeyboard,disable_web_page_preview:true});
+      await telegram("sendMessage",{chat_id:target,text:"💵 <b>TELCOMFORT — dollar kursi</b>\n\n1 USD = <b>"+rate+" so‘m</b>\nKurs sanasi: "+esc(row.Date||"—")+"\n\nManba: O‘zbekiston Respublikasi Markaziy banki.",parse_mode:"HTML",reply_markup:homeKeyboard,disable_web_page_preview:true});
     };
     const sendValuation = async (target: string | number = chatId) => telegram("sendMessage",{
       chat_id:target,
-      text:"♻️ <b>Telefoningizni TELCOMFORT’da baholating</b>\\n\\nSayt orqali telefon modeli, xotirasi, batareya holati va 1–10 ta rasmini yuboring. Xodim odatda 5 daqiqadan 2 soatgacha javob beradi.\\n\\n👇 Baholash sahifasini oching:",
+      text:"♻️ <b>Telefoningizni TELCOMFORT’da baholating</b>\n\nSayt orqali telefon modeli, xotirasi, batareya holati va 1–10 ta rasmini yuboring. Xodim odatda 5 daqiqadan 2 soatgacha javob beradi.\n\n👇 Baholash sahifasini oching:",
       parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"📲 Telefonni narxlatish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true,
     });
     const sendProducts = async (target: string | number = chatId, category = "") => {
@@ -110,16 +110,16 @@ Deno.serve(async (req) => {
       const rows=data||[];
       if(!rows.length){await telegram("sendMessage",{chat_id:target,text:"Hozir bu bo‘limda faol telefon topilmadi. To‘liq katalogni saytdan ko‘ring.",reply_markup:homeKeyboard});return;}
       const label=category?({iphone:"iPhone",samsung:"Samsung",xiaomi:"Xiaomi",other:"Boshqa telefonlar"}[category]||"Telefonlar"):"So‘nggi telefonlar";
-      await telegram("sendMessage",{chat_id:target,text:"📱 <b>TELCOMFORT katalogi — "+label+"</b>\\nQuyida saytdagi mavjud telefonlardan namunalar:",parse_mode:"HTML",reply_markup:categoriesKeyboard});
+      await telegram("sendMessage",{chat_id:target,text:"📱 <b>TELCOMFORT katalogi — "+label+"</b>\nQuyida saytdagi mavjud telefonlardan namunalar:",parse_mode:"HTML",reply_markup:categoriesKeyboard});
       for(const p of rows){
         const lines=["📱 <b>"+esc(p.name)+"</b>",p.storage?"💾 Xotira: "+esc(p.storage):"",p.battery?"🔋 Batareya: "+esc(p.battery):"",p.condition?"✨ Holati: "+esc(p.condition):"",p.price?"💵 Narxi: "+esc(p.price):""].filter(Boolean);
         const productUrl="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
         const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
         const kb={inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url:productUrl}]]};
-        if(photo&&/^https:\\/\\//i.test(photo)){
-          try{await telegram("sendPhoto",{chat_id:target,photo,caption:lines.join("\\n").slice(0,1024),parse_mode:"HTML",reply_markup:kb});}
-          catch{await telegram("sendMessage",{chat_id:target,text:lines.join("\\n")+"\\n"+productUrl,parse_mode:"HTML",reply_markup:kb});}
-        } else await telegram("sendMessage",{chat_id:target,text:lines.join("\\n")+"\\n"+productUrl,parse_mode:"HTML",reply_markup:kb});
+        if(photo&&/^https:\/\//i.test(photo)){
+          try{await telegram("sendPhoto",{chat_id:target,photo,caption:lines.join("\n").slice(0,1024),parse_mode:"HTML",reply_markup:kb});}
+          catch{await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+productUrl,parse_mode:"HTML",reply_markup:kb});}
+        } else await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+productUrl,parse_mode:"HTML",reply_markup:kb});
       }
     };
 
@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
       const channel="@telcomfort";
       const post=await telegram("sendMessage",{
         chat_id:channel,
-        text:"✨ <b>TELCOMFORT — xizmatlar menyusi</b>\\n\\nTelefon katalogi, telefon baholash va dollar kursini quyidagi tugmalar orqali oching.",
+        text:"✨ <b>TELCOMFORT — xizmatlar menyusi</b>\n\nTelefon katalogi, telefon baholash va dollar kursini quyidagi tugmalar orqali oching.",
         parse_mode:"HTML",
         reply_markup:{inline_keyboard:[
           [{text:"📱 Telefon katalogi",url:"https://t.me/telcomfort_aibot?start=catalog"},{text:"📋 Qisqa katalog",url:"https://t.me/telcomfort_aibot?start=short"}],
