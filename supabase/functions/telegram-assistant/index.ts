@@ -268,8 +268,9 @@ Deno.serve(async (req) => {
       if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
       const webhookUrl=supabaseUrl+"/functions/v1/telegram-assistant";
       await telegram("setWebhook",{url:webhookUrl,secret_token:expected,allowed_updates:["message","callback_query"]});
-      await telegram("setMyCommands",{commands:botCommands});
-      await sendMessage("✅ Bot yangilandi. Buyruqlar menyusi ham sozlandi.",homeKeyboard);
+      await telegram("setMyCommands",{commands:botCommands,scope:{type:"all_private_chats"}});
+      await telegram("setChatMenuButton",{menu_button:{type:"commands"}});
+      await sendMessage("✅ Bot yangilandi. Shaxsiy chatlar uchun buyruqlar menyusi qayta sozlandi.",homeKeyboard);
       return reply({ok:true});
     }
 
