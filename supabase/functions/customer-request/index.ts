@@ -22,13 +22,14 @@ Deno.serve(async req=>{
   if(body?.action==="trade-valuation"){
    const model=clean(body.model,150),storage=clean(body.storage,80),battery=clean(body.battery,80),condition=clean(body.condition,80),contact=clean(body.contact,80),note=clean(body.note,700),photos=Array.isArray(body.photos)?body.photos:[];
    if(!model)return json({error:"Telefon modeli kiritilmagan."},400);
+   if(photos.length<1)return json({error:"Kamida 1 ta rasm yuboring."},400);
    if(photos.length>10)return json({error:"Eng ko‘pi bilan 10 ta rasm yuborish mumkin."},400);
    const caption=["♻️ <b>TELCOMFORT — telefonni baholash so‘rovi</b>","","📱 Model: "+esc(model),"💾 Xotira: "+esc(storage||"Ko‘rsatilmagan"),"🔋 Batareya: "+esc(battery||"Ko‘rsatilmagan"),"✨ Holati: "+esc(condition||"Ko‘rsatilmagan"),"☎️ Aloqa: "+esc(contact||"Telegram orqali"),"📝 Qo‘shimcha: "+esc(note||"Yo‘q"),"📸 Rasmlar: "+photos.length+" ta","🌐 Manba: telcomfort.uz"].join("\n").slice(0,1024);
    const decoded:{blob:Blob;filename:string}[]=[];
    for(let i=0;i<photos.length;i++){
     const match=String(photos[i]??"").match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/i);
     if(!match)return json({error:"Rasmlardan biri noto‘g‘ri formatda."},400);
-    const binary=atob(match[2]);if(binary.length>1100000)return json({error:"Rasm hajmi juda katta. Qayta tanlang."},413);
+    const binary=atob(match[2]);if(binary.length>360000)return json({error:"Rasm hajmi juda katta. Qayta tanlang."},413);
     const bytes=new Uint8Array(binary.length);for(let j=0;j<binary.length;j++)bytes[j]=binary.charCodeAt(j);
     const ext=match[1].toLowerCase()==="png"?"png":match[1].toLowerCase()==="webp"?"webp":"jpg";
     decoded.push({blob:new Blob([bytes],{type:ext==="jpg"?"image/jpeg":"image/"+ext}),filename:"telefon-"+(i+1)+"."+ext});
