@@ -134,7 +134,15 @@ Deno.serve(async (req) => {
       return reply({ok:true});
     }
 
-    if(/^\\/kanalmenyu(?:@\\w+)?$/i.test(rawText)){
+    if(/^\/yangila(?:@\w+)?$/i.test(rawText)){
+      if(String(message?.from?.id)!=="1227764924") return reply({error:"Faqat bot administratori."},403);
+      const webhookUrl=supabaseUrl+"/functions/v1/telegram-assistant";
+      const result=await telegram("setWebhook",{url:webhookUrl,secret_token:expected,allowed_updates:["message","callback_query"]});
+      await sendMessage("✅ Bot yangilandi. Endi menyu tugmalari va katalog bo‘limlari ishlashi kerak.\\n"+(result.description||"Webhook sozlandi."),homeKeyboard);
+      return reply({ok:true});
+    }
+
+    if(/^\/kanalmenyu(?:@\w+)?$/i.test(rawText)){
       if(String(message?.from?.id)!=="1227764924") return reply({error:"Faqat bot administratori."},403);
       const channel="@telcomfort";
       const post=await telegram("sendMessage",{
@@ -152,8 +160,8 @@ Deno.serve(async (req) => {
       return reply({ok:true});
     }
 
-    const startPayload=(rawText.match(/^\\/start(?:@\\w+)?(?:\\s+([A-Za-z0-9_-]+))?/i)||[])[1]||"";
-    if(/^\\/start(?:@\\w+)?(?:\\s+[A-Za-z0-9_-]+)?$/i.test(rawText)){
+    const startPayload=(rawText.match(/^\/start(?:@\w+)?(?:\s+([A-Za-z0-9_-]+))?/i)||[])[1]||"";
+    if(/^\/start(?:@\w+)?(?:\s+[A-Za-z0-9_-]+)?$/i.test(rawText)){
       if(startPayload==="catalog"){await sendHome();await sendProducts();return reply({ok:true});}
       if(startPayload==="short"){await sendHome();await sendProducts();return reply({ok:true});}
       if(startPayload==="rate"){await sendHome();await sendRate();return reply({ok:true});}
