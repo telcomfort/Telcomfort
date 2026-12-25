@@ -832,15 +832,16 @@ async function tcRenderCompare(){
 }
 $('tcOpenCompare')?.addEventListener('click',()=>{tcGrowthOpen('tcCompareModal');tcRenderGrowthFeatures();tcRenderCompare()});
 $('tcOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
-// Telegram kanalidagi maxsus havola: qo‘shimcha funksiyalardagi Telefon narxlatish oynasini ochadi.
-if(new URLSearchParams(location.search).get('open')==='valuation'){
- const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('open');history.replaceState({},'',cleanUrl.pathname+cleanUrl.hash);
- tcCloseExtraFeatures();tcGrowthOpen('tcTradeModal');
-}
 const tcExtraOverlay=$('tcExtraFeatures');
 function tcCloseExtraFeatures(){if(tcExtraOverlay){tcExtraOverlay.hidden=true;document.body.style.overflow=''}}
 $('tcExtraOpen')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden'});
 $('tcExtraClose')?.addEventListener('click',tcCloseExtraFeatures);
+// Telegram kanalidagi maxsus havola: sahifa yuklangach, telefon narxlatish oynasini ochadi.
+if(new URLSearchParams(location.search).get('open')==='valuation'){
+ const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('open');history.replaceState({},'',cleanUrl.pathname+cleanUrl.hash);
+ tcGrowthOpen('tcTradeModal');
+}
+
 tcExtraOverlay?.addEventListener('click',e=>{if(e.target===tcExtraOverlay)tcCloseExtraFeatures()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tcExtraOverlay&&!tcExtraOverlay.hidden)tcCloseExtraFeatures()});
 
