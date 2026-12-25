@@ -730,32 +730,38 @@ function tcRenderGrowthFeatures(){
 let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
 function tcLoadPhoneSpecs(){
- if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=fetch('./data/phone-specs.json?v=11',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Telefonlar bazasi yuklanmadi');return r.json()}).catch(e=>{tcPhoneSpecsPromise=null;throw e});
+ if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=fetch('./data/phone-specs.json?v=12',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Telefonlar bazasi yuklanmadi');return r.json()}).catch(e=>{tcPhoneSpecsPromise=null;throw e});
  return tcPhoneSpecsPromise;
 }
 function tcNormalizePhoneName(value){
  return String(value||'').toLowerCase()
-  .replace(/\b\d+\s*\/\s*\d+\s*(gb|tb)\b/g,' ')
+  .replace(/\b\d+\s*[+/]\s*\d+\s*(gb|tb)?\b/g,' ')
   .replace(/\b\d+\s*(gb|tb)\b/g,' ')
   .replace(/\b(dual sim|single sim|global|usa|ll\/a|za\/a|ch\/a|j\/a|ram|rom)\b/g,' ')
   .replace(/\bnote\s+(\d+)/g,'note$1')
   .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcFindPhoneSpec(product, database){
- const name=tcNormalizePhoneName(product.name);
- const paddedName=' '+name+' ';
- const without5g=' '+name.replace(/\b5g\b/g,' ').replace(/\s+/g,' ').trim()+' ';
+ const rawName=product?.name||product?.model||product?.title||'';
+ const name=tcNormalizePhoneName(rawName);
+ if(!name)return null;
+ const variants=[name,name.replace(/\b5g\b/g,' ').replace(/\s+/g,' ').trim()].filter(Boolean);
  const candidates=[];
- (database.models||[]).forEach(m=>(m.aliases||[m.model]).forEach(a=>{
-  const key=tcNormalizePhoneName(a);
-  if(!key)return;
-  const keyWithout5g=' '+key.replace(/\b5g\b/g,' ').replace(/\s+/g,' ').trim()+' ';
-  if(name===key)candidates.push({m,key,exact:true,score:3});
-  else if(paddedName.includes(' '+key+' '))candidates.push({m,key,exact:false,score:2});
-  else if(keyWithout5g.trim() && without5g.includes(keyWithout5g))candidates.push({m,key,exact:false,score:1});
- }));
- candidates.sort((a,b)=>(b.score-a.score)||(b.key.length-a.key.length));
- return candidates[0]?.m||null;
+ (database.models||[]).forEach(m=>{
+  const aliases=[m.model,...(m.aliases||[])].filter(Boolean);
+  aliases.forEach(a=>{
+   const key=tcNormalizePhoneName(a);
+   if(!key)return;
+   const aliasVariants=[key,key.replace(/\b5g\b/g,' ').replace(/\s+/g,' ').trim()].filter(Boolean);
+   let score=0;
+   if(variants.includes(key))score=1000+key.length;
+   else if(variants.some(v=>(' '+v+' ').includes(' '+key+' ')))score=500+key.length;
+   else if(aliasVariants.some(k=>k&&variants.some(v=>(' '+v+' ').includes(' '+k+' '))))score=300+k.length;
+   if(score)candidates.push({model:m,score});
+  });
+ });
+ candidates.sort((a,b)=>b.score-a.score);
+ return candidates[0]?.model||null;
 }
 function tcAnimateScoreBars(){
  document.querySelectorAll('.tc-score-fill[data-score]').forEach(el=>{
