@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
     const message = body?.message;
     const chatId = message?.chat?.id;
     const rawText = String(message?.text || "").trim();
-    if (!chatId || !rawText) return reply({ok:true});
+    if (!chatId || (!rawText && !body?.callback_query)) return reply({ok:true});
     const sendMessage = (text: string, markup?: unknown) => telegram("sendMessage",{
       chat_id:chatId,text,parse_mode:"HTML",...(markup?{reply_markup:markup}:{}),disable_web_page_preview:true,
     });
@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
       parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"📲 Telefonni narxlatish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true,
     });
     const sendProducts = async (target: string | number = chatId, category = "") => {
-      let query=supabase.from("products").select("id,name,category,storage,battery,condition,price,image_url,image_urls,created_at").eq("is_active",true).order("created_at",{ascending:false}).limit(5);
+      let query=supabase.from("products").select("id,name,category,storage,battery,condition,price,image_url,image_urls,created_at").eq("is_active",true).is("sold_at",null).order("created_at",{ascending:false}).limit(5);
       if(category==="iphone") query=query.or("category.ilike.%iphone%,name.ilike.%iphone%");
       else if(category==="samsung") query=query.or("category.ilike.%samsung%,name.ilike.%samsung%");
       else if(category==="xiaomi") query=query.or("category.ilike.%xiaomi%,category.ilike.%redmi%,name.ilike.%xiaomi%,name.ilike.%redmi%");
