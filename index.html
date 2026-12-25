@@ -738,19 +738,23 @@ function tcNormalizePhoneName(value){
   .replace(/\b\d+\s*\/\s*\d+\s*(gb|tb)\b/g,' ')
   .replace(/\b\d+\s*(gb|tb)\b/g,' ')
   .replace(/\b(dual sim|single sim|global|usa|ll\/a|za\/a|ch\/a|j\/a|ram|rom)\b/g,' ')
+  .replace(/\bnote\s+(\d+)/g,'note$1')
   .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcFindPhoneSpec(product, database){
  const name=tcNormalizePhoneName(product.name);
  const paddedName=' '+name+' ';
+ const without5g=' '+name.replace(/\b5g\b/g,' ').replace(/\s+/g,' ').trim()+' ';
  const candidates=[];
  (database.models||[]).forEach(m=>(m.aliases||[m.model]).forEach(a=>{
   const key=tcNormalizePhoneName(a);
   if(!key)return;
-  if(name===key)candidates.push({m,key,exact:true});
-  else if(paddedName.includes(' '+key+' '))candidates.push({m,key,exact:false});
+  const keyWithout5g=' '+key.replace(/\b5g\b/g,' ').replace(/\s+/g,' ').trim()+' ';
+  if(name===key)candidates.push({m,key,exact:true,score:3});
+  else if(paddedName.includes(' '+key+' '))candidates.push({m,key,exact:false,score:2});
+  else if(keyWithout5g.trim() && without5g.includes(keyWithout5g))candidates.push({m,key,exact:false,score:1});
  }));
- candidates.sort((a,b)=>(Number(b.exact)-Number(a.exact))||(b.key.length-a.key.length));
+ candidates.sort((a,b)=>(b.score-a.score)||(b.key.length-a.key.length));
  return candidates[0]?.m||null;
 }
 function tcAnimateScoreBars(){
