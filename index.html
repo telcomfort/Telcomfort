@@ -247,7 +247,22 @@ body.dark .tc-extra-panel{background:#0b1b2d;border-color:#ffffff24}body.dark .t
 .tc-google-link{display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;margin:12px 0;border-radius:10px;background:#fff7d6;border:1px solid #f0d45b;color:#725900;font-weight:700;text-decoration:none}
 .tc-compare-note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:10px}
 @media(max-width:420px){.tc-growth-grid{grid-template-columns:1fr}.tc-growth-card{min-height:0}.tc-compare-selects{grid-template-columns:1fr}}
-</style></head><body>
+</style><style>
+/* Taqqoslash: izohni telefon rasmi ostiga joylash va ortiqcha bo‘shliqni qisqartirish */
+.tc-demo-phones{gap:8px;margin:8px 0 0}
+.tc-demo-side{min-width:0;display:flex;flex-direction:column;gap:6px}
+.tc-demo-side .tc-demo-image{flex:1;min-height:220px}
+.tc-demo-side .tc-demo-hint{margin:0;padding:7px 8px;border-radius:9px;background:#f5f8fc;font-size:9px;line-height:1.35;color:#64748b}
+.tc-demo-panel{height:100%;box-sizing:border-box}
+.tc-ai-verdict{margin-top:6px}
+.tc-compare-note{margin:6px 0 0}
+@media(max-width:430px){
+ .tc-demo-side .tc-demo-image,.tc-demo-side .tc-demo-image img{min-height:190px}
+ .tc-demo-side .tc-demo-hint{font-size:8.5px;padding:6px}
+}
+body.dark .tc-demo-side .tc-demo-hint{background:#f5f8fc;color:#64748b}
+</style>
+</head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><div class="install-action"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button><span class="install-label" id="installLabel">Ilovani o‘rnatish</span></div></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle" hidden><div class="install-guide-card"><button class="install-guide-close" id="iosGuideClose" type="button" aria-label="Yopish">×</button><h2 id="iosGuideTitle">TELCOMFORT ilovasini o‘rnatish</h2><p>Saytni iPhone bosh ekraniga qo‘shib, ilova kabi ochishingiz mumkin.</p><div id="iosSafariSteps"><div class="ios-step"><b>1</b><span>Safari brauzerining pastidagi <strong>Ulashish</strong> tugmasini bosing <span class="ios-share-symbol">□↑</span></span></div><div class="ios-step"><b>2</b><span>Menyudan <strong>“Bosh ekranga qo‘shish”</strong> bandini tanlang.</span></div><div class="ios-step"><b>3</b><span><strong>“Veb-ilova sifatida ochish”</strong> yoqilganini tekshirib, <strong>“Qo‘shish”</strong> tugmasini bosing.</span></div></div><div class="ios-note" id="iosSafariNote" hidden>Hozir Safari brauzerida emassiz. Havolani nusxalab, iPhone’dagi Safari’da oching. Keyin yuqoridagi amallarni bajaring.</div><button class="ios-copy" id="iosCopyLink" type="button">Havolani nusxalash</button></div></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
@@ -792,7 +807,8 @@ async function tcRenderCompare(){
     return '<div class="tc-demo-spec"><div class="tc-demo-label">'+label+(score!==null?' · '+score.toFixed(1)+'/10':'')+'</div>'+bar+'<div class="tc-demo-fact">'+esc(fact)+'</div></div>';
    }).join('');
    const title=esc(p.name)+(p.storage?' · '+esc(p.storage):'');
-   return '<article class="tc-demo-phone"><div class="tc-demo-image">'+image+'</div><div class="tc-demo-panel"><h4>'+title+'</h4>'+rows+'<p class="tc-demo-hint">'+(spec?esc(spec.note||'Ma’lumot ishlab chiqaruvchi texnik tavsiflariga tayangan. Ballar TELCOMFORTning qiyosiy bahosidir.'):'Model bazada topilmadi. Hozircha bu modelga taxminiy ma’lumot ko‘rsatilmadi.')+'</p></div></article>';
+   const note=spec?(spec.note||'Ma’lumot ishlab chiqaruvchi texnik tavsiflariga tayangan. Ballar TELCOMFORTning qiyosiy bahosidir.'):'Model bazada topilmadi. Hozircha bu modelga taxminiy ma’lumot ko‘rsatilmadi.';
+   return '<article class="tc-demo-phone"><div class="tc-demo-side"><div class="tc-demo-image">'+image+'</div><p class="tc-demo-hint">'+esc(note)+'</p></div><div class="tc-demo-panel"><h4>'+title+'</h4>'+rows+'</div></article>';
   }).join('');
   const found=matched.filter(x=>x.spec).length;
   const verdict=found===2?'Taqqoslash tayyor. Har bir ko‘rsatkichdagi sariq chiziq 0–10 oralig‘idagi TELCOMFORT bahosini ko‘rsatadi.':found===1?'Bitta model bazadan topildi. Ikkinchi modelning rasmiy ma’lumotlari bazaga kiritilmagan.':'Tanlangan modellar bazada hozircha topilmadi. Ularning ma’lumotlari tekshirilgach avtomatik taqqoslanadi.';
