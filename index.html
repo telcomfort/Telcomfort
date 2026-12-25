@@ -871,9 +871,9 @@ function tcRenderValuation(data,token){
  const tg=document.createElement('a');tg.href='https://t.me/telcomfort_aibot?start='+encodeURIComponent(token);tg.target='_blank';tg.rel='noopener';tg.textContent='Telegram orqali xabar olish uchun botni ulash';tg.style.cssText='display:inline-block;margin-top:10px;font-weight:700';box.appendChild(tg);
 }
 async function tcLoadValuation(token){try{const data=await tcValuationApi({action:'get-status',request_token:token});tcRenderValuation(data,token);return data}catch(error){const box=$('tcValuationResult');if(box)box.textContent=error.message;return null}}
-const savedValuationToken=localStorage.getItem('tc-valuation-token');
-if(savedValuationToken){tcLoadValuation(savedValuationToken);setInterval(()=>tcLoadValuation(savedValuationToken),20000)}
-$('tcOpenTrade')?.addEventListener('click',()=>{if(savedValuationToken)tcLoadValuation(savedValuationToken)});
+let tcCurrentValuationToken=localStorage.getItem('tc-valuation-token');
+if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);setInterval(()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)},20000)}
+$('tcOpenTrade')?.addEventListener('click',()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)});
 tcTradeForm?.addEventListener('submit',async e=>{
  e.preventDefault();const d=new FormData(tcTradeForm),chosen=[...(tcTradePhotos?.files||[])];
  if(chosen.length<1){tcTradeStatus.textContent='Kamida 1 ta telefon rasmi tanlang.';return}
@@ -884,7 +884,7 @@ tcTradeForm?.addEventListener('submit',async e=>{
   const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/customer-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},body:JSON.stringify({action:'trade-valuation',model:d.get('model'),storage:d.get('storage'),battery:d.get('battery'),condition:d.get('condition'),contact:d.get('contact'),note:d.get('note'),photos})});
   const responseText=await response.text();let result={};try{result=responseText?JSON.parse(responseText):{}}catch{result={error:responseText.slice(0,500)||'Server javobi o‘qilmadi.'}}if(!response.ok||!result.ok)throw new Error('Server ('+response.status+'): '+(result.error||result.message||'Noma’lum xatolik'));
   if(!result.request_token)throw new Error('Ariza kaliti serverdan kelmadi.');
-  localStorage.setItem('tc-valuation-token',result.request_token);tcTradeStatus.textContent='So‘rovingiz qabul qilindi! TELCOMFORT xodimi 5 daqiqadan 2 soatgacha vaqt ichida javob beradi.';
+  localStorage.setItem('tc-valuation-token',result.request_token);tcCurrentValuationToken=result.request_token;tcTradeStatus.textContent='So‘rovingiz qabul qilindi! TELCOMFORT xodimi 5 daqiqadan 2 soatgacha vaqt ichida javob beradi.';
   tcTradeForm.reset();tcTradePreview.innerHTML='';await tcLoadValuation(result.request_token);
  }catch(error){tcTradeStatus.textContent=error.message||'Xatolik yuz berdi. Qayta urinib ko‘ring.'}
  finally{tcTradeSubmit.disabled=false}
