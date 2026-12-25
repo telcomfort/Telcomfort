@@ -176,6 +176,8 @@ Deno.serve(async (req) => {
           p.color ? "🎨 Rang: " + esc(p.color) : "",
           p.region ? "🌍 Hudud: " + esc(p.region) : "",
           p.price !== null && p.price !== undefined && String(p.price) !== "" ? "💰 Narxi: " + esc(p.price) : "",
+          '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">📍 TELCOMFORT · Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon</a>',
+          '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
         ].filter(Boolean);
         const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
         const photo = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls[0] : p.image_url;
