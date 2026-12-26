@@ -77,7 +77,7 @@ Deno.serve(async req => {
       let telegramSent=false;
       if(botToken && row.telegram_chat_id){
         const text="📱 <b>TELCOMFORT telefon bahosi tayyor!</b>\nModel: "+esc(row.model)+
-          "\nTaxminiy narx: <b>$"+min+" – $"+max+"</b>\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang.";
+          "\nTaxminiy narx: <b>$"+min+" – $"+max+"</b>"+(quoteNote?"\n📝 Izoh: "+esc(quoteNote):"")+"\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang.";
         const r=await fetch("https://api.telegram.org/bot"+botToken+"/sendMessage",{
           method:"POST",headers:{"Content-Type":"application/json"},
           body:JSON.stringify({chat_id:row.telegram_chat_id,text,parse_mode:"HTML",
