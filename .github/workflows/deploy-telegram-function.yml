@@ -20,6 +20,18 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
+      - name: Apply Telegram valuation database migration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          SQL="$(cat supabase/migrations/20261226_telegram_valuation_quote.sql)"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
+            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$BODY"
       - name: Deploy customer request and phone valuation
         run: supabase functions deploy customer-request --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
         env:
