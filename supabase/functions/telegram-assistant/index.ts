@@ -471,7 +471,9 @@ Deno.serve(async (req) => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: failedChatId,
-            text: "Kechirasiz, so‘rovni bajarishda xatolik yuz berdi. Iltimos, birozdan keyin qayta urinib ko‘ring.",
+            text: String(failedMessage?.from?.id) === "1227764924"
+            ? "⚠️ TEXNIK XATO: " + (error instanceof Error ? error.message : String(error)).slice(0, 1200)
+            : "Kechirasiz, so‘rovni bajarishda xatolik yuz berdi. Iltimos, birozdan keyin qayta urinib ko‘ring.",
           }),
         });
       }
