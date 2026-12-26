@@ -80,20 +80,33 @@ Deno.serve(async req => {
       "☎️ Aloqa: " + esc(contact),
       "📝 Izoh: " + esc(note || "Yo‘q"),
       "📸 Rasmlar: " + uploaded.length + " ta",
-      "📸 Rasmlar admin panelda saqlangan.",
+      "📸 Rasmlar quyida yuborildi.",
       "🌐 TELCOMFORT boshqaruv: https://telcomfort.uz/admin/",
     ].join("\n");
 
     let telegramSent = false;
     if (token) try {
+      let allPhotosSent = true;
+      for (let i = 0; i < uploaded.length; i++) {
+        const { data: signed, error: signedError } = await adminDb.storage.from("valuation-photos").createSignedUrl(uploaded[i], 3600);
+        if (signedError || !signed?.signedUrl) { allPhotosSent = false; console.error("Telegram rasm havolasi:", signedError); continue; }
+        const photoResponse = await fetch("https://api.telegram.org/bot" + token + "/sendPhoto", {
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({chat_id:chatId,photo:signed.signedUrl,caption:i===0?"📸 <b>"+esc(model)+"</b> — telefon rasmi ("+(i+1)+"/"+uploaded.length+")":"📸 "+esc(model)+" — rasm "+(i+1)+"/"+uploaded.length,parse_mode:"HTML"})
+        });
+        const photoResult = await photoResponse.json();
+        if (!photoResponse.ok || !photoResult.ok) { allPhotosSent = false; console.error("Telegram rasm yuborilmadi:",photoResult.description); }
+      }
       const tg = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text: tgText, parse_mode: "HTML", disable_web_page_preview: true }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId, text: tgText, parse_mode: "HTML", disable_web_page_preview: true,
+          reply_markup:{inline_keyboard:[[{text:"💵 Botda narx kiritish",callback_data:"tc_quote_"+row.id}]]}
+        }),
       });
       const result = await tg.json();
-      telegramSent = !!(tg.ok && result.ok);
-      if (!telegramSent) console.error("Telegram xabari yuborilmadi:", result.description);
+      telegramSent = !!(tg.ok && result.ok && allPhotosSent);
+      if (!tg.ok || !result.ok) console.error("Telegram xabari yuborilmadi:", result.description);
     } catch (e) {
       console.error("Telegram xabari yuborilmadi:", e);
     }
