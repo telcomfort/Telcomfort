@@ -26,7 +26,7 @@ Deno.serve(async req => {
     if (body.action === "get-status") {
       if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return json({ error:"Ariza kaliti noto‘g‘ri." },400);
       const { data, error } = await db.from("customer_phone_valuations")
-        .select("model,storage,status,price_min,price_max,customer_choice,created_at")
+        .select("model,storage,status,price_min,price_max,quote_note,customer_choice,created_at")
         .eq("request_token", token).maybeSingle();
       if (error) throw error;
       if (!data) return json({ error:"Ariza topilmadi." },404);
@@ -37,7 +37,7 @@ Deno.serve(async req => {
       const choice = body.choice === "sell" ? "sell" : body.choice === "later" ? "later" : "";
       if (!choice) return json({ error:"Tanlov noto‘g‘ri." },400);
       const { data: row, error: readError } = await db.from("customer_phone_valuations")
-        .select("id,model,contact,price_min,price_max,telegram_chat_id")
+        .select("id,model,contact,price_min,price_max,quote_note,telegram_chat_id")
         .eq("request_token",token).maybeSingle();
       if (readError) throw readError;
       if (!row) return json({error:"Ariza topilmadi."},404);
@@ -65,14 +65,14 @@ Deno.serve(async req => {
       if(userError||!userData.user) return json({error:"Admin sessiyasi yaroqsiz."},401);
       const {data:admin,error:adminError}=await userClient.from("admins").select("user_id").eq("user_id",userData.user.id).maybeSingle();
       if(adminError||!admin) return json({error:"Faqat administrator narx belgilashi mumkin."},403);
-      const id=clean(body.id,80), min=Number(body.price_min), max=Number(body.price_max);
+      const id=clean(body.id,80), min=Number(body.price_min), max=Number(body.price_max), quoteNote=clean(body.quote_note,500);
       if(!id||!Number.isFinite(min)||!Number.isFinite(max)||min<=0||max<min) return json({error:"Narx oralig‘i noto‘g‘ri."},400);
       const {data:row,error:readError}=await db.from("customer_phone_valuations")
         .select("id,model,contact,telegram_chat_id,request_token").eq("id",id).maybeSingle();
       if(readError) throw readError;
       if(!row) return json({error:"Ariza topilmadi."},404);
       const {error:updateError}=await db.from("customer_phone_valuations")
-        .update({price_min:min,price_max:max,status:"quoted",customer_choice:null,updated_at:new Date().toISOString()}).eq("id",id);
+        .update({price_min:min,price_max:max,quote_note:quoteNote,status:"quoted",customer_choice:null,updated_at:new Date().toISOString()}).eq("id",id);
       if(updateError) throw updateError;
       let telegramSent=false;
       if(botToken && row.telegram_chat_id){
