@@ -376,9 +376,7 @@ Deno.serve(async (req) => {
             .update({telegram_chat_id:String(chatId),updated_at:new Date().toISOString()}).eq("id",valuation.id);
           if (bindError) throw bindError;
           const linkedMessage = valuation.price_min !== null && valuation.price_min !== undefined && valuation.price_max !== null && valuation.price_max !== undefined
-            ? "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\\n📱 " + esc(valuation.model) + "\\n💵 <b>Avval belgilangan baho: $"+esc(valuation.price_min)+" – $"+esc(valuation.price_max)+"</b>"+(valuation.quote_note?"\\n📝 Izoh: "+esc(valuation.quote_note):"")+"\\n\\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang."
-            : "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\\n📱 " + esc(valuation.model) + "\\n\\nXodim narxni belgilagach, shu bot orqali xabar olasiz.";
-            ? "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n💵 <b>Avval belgilangan baho: $" + esc(valuation.price_min) + " – $" + esc(valuation.price_max) + "</b>\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang."
+            ? "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n💵 <b>Avval belgilangan baho: $"+esc(valuation.price_min)+" – $"+esc(valuation.price_max)+"</b>"+(valuation.quote_note?"\n📝 Izoh: "+esc(valuation.quote_note):"")+"\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang."
             : "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n\nXodim narxni belgilagach, shu bot orqali xabar olasiz.";
           await sendMessage(linkedMessage);
           return reply({ok:true,valuation_linked:true});
