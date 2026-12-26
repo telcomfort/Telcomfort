@@ -14,6 +14,36 @@ const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, c =>
 const normalize = (s: unknown) => String(s ?? "").toLowerCase()
   .replace(/ў/g,"у").replace(/қ/g,"к").replace(/ғ/g,"г").replace(/ҳ/g,"х")
   .replace(/[^a-zа-я0-9]+/gi," ").trim();
+const normalizeModelTokens = (value: unknown) => {
+  let raw = String(value ?? "").toLowerCase()
+    .replace(/(iphone|ayfon|aifon|ip)(\\d+)/g, "$1 $2")
+    .replace(/(\\d+)(pro|max|plus|ultra|mini)/g, "$1 $2")
+    .replace(/(\\d+)\\s*gb/g, "$1 ");
+  const aliases: Record<string,string> = {
+    ip:"iphone", ayfon:"iphone", aifon:"iphone", ayphone:"iphone",
+    piro:"pro", pirо:"pro", poro:"pro", maks:"max", mak:"max",
+    sams:"samsung", sam:"samsung", redmi:"redmi", xayomi:"xiaomi",
+  };
+  const stop = new Set(["menga","kerak","bormi","bor","telefon","tel","iltimos","salom","assalom","assalomu","alaykum","qani","korsat","chiqar","narxi","qancha","necha","dan","bilan","uchun","va","yoki","eng","arzon","arzonroq","qimmat","qimmatrog","yaxshi","yangi","olmoqchiman","olaman","mavjud","bormi","iltimos","ber","yubor","tashla","ko‘rsat","kursat"]);
+  return normalize(raw).split(/\\s+/).map(t=>aliases[t]||t).filter(t=>t.length>1&&!stop.has(t)&&t!=="gb");
+};
+const editDistance = (a: string, b: string) => {
+  const row = Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    let prev=row[0]; row[0]=i;
+    for(let j=1;j<=b.length;j++){
+      const old=row[j];
+      row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));
+      prev=old;
+    }
+  }
+  return row[b.length];
+};
+const tokenMatches = (wanted: string, available: string[]) => {
+  if(available.includes(wanted)) return true;
+  if(/^\\d+$/.test(wanted)) return false;
+  return available.some(got=>got.length>=4 && Math.abs(got.length-wanted.length)<=1 && editDistance(wanted,got)<=1);
+};
 const priceNumber = (v: unknown) => {
   const n = Number(String(v ?? "").replace(/[^0-9.]/g,""));
   return Number.isFinite(n) ? n : Number.MAX_SAFE_INTEGER;
@@ -231,6 +261,28 @@ Deno.serve(async (req) => {
       });
     };
 
+    const sendOneProduct = async (p: any, target: string | number = chatId) => {
+      const url="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
+      const lines=[
+        "📱 <b>"+esc(p.name)+"</b>",
+        p.storage?"💾 Xotira: "+esc(p.storage):"",
+        p.battery?"🔋 Batareya: "+esc(p.battery):"",
+        p.sim_esim?"📶 SIM: "+esc(p.sim_esim):"",
+        p.condition?"✨ Holati: "+esc(p.condition):"",
+        p.color?"🎨 Rang: "+esc(p.color):"",
+        p.region?"🌍 Hudud: "+esc(p.region):"",
+        p.price!==null&&p.price!==undefined&&String(p.price)!==""?"💰 Narxi: "+esc(p.price):"",
+        '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
+        '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
+      ].filter(Boolean);
+      const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
+      const keyboard={inline_keyboard:[[{text:"🛍 Katalog",url},{text:"💰 Narxlatish",url:"https://telcomfort.uz/?open=valuation"}]]};
+      if(typeof photo==="string"&&/^https:\\/\\//i.test(photo)){
+        try{await telegram("sendPhoto",{chat_id:target,photo,caption:lines.join("\\n").slice(0,1024),parse_mode:"HTML",reply_markup:keyboard});}
+        catch{await telegram("sendMessage",{chat_id:target,text:lines.join("\\n")+"\\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
+      } else await telegram("sendMessage",{chat_id:target,text:lines.join("\\n")+"\\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
+    };
+
     if (body?.callback_query) {
       const cb = body.callback_query;
       const action = String(cb.data || "");
@@ -258,6 +310,14 @@ Deno.serve(async (req) => {
             await telegram("sendMessage",{chat_id:target,text:"💵 <b>"+esc(valuation.model)+"</b> uchun narx oralig‘ini yuboring.\nMasalan: <code>230-250</code>\n\nBekor qilish uchun /bekor yozing.",parse_mode:"HTML"});
           }
         }
+      } else if (action.startsWith("tc_model_")) {
+        const productId=action.slice("tc_model_".length);
+        const {data:selected,error:selectedError}=await supabase.from("products")
+          .select("id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at")
+          .eq("id",productId).eq("is_active",true).is("sold_at",null).maybeSingle();
+        if(selectedError) throw selectedError;
+        if(selected) await sendOneProduct(selected,target);
+        else await telegram("sendMessage",{chat_id:target,text:"Bu telefon hozir katalogda mavjud emas. Boshqa modelni tanlang."});
       } else if (action === "tc_home") {
         await sendHome(target);
       } else {
@@ -411,54 +471,63 @@ Deno.serve(async (req) => {
       .eq("is_active",true).order("created_at",{ascending:false}).limit(150);
     if (error) throw error;
     const all=products||[];
-    const q=normalize(rawText);
-    const stop=new Set(["menga","kerak","bormi","bor","telefon","tel","iltimos","salom","assalom","assalomu","alaykum","qani","korsat","chiqar","narxi","qancha","necha","dan","bilan","uchun","va","yoki","eng","arzon","arzonroq","qimmat","qimmatrog","yaxshi","yangi","olmoqchiman","olaman"]);
-    const tokens=q.split(/\s+/).filter(t=>t.length>1&&!stop.has(t));
-    const cheap=/arzon|cheap|past narx/i.test(rawText);
-    const expensive=/qimmat|premium/i.test(rawText);
-    const scored=all.map(p=>{
-      const hay=normalize([p.name,p.category,p.storage,p.sim_esim,p.battery,p.box_status,p.color,p.region,p.condition,p.description].join(" "));
-      let score=0;
-      for(const t of tokens) if(hay.includes(t)) score+=t.match(/^\d+$/)?2:3;
-      if(tokens.length===0) score=1;
-      return {...p,_score:score};
-    }).filter(p=>p._score>0);
-    if(cheap) scored.sort((a,b)=>priceNumber(a.price)-priceNumber(b.price));
-    else if(expensive) scored.sort((a,b)=>priceNumber(b.price)-priceNumber(a.price));
-    else scored.sort((a,b)=>b._score-a._score || String(b.created_at||"").localeCompare(String(a.created_at||"")));
-    // Har bir erkin matnli qidiruvda faqat bitta telefon yuboriladi.
-    // Telegram chatidagi xabar raqami bo‘yicha natija navbatma-navbat aylantiriladi.
-    const rotationIndex = scored.length
-      ? Math.floor(Number(message?.message_id || 0) / 2) % scored.length
-      : 0;
-    const found = scored.length ? [scored[rotationIndex]] : [];
-    if(!found.length){
-      await sendMessage("Afsuski, so‘rovingizga mos telefon hozir katalogda topilmadi. Boshqa model yoki xotirani yozib ko‘ring.\n\n🌐 <a href=\"https://telcomfort.uz\">TELCOMFORT saytini ochish</a>");
+    const queryTokens=normalizeModelTokens(rawText);
+    const stopOnly = queryTokens.length===0;
+    if(stopOnly){
+      await sendMessage("Qidirish uchun telefon modelini yozing. Masalan: <b>iPhone 14 Pro</b> yoki <b>ip 14 pro</b>.");
       return reply({ok:true});
     }
-    await sendMessage("🔎 So‘rovingizga mos telefon:");
-    for(const p of found){
-      const url="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
-      const lines=[
-        "📱 <b>"+esc(p.name)+"</b>",
-        p.storage?"💾 Xotira: "+esc(p.storage):"",
-        p.battery?"🔋 Batareya: "+esc(p.battery):"",
-        p.sim_esim?"📶 SIM: "+esc(p.sim_esim):"",
-        p.condition?"✨ Holati: "+esc(p.condition):"",
-        p.color?"🎨 Rang: "+esc(p.color):"",
-        p.region?"🌍 Hudud: "+esc(p.region):"",
-        p.price?"💰 Narxi: "+esc(p.price):"",
-        '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
-        '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
-      ].filter(Boolean);
-      const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
-      const valuationUrl="https://telcomfort.uz/?open=valuation";
-      const keyboard={inline_keyboard:[[{text:"🛍 Katalog",url},{text:"💰 Narxlatish",url:valuationUrl}]]};
-      if(photo && /^https:\/\//i.test(photo)){
-        try{await telegram("sendPhoto",{chat_id:chatId,photo,caption:lines.join("\n").slice(0,1024),parse_mode:"HTML",reply_markup:keyboard});}
-        catch{await sendMessage(lines.join("\n")+"\n"+url,keyboard);}
-      } else await sendMessage(lines.join("\n")+"\n"+url,keyboard);
+    const scored=all.map(p=>{
+      const modelTokens=normalizeModelTokens(String(p.name||"")+" "+String(p.storage||""));
+      const variantWords=["pro","max","plus","ultra","mini","fe"];
+      const requestedVariants=queryTokens.filter(t=>variantWords.includes(t));
+      const actualVariants=modelTokens.filter(t=>variantWords.includes(t));
+      const numeric=queryTokens.filter(t=>/^\\d+$/.test(t));
+      const brand=queryTokens.find(t=>["iphone","samsung","xiaomi","redmi","google","pixel","honor","huawei","oppo","vivo","tecno","infinix","realme"].includes(t));
+      let matched=0;
+      for(const token of queryTokens) if(tokenMatches(token,modelTokens)) matched++;
+      const allTokensMatch=matched===queryTokens.length;
+      const hasNumbers=numeric.every(n=>modelTokens.includes(n));
+      const hasBrand=!brand||modelTokens.includes(brand);
+      const variantConflict=actualVariants.some(v=>!requestedVariants.includes(v));
+      const exact=allTokensMatch&&hasNumbers&&hasBrand&&!variantConflict;
+      let score=0;
+      for(const token of queryTokens) if(tokenMatches(token,modelTokens)) score+=/^\\d+$/.test(token)?8:token.length>=4?5:3;
+      if(brand&&modelTokens.includes(brand)) score+=8;
+      if(numeric.length&&hasNumbers) score+=10;
+      if(requestedVariants.every(v=>modelTokens.includes(v))) score+=8;
+      if(variantConflict) score-=12;
+      return {...p,_tokens:modelTokens,_score:score,_exact:exact};
+    });
+    const exactMatches=scored.filter(p=>p._exact)
+      .sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    if(exactMatches.length){
+      // So‘ralgan model aniq topilganda faqat shu model yuboriladi; tasodifiy boshqa model tanlanmaydi.
+      await sendOneProduct(exactMatches[0]);
+      return reply({ok:true,exact_match:true});
     }
+
+    // Topilmagan model uchun yaqin takliflar: avval brend va avlod mosligi, keyin so‘z o‘xshashligi.
+    const numericQuery=queryTokens.filter(t=>/^\\d+$/.test(t));
+    const brandQuery=queryTokens.find(t=>["iphone","samsung","xiaomi","redmi","google","pixel","honor","huawei","oppo","vivo","tecno","infinix","realme"].includes(t));
+    const suggestions=scored.filter(p=>{
+      const hasBrand=!brandQuery||p._tokens.includes(brandQuery);
+      const sameGeneration=!numericQuery.length||numericQuery.some(n=>p._tokens.includes(n));
+      return hasBrand&&sameGeneration;
+    }).sort((a,b)=>b._score-a._score||String(b.created_at||"").localeCompare(String(a.created_at||""))).slice(0,2);
+
+    if(!suggestions.length){
+      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\\n\\n🌐 <a href=\"https://telcomfort.uz\">TELCOMFORT katalogini ochish</a>");
+      return reply({ok:true,not_found:true});
+    }
+    const buttons=suggestions.map(p=>[{text:"📱 "+String(p.name)+(p.storage?" · "+String(p.storage):""),callback_data:"tc_model_"+String(p.id)}]);
+    buttons.push([{text:"🌐 To‘liq katalog",url:"https://telcomfort.uz"}]);
+    await telegram("sendMessage",{
+      chat_id:chatId,
+      text:"Hozirda <b>"+esc(rawText)+"</b> modeli katalogimizda yo‘q.\\n\\nShu modelga yaqin quyidagi 2 ta telefon bor. Qaysi biri kerak?",
+      parse_mode:"HTML",reply_markup:{inline_keyboard:buttons},disable_web_page_preview:true,
+    });
+    return reply({ok:true,not_found:true,suggestions:suggestions.length});
     return reply({ok:true});
   } catch (error) {
     console.error("TELCOMFORT telegram-assistant:", error);
