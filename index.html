@@ -880,7 +880,8 @@ function tcRenderValuation(data,token){
   if(v.storage){const storage=document.createElement('p');storage.textContent='Xotira: '+v.storage;box.appendChild(storage)}
   const status=document.createElement('p');status.textContent=statusText;box.appendChild(status);
   if(v.price_min!==null&&v.price_max!==null&&v.price_min!==undefined&&v.price_max!==undefined){
-   const price=document.createElement('p');price.style.fontWeight='800';price.textContent='TELCOMFORT bahosi: 
+   const price=document.createElement('p');price.style.fontWeight='800';price.textContent='TELCOMFORT bahosi: $'+v.price_min+' – $'+v.price_max;box.appendChild(price);
+   if(v.quote_note){const explanation=document.createElement('p');explanation.textContent='Izoh: '+v.quote_note;explanation.style.cssText='font-size:13px;line-height:1.45;color:var(--muted)';box.appendChild(explanation)}
    if(v.customer_choice==='sell'||v.customer_choice==='later'){const choice=document.createElement('p');choice.textContent='Sizning javobingiz: '+(v.customer_choice==='sell'?'Sotaman':'Keyinroq');box.appendChild(choice)}
    else{const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';[['sell','Sotaman'],['later','Keyinroq']].forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await tcValuationApi({action:'customer-choice',request_token:token,choice:value});await tcLoadValuation(token)}catch(e){alert(e.message);b.disabled=false}};actions.appendChild(b)});box.appendChild(actions)}
   }
