@@ -26,7 +26,7 @@ Deno.serve(async req => {
     if (body.action === "get-status") {
       if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return json({ error:"Ariza kaliti noto‘g‘ri." },400);
       const { data, error } = await db.from("customer_phone_valuations")
-        .select("model,storage,status,price_min,price_max,quote_note,customer_choice,created_at")
+        .select("model,storage,battery,box_status,color,sim_count,credit_status,condition,repair_required,repair_note,status,price_min,price_max,quote_note,customer_choice,created_at")
         .eq("request_token", token).maybeSingle();
       if (error) throw error;
       if (!data) return json({ error:"Ariza topilmadi." },404);
