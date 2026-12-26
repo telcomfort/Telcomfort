@@ -344,7 +344,7 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 <div class="tc-trade-field"><span>SIM-karta</span><div class="tc-choice" data-choice-group="sim_count"><button type="button" data-value="1 ta">1 ta</button><button type="button" data-value="2 ta">2 ta</button></div><input type="hidden" name="sim_count" required></div>
 <div class="tc-trade-field"><span>Kreditga olinganmi?</span><div class="tc-choice" data-choice-group="credit_status"><button type="button" data-value="Ha">Ha</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="credit_status" required></div>
 <div class="tc-trade-field tc-trade-span"><span>Telefonning tashqi holati</span><div class="tc-choice tc-condition-choice" data-choice-group="condition">
-<button type="button" data-value="Ideal">Ideal</button>
+<button type="button" class="is-selected" data-value="Ideal">Ideal</button>
 <button type="button" data-value="Yaxshi, deyarli tirnalishsiz">Yaxshi</button>
 <button type="button" data-value="O‘rtacha, foydalanish izlari bor">O‘rtacha</button>
 <button type="button" data-value="Korpusida sezilarli foydalanish izlari bor">Ishlatilish izlari bor</button>
@@ -352,7 +352,7 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 <button type="button" data-value="Yon qirralarida mayda tirnalishlar bor">Yon qirralarida mayda tirnalishlar bor</button>
 <button type="button" data-value="Ekrani va korpusida bo‘yoq ko‘chgan joylar bor">Ekran va korpusida bo‘yoq ko‘chgan</button>
 </div><input type="hidden" name="condition" value="Ideal" required></div>
-<div class="tc-trade-field tc-trade-span"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha, ta’mir talab qiladi</button><button type="button" data-value="no">Yo‘q, ta’mir talab qilmaydi</button></div><input type="hidden" name="repair_required" value="no" required></div>
+<div class="tc-trade-field tc-trade-span"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha, ta’mir talab qiladi</button><button type="button" class="is-selected" data-value="no">Yo‘q, ta’mir talab qilmaydi</button></div><input type="hidden" name="repair_required" value="no" required></div>
 <label class="tc-trade-span" id="tcRepairNoteWrap" hidden>Qanday ta’mir talab qilinadi?<textarea name="repair_note" rows="2" placeholder="Masalan: ekran almashtirish kerak"></textarea></label>
 <label class="tc-trade-span">Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Komplekt, nuqson yoki boshqa muhim ma’lumot"></textarea></label>
 <label class="tc-trade-span">Aloqa uchun telefon raqami<input name="contact" inputmode="tel" placeholder="+998..." required></label>
