@@ -263,17 +263,20 @@ body.dark .tc-extra-panel{background:#0b1b2d;border-color:#ffffff24}body.dark .t
 body.dark .tc-demo-side .tc-demo-hint{background:#f5f8fc;color:#64748b}
 </style>
 <style id="tc-trade-form-v2">
-.tc-trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tc-trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 .tc-trade-span{grid-column:1/-1}
 .tc-trade-field{display:grid;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
-.tc-choice{display:flex;flex-wrap:wrap;gap:6px}
-.tc-choice button{flex:1 1 auto;min-height:40px;padding:9px 10px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font-size:13px;font-weight:600}
+.tc-choice{display:flex;flex-wrap:nowrap;gap:5px;min-width:0}
+.tc-choice button{flex:1 1 0;min-width:0;min-height:40px;padding:9px 5px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font-size:13px;font-weight:600;white-space:nowrap}
 .tc-choice button.is-selected{border-color:#4b94e8!important;background:#e7f2ff!important;color:#175b9d!important;box-shadow:inset 0 0 0 1px #4b94e8}
 body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9ebff!important}
-.tc-condition-choice button{flex:1 1 calc(50% - 6px);text-align:left}
+.tc-condition-control{position:relative;min-width:0}
+.tc-condition-control select{width:100%;height:58px;min-width:0;padding:8px 27px 21px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:600}
+.tc-condition-control small{position:absolute;left:11px;bottom:5px;max-width:calc(100% - 30px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1;color:var(--muted);pointer-events:none}
+.tc-extra-note-toggle{width:100%;min-width:0;min-height:58px;padding:8px 5px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font-size:12px;font-weight:600;white-space:nowrap}
 .tc-trade-form [hidden]{display:none!important}
 .tc-trade-form input[type=file]{font-size:13px}
-@media(max-width:650px){.tc-trade-grid{grid-template-columns:1fr}.tc-trade-span{grid-column:1}.tc-condition-choice button{flex:1 1 100%}}
+@media(max-width:650px){.tc-trade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tc-trade-span{grid-column:1/-1}.tc-choice button{font-size:12px;padding:8px 3px}.tc-trade-form label{min-width:0}.tc-trade-form label>input,.tc-trade-form label>textarea{min-width:0}}
 </style></head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><div class="install-action"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button><span class="install-label" id="installLabel">Ilovani o‘rnatish</span></div></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle" hidden><div class="install-guide-card"><button class="install-guide-close" id="iosGuideClose" type="button" aria-label="Yopish">×</button><h2 id="iosGuideTitle">TELCOMFORT ilovasini o‘rnatish</h2><p>Saytni iPhone bosh ekraniga qo‘shib, ilova kabi ochishingiz mumkin.</p><div id="iosSafariSteps"><div class="ios-step"><b>1</b><span>Safari brauzerining pastidagi <strong>Ulashish</strong> tugmasini bosing <span class="ios-share-symbol">□↑</span></span></div><div class="ios-step"><b>2</b><span>Menyudan <strong>“Bosh ekranga qo‘shish”</strong> bandini tanlang.</span></div><div class="ios-step"><b>3</b><span><strong>“Veb-ilova sifatida ochish”</strong> yoqilganini tekshirib, <strong>“Qo‘shish”</strong> tugmasini bosing.</span></div></div><div class="ios-note" id="iosSafariNote" hidden>Hozir Safari brauzerida emassiz. Havolani nusxalab, iPhone’dagi Safari’da oching. Keyin yuqoridagi amallarni bajaring.</div><button class="ios-copy" id="iosCopyLink" type="button">Havolani nusxalash</button></div></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
@@ -343,18 +346,19 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 <div class="tc-trade-field"><span>Karobkasi</span><div class="tc-choice" data-choice-group="box_status"><button type="button" data-value="Bor">Bor</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="box_status" required></div>
 <div class="tc-trade-field"><span>SIM-karta</span><div class="tc-choice" data-choice-group="sim_count"><button type="button" data-value="1 ta">1 ta</button><button type="button" data-value="2 ta">2 ta</button></div><input type="hidden" name="sim_count" required></div>
 <div class="tc-trade-field"><span>Kreditga olinganmi?</span><div class="tc-choice" data-choice-group="credit_status"><button type="button" data-value="Ha">Ha</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="credit_status" required></div>
-<div class="tc-trade-field tc-trade-span"><span>Telefonning tashqi holati</span><div class="tc-choice tc-condition-choice" data-choice-group="condition">
-<button type="button" class="is-selected" data-value="Ideal">Ideal</button>
-<button type="button" data-value="Yaxshi, deyarli tirnalishsiz">Yaxshi</button>
-<button type="button" data-value="O‘rtacha, foydalanish izlari bor">O‘rtacha</button>
-<button type="button" data-value="Korpusida sezilarli foydalanish izlari bor">Ishlatilish izlari bor</button>
-<button type="button" data-value="Ekranida mayda tirnalishlar bor">Ekranida mayda tirnalishlar bor</button>
-<button type="button" data-value="Yon qirralarida mayda tirnalishlar bor">Yon qirralarida mayda tirnalishlar bor</button>
-<button type="button" data-value="Ekrani va korpusida bo‘yoq ko‘chgan joylar bor">Ekran va korpusida bo‘yoq ko‘chgan</button>
-</div><input type="hidden" name="condition" value="Ideal" required></div>
-<div class="tc-trade-field tc-trade-span"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha, ta’mir talab qiladi</button><button type="button" class="is-selected" data-value="no">Yo‘q, ta’mir talab qilmaydi</button></div><input type="hidden" name="repair_required" value="no" required></div>
-<label class="tc-trade-span" id="tcRepairNoteWrap" hidden>Qanday ta’mir talab qilinadi?<textarea name="repair_note" rows="2" placeholder="Masalan: ekran almashtirish kerak"></textarea></label>
-<label class="tc-trade-span">Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Komplekt, nuqson yoki boshqa muhim ma’lumot"></textarea></label>
+<div class="tc-trade-field"><span>Telefonning tashqi holati</span><div class="tc-condition-control"><select name="condition" required aria-label="Telefonning tashqi holati">
+<option value="Ideal" selected>Ideal</option>
+<option value="Yaxshi, deyarli tirnalishsiz">Yaxshi</option>
+<option value="O‘rtacha, foydalanish izlari bor">O‘rtacha</option>
+<option value="Korpusida sezilarli foydalanish izlari bor">Korpusida foydalanish izlari bor</option>
+<option value="Ekranida mayda tirnalishlar bor">Ekranida mayda tirnalishlar bor</option>
+<option value="Yon qirralarida mayda tirnalishlar bor">Yon qirralarida mayda tirnalishlar bor</option>
+<option value="Ekrani va korpusida bo‘yoq ko‘chgan joylar bor">Ekran va korpusida bo‘yoq ko‘chgan</option>
+</select><small>Yana 6 ta holat bor</small></div></div>
+<div class="tc-trade-field"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha</button><button type="button" class="is-selected" data-value="no">Yo‘q</button></div><input type="hidden" name="repair_required" value="no" required></div>
+<label class="tc-trade-field tc-trade-span" id="tcRepairNoteWrap" hidden>Ta’mir izohi<textarea name="repair_note" rows="2" placeholder="Masalan: ekran almashtirish kerak"></textarea></label>
+<div class="tc-trade-field"><span>Qo‘shimcha ma’lumot</span><button type="button" id="tcExtraNoteToggle" class="tc-extra-note-toggle">＋ Ma’lumot yozish</button></div>
+<label class="tc-trade-span" id="tcExtraNoteWrap" hidden>Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Avvalgidek, istalgan qo‘shimcha ma’lumotni yozing"></textarea></label>
 <label class="tc-trade-span">Aloqa uchun telefon raqami<input name="contact" inputmode="tel" placeholder="+998..." required></label>
 <label class="tc-trade-span">Telefon rasmlari (1–10 ta)<input id="tcTradePhotos" name="photos" type="file" accept="image/*" multiple required></label>
 <div id="tcTradePhotoPreview" class="tc-trade-photo-preview tc-trade-span" aria-live="polite"></div>
@@ -890,6 +894,7 @@ document.querySelectorAll('[data-tc-close]').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('.tc-feature-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)tcGrowthClose(m.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tc-feature-modal:not([hidden])').forEach(m=>tcGrowthClose(m.id))});
 const tcTradeForm=$('tcTradeForm'),tcTradePhotos=$('tcTradePhotos'),tcTradePreview=$('tcTradePhotoPreview'),tcTradeSubmit=$('tcTradeSubmit'),tcTradeStatus=$('tcTradeStatus');
+$('tcExtraNoteToggle')?.addEventListener('click',()=>{const wrap=$('tcExtraNoteWrap');if(!wrap)return;wrap.hidden=!wrap.hidden;const button=$('tcExtraNoteToggle');button.textContent=wrap.hidden?'＋ Ma’lumot yozish':'− Yashirish';if(!wrap.hidden)wrap.querySelector('textarea')?.focus()});
 document.querySelectorAll('#tcTradeForm [data-choice-group]').forEach(group=>{
  group.querySelectorAll('button[data-value]').forEach(button=>button.addEventListener('click',()=>{
   group.querySelectorAll('button').forEach(b=>b.classList.toggle('is-selected',b===button));
