@@ -33,11 +33,25 @@ Deno.serve(async req => {
     const model = clean(body.model, 150);
     const storage = clean(body.storage, 80);
     const battery = clean(body.battery, 80);
-    const condition = clean(body.condition, 80);
+    const condition = clean(body.condition, 150);
+    const boxStatus = clean(body.box_status, 20);
+    const color = clean(body.color, 60);
+    const simCount = clean(body.sim_count, 20);
+    const creditStatus = clean(body.credit_status, 20);
+    const repairRequired = body.repair_required === "yes" || body.repair_required === true;
+    const repairNote = clean(body.repair_note, 500);
     const contact = clean(body.contact, 80);
     const note = clean(body.note, 700);
     const photos = Array.isArray(body.photos) ? body.photos : [];
     if (!model) return json({ error: "Telefon modeli kiritilmagan." }, 400);
+    if (!storage) return json({ error: "Telefon xotirasini kiriting." }, 400);
+    if (!battery) return json({ error: "Batareya holatini kiriting." }, 400);
+    if (!boxStatus || !["Bor","Yo‘q"].includes(boxStatus)) return json({ error: "Karobka holatini tanlang." }, 400);
+    if (!color) return json({ error: "Telefon rangini kiriting." }, 400);
+    if (!["1 ta","2 ta"].includes(simCount)) return json({ error: "SIM-karta sonini tanlang." }, 400);
+    if (!["Ha","Yo‘q"].includes(creditStatus)) return json({ error: "Kredit holatini tanlang." }, 400);
+    if (!condition) return json({ error: "Telefon holatini tanlang." }, 400);
+    if (repairRequired && !repairNote) return json({ error: "Ta’mir talab qiladigan joyini yozing." }, 400);
     if (!contact) return json({ error: "Aloqa telefon raqamini kiriting." }, 400);
     if (photos.length < 1 || photos.length > 10) return json({ error: "1–10 ta rasm yuborish kerak." }, 400);
 
@@ -65,7 +79,9 @@ Deno.serve(async req => {
     const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
     const requestToken = btoa(String.fromCharCode(...tokenBytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     const { data: row, error: insertError } = await adminDb.from("customer_phone_valuations").insert({
-      request_token: requestToken, model, storage, battery, condition, contact, note, photos: uploaded, status: "new",
+      request_token: requestToken, model, storage, battery, box_status: boxStatus, color, sim_count: simCount,
+      credit_status: creditStatus, condition, repair_required: repairRequired, repair_note: repairRequired ? repairNote : null,
+      contact, note, photos: uploaded, status: "new",
     }).select("id, created_at").single();
     if (insertError) throw insertError;
 
@@ -76,9 +92,15 @@ Deno.serve(async req => {
       "📱 Model: " + esc(model),
       "💾 Xotira: " + esc(storage || "Ko‘rsatilmagan"),
       "🔋 Batareya: " + esc(battery || "Ko‘rsatilmagan"),
-      "✨ Holati: " + esc(condition || "Ko‘rsatilmagan"),
+      "📦 Karobka: " + esc(boxStatus),
+      "🎨 Rang: " + esc(color),
+      "📶 SIM-karta: " + esc(simCount),
+      "💳 Kredit: " + esc(creditStatus),
+      "✨ Tashqi holati: " + esc(condition || "Ko‘rsatilmagan"),
+      "🛠 Ta’mir: " + (repairRequired ? "Talab qiladi" : "Talab qilmaydi"),
+      ...(repairRequired ? ["📝 Ta’mir izohi: " + esc(repairNote)] : []),
       "☎️ Aloqa: " + esc(contact),
-      "📝 Izoh: " + esc(note || "Yo‘q"),
+      "📝 Qo‘shimcha ma’lumot: " + esc(note || "Yo‘q"),
       "📸 Rasmlar: " + uploaded.length + " ta",
       "📸 Rasmlar quyida yuborildi.",
       "🌐 TELCOMFORT boshqaruv: https://telcomfort.uz/admin/",
