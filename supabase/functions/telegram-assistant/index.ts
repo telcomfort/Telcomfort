@@ -282,8 +282,8 @@ Deno.serve(async (req) => {
           return reply({ok:true});
         }
         const {data:session,error:sessionError}=await adminDb.from("telegram_valuation_sessions").select("*").eq("admin_chat_id",String(chatId)).maybeSingle();
-        if(sessionError) throw sessionError;
-        if(session?.step==="range") {
+        if(sessionError) { console.error("Telegram valuation session lookup failed:",sessionError); }
+        if(!sessionError && session?.step==="range") {
           const match=rawText.match(/^\$?\s*(\d+(?:\.\d+)?)\s*(?:-|–|—|dan)\s*\$?\s*(\d+(?:\.\d+)?)$/i);
           if(!match) {
             await sendMessage("Narx oralig‘ini to‘g‘ri yozing. Masalan: <code>230-250</code>. Bekor qilish: /bekor",);
