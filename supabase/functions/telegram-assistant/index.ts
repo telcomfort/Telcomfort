@@ -241,7 +241,24 @@ Deno.serve(async (req) => {
         // Eski callback javoblari Telegram tomonidan rad etilishi mumkin.
       }
 
-      if (action === "tc_home") {
+      if (action.startsWith("tc_quote_")) {
+        if (String(cb.from?.id) !== "1227764924") {
+          await telegram("sendMessage",{chat_id:target,text:"Bu amal faqat TELCOMFORT administratoriga ruxsat etilgan."});
+        } else {
+          const valuationId = action.slice("tc_quote_".length);
+          const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+          if (!serviceKey) throw new Error("Server kaliti topilmadi.");
+          const adminDb = createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+          const {data:valuation,error:vError}=await adminDb.from("customer_phone_valuations").select("id,model").eq("id",valuationId).maybeSingle();
+          if(vError) throw vError;
+          if(!valuation) await telegram("sendMessage",{chat_id:target,text:"Baholash arizasi topilmadi."});
+          else {
+            const {error:sError}=await adminDb.from("telegram_valuation_sessions").upsert({admin_chat_id:String(target),valuation_id:valuation.id,step:"range",price_min:null,price_max:null,updated_at:new Date().toISOString()});
+            if(sError) throw sError;
+            await telegram("sendMessage",{chat_id:target,text:"💵 <b>"+esc(valuation.model)+"</b> uchun narx oralig‘ini yuboring.\nMasalan: <code>230-250</code>\n\nBekor qilish uchun /bekor yozing.",parse_mode:"HTML"});
+          }
+        }
+      } else if (action === "tc_home") {
         await sendHome(target);
       } else {
         const categoryMatch = action.match(/^tc_cat_(iphone|samsung|xiaomi|other)_(\d+)$/);
@@ -253,6 +270,49 @@ Deno.serve(async (req) => {
         }
       }
       return reply({ ok: true });
+    }
+
+    if (String(message?.from?.id) === "1227764924" && rawText) {
+      const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      if (serviceKey) {
+        const adminDb = createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+        if (rawText === "/bekor") {
+          await adminDb.from("telegram_valuation_sessions").delete().eq("admin_chat_id",String(chatId));
+          await sendMessage("Narx kiritish bekor qilindi.");
+          return reply({ok:true});
+        }
+        const {data:session,error:sessionError}=await adminDb.from("telegram_valuation_sessions").select("*").eq("admin_chat_id",String(chatId)).maybeSingle();
+        if(sessionError) throw sessionError;
+        if(session?.step==="range") {
+          const match=rawText.match(/^\\$?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:-|–|—|dan)\\s*\\$?\\s*(\\d+(?:\\.\\d+)?)$/i);
+          if(!match) {
+            await sendMessage("Narx oralig‘ini to‘g‘ri yozing. Masalan: <code>230-250</code>. Bekor qilish: /bekor",);
+            return reply({ok:true});
+          }
+          const min=Number(match[1]),max=Number(match[2]);
+          if(min<=0||max<min) { await sendMessage("Narx noto‘g‘ri. Eng yuqori narx eng past narxdan kam bo‘lmasin."); return reply({ok:true}); }
+          const {error:updateSessionError}=await adminDb.from("telegram_valuation_sessions").update({step:"note",price_min:min,price_max:max,updated_at:new Date().toISOString()}).eq("admin_chat_id",String(chatId));
+          if(updateSessionError) throw updateSessionError;
+          await sendMessage("📝 Endi shu narx nima uchun belgilanganini qisqa yozing. Masalan: <i>Batareya 86%, korpusda mayda tirnalishlar bor.</i>\n\nIzohni yuboring. Izohsiz yuborish uchun <code>-</code> yozing.",);
+          return reply({ok:true});
+        }
+        if(session?.step==="note") {
+          const quoteNote=rawText==="-"?"":rawText.slice(0,500);
+          const {data:valuation,error:readError}=await adminDb.from("customer_phone_valuations").select("id,model,telegram_chat_id").eq("id",session.valuation_id).maybeSingle();
+          if(readError) throw readError;
+          if(!valuation) throw new Error("Baholash arizasi topilmadi.");
+          const {error:updateError}=await adminDb.from("customer_phone_valuations").update({price_min:session.price_min,price_max:session.price_max,quote_note:quoteNote,status:"quoted",customer_choice:null,updated_at:new Date().toISOString()}).eq("id",valuation.id);
+          if(updateError) throw updateError;
+          await adminDb.from("telegram_valuation_sessions").delete().eq("admin_chat_id",String(chatId));
+          await sendMessage("✅ <b>Narx mijoz arizasiga saqlandi.</b>\n📱 "+esc(valuation.model)+"\n💵 <b>$"+session.price_min+" – $"+session.price_max+"</b>\n📝 "+esc(quoteNote||"Izoh kiritilmadi."),);
+          if(botToken && valuation.telegram_chat_id) {
+            const customerText="📱 <b>TELCOMFORT telefon bahosi tayyor!</b>\nModel: "+esc(valuation.model)+"\nTaxminiy narx: <b>$"+session.price_min+" – $"+session.price_max+"</b>"+(quoteNote?"\n📝 Izoh: "+esc(quoteNote):"")+"\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang.";
+            try { await telegram("sendMessage",{chat_id:valuation.telegram_chat_id,text:customerText,parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"🌐 Narxni ko‘rish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true}); }
+            catch(e) { console.error("Mijozga baho yuborilmadi:",e); }
+          }
+          return reply({ok:true,valuation_quoted:true});
+        }
+      }
     }
 
     const botCommands = [
@@ -309,13 +369,15 @@ Deno.serve(async (req) => {
       if (serviceKey) {
         const adminDb = createClient(supabaseUrl, serviceKey, { auth:{persistSession:false,autoRefreshToken:false} });
         const {data:valuation,error:valuationError}=await adminDb.from("customer_phone_valuations")
-          .select("id,model,price_min,price_max,status").eq("request_token",valuationStart[1]).maybeSingle();
+          .select("id,model,price_min,price_max,quote_note,status").eq("request_token",valuationStart[1]).maybeSingle();
         if (valuationError) throw valuationError;
         if (valuation) {
           const {error:bindError}=await adminDb.from("customer_phone_valuations")
             .update({telegram_chat_id:String(chatId),updated_at:new Date().toISOString()}).eq("id",valuation.id);
           if (bindError) throw bindError;
           const linkedMessage = valuation.price_min !== null && valuation.price_min !== undefined && valuation.price_max !== null && valuation.price_max !== undefined
+            ? "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\\n📱 " + esc(valuation.model) + "\\n💵 <b>Avval belgilangan baho: $"+esc(valuation.price_min)+" – $"+esc(valuation.price_max)+"</b>"+(valuation.quote_note?"\\n📝 Izoh: "+esc(valuation.quote_note):"")+"\\n\\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang."
+            : "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\\n📱 " + esc(valuation.model) + "\\n\\nXodim narxni belgilagach, shu bot orqali xabar olasiz.";
             ? "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n💵 <b>Avval belgilangan baho: $" + esc(valuation.price_min) + " – $" + esc(valuation.price_max) + "</b>\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang."
             : "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n\nXodim narxni belgilagach, shu bot orqali xabar olasiz.";
           await sendMessage(linkedMessage);
