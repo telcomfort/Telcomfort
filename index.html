@@ -262,7 +262,19 @@ body.dark .tc-extra-panel{background:#0b1b2d;border-color:#ffffff24}body.dark .t
 }
 body.dark .tc-demo-side .tc-demo-hint{background:#f5f8fc;color:#64748b}
 </style>
-</head><body>
+<style id="tc-trade-form-v2">
+.tc-trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tc-trade-span{grid-column:1/-1}
+.tc-trade-field{display:grid;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
+.tc-choice{display:flex;flex-wrap:wrap;gap:6px}
+.tc-choice button{flex:1 1 auto;min-height:40px;padding:9px 10px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font-size:13px;font-weight:600}
+.tc-choice button.is-selected{border-color:#4b94e8!important;background:#e7f2ff!important;color:#175b9d!important;box-shadow:inset 0 0 0 1px #4b94e8}
+body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9ebff!important}
+.tc-condition-choice button{flex:1 1 calc(50% - 6px);text-align:left}
+.tc-trade-form [hidden]{display:none!important}
+.tc-trade-form input[type=file]{font-size:13px}
+@media(max-width:650px){.tc-trade-grid{grid-template-columns:1fr}.tc-trade-span{grid-column:1}.tc-condition-choice button{flex:1 1 100%}}
+</style></head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><div class="install-action"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button><span class="install-label" id="installLabel">Ilovani o‘rnatish</span></div></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle" hidden><div class="install-guide-card"><button class="install-guide-close" id="iosGuideClose" type="button" aria-label="Yopish">×</button><h2 id="iosGuideTitle">TELCOMFORT ilovasini o‘rnatish</h2><p>Saytni iPhone bosh ekraniga qo‘shib, ilova kabi ochishingiz mumkin.</p><div id="iosSafariSteps"><div class="ios-step"><b>1</b><span>Safari brauzerining pastidagi <strong>Ulashish</strong> tugmasini bosing <span class="ios-share-symbol">□↑</span></span></div><div class="ios-step"><b>2</b><span>Menyudan <strong>“Bosh ekranga qo‘shish”</strong> bandini tanlang.</span></div><div class="ios-step"><b>3</b><span><strong>“Veb-ilova sifatida ochish”</strong> yoqilganini tekshirib, <strong>“Qo‘shish”</strong> tugmasini bosing.</span></div></div><div class="ios-note" id="iosSafariNote" hidden>Hozir Safari brauzerida emassiz. Havolani nusxalab, iPhone’dagi Safari’da oching. Keyin yuqoridagi amallarni bajaring.</div><button class="ios-copy" id="iosCopyLink" type="button">Havolani nusxalash</button></div></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
@@ -322,7 +334,36 @@ body.dark .tc-demo-side .tc-demo-hint{background:#f5f8fc;color:#64748b}
  </div>
 </div>
 <div class="tc-feature-modal" id="tcCompareModal" hidden><div class="tc-feature-box" role="dialog" aria-modal="true" aria-labelledby="tcCompareTitle"><button class="tc-feature-close" type="button" data-tc-close="tcCompareModal" aria-label="Yopish">×</button><h3 id="tcCompareTitle">Telefonlarni solishtirish</h3><p>Katalogdagi ikkita modelni tanlang. Gemini Google qidiruvi orqali texnik ma’lumotlarni tekshiradi va manbalarni ko‘rsatadi.</p><div class="tc-compare-selects" id="tcCompareSelects"></div><div id="tcCompareResult"></div></div></div>
-<div class="tc-feature-modal" id="tcTradeModal" hidden><div class="tc-feature-box" role="dialog" aria-modal="true" aria-labelledby="tcTradeTitle"><button class="tc-feature-close" type="button" data-tc-close="tcTradeModal" aria-label="Yopish">×</button><h3 id="tcTradeTitle">Telefoningizni baholating</h3><p>Bu yerda avtomatik narx va’da qilinmaydi. Ma’lumotlaringiz TELCOMFORT mutaxassisiga yuboriladi, yakuniy baho tekshiruvdan keyin aytiladi.</p><form class="tc-trade-form" id="tcTradeForm"><label>Telefon modeli<input name="model" required placeholder="Masalan: iPhone 13 Pro"></label><label>Xotirasi<input name="storage" placeholder="Masalan: 256GB"></label><label>Batareya holati<input name="battery" placeholder="Masalan: 86% yoki noma’lum"></label><label>Holati<select name="condition"><option value="Ideal">Ideal</option><option value="Yaxshi">Yaxshi</option><option value="Ta’mir kerak">Ta’mir kerak</option><option value="Aniq emas">Aniq emas</option></select></label><label>Aloqa uchun telefon raqami<input name="contact" inputmode="tel" placeholder="+998..." required></label><label>Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Komplekt, nuqson yoki boshqa ma’lumot"></textarea></label><label>Telefon rasmlari (1–10 ta)<input id="tcTradePhotos" name="photos" type="file" accept="image/*" multiple required></label><div id="tcTradePhotoPreview" class="tc-trade-photo-preview" aria-live="polite"></div><p class="tc-feature-note">Oldi, orqa tomoni va nuqsonlari ko‘rinadigan 1–10 ta rasm yuboring.</p><p class="tc-feature-note">TELCOMFORT xodimi telefoningizni ko‘rib chiqib, odatda 5 daqiqadan 2 soatgacha javob beradi.</p><button type="submit" id="tcTradeSubmit">Baholash uchun yuborish</button><p class="tc-feature-note" id="tcTradeStatus" role="status"></p><div id="tcValuationResult" class="tc-feature-note" aria-live="polite" style="margin-top:12px"></div></form><p class="tc-feature-note">Yakuniy bahoni telefon tekshirilgandan keyin TELCOMFORT xodimi aytadi.</p></div></div>
+<div class="tc-feature-modal" id="tcTradeModal" hidden><div class="tc-feature-box" role="dialog" aria-modal="true" aria-labelledby="tcTradeTitle"><button class="tc-feature-close" type="button" data-tc-close="tcTradeModal" aria-label="Yopish">×</button><h3 id="tcTradeTitle">Telefoningizni baholating</h3><p>Bu yerda avtomatik narx va’da qilinmaydi. Ma’lumotlaringiz TELCOMFORT mutaxassisiga yuboriladi, yakuniy baho tekshiruvdan keyin aytiladi.</p><form class="tc-trade-form" id="tcTradeForm">
+<div class="tc-trade-grid">
+<label>Telefon modeli<input name="model" required placeholder="Masalan: iPhone 13 Pro"></label>
+<label>Xotirasi<input name="storage" required placeholder="Masalan: 256GB"></label>
+<label>Batareya holati<input name="battery" required placeholder="Masalan: 86% yoki noma’lum"></label>
+<label>Rangi<input name="color" required placeholder="Masalan: Black, Gold, Blue"></label>
+<div class="tc-trade-field"><span>Karobkasi</span><div class="tc-choice" data-choice-group="box_status"><button type="button" data-value="Bor">Bor</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="box_status" required></div>
+<div class="tc-trade-field"><span>SIM-karta</span><div class="tc-choice" data-choice-group="sim_count"><button type="button" data-value="1 ta">1 ta</button><button type="button" data-value="2 ta">2 ta</button></div><input type="hidden" name="sim_count" required></div>
+<div class="tc-trade-field"><span>Kreditga olinganmi?</span><div class="tc-choice" data-choice-group="credit_status"><button type="button" data-value="Ha">Ha</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="credit_status" required></div>
+<div class="tc-trade-field tc-trade-span"><span>Telefonning tashqi holati</span><div class="tc-choice tc-condition-choice" data-choice-group="condition">
+<button type="button" data-value="Ideal">Ideal</button>
+<button type="button" data-value="Yaxshi, deyarli tirnalishsiz">Yaxshi</button>
+<button type="button" data-value="O‘rtacha, foydalanish izlari bor">O‘rtacha</button>
+<button type="button" data-value="Korpusida sezilarli foydalanish izlari bor">Ishlatilish izlari bor</button>
+<button type="button" data-value="Ekranida mayda tirnalishlar bor">Ekranida mayda tirnalishlar bor</button>
+<button type="button" data-value="Yon qirralarida mayda tirnalishlar bor">Yon qirralarida mayda tirnalishlar bor</button>
+<button type="button" data-value="Ekrani va korpusida bo‘yoq ko‘chgan joylar bor">Ekran va korpusida bo‘yoq ko‘chgan</button>
+</div><input type="hidden" name="condition" value="Ideal" required></div>
+<div class="tc-trade-field tc-trade-span"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha, ta’mir talab qiladi</button><button type="button" data-value="no">Yo‘q, ta’mir talab qilmaydi</button></div><input type="hidden" name="repair_required" value="no" required></div>
+<label class="tc-trade-span" id="tcRepairNoteWrap" hidden>Qanday ta’mir talab qilinadi?<textarea name="repair_note" rows="2" placeholder="Masalan: ekran almashtirish kerak"></textarea></label>
+<label class="tc-trade-span">Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Komplekt, nuqson yoki boshqa muhim ma’lumot"></textarea></label>
+<label class="tc-trade-span">Aloqa uchun telefon raqami<input name="contact" inputmode="tel" placeholder="+998..." required></label>
+<label class="tc-trade-span">Telefon rasmlari (1–10 ta)<input id="tcTradePhotos" name="photos" type="file" accept="image/*" multiple required></label>
+<div id="tcTradePhotoPreview" class="tc-trade-photo-preview tc-trade-span" aria-live="polite"></div>
+<p class="tc-feature-note tc-trade-span">Oldi, orqa tomoni va nuqsonlari ko‘rinadigan 1–10 ta rasm yuboring.</p>
+<p class="tc-feature-note tc-trade-span">TELCOMFORT xodimi telefoningizni ko‘rib chiqib, odatda 5 daqiqadan 2 soatgacha javob beradi.</p>
+<button type="submit" id="tcTradeSubmit" class="tc-trade-span">Baholash uchun yuborish</button>
+<p class="tc-feature-note tc-trade-span" id="tcTradeStatus" role="status"></p>
+<div id="tcValuationResult" class="tc-feature-note tc-trade-span" aria-live="polite" style="margin-top:12px"></div>
+</div></form><p class="tc-feature-note">Yakuniy bahoni telefon tekshirilgandan keyin TELCOMFORT xodimi aytadi.</p></div></div>
 <section id="soldArchive" style="display:none"><button type="button" id="soldBack" class="drawer-item" style="width:auto;margin:0 0 14px;padding:10px 14px">← Orqaga</button><div class="heading"><div><div class="kicker">XARIDORLAR TANLOVI</div><h2>Sotilgan telefonlar</h2></div><span class="muted" id="soldCount">Yuklanmoqda...</span></div><p class="muted">Bu yerda TELCOMFORT orqali sotilgan telefonlar tarixi. Qaysi model qancha vaqtda sotilganini ko‘ring.</p><div class="products" id="soldProducts"><div class="empty">Arxiv yuklanmoqda...</div></div></section>
 
 
@@ -849,6 +890,17 @@ document.querySelectorAll('[data-tc-close]').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('.tc-feature-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)tcGrowthClose(m.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tc-feature-modal:not([hidden])').forEach(m=>tcGrowthClose(m.id))});
 const tcTradeForm=$('tcTradeForm'),tcTradePhotos=$('tcTradePhotos'),tcTradePreview=$('tcTradePhotoPreview'),tcTradeSubmit=$('tcTradeSubmit'),tcTradeStatus=$('tcTradeStatus');
+document.querySelectorAll('#tcTradeForm [data-choice-group]').forEach(group=>{
+ group.querySelectorAll('button[data-value]').forEach(button=>button.addEventListener('click',()=>{
+  group.querySelectorAll('button').forEach(b=>b.classList.toggle('is-selected',b===button));
+  const hidden=tcTradeForm.elements.namedItem(group.dataset.choiceGroup);if(hidden)hidden.value=button.dataset.value;
+  if(group.dataset.choiceGroup==='repair_required'){
+   const wrap=$('tcRepairNoteWrap'),field=tcTradeForm.elements.namedItem('repair_note');
+   const show=button.dataset.value==='yes';if(wrap)wrap.hidden=!show;if(field)field.required=show;if(!show&&field)field.value='';
+  }
+ }));
+});
+
 async function tcCompressTradePhoto(file){
  const bitmap=await createImageBitmap(file),scale=Math.min(1,1280/Math.max(bitmap.width,bitmap.height));
  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
@@ -905,7 +957,7 @@ tcTradeForm?.addEventListener('submit',async e=>{
  tcTradeSubmit.disabled=true;tcTradeStatus.textContent='Rasmlar tayyorlanmoqda va so‘rov saqlanmoqda…';
  try{
   const photos=[];for(const file of chosen)photos.push(await tcCompressTradePhoto(file));
-  const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/customer-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},body:JSON.stringify({action:'trade-valuation',model:d.get('model'),storage:d.get('storage'),battery:d.get('battery'),condition:d.get('condition'),contact:d.get('contact'),note:d.get('note'),photos})});
+  const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/customer-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},body:JSON.stringify({action:'trade-valuation',model:d.get('model'),storage:d.get('storage'),battery:d.get('battery'),box_status:d.get('box_status'),color:d.get('color'),sim_count:d.get('sim_count'),credit_status:d.get('credit_status'),condition:d.get('condition'),repair_required:d.get('repair_required'),repair_note:d.get('repair_note'),contact:d.get('contact'),note:d.get('note'),photos})});
   const responseText=await response.text();let result={};try{result=responseText?JSON.parse(responseText):{}}catch{result={error:responseText.slice(0,500)||'Server javobi o‘qilmadi.'}}if(!response.ok||!result.ok)throw new Error('Server ('+response.status+'): '+(result.error||result.message||'Noma’lum xatolik'));
   if(!result.request_token)throw new Error('Ariza kaliti serverdan kelmadi.');
   localStorage.setItem('tc-valuation-token',result.request_token);tcCurrentValuationToken=result.request_token;tcTradeStatus.textContent='So‘rovingiz qabul qilindi! Telegram ochiladi. Bot ichidagi START tugmasini bosing — narx tayyor bo‘lganda Telegramdan xabar keladi.';
