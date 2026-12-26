@@ -271,9 +271,9 @@ body.dark .tc-demo-side .tc-demo-hint{background:#f5f8fc;color:#64748b}
 .tc-choice button.is-selected{border-color:#4b94e8!important;background:#e7f2ff!important;color:#175b9d!important;box-shadow:inset 0 0 0 1px #4b94e8}
 body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9ebff!important}
 .tc-condition-control{position:relative;min-width:0}
-.tc-condition-control select{width:100%;height:58px;min-width:0;padding:8px 27px 21px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:600}
-.tc-condition-control small{position:absolute;left:11px;bottom:5px;max-width:calc(100% - 30px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1;color:var(--muted);pointer-events:none}
-.tc-extra-note-toggle{width:100%;min-width:0;min-height:58px;padding:8px 5px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font-size:12px;font-weight:600;white-space:nowrap}
+.tc-condition-control select{width:100%;height:40px;min-width:0;padding:6px 27px 14px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:600}
+.tc-condition-control small{position:absolute;left:11px;bottom:3px;max-width:calc(100% - 30px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1;color:var(--muted);pointer-events:none}
+.tc-extra-note-toggle{width:100%;min-width:0;height:40px;min-height:40px;padding:8px 5px;border:1px solid var(--line)!important;border-radius:10px;background:var(--panel)!important;color:var(--ink)!important;font-size:12px;font-weight:600;white-space:nowrap}
 .tc-trade-form [hidden]{display:none!important}
 .tc-trade-form input[type=file]{font-size:13px}
 @media(max-width:650px){.tc-trade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tc-trade-span{grid-column:1/-1}.tc-choice button{font-size:12px;padding:8px 3px}.tc-trade-form label{min-width:0}.tc-trade-form label>input,.tc-trade-form label>textarea{min-width:0}}
@@ -346,6 +346,7 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 <div class="tc-trade-field"><span>Karobkasi</span><div class="tc-choice" data-choice-group="box_status"><button type="button" data-value="Bor">Bor</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="box_status" required></div>
 <div class="tc-trade-field"><span>SIM-karta</span><div class="tc-choice" data-choice-group="sim_count"><button type="button" data-value="1 ta">1 ta</button><button type="button" data-value="2 ta">2 ta</button></div><input type="hidden" name="sim_count" required></div>
 <div class="tc-trade-field"><span>Kreditga olinganmi?</span><div class="tc-choice" data-choice-group="credit_status"><button type="button" data-value="Ha">Ha</button><button type="button" data-value="Yo‘q">Yo‘q</button></div><input type="hidden" name="credit_status" required></div>
+<div class="tc-trade-field"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha</button><button type="button" class="is-selected" data-value="no">Yo‘q</button></div><input type="hidden" name="repair_required" value="no" required></div>
 <div class="tc-trade-field"><span>Telefonning tashqi holati</span><div class="tc-condition-control"><select name="condition" required aria-label="Telefonning tashqi holati">
 <option value="Ideal" selected>Ideal</option>
 <option value="Yaxshi, deyarli tirnalishsiz">Yaxshi</option>
@@ -355,7 +356,6 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 <option value="Yon qirralarida mayda tirnalishlar bor">Yon qirralarida mayda tirnalishlar bor</option>
 <option value="Ekrani va korpusida bo‘yoq ko‘chgan joylar bor">Ekran va korpusida bo‘yoq ko‘chgan</option>
 </select><small>Yana 6 ta holat bor</small></div></div>
-<div class="tc-trade-field"><span>Ta’mir talab qiladimi?</span><div class="tc-choice" data-choice-group="repair_required"><button type="button" data-value="yes">Ha</button><button type="button" class="is-selected" data-value="no">Yo‘q</button></div><input type="hidden" name="repair_required" value="no" required></div>
 <label class="tc-trade-field tc-trade-span" id="tcRepairNoteWrap" hidden>Ta’mir izohi<textarea name="repair_note" rows="2" placeholder="Masalan: ekran almashtirish kerak"></textarea></label>
 <div class="tc-trade-field"><span>Qo‘shimcha ma’lumot</span><button type="button" id="tcExtraNoteToggle" class="tc-extra-note-toggle">＋ Ma’lumot yozish</button></div>
 <label class="tc-trade-span" id="tcExtraNoteWrap" hidden>Qo‘shimcha ma’lumot<textarea name="note" rows="2" placeholder="Avvalgidek, istalgan qo‘shimcha ma’lumotni yozing"></textarea></label>
