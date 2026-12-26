@@ -930,6 +930,8 @@ function tcRenderValuation(data,token){
   box.innerHTML='';
   const title=document.createElement('p');title.style.fontWeight='700';title.textContent='📱 '+(v.model||'Baholanayotgan telefon');box.appendChild(title);
   if(v.storage){const storage=document.createElement('p');storage.textContent='Xotira: '+v.storage;box.appendChild(storage)}
+  const detailLines=[['Batareya',v.battery],['Karobka',v.box_status],['Rang',v.color],['SIM-karta',v.sim_count],['Kreditga olingan',v.credit_status],['Tashqi holati',v.condition],['Ta’mir izohi',v.repair_required?(v.repair_note||'Talab qiladi'):'Talab qilmaydi']];
+  detailLines.forEach(([label,value])=>{if(value){const line=document.createElement('p');line.textContent=label+': '+value;box.appendChild(line)}});
   const status=document.createElement('p');status.textContent=statusText;box.appendChild(status);
   if(v.price_min!==null&&v.price_max!==null&&v.price_min!==undefined&&v.price_max!==undefined){
    const price=document.createElement('p');price.style.fontWeight='800';price.textContent='TELCOMFORT bahosi: $'+v.price_min+' – $'+v.price_max;box.appendChild(price);
