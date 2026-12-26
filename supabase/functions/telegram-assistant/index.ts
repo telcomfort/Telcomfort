@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
       [{text:"📱 Telefon katalogi"},{text:"📋 Qisqa katalog"}],
       [{text:"♻️ Telefon narxlatish"},{text:"💵 Dollar kursi"}],
       [{text:"🌐 Saytga kirish"},{text:"📍 Do‘kon manzili"}],
-    ], resize_keyboard:true, is_persistent:true };
+    ], resize_keyboard:true, one_time_keyboard:true, is_persistent:false };
     const categoriesKeyboard = { inline_keyboard:[
       [{text:"iPhone",callback_data:"tc_cat_iphone"},{text:"Samsung",callback_data:"tc_cat_samsung"}],
       [{text:"Xiaomi",callback_data:"tc_cat_xiaomi"},{text:"Boshqa",callback_data:"tc_cat_other"}],
