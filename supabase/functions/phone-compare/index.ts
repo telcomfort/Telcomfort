@@ -94,12 +94,12 @@ Deno.serve(async (request: Request) => {
   }
 
   if (body?.action === "chat") {
-    const rawMessages = Array.isArray(body?.messages) ? body.messages.slice(-12) : [];
+    const rawMessages = Array.isArray(body?.messages) ? body.messages.slice(-8) : [];
     const messages = rawMessages
       .filter((item: any) => item && ["user", "model"].includes(item.role))
       .map((item: any) => ({
         role: item.role,
-        parts: [{ text: safeText(item.text, 1800) }],
+        parts: [{ text: safeText(item.text, 1400) }],
       }))
       .filter((item: any) => item.parts[0].text);
 
@@ -107,7 +107,7 @@ Deno.serve(async (request: Request) => {
       return sendJson({ error: "Savolingizni yozing." }, 400);
     }
 
-    const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 40) : [];
+    const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 20) : [];
     const products = rawProducts.map((p: any) => ({
       model: safeText(p?.model, 90),
       storage: safeText(p?.storage, 30),
@@ -121,9 +121,12 @@ Deno.serve(async (request: Request) => {
     })).filter((p: any) => p.model);
 
     const systemPrompt = [
-      "Siz TELCOMFORT telefon va aksessuarlar do‘konining Gemini AI yordamchisisiz.",
+      "Siz umumiy maqsadli, Gemini uslubida ishlaydigan TELCOMFORT AI yordamchisisiz. Faqat telefonlar bilan cheklanib qolmang.",
+      "Fan, texnologiya, tarix, ta’lim, tarjima, kundalik savollar, yozish va boshqa umumiy mavzularga ham mazmunli javob bering.",
+      "Foydalanuvchi savoli TELCOMFORT yoki telefonlar haqida bo‘lmasa, katalogni majburan tilga olmang va umumiy savolga bevosita javob bering.",
+      "Joriy yoki tez o‘zgaradigan ma’lumot so‘ralsa, mavjud Google Search vositasidan foydalaning; tekshira olmasangiz, buni ochiq ayting.",
       "Har doim o‘zbek tilida, sodda, aniq va xushmuomala javob bering.",
-      "Suhbat tarixini hisobga oling va oldingi savollarga bog‘lanib javob bering.",
+      "Suhbat tarixini hisobga oling va oldingi savollarga bog‘lanib javob bering. Kerak bo‘lsa misol, qadam-baqadam tushuntirish yoki qisqa ro‘yxat bering.",
       "Telefon tanlashda avvalo quyida berilgan TELCOMFORT katalogidagi mavjud mahsulotlardan foydalaning.",
       "Katalogda yo‘q modelni do‘konda bor deb aytmang. Narx, xotira, batareya yoki holatni to‘qimang.",
       "Agar katalog ma’lumoti yetarli bo‘lmasa, buni ochiq ayting va aniqlashtiruvchi savol bering.",
@@ -147,9 +150,10 @@ Deno.serve(async (request: Request) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: messages,
+          ...( /(bugun|hozir|so‘nggi|oxirgi|yangilik|2026|kursi|valyuta|ob-havo|narxi|narxlar|qachon chiq|latest|today|current)/i.test(messages[messages.length - 1].parts[0].text) ? { tools: [{ googleSearch: {} }] } : {} ),
           generationConfig: {
-            temperature: 0.55,
-            maxOutputTokens: 900,
+            temperature: 0.65,
+            maxOutputTokens: 1200,
           },
         }),
         signal: AbortSignal.timeout(45000),
