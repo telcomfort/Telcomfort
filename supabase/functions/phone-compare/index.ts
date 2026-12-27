@@ -138,7 +138,7 @@ Deno.serve(async (request: Request) => {
 
     try {
       const apiUrl =
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
         encodeURIComponent(apiKey);
 
       const geminiResponse = await fetch(apiUrl, {
@@ -182,7 +182,7 @@ Deno.serve(async (request: Request) => {
         return sendJson({ error: "Gemini bo‘sh javob qaytardi. Qayta urinib ko‘ring." }, 502);
       }
 
-      return sendJson({ answer, model: "Gemini 2.5 Flash" });
+      return sendJson({ answer, model: "Gemini 3.5 Flash-Lite" });
     } catch (error) {
       const timedOut = error instanceof Error &&
         (error.name === "TimeoutError" || error.name === "AbortError");
@@ -287,7 +287,7 @@ Deno.serve(async (request: Request) => {
 
   try {
     const apiUrl =
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
       encodeURIComponent(apiKey);
 
     const geminiResponse = await fetch(apiUrl, {
@@ -392,7 +392,7 @@ Deno.serve(async (request: Request) => {
       result,
       sources,
       searchQueries,
-      model: "Gemini 2.5 Flash",
+      model: "Gemini 3.5 Flash-Lite",
     });
   } catch (error) {
     console.error("phone-compare funksiyasi xatosi:", error);
