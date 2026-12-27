@@ -372,7 +372,7 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 
 
 
-<div class="tc-advisor" id="tcAdvisor" role="dialog" aria-label="TELCOMFORT telefon maslahatchisi" hidden><div class="tc-advisor-head"><div><b>🤖 TELCOMFORT maslahatchi</b><small>Katalogdagi telefonlar asosida bepul yordam</small></div><button class="tc-advisor-close" id="tcAdvisorClose" type="button" aria-label="Yopish">×</button></div><div class="tc-advisor-body" id="tcAdvisorBody"><div class="tc-advisor-msg">Assalomu alaykum! Qancha budjetingiz bor yoki qaysi telefon kerakligini yozing. Men katalogimizdagi mavjud telefonlarni topib beraman.</div><div class="tc-advisor-quick"><button type="button" data-tc-prompt="Eng arzon telefonlarni ko‘rsat">💰 Arzon telefonlar</button><button type="button" data-tc-prompt="Batareyasi yaxshi telefon kerak">🔋 Batareyasi yaxshi</button><button type="button" data-tc-prompt="iPhone kerak">🍎 iPhone</button><button type="button" data-tc-prompt="Samsung kerak">📱 Samsung</button></div><div class="tc-advisor-results" id="tcAdvisorResults"></div></div><form class="tc-advisor-form" id="tcAdvisorForm"><input id="tcAdvisorInput" autocomplete="off" placeholder="Masalan: 200 dollargacha iPhone..." aria-label="Telefon bo‘yicha savol"><button type="submit">Yuborish</button></form></div><button class="tc-advisor-launch" id="tcAdvisorLaunch" type="button" aria-label="Yordamchi AI" title="Yordamchi AI"><span class="tc-ai-sticker" aria-hidden="true"><span class="tc-ai-spark">✨</span></span></button>
+<div class="tc-advisor" id="tcAdvisor" role="dialog" aria-label="TELCOMFORT telefon maslahatchisi" hidden><div class="tc-advisor-head"><div><b>✨ Gemini AI · TELCOMFORT</b><small>Gemini bilan jonli suhbat</small></div><button class="tc-advisor-close" id="tcAdvisorClose" type="button" aria-label="Yopish">×</button></div><div class="tc-advisor-body" id="tcAdvisorBody"><div class="tc-advisor-msg">Assalomu alaykum! Men TELCOMFORT Gemini AI yordamchisiman. Telefon tanlash, narxlar, taqqoslash yoki boshqa savollaringizni bemalol yozing.</div><div class="tc-advisor-quick"><button type="button" data-tc-prompt="Eng arzon telefonlarni ko‘rsat">💰 Arzon telefonlar</button><button type="button" data-tc-prompt="Batareyasi yaxshi telefon kerak">🔋 Batareyasi yaxshi</button><button type="button" data-tc-prompt="iPhone kerak">🍎 iPhone</button><button type="button" data-tc-prompt="Samsung kerak">📱 Samsung</button></div><div class="tc-advisor-results" id="tcAdvisorResults"></div></div><form class="tc-advisor-form" id="tcAdvisorForm"><input id="tcAdvisorInput" autocomplete="off" placeholder="Gemini’dan so‘rang..." aria-label="Telefon bo‘yicha savol"><button type="submit">Yuborish</button></form></div><button class="tc-advisor-launch" id="tcAdvisorLaunch" type="button" aria-label="Yordamchi AI" title="Yordamchi AI"><span class="tc-ai-sticker" aria-hidden="true"><span class="tc-ai-spark">✨</span></span></button>
 </main>
 <footer><div class="wrap">© TELCOMFORT · Namangan, O‘zbekiston · <a href="tel:+998336902255">📞 33 690 22 55</a> · <a href="./admin.html">Boshqaruv</a></div></footer>
 <script>
@@ -776,8 +776,41 @@ function tcAdvisorAnswer(raw){
  found.forEach(p=>{const card=document.createElement('div');card.className='tc-advisor-product';const title=document.createElement('b');title.textContent=p.name+(p.storage?' · '+p.storage:'');const details=document.createElement('small');details.textContent='Narxi: '+(p.price||'Narx ko‘rsatilmagan')+(p.battery?' · Batareya: '+p.battery:'')+(p.condition?' · Holati: '+p.condition:'');const go=document.createElement('button');go.type='button';go.textContent='Saytdan ko‘rish';go.addEventListener('click',()=>{tcAdvisor.hidden=true;tcShowAdvisorButton();const target=[...document.querySelectorAll('#products .product')].find(el=>el.dataset.trackProduct===String(p.id));if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.style.outline='3px solid #5798ed';setTimeout(()=>target.style.outline='',2200)}else{$('search').value=p.name;selectCategory('Barchasi');render();$('catalog').scrollIntoView({behavior:'smooth'})}});card.append(title,details,go);tcAdvisorResults.append(card)});
  tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight
 }
-function tcAdvisorSubmit(value){const q=String(value||'').trim();if(!q)return;tcAdvisorSay(q);tcAdvisorAnswer(q);tcAdvisorInput.value=''}
-$('tcAdvisorForm').addEventListener('submit',e=>{e.preventDefault();tcAdvisorSubmit(tcAdvisorInput.value)});tcAdvisor.querySelectorAll('[data-tc-prompt]').forEach(b=>b.addEventListener('click',()=>tcAdvisorSubmit(b.dataset.tcPrompt)));
+const tcAdvisorHistory=[];
+async function tcAdvisorSubmit(value){
+ const q=String(value||'').trim();if(!q)return;
+ tcAdvisorSay(q);tcAdvisorInput.value='';
+ const sendButton=tcAdvisorForm.querySelector('button[type="submit"]');
+ sendButton.disabled=true;sendButton.textContent='...';
+ tcAdvisor.querySelectorAll('[data-tc-prompt]').forEach(b=>b.disabled=true);
+ const typing=document.createElement('div');typing.className='tc-advisor-msg';typing.textContent='Gemini javob tayyorlamoqda…';tcAdvisorResults.before(typing);
+ tcAdvisorHistory.push({role:'user',text:q});
+ try{
+  const products=allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at).slice(0,40).map(p=>({
+   model:p.name,storage:p.storage,price:p.price,battery:p.battery,
+   condition:p.condition,color:p.color,region:p.region,sim:p.sim,box:p.box
+  }));
+  const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/phone-compare',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},
+   body:JSON.stringify({action:'chat',messages:tcAdvisorHistory.slice(-12),products})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.answer)throw new Error(data.error||'Gemini bilan aloqa o‘rnatilmadi.');
+  typing.remove();tcAdvisorSay(data.answer);
+  tcAdvisorHistory.push({role:'model',text:data.answer});
+  if(tcAdvisorHistory.length>12)tcAdvisorHistory.splice(0,tcAdvisorHistory.length-12);
+ }catch(error){
+  typing.remove();tcAdvisorSay('Kechirasiz, hozir Gemini javob bera olmadi. '+(error.message||'Birozdan keyin qayta urinib ko‘ring.'));
+  tcAdvisorHistory.pop();
+ }finally{
+  sendButton.disabled=false;sendButton.textContent='Yuborish';
+  tcAdvisor.querySelectorAll('[data-tc-prompt]').forEach(b=>b.disabled=false);
+  tcAdvisorInput.focus();tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight;
+ }
+}
+$('tcAdvisorForm').addEventListener('submit',e=>{e.preventDefault();tcAdvisorSubmit(tcAdvisorInput.value)});
+tcAdvisor.querySelectorAll('[data-tc-prompt]').forEach(b=>b.addEventListener('click',()=>tcAdvisorSubmit(b.dataset.tcPrompt)));
 
 
 /* TELCOMFORT ommabop funksiyalar — faqat katalogdagi real ma’lumotlar */
