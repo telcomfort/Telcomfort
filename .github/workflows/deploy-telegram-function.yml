@@ -7,7 +7,7 @@ on:
       - "supabase/functions/telegram-publish/**"
       - "supabase/functions/telegram-assistant/**"
       - "supabase/functions/customer-request/**"
-      - "supabase/functions/valuation-portal/**"
+      - "supabase/functions/valuation-portal/**"\n      - "supabase/functions/phone-compare/**"
       - "supabase/config.toml"
       - "supabase/migrations/20261226_valuation_phone_details.sql"
       - ".github/workflows/deploy-telegram-function.yml"
@@ -51,6 +51,10 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       - name: Deploy customer valuation portal
         run: supabase functions deploy valuation-portal --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - name: Deploy Gemini phone comparison and website chat
+        run: supabase functions deploy phone-compare --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       - name: Deploy Telegram publisher
