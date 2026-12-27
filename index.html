@@ -780,7 +780,7 @@ const tcAdvisorHistory=[];
 async function tcAdvisorSubmit(value){
  const q=String(value||'').trim();if(!q)return;
  tcAdvisorSay(q);tcAdvisorInput.value='';
- const sendButton=tcAdvisorForm.querySelector('button[type="submit"]');
+ const sendButton=$('tcAdvisorForm').querySelector('button[type="submit"]');
  sendButton.disabled=true;sendButton.textContent='...';
  tcAdvisor.querySelectorAll('[data-tc-prompt]').forEach(b=>b.disabled=true);
  const typing=document.createElement('div');typing.className='tc-advisor-msg';typing.textContent='Gemini javob tayyorlamoqda…';tcAdvisorResults.before(typing);
