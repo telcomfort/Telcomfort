@@ -530,7 +530,18 @@ Deno.serve(async (req) => {
     return reply({ok:true,not_found:true,suggestions:suggestions.length});
     return reply({ok:true});
   } catch (error) {
-    console.error("TELCOMFORT telegram-assistant:", error);
+    const errorText = (value: unknown): string => {
+      if (value instanceof Error) return value.message;
+      if (value && typeof value === "object") {
+        const e = value as Record<string, unknown>;
+        const parts = [e.message, e.details, e.hint, e.code].filter(v => v !== null && v !== undefined && String(v).trim());
+        if (parts.length) return parts.map(String).join(" | ");
+        try { return JSON.stringify(value); } catch { return String(value); }
+      }
+      return String(value);
+    };
+    const diagnostic = errorText(error);
+    console.error("TELCOMFORT telegram-assistant:", diagnostic, error);
     try {
       const failedMessage = updateBody?.message || updateBody?.callback_query?.message;
       const failedChatId = failedMessage?.chat?.id;
@@ -541,7 +552,7 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             chat_id: failedChatId,
             text: String(updateBody?.callback_query?.from?.id || updateBody?.message?.from?.id || failedMessage?.from?.id) === "1227764924"
-            ? "⚠️ TEXNIK XATO: " + (error instanceof Error ? error.message : String(error)).slice(0, 1200)
+            ? "⚠️ TEXNIK XATO: " + diagnostic.slice(0, 1200)
             : "Kechirasiz, so‘rovni bajarishda xatolik yuz berdi. Iltimos, birozdan keyin qayta urinib ko‘ring.",
           }),
         });
@@ -549,6 +560,6 @@ Deno.serve(async (req) => {
     } catch (_notifyError) {
       console.error("Foydalanuvchiga xato xabari yuborilmadi.");
     }
-    return reply({ ok: true, error: error instanceof Error ? error.message : "Noma’lum xato" });
+    return reply({ ok: true, error: diagnostic || "Noma’lum xato" });
   }
 });
