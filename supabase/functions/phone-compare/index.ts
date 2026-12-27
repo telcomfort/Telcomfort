@@ -93,6 +93,107 @@ Deno.serve(async (request: Request) => {
     return sendJson({ error: "So‘rov ma’lumotlarini o‘qib bo‘lmadi." }, 400);
   }
 
+  if (body?.action === "chat") {
+    const rawMessages = Array.isArray(body?.messages) ? body.messages.slice(-12) : [];
+    const messages = rawMessages
+      .filter((item: any) => item && ["user", "model"].includes(item.role))
+      .map((item: any) => ({
+        role: item.role,
+        parts: [{ text: safeText(item.text, 1800) }],
+      }))
+      .filter((item: any) => item.parts[0].text);
+
+    if (!messages.length || messages[messages.length - 1].role !== "user") {
+      return sendJson({ error: "Savolingizni yozing." }, 400);
+    }
+
+    const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 40) : [];
+    const products = rawProducts.map((p: any) => ({
+      model: safeText(p?.model, 90),
+      storage: safeText(p?.storage, 30),
+      price: safeText(p?.price, 30),
+      battery: safeText(p?.battery, 30),
+      condition: safeText(p?.condition, 50),
+      color: safeText(p?.color, 40),
+      region: safeText(p?.region, 40),
+      sim: safeText(p?.sim, 20),
+      box: safeText(p?.box, 20),
+    })).filter((p: any) => p.model);
+
+    const systemPrompt = [
+      "Siz TELCOMFORT telefon va aksessuarlar do‘konining Gemini AI yordamchisisiz.",
+      "Har doim o‘zbek tilida, sodda, aniq va xushmuomala javob bering.",
+      "Suhbat tarixini hisobga oling va oldingi savollarga bog‘lanib javob bering.",
+      "Telefon tanlashda avvalo quyida berilgan TELCOMFORT katalogidagi mavjud mahsulotlardan foydalaning.",
+      "Katalogda yo‘q modelni do‘konda bor deb aytmang. Narx, xotira, batareya yoki holatni to‘qimang.",
+      "Agar katalog ma’lumoti yetarli bo‘lmasa, buni ochiq ayting va aniqlashtiruvchi savol bering.",
+      "Texnik xususiyat haqida ishonchingiz komil bo‘lmasa, taxminni fakt sifatida ko‘rsatmang.",
+      "Keraksiz uzun javob bermang. Kerak bo‘lsa ro‘yxat va qisqa taqqoslashdan foydalaning.",
+      "TELCOMFORT manzili: Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",
+      "Telefon: +998 33 690 22 55. Sayt: https://telcomfort.uz",
+      "",
+      "TELCOMFORT katalogidagi hozir sotuvda bo‘lgan mahsulotlar (faqat shu ma’lumotlarga tayaning):",
+      JSON.stringify(products),
+    ].join("\n");
+
+    try {
+      const apiUrl =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+        encodeURIComponent(apiKey);
+
+      const geminiResponse = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: messages,
+          generationConfig: {
+            temperature: 0.55,
+            maxOutputTokens: 900,
+          },
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+
+      const responseText = await geminiResponse.text();
+      let geminiData: any = {};
+      try {
+        geminiData = responseText ? JSON.parse(responseText) : {};
+      } catch (_error) {
+        return sendJson({ error: "Gemini javobini o‘qib bo‘lmadi." }, 502);
+      }
+
+      if (!geminiResponse.ok) {
+        const apiMessage = safeText(
+          geminiData?.error?.message || "Gemini API so‘rovni rad etdi.",
+          300,
+        );
+        console.error("Gemini chat API xatosi:", geminiResponse.status, apiMessage);
+        return sendJson({ error: apiMessage }, 502);
+      }
+
+      const candidate = geminiData?.candidates?.[0];
+      const answer = (candidate?.content?.parts || [])
+        .map((part: any) => typeof part?.text === "string" ? part.text : "")
+        .join("")
+        .trim();
+
+      if (!answer) {
+        return sendJson({ error: "Gemini bo‘sh javob qaytardi. Qayta urinib ko‘ring." }, 502);
+      }
+
+      return sendJson({ answer, model: "Gemini 2.5 Flash" });
+    } catch (error) {
+      const timedOut = error instanceof Error &&
+        (error.name === "TimeoutError" || error.name === "AbortError");
+      return sendJson({
+        error: timedOut
+          ? "Gemini javobi kechikyapti. Iltimos, qayta urinib ko‘ring."
+          : safeText(error instanceof Error ? error.message : "Noma’lum server xatosi.", 250),
+      }, 502);
+    }
+  }
+
   const inputPhones = Array.isArray(body?.phones) ? body.phones : [];
 
   if (inputPhones.length !== 2) {
