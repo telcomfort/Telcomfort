@@ -12,6 +12,7 @@ on:
       - "supabase/config.toml"
       - "supabase/migrations/20261226_valuation_phone_details.sql"
       - "supabase/migrations/20261227_telegram_valuation_sessions_grants.sql"
+      - "supabase/migrations/20261229_product_ram.sql"
       - ".github/workflows/deploy-telegram-function.yml"
   workflow_dispatch:
 
@@ -58,6 +59,18 @@ jobs:
             --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
             --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
             --header "Content-Type: application/json" \
+            --data "$BODY"
+      - name: Add product RAM field
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          SQL="$(cat supabase/migrations/20261229_product_ram.sql)"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+          curl --fail-with-body --silent --show-error \\
+            --request POST \\
+            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \\
+            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \\
+            --header "Content-Type: application/json" \\
             --data "$BODY"
       - name: Deploy customer request and phone valuation
         run: supabase functions deploy customer-request --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
