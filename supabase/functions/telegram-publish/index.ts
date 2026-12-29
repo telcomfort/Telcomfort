@@ -56,6 +56,7 @@ Deno.serve(async (req) => {
       "📱 <b>" + esc(p.name) + "</b>",
       "━━━━━━━━━━━━━━━━",
       p.storage ? "💾 Xotira: " + esc(p.storage) : null,
+      p.ram ? "⚡ RAM: " + esc(p.ram) : null,
       p.battery ? "🔋 Batareya: " + esc(p.battery) : null,
       p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : null,
       p.condition ? "✨ Holati: " + esc(p.condition) : null,
