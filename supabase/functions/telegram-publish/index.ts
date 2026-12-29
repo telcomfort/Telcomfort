@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
         media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))
       });
       await send("sendMessage",{
-        chat_id:channelId,text:"\u2063",reply_markup:keyboard,disable_web_page_preview:true
+        chat_id:channelId,text:"\u2800".repeat(48),reply_markup:keyboard,disable_web_page_preview:true
       });
     }else if(photos.length===1){
       try{await send("sendPhoto",{chat_id:channelId,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
