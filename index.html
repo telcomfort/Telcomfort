@@ -639,7 +639,7 @@ async function loadSoldProducts(){
  if(!box||!count)return;
  box.innerHTML='<div class="empty">Arxiv yuklanmoqda...</div>';count.textContent='Yuklanmoqda...';
  try{
-  const {data,error}=await db.from('products').select('id,name,storage,battery,price,condition,description,image_url,image_urls,sold_at,created_at,sale_reason').not('sold_at','is',null).order('sold_at',{ascending:false}).limit(200);
+  const {data,error}=await db.from('products').select('id,name,storage,battery,price,condition,description,image_url,image_urls,sold_at,created_at').not('sold_at','is',null).order('sold_at',{ascending:false}).limit(200);
   if(error)throw error;
   const sold=data||[];
   count.textContent=sold.length+' ta telefon';
@@ -648,7 +648,7 @@ async function loadSoldProducts(){
    const img=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:(p.image_url||'');
    const soldDate=p.sold_at?new Date(p.sold_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'}):'';
    const days=p.sold_at&&p.created_at?Math.max(0,Math.floor((new Date(p.sold_at)-new Date(p.created_at))/86400000)):null;
-   return '<article class="product">'+(img?'<div class="photo"><img src="'+esc(img)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="photo">📱</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx ko‘rsatilmagan')+'</div><div class="small">'+[p.storage?'🧠 '+p.storage:'',p.battery?'🔋 '+p.battery:'',p.condition?'✨ '+p.condition:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<div class="small">🗓 Sotilgan sana: '+esc(soldDate)+(days!==null?' · '+days+' kunda sotildi':'')+'</div>'+(p.sale_reason?'<div class="small">Sababi: '+esc(p.sale_reason)+'</div>':'')+'</div></article>';
+   return '<article class="product">'+(img?'<div class="photo"><img src="'+esc(img)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="photo">📱</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx ko‘rsatilmagan')+'</div><div class="small">'+[p.storage?'🧠 '+p.storage:'',p.battery?'🔋 '+p.battery:'',p.condition?'✨ '+p.condition:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<div class="small">🗓 Sotilgan sana: '+esc(soldDate)+(days!==null?' · '+days+' kunda sotildi':'')+'</div>'+'</div></article>';
   }).join('');
   if(localStorage.getItem('tc-lang')==='uz-Cyrl')applyUzbekCyrillic(box);
  }catch(e){
@@ -812,7 +812,7 @@ function tcActivateServiceSlide(el){if(!el)return;el.classList.remove('tc-servic
 }
 function tcRestoreServiceMenu(){
  window.__tcServiceActive='';
- ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{const el=$(id);if(el){el.classList.remove('tc-service-slide-open','is-open');el.hidden=true}});
+ ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{const el=$(id);if(el){el.classList.remove('tc-service-slide-open','is-open');el.hidden=true;if(id==='tcRequestServiceModal')el.style.display='none'}});
  tcHideSoldArchive();$('tcOrderEmpty').hidden=true;
  if(tcServiceForm&&tcServiceContent?.contains(tcServiceForm)){tcServiceForm.hidden=true;tcServiceFormHome?.insertBefore(tcServiceForm,$('tcDrawerGemini')?.parentElement||null)}
  $('catalog').style.display='block';
@@ -846,11 +846,11 @@ function tcOpenService(kind){
  if(kind==='request'){
   $('tcRequestServiceTitle').textContent='Kerakli telefonni so‘rash';
   $('tcOrderEmpty').hidden=true;
-  if(tcServiceForm){tcServiceContent.appendChild(tcServiceForm);tcServiceForm.hidden=false}
+  if(tcServiceForm){tcServiceContent.appendChild(tcServiceForm);tcServiceForm.hidden=false;tcServiceForm.style.display='block'}
   tcServiceModal.hidden=false;
   tcServiceModal.style.display='flex';
   tcActivateServiceSlide(tcServiceModal);
-  requestAnimationFrame(()=>$('requestModel')?.focus());
+  requestAnimationFrame(()=>{$('requestModel')?.focus();tcServiceModal.scrollTop=0});
   return;
  }
  if(kind==='compare'||kind==='valuation'||kind==='valuation-result'){
@@ -872,6 +872,7 @@ function tcOpenService(kind){
   archive.hidden=false;archive.style.display='block';
   archive.classList.remove('tc-service-slide-open','is-open');
   archive.scrollTop=0;
+  loadSoldProducts();
   return;
  }
  if(kind==='order'){
@@ -880,7 +881,7 @@ function tcOpenService(kind){
   else{$('tcRequestServiceTitle').textContent='Buyurtma holati';$('tcOrderEmpty').hidden=false;tcServiceForm.hidden=true;tcServiceModal.hidden=false;tcActivateServiceSlide(tcServiceModal)}
  }
 }
-$('requestOpen').onclick=()=>tcOpenService('request');
+$('requestOpen')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();tcOpenService('request')});
 $('tcCompareService')?.addEventListener('click',()=>tcOpenService('compare'));
 $('tcValuationService')?.addEventListener('click',()=>tcOpenService('valuation'));
 $('tcValuationResultService')?.addEventListener('click',()=>tcOpenService('valuation-result'));
