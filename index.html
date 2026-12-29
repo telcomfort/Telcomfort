@@ -840,7 +840,7 @@ function tcOpenService(kind){
  if(kind==='order'){
   const token=localStorage.getItem('tc-last-order-token');
   if(token){sessionStorage.setItem('tc-restore-services-menu','1');location.href='./tracking.html?token='+encodeURIComponent(token)}
-  else{openDrawer();const msg=$('myOrderMessage');msg.hidden=false;msg.textContent='Sizda hali hech qanday buyurtma yo‘q.'}
+  else{window.__tcServiceActive='';openDrawer();const msg=$('myOrderMessage');msg.hidden=false;msg.textContent='Sizda hali hech qanday buyurtma yo‘q.'}
  }
 }
 $('requestOpen').onclick=()=>tcOpenService('request');
@@ -1295,7 +1295,8 @@ function tcServiceBack(){
  tcRestoreServiceMenu();
 }
 document.addEventListener('click',e=>{
- const back=e.target.closest('[data-tc-service-back]');if(back){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}
+ const back=e.target.closest('[data-tc-service-back], [data-tc-close], .tc-feature-close');if(back&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack();return}
+ if(window.__tcServiceActive&&['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].includes(e.target?.id)){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}},true);
 ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{
