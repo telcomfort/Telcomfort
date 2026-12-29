@@ -181,21 +181,15 @@ Deno.serve(async (req) => {
       let photoSent = false;
       if (photos.length >= 2) {
         try {
-          const album = await telegram("sendMediaGroup", {
+          await telegram("sendMediaGroup", {
             chat_id: target,
             media: photos.map((media, i) => ({
               type: "photo", media,
               ...(i === 0 ? { caption, parse_mode: "HTML" } : {}),
             })),
+            reply_markup: keyboard,
           });
-          const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
-          photoSent = !!firstPhoto?.message_id;
-          if (photoSent) {
-            try {
-              await telegram("editMessageCaption", {
-                chat_id: target, message_id: firstPhoto.message_id,
-                caption, parse_mode: "HTML", reply_markup: keyboard,
-              });
+          photoSent = true;);
             } catch (captionError) {
               console.error("Albom izohi va tugmalarini biriktirishda xato:", captionError);
               try {
@@ -318,21 +312,15 @@ Deno.serve(async (req) => {
       let photoSent = false;
       if (photos.length >= 2) {
         try {
-          const album = await telegram("sendMediaGroup", {
+          await telegram("sendMediaGroup", {
             chat_id: target,
             media: photos.map((media, i) => ({
               type: "photo", media,
               ...(i === 0 ? { caption, parse_mode: "HTML" } : {}),
             })),
+            reply_markup: keyboard,
           });
-          const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
-          photoSent = !!firstPhoto?.message_id;
-          if (photoSent) {
-            try {
-              await telegram("editMessageCaption", {
-                chat_id: target, message_id: firstPhoto.message_id,
-                caption, parse_mode: "HTML", reply_markup: keyboard,
-              });
+          photoSent = true;);
             } catch (captionError) {
               console.error("Katalog albom izohi va tugmalarini biriktirishda xato:", captionError);
               try {
