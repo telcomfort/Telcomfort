@@ -812,7 +812,27 @@ async function tcAdvisorSubmit(value){
  try{
   const conversationText=tcAdvisorHistory.map(m=>m.text).join(' ').toLocaleLowerCase('uz');
   const needsCatalog=/telefon|iphone|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model/.test(conversationText);
-  const products=needsCatalog?allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at).slice(0,20).map(p=>({
+  const liveCatalog=allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at);
+  const normalizePhoneQuery=value=>String(value||'').toLocaleLowerCase('uz')
+   .replace(/iphone/gi,' iphone ').replace(/айфон/gi,' iphone ').replace(/\bip\b/gi,' iphone ')
+   .replace(/plus/gi,' plus ').replace(/плюс/gi,' plus ').replace(/\+/g,' plus ')
+   .replace(/promax/gi,' pro max ').replace(/pro-max/gi,' pro max ')
+   .replace(/[^a-z0-9а-яё]+/gi,' ').replace(/\s+/g,' ').trim();
+  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','bormi','mavjud','olmoqchiman','olaman','xohlayman','pro','5g']);
+  const queryTokens=normalizePhoneQuery(conversationText).split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
+  const rankedCatalog=needsCatalog?liveCatalog.map(p=>{
+   const name=normalizePhoneQuery(p.name+' '+(p.storage||''));
+   const tokens=new Set(name.split(' '));
+   const overlap=queryTokens.filter(t=>tokens.has(t)).length;
+   const compactQuery=normalizePhoneQuery(conversationText).replace(/\s/g,'');
+   const compactName=name.replace(/\s/g,'');
+   const exact=compactQuery.length>=5&&compactName.includes(compactQuery);
+   return {p,score:overlap+(exact?100:0),coverage:queryTokens.length?overlap/queryTokens.length:0};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score):[];
+  const selectedCatalog=rankedCatalog.length
+   ?rankedCatalog.slice(0,20).map(x=>x.p)
+   :liveCatalog.slice(0,20);
+  const products=needsCatalog?selectedCatalog.map(p=>({
    model:p.name,storage:p.storage,price:p.price,battery:p.battery,
    condition:p.condition,color:p.color,region:p.region,sim:p.sim,box:p.box
   })):[];
