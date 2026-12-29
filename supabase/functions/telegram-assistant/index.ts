@@ -469,7 +469,29 @@ Deno.serve(async (req) => {
       return reply({ok:true});
     }
 
-    const valuationStart = rawText.match(/^\/start(?:@\w+)?\s+([A-Za-z0-9_-]{40,60})$/i);
+    const orderStart = rawText.match(/^\/start(?:@\\w+)?\\s+order_([A-Za-z0-9_-]{32,60})$/i);
+    if (orderStart) {
+      const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      if (!serviceKey) throw new Error("Server sozlamasi topilmadi.");
+      const adminDb = createClient(supabaseUrl, serviceKey, { auth:{persistSession:false,autoRefreshToken:false} });
+      const {data:order,error:orderError}=await adminDb.from("telcomfort_orders")
+        .select("id,product_name,stage,payment_confirmed,cancelled")
+        .eq("tracking_token",orderStart[1]).maybeSingle();
+      if(orderError) throw orderError;
+      if(!order) {
+        await sendMessage("⚠️ Buyurtma havolasi topilmadi yoki noto‘g‘ri. TELCOMFORT saytidagi kuzatuv sahifasidan qayta ulang.");
+        return reply({ok:true,order_linked:false});
+      }
+      const {error:bindError}=await adminDb.from("telcomfort_orders")
+        .update({telegram_chat_id:String(chatId),telegram_last_notified_key:null}).eq("id",order.id);
+      if(bindError) throw bindError;
+      const orderStages=["Buyurtma qabul qilindi","To‘lov tasdiqlandi","Buyurtma tayyorlanmoqda","BTS xizmatiga topshirildi","Yo‘lda","BTS bo‘limiga yetib keldi","Mijozga topshirildi"];
+      const current=order.cancelled?"Xarid bekor qilingan":orderStages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
+      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\\n\\n📱 "+esc(order.product_name)+"\\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\\n\\nBuyurtmangiz holati o‘zgarganda shu bot orqali xabar yuboramiz.");
+      return reply({ok:true,order_linked:true});
+    }
+
+    const valuationStart = rawText.match(/^\/start(?:@\\w+)?\\s+([A-Za-z0-9_-]{40,60})$/i);
     if (valuationStart) {
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (serviceKey) {

@@ -19,3 +19,6 @@ verify_jwt = false
 
 [functions.valuation-portal]
 verify_jwt = false
+
+[functions.order-notify]
+verify_jwt = true

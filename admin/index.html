@@ -250,6 +250,13 @@ async function markSold(id){const reason=prompt('Sotilish sababini kiriting (mas
 async function restoreProduct(id){if(!confirm('Telefonni yana sotuvdagi katalogga qaytaramizmi?'))return;const {error}=await db.from('products').update({is_active:true,sold_at:null,sale_reason:null,created_at:new Date().toISOString()}).eq('id',id);if(error){alert('Qaytarishda xatolik: '+error.message);return}await loadItems()}
 async function deleteItem(id){if(!confirm('Mahsulotni butunlay o‘chirasizmi? Bu amalni ortga qaytarib bo‘lmaydi.'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)alert(error.message);else loadItems()}
 const ORDER_STAGES=['Buyurtma qabul qilindi','To‘lov tasdiqlandi','Buyurtma tayyorlanmoqda','BTS xizmatiga topshirildi','Yo‘lda','BTS bo‘limiga yetib keldi','Mijozga topshirildi'];
+async function notifyOrderCustomer(id){
+ try{
+  const {data,error}=await db.functions.invoke('order-notify',{body:{order_id:id}});
+  if(error)console.warn('Telegram mijoz xabari yuborilmadi:',error.message||error);
+  else if(data?.sent===false&&data?.reason!=='not_linked')console.info('Telegram xabari yuborilmadi:',data?.reason||'');
+ }catch(error){console.warn('Telegram xabari yuborilmadi; sayt buyurtmasi saqlandi:',error)}
+}
 async function loadOrders(){
  const box=$('orders');if(!box)return;box.textContent='Buyurtmalar yuklanmoqda...';
  const {data,error}=await db.from('telcomfort_orders').select('*').order('created_at',{ascending:false}).limit(100);
@@ -304,20 +311,20 @@ async function confirmOrderPayment(id,b){
  if(!confirm('Pul kartaga tushganini tekshirdingizmi? Tasdiqlansa telefon sotilganlar arxiviga o‘tadi.'))return;b.disabled=true;
  const {data:o,error:r}=await db.from('telcomfort_orders').select('product_id,cancelled').eq('id',id).single();if(r||!o){alert(r?.message||'Buyurtma topilmadi');b.disabled=false;return}if(o.cancelled){alert('Buyurtma bekor qilingan');b.disabled=false;return}
  if(o.product_id){const {error:e}=await db.from('products').update({is_active:false,sold_at:new Date().toISOString(),sale_reason:'Buyurtma orqali sotildi'}).eq('id',o.product_id);if(e){alert('Mahsulotni sotilganlarga o‘tkazib bo‘lmadi: '+e.message);b.disabled=false;return}}
- const {error}=await db.from('telcomfort_orders').update({payment_confirmed:true,stage:2,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);b.disabled=false;return}await loadOrders();await loadItems();
+ const {error}=await db.from('telcomfort_orders').update({payment_confirmed:true,stage:2,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);b.disabled=false;return}await notifyOrderCustomer(id);await loadOrders();await loadItems();
 }
 async function cancelOrder(id,b){
  if(!confirm('Xarid bekor qilinsinmi? Telefon katalogga qaytariladi.'))return;b.disabled=true;
  const {data:o,error:r}=await db.from('telcomfort_orders').select('product_id,payment_confirmed').eq('id',id).single();if(r||!o){alert(r?.message||'Buyurtma topilmadi');b.disabled=false;return}
  if(o.product_id&&o.payment_confirmed){const {error:e}=await db.from('products').update({is_active:true,sold_at:null,sale_reason:null,created_at:new Date().toISOString()}).eq('id',o.product_id).eq('sale_reason','Buyurtma orqali sotildi');if(e){alert('Mahsulotni qaytarib bo‘lmadi: '+e.message);b.disabled=false;return}}
- const {error}=await db.from('telcomfort_orders').update({cancelled:true,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);b.disabled=false;return}await loadOrders();await loadItems();
+ const {error}=await db.from('telcomfort_orders').update({cancelled:true,updated_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);b.disabled=false;return}await notifyOrderCustomer(id);await loadOrders();await loadItems();
 }
 async function setOrderStage(id,stage,button){
  if(stage<2||stage>7)return;
  if(!confirm('Buyurtma holatini “'+ORDER_STAGES[stage-1]+'” deb belgilaymizmi? Mijoz ham shu holatni ko‘radi.'))return;
  button.disabled=true;const {error}=await db.from('telcomfort_orders').update({stage,updated_at:new Date().toISOString(),payment_confirmed:true}).eq('id',id);
  if(error){alert('Bosqichni saqlab bo‘lmadi: '+error.message);button.disabled=false;return}
- await loadOrders();
+ await notifyOrderCustomer(id);await loadOrders();
 }
 $('refreshOrders').onclick=loadOrders;
 $('connectTelegramBot').onclick=async()=>{const b=$('connectTelegramBot');b.disabled=true;b.querySelector('small').textContent='Ulanmoqda...';const {data,error}=await db.functions.invoke('telegram-assistant',{body:{action:'setup'}});b.disabled=false;b.querySelector('small').textContent=error?'Ulanmadi — qayta urinib ko‘ring':'Bot ulandi ✓';alert(error?'Telegram botni ulab bo‘lmadi: '+(error.message||'Xatolik'):(data?.message||'Telegram yordamchi bot ulandi.'));};

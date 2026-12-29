@@ -12,7 +12,7 @@
 <h3 class="section-title">Xaridor ma’lumotlari</h3>
 <label for="phone">Telefon raqamingiz *</label><input id="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" required>
 <label for="region">Viloyat *</label><select id="region" required><option value="">Viloyatni tanlang</option><option>Qoraqalpog‘iston Respublikasi</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Andijon viloyati</option><option>Namangan viloyati</option><option>Farg‘ona viloyati</option><option>Sirdaryo viloyati</option><option>Jizzax viloyati</option><option>Samarqand viloyati</option><option>Buxoro viloyati</option><option>Navoiy viloyati</option><option>Qashqadaryo viloyati</option><option>Surxondaryo viloyati</option><option>Xorazm viloyati</option></select>
-<label for="district">Shahar yoki tuman *</label><input id="district" required placeholder="Masalan: Chust tumani">
+<label for="district">Shahar yoki tuman *</label><select id="district" required disabled><option value="">Avval viloyatni tanlang</option></select>
 <label for="street">Ko‘cha va uy manzili *</label><input id="street" required placeholder="Ko‘cha nomi, uy raqami">
 <h3 class="section-title" style="margin-top:20px">Yetkazib berish turi</h3>
 <label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span>BTS bo‘limidan olish<small>Yetkazib berish TELCOMFORT hisobidan — siz uchun bepul.</small></span></label>
@@ -21,7 +21,7 @@
 <div class="error" id="formError">Iltimos, barcha majburiy maydonlarni to‘ldiring.</div>
 </form>
 <section class="card"><h3 class="section-title">To‘lov</h3><div class="muted">To‘lanadigan aniq summa</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="muted">Karta raqami</div><p class="card-number" id="cardNumber">9860 1701 1310 0086</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>NURMATOV ZOKIRXON</b><button class="copy" type="button" id="copyCard">Karta raqamini nusxalash</button></div><div class="notice" style="margin-top:14px"><b>Qanday to‘lash kerak?</b><br>1. Karta raqamini nusxa oling.<br>2. Istalgan bank ilovasiga kiring va shu kartaga yuqorida ko‘rsatilgan summani o‘tkazing.<br>3. To‘lovdan so‘ng shu sahifaga qayting va «To‘lov qildim» tugmasini bosing. Saytni qayta ochish shart emas.</div><p class="muted">Tugmani bosganingizdan so‘ng buyurtma xabari Telegram’da ochiladi. Xabarni yuboring.</p><button class="btn" id="paymentSubmit" type="submit" form="orderForm">To‘lov qildim (Telegramda tasdiqlash)</button><p class="muted" style="margin-bottom:0">Eslatma: tugma bosilgani pul tushganini tasdiqlamaydi. To‘lovni TELCOMFORT qo‘lda tekshiradi.</p></section>
-<section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtma holati</h3><p class="notice" id="customerStatus">To‘lov tasdiqlanishi kutilmoqda. Buyurtmangiz TELCOMFORT tomonidan tekshiriladi.</p><div style="font-weight:800;margin:14px 0 6px" id="customerStage">1. Buyurtma qabul qilindi</div><div class="muted" id="customerPayment">To‘lov: tasdiqlash kutilmoqda</div><ol id="customerSteps" style="padding-left:22px;line-height:1.9;margin:14px 0"></ol><div class="muted" id="customerUpdated"></div></section>
+<section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtma holati</h3><p class="notice" id="customerStatus">To‘lov tasdiqlanishi kutilmoqda. Buyurtmangiz TELCOMFORT tomonidan tekshiriladi.</p><div style="font-weight:800;margin:14px 0 6px" id="customerStage">1. Buyurtma qabul qilindi</div><div class="muted" id="customerPayment">To‘lov: tasdiqlash kutilmoqda</div><ol id="customerSteps" style="padding-left:22px;line-height:1.9;margin:14px 0"></ol><div class="muted" id="customerUpdated"></div><a id="telegramOrderLink" href="#" target="_blank" rel="noopener" hidden style="display:block;margin-top:14px;padding:13px;border-radius:10px;background:#eaf3ff;color:#2866b2;text-align:center;text-decoration:none;font-weight:800">✈️ Telegramda buyurtma xabarlarini olish</a></section>
 <div class="footer">TELCOMFORT · Namangan Chorsu<br>Buyurtma xabari Telegram’da ochilgach, uni yuborish uchun Telegram ichida “Yuborish”ni bosing.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -64,9 +64,31 @@ const loadRate=async()=>{
  }
 };
 loadRate();
+const regionSelect=$('region'),districtSelect=$('district');
+let locationMap={};
+async function loadUzbekistanLocations(){
+ try{
+  const response=await fetch('./data/uzbekistan-locations.json',{cache:'force-cache'});
+  if(!response.ok)throw new Error('Hududlar ro‘yxati yuklanmadi');
+  const data=await response.json();locationMap=data.regions||{};
+  updateDistrictOptions();
+ }catch(error){
+  districtSelect.disabled=true;
+  districtSelect.innerHTML='<option value="">Hududlar ro‘yxatini yuklab bo‘lmadi</option>';
+  console.error('TELCOMFORT manzil ro‘yxati:',error);
+ }
+}
+function updateDistrictOptions(){
+ const region=regionSelect.value,choices=locationMap[region]||[];
+ districtSelect.innerHTML='<option value="">Shahar yoki tumanni tanlang</option>';
+ choices.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;districtSelect.appendChild(option)});
+ districtSelect.disabled=!choices.length;
+}
+regionSelect.addEventListener('change',updateDistrictOptions);
+loadUzbekistanLocations();
 $('warrantyToggle').onclick=()=>{const box=$('warrantyContent');box.hidden=!box.hidden;$('warrantyToggle').textContent=(box.hidden?'＋':'−')+' Kafolat haqida'};
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
-const paymentSubmit=$('paymentSubmit');const paymentLockKey='tc-payment-submitted:'+String(item.id||item.name||'phone');try{if(sessionStorage.getItem(paymentLockKey)){paymentSubmit.disabled=true;paymentSubmit.textContent='Xabar yuborildi ✓';paymentSubmit.style.opacity='.65';paymentSubmit.style.cursor='not-allowed'}}catch(e){}$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const telegramTab=window.open('about:blank','_blank');const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value.trim(),street=$('street').value.trim();if(!phone||!region||!district||!street){$('formError').style.display='block';return}if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}
+const paymentSubmit=$('paymentSubmit');const paymentLockKey='tc-payment-submitted:'+String(item.id||item.name||'phone');try{if(sessionStorage.getItem(paymentLockKey)){paymentSubmit.disabled=true;paymentSubmit.textContent='Xabar yuborildi ✓';paymentSubmit.style.opacity='.65';paymentSubmit.style.cursor='not-allowed'}}catch(e){}$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const telegramTab=window.open('about:blank','_blank');const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value,street=$('street').value.trim();if(!phone||!region||!district||!street||!(locationMap[region]||[]).includes(district)){$('formError').style.display='block';return}if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
@@ -96,6 +118,7 @@ async function refreshCustomerOrder(token){
   if(error)throw error;
   const row=Array.isArray(data)?data[0]:data;if(!row)throw new Error('Buyurtma topilmadi');
   const labels=['Buyurtma qabul qilindi','To‘lov tasdiqlandi','Buyurtma tayyorlanmoqda','BTS xizmatiga topshirildi','Yo‘lda','BTS bo‘limiga yetib keldi','Mijozga topshirildi'];
+  const botLink=$('telegramOrderLink');botLink.href='https://t.me/telcomfort_aibot?start=order_'+encodeURIComponent(token);botLink.hidden=false;
   const stage=Math.max(1,Math.min(7,Number(row.stage)||1));
   $('customerStatus').textContent=row.cancelled?'Xaridingiz bekor qilindi. Qo‘shimcha ma’lumot uchun TELCOMFORT bilan bog‘laning.':row.payment_confirmed?'To‘lov tasdiqlandi. Buyurtmangiz keyingi bosqichga o‘tdi.':'Tasdiqlash kutilmoqda. Pul kartaga tushgani tekshirilgach, holat shu sahifada avtomatik yangilanadi.';
   $('customerStage').textContent=row.cancelled?'Xarid bekor qilindi':stage+'. '+labels[stage-1];
