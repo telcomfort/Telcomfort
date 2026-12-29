@@ -18,6 +18,12 @@ const esc = (value: unknown) =>
   );
 
 
+const formatSimLabel = (value: unknown) => {
+  const s = String(value ?? "").trim();
+  if (/^1(?:\\s*ta)?$/i.test(s)) return "1 ta";
+  if (/^2(?:\\s*ta)?$/i.test(s)) return "2 ta";
+  return s;
+};
 const wrapText = (value: unknown, limit = 34) => {
   const paragraphs = String(value ?? "").trim().split(/\r?\n/);
   return paragraphs.map(paragraph => {
@@ -69,7 +75,7 @@ Deno.serve(async (req) => {
     const lines = [
       "📱 <b>"+esc(wrapText(p.name))+"</b>","━━━━━━━━━━━━━━━━",
       fieldLine("Xotira",p.storage,"💾"),fieldLine("RAM",p.ram,"⚡"),
-      fieldLine("Batareya",p.battery,"🔋"),fieldLine("SIM",p.sim_esim,"📶"),
+      fieldLine("Batareya",p.battery,"🔋"),fieldLine("SIM",formatSimLabel(p.sim_esim),"📶"),
       fieldLine("Karobka",p.box_status,"📦"),fieldLine("Region",p.region,"📍"),
       fieldLine("Holati",p.condition,"✨"),fieldLine("Rang",p.color,"🎨"),
       fieldLine("Qo‘shimcha tavsif",p.description,"📝"),"━━━━━━━━━━━━━━━━",
