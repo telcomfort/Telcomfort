@@ -20,8 +20,8 @@ const esc = (value: unknown) =>
 
 const formatSimLabel = (value: unknown) => {
   const s = String(value ?? "").trim();
-  if (/^1(?:\\s*ta)?$/i.test(s)) return "1 ta";
-  if (/^2(?:\\s*ta)?$/i.test(s)) return "2 ta";
+  if (/^1(?:\s*ta)?$/i.test(s)) return "1 ta";
+  if (/^2(?:\s*ta)?$/i.test(s)) return "2 ta";
   return s;
 };
 const wrapText = (value: unknown, limit = 34) => {
