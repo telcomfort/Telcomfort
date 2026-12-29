@@ -810,9 +810,17 @@ async function tcAdvisorSubmit(value){
  const typing=document.createElement('div');typing.className='tc-advisor-msg';typing.textContent='Gemini javob tayyorlamoqda…';tcAdvisorResults.before(typing);
  tcAdvisorHistory.push({role:'user',text:q});
  try{
+  // Har bir Gemini savolidan oldin katalogni Supabase'dan yangilaymiz.
+  // Yangilash xatosida eskirgan katalog bilan javob bermaymiz.
+  const freshCatalogResult=await db.from('products')
+   .select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,created_at')
+   .eq('is_active',true).is('sold_at',null)
+   .order('created_at',{ascending:false}).range(0,999);
+  if(freshCatalogResult.error)throw new Error('Telefonlar katalogini yangilab bo‘lmadi. Iltimos, qayta urinib ko‘ring.');
+  const freshCatalog=freshCatalogResult.data||[];
   const conversationText=tcAdvisorHistory.map(m=>m.text).join(' ').toLocaleLowerCase('uz');
   const needsCatalog=/telefon|iphone|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model/.test(conversationText);
-  const liveCatalog=allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at);
+  const liveCatalog=freshCatalog.filter(p=>p&&p.id&&p.name&&!p.sold_at);
   const normalizePhoneQuery=value=>String(value||'').toLocaleLowerCase('uz')
    .replace(/iphone/gi,' iphone ').replace(/айфон/gi,' iphone ').replace(/\bip\b/gi,' iphone ')
    .replace(/plus/gi,' plus ').replace(/плюс/gi,' plus ').replace(/\+/g,' plus ')
@@ -835,7 +843,7 @@ async function tcAdvisorSubmit(value){
    :liveCatalog.slice(0,20);
   const products=needsCatalog?selectedCatalog.map(p=>({
    model:p.name,storage:p.storage,price:p.price,battery:p.battery,
-   condition:p.condition,color:p.color,region:p.region,sim:p.sim,box:p.box
+   condition:p.condition,color:p.color,region:p.region,sim:p.sim_esim,box:p.box_status
   })):[];
 
   const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/phone-compare',{
