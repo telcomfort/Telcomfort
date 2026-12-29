@@ -179,30 +179,16 @@ Deno.serve(async (req) => {
       ] };
       const caption = lines.join("\n").slice(0, 1024);
       let photoSent = false;
-      if (photos.length >= 2) {
+      for (let i = 0; i < photos.length; i++) {
         try {
-          const album = await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
-          const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
-          photoSent = !!firstPhoto?.message_id;
-          if (photoSent) {
-            try { await telegram("editMessageReplyMarkup", { chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard }); }
-            catch (markupError) { console.error("Albom tugmalarini biriktirish:", markupError); }
-          }
-        } catch (albumError) {
-          console.error("Telegram albom yuborilmadi, rasmlar bittalab sinab ko‘riladi:", albumError);
-        }
-      }
-      if (!photoSent) {
-        for (let i = 0; i < photos.length; i++) {
-          try {
-            await telegram("sendPhoto", {
-              chat_id: target, photo: photos[i],
-              ...(i === 0 ? { caption, parse_mode: "HTML", reply_markup: keyboard } : {}),
-            });
-            photoSent = true;
-          } catch (photoError) {
-            console.error("Mahsulot rasmi yuborilmadi:", photoError);
-          }
+          await telegram("sendPhoto", {
+            chat_id: target,
+            photo: photos[i],
+            ...(i === 0 ? { caption, parse_mode: "HTML", reply_markup: keyboard } : {}),
+          });
+          photoSent = true;
+        } catch (photoError) {
+          console.error("Mahsulot rasmi yuborilmadi:", photoError);
         }
       }
       if (!photoSent) {
@@ -301,24 +287,15 @@ Deno.serve(async (req) => {
       ]};
       const caption=lines.join("\n").slice(0,1024);
       let photoSent = false;
-      if (photos.length >= 2) {
+      for (let i = 0; i < photos.length; i++) {
         try {
-          const album = await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
-          const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
-          photoSent = !!firstPhoto?.message_id;
-          if (photoSent) {
-            try { await telegram("editMessageReplyMarkup", { chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard }); }
-            catch (markupError) { console.error("Katalog albom tugmalari:", markupError); }
-          }
-        } catch (albumError) { console.error("Katalog albomi yuborilmadi:", albumError); }
-      }
-      if (!photoSent) {
-        for (let i = 0; i < photos.length; i++) {
-          try {
-            await telegram("sendPhoto", { chat_id: target, photo: photos[i], ...(i === 0 ? { caption, parse_mode: "HTML", reply_markup: keyboard } : {}) });
-            photoSent = true;
-          } catch (photoError) { console.error("Katalog rasmi yuborilmadi:", photoError); }
-        }
+          await telegram("sendPhoto", {
+            chat_id: target,
+            photo: photos[i],
+            ...(i === 0 ? { caption, parse_mode: "HTML", reply_markup: keyboard } : {}),
+          });
+          photoSent = true;
+        } catch (photoError) { console.error("Katalog rasmi yuborilmadi:", photoError); }
       }
       if (!photoSent) await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
       }
