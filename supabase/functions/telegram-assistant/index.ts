@@ -187,9 +187,11 @@ Deno.serve(async (req) => {
               type: "photo", media,
               ...(i === 0 ? { caption, parse_mode: "HTML" } : {}),
             })),
-            reply_markup: keyboard,
           });
           photoSent = true;
+          await telegram("sendMessage", {
+            chat_id: target, text: "👇", reply_markup: keyboard, disable_web_page_preview: true,
+          });
         } catch (albumError) {
           console.error("Mahsulot albomini yuborishda xato:", albumError);
         }
@@ -307,9 +309,11 @@ Deno.serve(async (req) => {
               type: "photo", media,
               ...(i === 0 ? { caption, parse_mode: "HTML" } : {}),
             })),
-            reply_markup: keyboard,
           });
           photoSent = true;
+          await telegram("sendMessage", {
+            chat_id: target, text: "👇", reply_markup: keyboard, disable_web_page_preview: true,
+          });
         } catch (albumError) {
           console.error("Katalog albomini yuborishda xato:", albumError);
         }
