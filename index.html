@@ -698,8 +698,21 @@ window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadProducts()});
 let installPrompt;const box=$('installBox');const installButton=$('installBtn');const installGuide=$('installGuide');const isInstalled=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const isSafari=/Safari/i.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(navigator.userAgent);if(isInstalled)box.style.display='none';window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;box.classList.add('show')});window.addEventListener('appinstalled',()=>{box.style.display='none';installPrompt=null});function closeInstallGuide(){installGuide.hidden=true;document.body.style.overflow=''}installButton.addEventListener('click',async()=>{if(isIOS){installGuide.hidden=false;document.body.style.overflow='hidden';$('iosSafariNote').hidden=isSafari;$('iosSafariSteps').hidden=!isSafari;return}if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted')box.style.display='none';installPrompt=null;return}const ua=navigator.userAgent;let help='TELCOMFORT ilovasini o‘rnatish uchun brauzer menyusini oching va “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.';if(/Android/i.test(ua)){help='Android’da Chrome orqali saytni oching. Yuqoridagi uch nuqtani bosing, “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang.'}alert(help)});$('iosGuideClose').addEventListener('click',closeInstallGuide);installGuide.addEventListener('click',e=>{if(e.target===installGuide)closeInstallGuide()});$('iosCopyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://telcomfort.uz');$('iosCopyLink').textContent='✓ Havola nusxalandi'}catch(e){$('iosCopyLink').textContent='Havola: telcomfort.uz'}});
 const drawer=$('drawer'),backdrop=$('drawerBackdrop');
-function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false')}
-function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+function openDrawer(){
+ const toggle=$('tcServicesToggle'),list=$('tcServicesList');
+ if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}
+ drawer.classList.add('open');backdrop.classList.add('open');
+ drawer.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ $('menuClose')?.focus({preventScroll:true});
+}
+function closeDrawer(){
+ drawer.classList.remove('open');backdrop.classList.remove('open');
+ drawer.setAttribute('aria-hidden','true');
+ if(!window.__tcServiceActive&&!photoViewer?.hidden)document.body.style.overflow='';
+ if(!window.__tcServiceActive&&photoViewer?.hidden)document.body.style.overflow='';
+ $('menuOpen')?.focus({preventScroll:true});
+}
 let drawerSwipeStart=null;
 drawer.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;drawerSwipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 drawer.addEventListener('touchend',e=>{if(!drawerSwipeStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-drawerSwipeStart.x,dy=e.changedTouches[0].clientY-drawerSwipeStart.y;drawerSwipeStart=null;if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.2)closeDrawer()},{passive:true});
@@ -812,13 +825,21 @@ function tcActivateServiceSlide(el){if(!el)return;el.classList.remove('tc-servic
 }
 function tcRestoreServiceMenu(){
  window.__tcServiceActive='';
- ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{const el=$(id);if(el){el.classList.remove('tc-service-slide-open','is-open');el.hidden=true;if(id==='tcRequestServiceModal')el.style.display='none'}});
- tcHideSoldArchive();$('tcOrderEmpty').hidden=true;
- if(tcServiceForm&&tcServiceContent?.contains(tcServiceForm)){tcServiceForm.hidden=true;tcServiceFormHome?.insertBefore(tcServiceForm,$('tcDrawerGemini')?.parentElement||null)}
+ ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{
+  const el=$(id);if(!el)return;
+  el.classList.remove('tc-service-slide-open','is-open');
+  el.hidden=true;
+  if(id==='tcRequestServiceModal')el.style.display='none';
+ });
+ tcHideSoldArchive();
+ if($('tcOrderEmpty'))$('tcOrderEmpty').hidden=true;
+ if(tcServiceForm&&tcServiceContent?.contains(tcServiceForm)){
+  tcServiceForm.hidden=true;
+  if(tcServiceFormHome)tcServiceFormHome.insertBefore(tcServiceForm,$('tcDrawerGemini')?.parentElement||null);
+ }
  $('catalog').style.display='block';
  $('tcGrowth').hidden=false;$('tcCurrency').hidden=false;
- const toggle=$('tcServicesToggle'),list=$('tcServicesList');if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}
- openDrawer();document.body.style.overflow='';
+ openDrawer();
 }
 function tcServiceBack(){
  const active=window.__tcServiceActive;
@@ -1422,4 +1443,91 @@ body.dark .tc-service-item .tc-service-symbol,body.dark .tc-drawer-robot{backgro
 body.dark .tc-telegram-mark{border-color:#10243c}
 @media(prefers-reduced-motion:reduce){.tc-request-service-box,.tc-feature-modal .tc-feature-box,.tc-extra-panel,#soldArchive.tc-service-slide-open{transition:none!important}}
 </style>
+
+<style id="tc-drawer-customer-redesign">
+/* TELCOMFORT — sodda, tartibli va mobilga mos yon menyu */
+.drawer{
+ width:min(390px,92vw)!important;
+ padding:calc(15px + env(safe-area-inset-top)) 15px calc(22px + env(safe-area-inset-bottom))!important;
+ background:linear-gradient(180deg,#f8fbff 0%,#fff 38%,#f8fbff 100%)!important;
+ border-right:1px solid #dce8f6!important;
+ box-shadow:18px 0 55px rgba(20,48,82,.18)!important;
+ overscroll-behavior:contain;
+}
+.drawer-backdrop{background:rgba(10,27,48,.48)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.drawer-head{
+ position:sticky;top:calc(-15px - env(safe-area-inset-top));z-index:5;
+ margin:calc(-15px - env(safe-area-inset-top)) -15px 15px!important;
+ padding:calc(15px + env(safe-area-inset-top)) 15px 13px!important;
+ background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border-bottom:1px solid #e6eef8;
+}
+.drawer-head b{font-size:21px;letter-spacing:.35px;color:#183654}
+.drawer-head b span{color:#438ee5}
+.drawer-head small{font-size:11px;color:#8293a7}
+.drawer-head button{width:38px;height:38px;display:grid;place-items:center;border:1px solid #e0eaf5;background:#f4f8fd;border-radius:12px;color:#47617d}
+.drawer-label{margin:20px 3px 8px!important;font-size:10px!important;letter-spacing:1.15px!important;color:#8a9bb0!important}
+.drawer-services-toggle{
+ min-height:57px!important;margin:0 0 8px!important;padding:9px 12px!important;
+ border:1px solid #c8def8!important;border-radius:15px!important;
+ background:linear-gradient(135deg,#eaf4ff,#f8fbff)!important;
+ color:#205f9f!important;box-shadow:0 5px 16px rgba(53,119,190,.08)!important;
+}
+.drawer-service-title{font-size:15px;font-weight:750;gap:10px}
+.drawer-service-icon{width:38px;height:38px;border-radius:12px;background:#d9eaff;color:#2776c6}
+.drawer-service-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.drawer-service-chevron{font-size:20px;color:#4c7eae}
+.tc-services-list{gap:7px!important;margin:0!important;padding:0 0 2px!important}
+.drawer-item.tc-service-item{
+ position:relative;min-height:58px!important;margin:0!important;padding:8px 11px!important;
+ border:1px solid #e3ebf5!important;border-radius:14px!important;
+ background:#fff!important;color:#29415d!important;
+ box-shadow:0 2px 9px rgba(30,65,105,.035)!important;
+ transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.drawer-item.tc-service-item:active{transform:scale(.985);background:#f0f7ff!important;border-color:#bcd8f6!important}
+.tc-service-item .tc-service-symbol{
+ width:39px!important;height:39px!important;flex-basis:39px!important;
+ display:grid;place-items:center;border-radius:12px!important;
+ background:#edf5ff!important;color:#367fc4!important;
+}
+.tc-service-symbol svg{width:22px;height:22px}
+.tc-service-label{font-size:13px;font-weight:650;letter-spacing:.05px}
+.tc-service-item>b{font-size:22px!important;color:#9aacc0!important;font-weight:400!important}
+.drawer-item:not(.tc-service-item){
+ min-height:45px;margin:5px 0;padding:11px 12px;
+ border-radius:12px;background:#fff;border-color:#e5edf6;
+ color:#405773;font-size:13px;font-weight:600;
+}
+.language-row{gap:6px}
+.lang{min-height:38px;border-radius:10px;font-weight:600}
+.social-drawer{margin-top:3px;border:1px solid #e5edf6;border-radius:14px;background:#fff}
+body.dark .drawer{background:linear-gradient(180deg,#10243c,#0b1b2d)!important;border-color:#ffffff20!important}
+body.dark .drawer-head{background:rgba(12,29,48,.96);border-color:#ffffff18}
+body.dark .drawer-head b{color:#f2f7ff}
+body.dark .drawer-services-toggle{background:linear-gradient(135deg,#183b62,#10243c)!important;border-color:#355a80!important;color:#e4f2ff!important}
+body.dark .drawer-item.tc-service-item{background:#10243c!important;border-color:#ffffff1c!important;color:#e6eef8!important}
+body.dark .tc-service-item .tc-service-symbol{background:#1b3d61!important;color:#a8d2ff!important}
+body.dark .drawer-item:not(.tc-service-item),body.dark .social-drawer{background:#10243c;border-color:#ffffff1c;color:#e6eef8}
+body.dark .drawer-head button{background:#18314d;border-color:#ffffff20;color:#eaf3ff}
+@media(max-width:380px){
+ .drawer{width:min(360px,94vw)!important;padding-left:12px!important;padding-right:12px!important}
+ .drawer-head{margin-left:-12px!important;margin-right:-12px!important;padding-left:12px!important;padding-right:12px!important}
+ .drawer-item.tc-service-item{min-height:54px!important}
+ .tc-service-label{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.drawer,.drawer-backdrop,.drawer-item.tc-service-item{transition:none!important}}
+</style>
+<script id="tc-drawer-keyboard-close">
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('drawer')?.classList.contains('open')){
+  e.preventDefault();closeDrawer();
+ }
+});
+$('drawer')?.addEventListener('click',e=>{
+ const link=e.target.closest('a[href]');
+ if(link&&link.target!=='_blank')closeDrawer();
+});
+</script>
+
 </body></html>
