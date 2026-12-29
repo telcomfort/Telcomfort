@@ -148,8 +148,8 @@ Deno.serve(async (request: Request) => {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: "1227764924",
-            text: "📩 <b>Gemini orqali yangi mijoz murojaati</b>\\n📱 Kerakli telefon: " + model.replace(/[&<>]/g, "") +
-              "\n☎️ Mijoz raqami: <b>" + contact + "</b>\\n🆔 Ariza: <code>" + safeText(saved?.id || saved?.access_code, 80) + "</code>\\n🌐 TELCOMFORT: https://telcomfort.uz",
+            text: "📩 <b>Gemini orqali yangi mijoz murojaati</b>\n📱 Kerakli telefon: " + model.replace(/[&<>]/g, "") +
+              "\n☎️ Mijoz raqami: <b>" + contact + "</b>\n🆔 Ariza: <code>" + safeText(saved?.id || saved?.access_code, 80) + "</code>\n🌐 TELCOMFORT: https://telcomfort.uz",
             parse_mode: "HTML", disable_web_page_preview: true,
           }),
         });
