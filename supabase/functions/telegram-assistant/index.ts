@@ -491,13 +491,9 @@ Deno.serve(async (req) => {
     }
     const buttons=suggestions.map(p=>[{text:"📱 "+String(p.name)+(p.storage?" · "+String(p.storage):""),callback_data:"tc_model_"+String(p.id)}]);
     buttons.push([{text:"🌐 To‘liq katalog",url:"https://telcomfort.uz"}]);
-    await telegram("sendMessage",{
-      chat_id:chatId,
-      text:"Hozirda <b>"+esc(rawText)+"</b> modeli katalogimizda yo‘q.\n\nShu modelga yaqin quyidagi 2 ta telefon bor. Qaysi biri kerak?",
-      parse_mode:"HTML",reply_markup:{inline_keyboard:buttons},disable_web_page_preview:true,
-    });
+    const suggestionText = "Hozirda <b>" + esc(rawText) + "</b> modeli katalogimizda yo‘q.\n\nShu modelga yaqin quyidagi 2 ta telefon bor. Qaysi biri kerak?";
+    await telegram("sendMessage", { chat_id: chatId, text: suggestionText, parse_mode: "HTML", reply_markup: { inline_keyboard: buttons }, disable_web_page_preview: true });
     return reply({ok:true,not_found:true,suggestions:suggestions.length});
-    return reply({ok:true});
   } catch (error) {
     const errorText = (value: unknown): string => {
       if (value instanceof Error) return value.message;
