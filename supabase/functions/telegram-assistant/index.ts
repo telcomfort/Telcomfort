@@ -542,7 +542,7 @@ Deno.serve(async (req) => {
     });
     const exactMatches=scored.filter(p=>p._exact)
       .sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
-    const numericQuery=queryTokens.filter(t=>/^\\d+$/.test(t));
+    const numericQuery=queryTokens.filter(t=>/^\d+$/.test(t));
     const brandQuery=queryTokens.find(t=>["iphone","samsung","xiaomi","redmi","google","pixel","honor","huawei","oppo","vivo","tecno","infinix","realme"].includes(t));
     const closeMatches=scored.filter(p=>{
       const hasBrand=!brandQuery||p._tokens.includes(brandQuery);
@@ -551,7 +551,7 @@ Deno.serve(async (req) => {
     }).sort((a,b)=>b._score-a._score||String(b.created_at||"").localeCompare(String(a.created_at||"")));
     const candidates=exactMatches.length?exactMatches:closeMatches;
     if(!candidates.length){
-      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\\n\\n🌐 <a href=\\"https://telcomfort.uz\\">TELCOMFORT katalogini ochish</a>");
+      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\n\n🌐 <a href="https://telcomfort.uz">TELCOMFORT katalogini ochish</a>");
       return reply({ok:true,not_found:true});
     }
     const queryKey=queryTokens.join(" ");
