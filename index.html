@@ -308,7 +308,31 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 .tc-trade-form [hidden]{display:none!important}
 .tc-trade-form input[type=file]{font-size:13px}
 @media(max-width:650px){.tc-trade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tc-trade-span{grid-column:1/-1}.tc-choice button{font-size:12px;padding:8px 3px}.tc-trade-form label{min-width:0}.tc-trade-form label>input,.tc-trade-form label>textarea{min-width:0}}
-</style></head><body>
+</style><style>
+/* TELCOMFORT xizmatlar: bir xil ko‘k ikonka va robot yordamchilar */
+.drawer-item.tc-service-item{display:flex;align-items:center;gap:11px}
+.tc-service-item>.tc-service-symbol{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e3efff;color:#075fe0;font-family:Arial,sans-serif;font-size:25px;font-weight:800;line-height:1;filter:none}
+.tc-service-item>b{margin-left:auto;color:#344d7c;font-size:25px;font-weight:500}
+.tc-drawer-ai-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.tc-drawer-ai-card{min-height:116px;align-items:center;gap:6px;padding:9px 7px;overflow:hidden}
+.tc-drawer-robot{position:relative;flex:0 0 76px;width:76px;height:82px;display:flex;align-items:center;justify-content:center;background:transparent;border-radius:0}
+.tc-mascot-svg{display:block;width:100%;height:100%;overflow:visible}
+.tc-drawer-ai-copy strong{font-size:12px;line-height:1.2}
+.tc-drawer-ai-copy small{font-size:10px;line-height:1.35}
+.tc-telegram-mark{position:absolute;right:0;top:1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1688e8;color:white;font-size:14px;font-weight:900;box-shadow:0 2px 7px #075fc955}
+.tc-drawer-ai-arrow{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0864e8;color:#fff;font-size:17px}
+.tc-request-service-modal{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow:auto;background:#07142677}
+.tc-request-service-modal[hidden]{display:none!important}
+.tc-request-service-box{width:min(100%,520px);margin:auto;padding:17px;border:1px solid #d7e6fa;border-radius:18px;background:var(--card,#fff);box-shadow:0 20px 60px #07142644}
+.tc-service-page-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.tc-service-page-head h2{font-size:19px;margin:0}
+.tc-service-back{flex:0 0 40px;width:40px;height:40px;border:1px solid #cbdff8;border-radius:50%;background:#e8f2ff;color:#075fe0;font-size:30px;line-height:1;cursor:pointer}
+.tc-feature-box>.tc-service-back{margin:0 0 12px}
+.tc-extra-top .tc-service-back{margin-right:auto}
+.tc-feature-modal .tc-feature-box{position:relative}
+@media(max-width:390px){.tc-drawer-ai-card{min-height:108px;padding:7px 5px}.tc-drawer-robot{flex-basis:65px;width:65px;height:72px}.tc-drawer-ai-copy strong{font-size:11px}.tc-drawer-ai-copy small{font-size:9px}.tc-drawer-ai-arrow{flex-basis:23px;width:23px;height:23px}}
+</style>
+</head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><div class="install-action"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button><span class="install-label" id="installLabel">Ilovani o‘rnatish</span></div></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle" hidden><div class="install-guide-card"><button class="install-guide-close" id="iosGuideClose" type="button" aria-label="Yopish">×</button><h2 id="iosGuideTitle">TELCOMFORT ilovasini o‘rnatish</h2><p>Saytni iPhone bosh ekraniga qo‘shib, ilova kabi ochishingiz mumkin.</p><div id="iosSafariSteps"><div class="ios-step"><b>1</b><span>Safari brauzerining pastidagi <strong>Ulashish</strong> tugmasini bosing <span class="ios-share-symbol">□↑</span></span></div><div class="ios-step"><b>2</b><span>Menyudan <strong>“Bosh ekranga qo‘shish”</strong> bandini tanlang.</span></div><div class="ios-step"><b>3</b><span><strong>“Veb-ilova sifatida ochish”</strong> yoqilganini tekshirib, <strong>“Qo‘shish”</strong> tugmasini bosing.</span></div></div><div class="ios-note" id="iosSafariNote" hidden>Hozir Safari brauzerida emassiz. Havolani nusxalab, iPhone’dagi Safari’da oching. Keyin yuqoridagi amallarni bajaring.</div><button class="ios-copy" id="iosCopyLink" type="button">Havolani nusxalash</button></div></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
  <div class="drawer-head"><div><b>TEL<span>COMFORT</span></b><small>Asosiy menyu</small></div><button id="menuClose" aria-label="Yopish">✕</button></div>
@@ -316,14 +340,14 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
   <span class="drawer-service-title"><span class="drawer-service-icon">🧰</span>Bizning xizmatlar</span><span class="drawer-service-chevron" aria-hidden="true">⌄</span>
  </button>
  <div class="tc-services-list" id="tcServicesList" hidden>
-  <button class="drawer-item tc-service-item" id="requestOpen" type="button"><span>💬</span>Kerakli telefonni so‘rash <b>›</b></button>
-  <button class="drawer-item tc-service-item" id="tcCompareService" type="button"><span>⚖️</span>Telefonlarni solishtirish <b>›</b></button>
-  <button class="drawer-item tc-service-item" id="tcValuationService" type="button"><span>🧮</span>Telefon baholash <b>›</b></button>
-  <button class="drawer-item tc-service-item" id="tcValuationResultService" type="button"><span>📋</span>Baholash natijasi <b>›</b></button>
-  <button class="drawer-item tc-service-item" id="myOrderOpen" type="button"><span>📦</span>Buyurtma holati <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="requestOpen" type="button"><span class="tc-service-symbol">☏</span>Kerakli telefonni so‘rash <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="tcCompareService" type="button"><span class="tc-service-symbol">⚖</span>Telefonlarni solishtirish <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="tcValuationService" type="button"><span class="tc-service-symbol">▦</span>Telefon baholash <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="tcValuationResultService" type="button"><span class="tc-service-symbol">✓</span>Baholash natijasi <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="myOrderOpen" type="button"><span class="tc-service-symbol">▣</span>Buyurtma holati <b>›</b></button>
   <div id="myOrderMessage" class="request-msg" hidden style="padding:0 10px 8px">Sizda hali hech qanday buyurtma yo‘q.</div>
-  <button class="drawer-item tc-service-item" id="archiveOpen" type="button"><span>🗂️</span>Sotilganlar arxivi <b>›</b></button>
-  <button class="drawer-item tc-service-item" id="tcCurrencyService" type="button"><span>💵</span>Dollar kursi <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="archiveOpen" type="button"><span class="tc-service-symbol">↶</span>Sotilganlar arxivi <b>›</b></button>
+  <button class="drawer-item tc-service-item" id="tcCurrencyService" type="button"><span class="tc-service-symbol">$</span>Dollar kursi <b>›</b></button>
  </div>
  <div class="drawer-label">Til</div><div class="language-row"><button data-lang="uz" class="lang">O‘zbekcha</button><button data-lang="uz-Cyrl" class="lang">Ўзбекча</button><button data-lang="ru" class="lang">Русский</button><button data-lang="en" class="lang">English</button></div>
  <div class="drawer-label">Ko‘rinish</div><button class="drawer-item" id="themeToggle">🌙 Tungi rejimni yoqish</button>
@@ -335,17 +359,18 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
  <form id="requestForm" class="request-form" hidden><h3>Qaysi telefon kerak?</h3><p>Kerakli model nomini yozib qoldiring. Siz bilan bog‘lanamiz.</p><label for="requestModel">Telefon modeli *</label><textarea id="requestModel" required maxlength="500" placeholder="Masalan: iPhone 15 Pro Max, 256 GB..."></textarea><label for="requestContact">Telefon raqami yoki Telegram username (ixtiyoriy)</label><input id="requestContact" maxlength="80" placeholder="+998... yoki @username"><button class="btn" id="requestSend" type="submit">So‘rovni yuborish</button><div id="requestMsg" class="request-msg"></div></form>
  <div class="tc-drawer-ai-grid" aria-label="AI yordamchilar">
   <button class="tc-drawer-ai-card tc-drawer-gemini" id="tcDrawerGemini" type="button">
-   <span class="tc-drawer-robot" aria-hidden="true">🤖</span>
+   <span class="tc-drawer-robot" aria-hidden="true"><svg class="tc-mascot-svg" viewBox="0 0 150 150" role="img" aria-label="Jilmayib turgan ko‘k-oq robot"><ellipse cx="75" cy="140" rx="42" ry="6" fill="#8db9ef" opacity=".35"/><path d="M75 12V4" stroke="#1674ed" stroke-width="6" stroke-linecap="round"/><circle cx="75" cy="5" r="5" fill="#1674ed"/><rect x="17" y="35" width="116" height="82" rx="35" fill="#f9fcff" stroke="#c9d9f2" stroke-width="4"/><rect x="7" y="58" width="22" height="38" rx="10" fill="#1684ef"/><rect x="121" y="58" width="22" height="38" rx="10" fill="#1684ef"/><rect x="34" y="48" width="82" height="56" rx="23" fill="#071b54"/><circle cx="56" cy="73" r="7" fill="#00e6db"/><circle cx="94" cy="73" r="7" fill="#00e6db"/><path d="M63 88 Q75 100 87 88" fill="none" stroke="#00e6db" stroke-width="4" stroke-linecap="round"/><path d="M51 114 Q75 129 99 114 L107 139 Q75 151 43 139Z" fill="#f7fbff" stroke="#c9d9f2" stroke-width="3"/><path d="M44 123 Q30 121 25 135" fill="none" stroke="#d5e4f8" stroke-width="12" stroke-linecap="round"/><path d="M106 123 Q121 120 127 105" fill="none" stroke="#d5e4f8" stroke-width="12" stroke-linecap="round"/><path d="M127 105 L130 88 Q136 82 140 89 L139 103 Q137 116 125 118" fill="#f9fcff" stroke="#c9d9f2" stroke-width="3"/><path d="M125 101 L134 96" stroke="#c9d9f2" stroke-width="3" stroke-linecap="round"/><path d="M112 131 L120 139" stroke="#1674ed" stroke-width="4" stroke-linecap="round"/></svg></span>
    <span class="tc-drawer-ai-copy"><strong>Savollaringiz bormi?</strong><small>Gemini AI yordamchisi har doim siz bilan!</small></span>
    <span class="tc-drawer-ai-arrow" aria-hidden="true">➜</span>
   </button>
   <a class="tc-drawer-ai-card tc-drawer-telegram" id="tcDrawerTelegram" href="https://t.me/Telcomfort_ai_bot" target="_blank" rel="noopener">
-   <span class="tc-drawer-robot" aria-hidden="true">🤖</span>
+   <span class="tc-drawer-robot tc-telegram-mascot" aria-hidden="true"><svg class="tc-mascot-svg" viewBox="0 0 150 150" role="img" aria-label="Jilmayib turgan ko‘k-oq robot"><ellipse cx="75" cy="140" rx="42" ry="6" fill="#8db9ef" opacity=".35"/><path d="M75 12V4" stroke="#1674ed" stroke-width="6" stroke-linecap="round"/><circle cx="75" cy="5" r="5" fill="#1674ed"/><rect x="17" y="35" width="116" height="82" rx="35" fill="#f9fcff" stroke="#c9d9f2" stroke-width="4"/><rect x="7" y="58" width="22" height="38" rx="10" fill="#1684ef"/><rect x="121" y="58" width="22" height="38" rx="10" fill="#1684ef"/><rect x="34" y="48" width="82" height="56" rx="23" fill="#071b54"/><circle cx="56" cy="73" r="7" fill="#00e6db"/><circle cx="94" cy="73" r="7" fill="#00e6db"/><path d="M63 88 Q75 100 87 88" fill="none" stroke="#00e6db" stroke-width="4" stroke-linecap="round"/><path d="M51 114 Q75 129 99 114 L107 139 Q75 151 43 139Z" fill="#f7fbff" stroke="#c9d9f2" stroke-width="3"/><path d="M44 123 Q30 121 25 135" fill="none" stroke="#d5e4f8" stroke-width="12" stroke-linecap="round"/><path d="M106 123 Q121 120 127 105" fill="none" stroke="#d5e4f8" stroke-width="12" stroke-linecap="round"/><path d="M127 105 L130 88 Q136 82 140 89 L139 103 Q137 116 125 118" fill="#f9fcff" stroke="#c9d9f2" stroke-width="3"/><path d="M125 101 L134 96" stroke="#c9d9f2" stroke-width="3" stroke-linecap="round"/><path d="M112 131 L120 139" stroke="#1674ed" stroke-width="4" stroke-linecap="round"/></svg><span class="tc-telegram-mark">➤</span></span>
    <span class="tc-drawer-ai-copy"><strong>Telegram AI yordamchi</strong><small>Telefon tanlash, baholash va buyurtmada ko‘mak!</small></span>
    <span class="tc-drawer-ai-arrow" aria-hidden="true">➜</span>
   </a>
  </div>
 </aside>
+<div class="tc-request-service-modal" id="tcRequestServiceModal" hidden><div class="tc-request-service-box" role="dialog" aria-modal="true" aria-labelledby="tcRequestServiceTitle"><div class="tc-service-page-head"><button type="button" class="tc-service-back" data-tc-service-back aria-label="Orqaga">‹</button><h2 id="tcRequestServiceTitle">Kerakli telefonni so‘rash</h2></div><div id="tcRequestServiceContent"></div></div></div>
 <div class="benefits-modal" id="benefitsModal" hidden><div class="benefits-card" role="dialog" aria-modal="true" aria-labelledby="benefitsTitle"><button class="benefits-close" id="benefitsClose" type="button" aria-label="Yopish">×</button><h2 id="benefitsTitle">TELCOMFORT 7 afzalligi</h2><p class="benefits-intro">Telefon xaridida va undan keyingi xizmatda sizga qulaylik yaratamiz.</p><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">1</span><span class="benefit-sticker">🛡️</span></span><div><b>30 kunlik kafolat</b><p>Xarid qilgan telefoningizga 30 kunlik kafolat beriladi.</p></div></div><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">2</span><span class="benefit-sticker">💵</span></span><div><b>Qayta sotishda yuqoriroq narx</b><p>Agar telefonni qayta sotmoqchi bo‘lsangiz va uni TELCOMFORT’dan xarid qilgan bo‘lsangiz, bozor bahosidan 10–15 dollar qimmatroq narxda ham sotib olishimiz mumkin.</p></div></div><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">3</span><span class="benefit-sticker">📲</span></span><div><b>Ma’lumotlarni ko‘chirib berish</b><p>Eski telefoningizdagi ma’lumotlarni yangi telefoningizga 1:1 tartibda ko‘chirishga yordam beramiz.</p></div></div><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">4</span><span class="benefit-sticker">🎁</span></span><div><b>Sovg‘alar</b><p>Yangi telefon xarid qilganingizda g‘ilof va himoya oynasi bonus sifatida beriladi.</p></div></div><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">5</span><span class="benefit-sticker">🤝</span></span><div><b>Telefon tanlashda yordam</b><p>Ehtiyojingiz va budjetingizga mos telefonni tanlashda maslahat beramiz.</p></div></div><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">6</span><span class="benefit-sticker">🛍️</span></span><div><b>Qulay onlayn do‘kon</b><p>Telefonlarni istalgan vaqtda saytdan ko‘rib chiqishingiz, rasmlarini kattalashtirib tomosha qilishingiz, kerakli modelni qidiruv va kategoriyalar orqali topishingiz hamda buyurtma tugmasi orqali bizga murojaat qilishingiz mumkin.</p></div></div><div class="benefit-row"><span class="benefit-number"><span class="benefit-digit">7</span><span class="benefit-sticker">📍</span></span><div><b>Qulay manzil</b><p>Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon — TELCOMFORT.</p></div></div></div></div>
 <main class="wrap">
 <section id="catalog"><div class="catalog-heading"><div class="catalog-title"><div class="kicker">ONLAYN DO‘KON</div><h2>Telefonlar</h2></div><button class="benefits-open" id="benefitsOpen" type="button">Nega TELCOMFORT?</button></div><div class="search-head"><span class="catalog-count" id="count">Yuklanmoqda...</span><button class="sort-trigger" id="sortTrigger" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2m4 0h10M14 4v6M8 14v6"/></svg><span>Filtrlash</span></button><div class="sort-glass" id="sortGlass" role="dialog" aria-label="Telefonlarni saralash" hidden><div class="sort-glass-title">Saralash</div><button class="sort-option active" type="button" data-sort="recommended"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></svg><span>Tavsiya etilgan</span><svg class="sort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button class="sort-option" type="button" data-sort="price-asc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Arzonidan qimmatiga</span><svg class="sort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button class="sort-option" type="button" data-sort="price-desc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M8 17h9V8"/></svg><span>Qimmatidan arzoniga</span><svg class="sort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button class="sort-option" type="button" data-sort="newest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Yangi qo‘shilganlar</span><svg class="sort-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></div><div class="tc-search-duo"><input class="search tc-search-half" id="search" placeholder="Telefon qidirish..." aria-label="Telefon qidirish" style="padding-left:38px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236b829b%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27m20 20-4-4%27/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:12px center;background-size:18px 18px"><button class="tc-gemini-search" id="tcGeminiSearch" type="button" aria-label="Gemini bilan so‘rash"><img src="https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" alt="" width="22" height="22"><span>Gemini’dan so‘rang...</span></button></div><select id="productSort" class="product-sort" aria-label="Telefonlarni saralash" hidden><option value="recommended">Tavsiya etilgan</option><option value="price-asc">Arzonidan qimmatiga</option><option value="price-desc">Qimmatidan arzoniga</option><option value="newest">Yangi qo‘shilganlar</option></select><div class="filters"><button class="filter active" data-cat="Barchasi">Barchasi</button><button class="filter" data-cat="iPhone">iPhone</button><button class="filter" data-cat="Samsung">Samsung</button><button class="filter" data-cat="Xiaomi">Xiaomi</button><button class="filter" data-cat="Boshqa">Boshqa</button></div><div class="products" id="products"><div class="empty">Mahsulotlar yuklanmoqda...</div></div></section>
@@ -780,13 +805,52 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!photoViewer.hid
 $('menuOpen').onclick=openDrawer;$('menuClose').onclick=closeDrawer;backdrop.onclick=closeDrawer;
 const benefitsModal=$('benefitsModal');$('benefitsOpen').onclick=()=>{benefitsModal.hidden=false;document.body.style.overflow='hidden'};function closeBenefits(){benefitsModal.hidden=true;if(photoViewer.hidden)document.body.style.overflow=''}$('benefitsClose').onclick=closeBenefits;benefitsModal.addEventListener('click',e=>{if(e.target===benefitsModal)closeBenefits()});
 $('tcServicesToggle')?.addEventListener('click',()=>{const button=$('tcServicesToggle'),list=$('tcServicesList'),expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));list.hidden=expanded;});
-$('requestOpen').onclick=()=>{const opening=$('requestForm').hidden;$('requestForm').hidden=!opening;$('requestOpen').classList.toggle('primary',opening);if(opening)$('requestModel').focus()};
-$('myOrderOpen').onclick=()=>{const token=localStorage.getItem('tc-last-order-token');if(token){location.href='./tracking.html?token='+encodeURIComponent(token);return}const msg=$('myOrderMessage');msg.hidden=false;msg.textContent='Sizda hali hech qanday buyurtma yo‘q.'};
-$('archiveOpen').onclick=()=>{const a=$('soldArchive');$('catalog').style.display='none';a.style.display='block';closeDrawer();window.scrollTo({top:0,behavior:'smooth'});}; $('soldBack').onclick=()=>{$('soldArchive').style.display='none';$('catalog').style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
-$('tcCompareService')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden';$('tcOpenCompare')?.click();});
-$('tcValuationService')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden';$('tcOpenTrade')?.click();});
-$('tcValuationResultService')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden';$('tcOpenTrade')?.click();if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken)}else{$('tcValuationResult').textContent='Hozircha yuborilgan baholash arizangiz topilmadi.'}});
-$('tcCurrencyService')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>$('tcCurrency')?.scrollIntoView({behavior:'smooth',block:'start'}));});
+const tcServiceForm=$('requestForm'),tcServiceModal=$('tcRequestServiceModal'),tcServiceContent=$('tcRequestServiceContent');
+let tcServiceFormHome=tcServiceForm?.parentElement;
+function tcRestoreServiceMenu(){
+ window.__tcServiceActive='';
+ ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{const el=$(id);if(el)el.hidden=true});
+ if(tcServiceForm&&tcServiceContent?.contains(tcServiceForm)){tcServiceForm.hidden=true;tcServiceFormHome?.insertBefore(tcServiceForm,$('tcDrawerGemini')?.parentElement||null)}
+ const archive=$('soldArchive');if(archive&&archive.style.display!=='none'){archive.style.display='none';$('catalog').style.display='block'}
+ const toggle=$('tcServicesToggle'),list=$('tcServicesList');if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}
+ openDrawer();document.body.style.overflow='';
+}
+function tcOpenService(kind){
+ window.__tcServiceActive=kind;closeDrawer();document.body.style.overflow='hidden';
+ const backButton=()=>'<button type="button" class="tc-service-back" data-tc-service-back aria-label="Orqaga">‹</button>';
+ if(kind==='request'){
+  tcServiceContent.appendChild(tcServiceForm);tcServiceForm.hidden=false;tcServiceModal.hidden=false;$('requestModel')?.focus();return;
+ }
+ if(kind==='compare'||kind==='valuation'||kind==='valuation-result'){
+  const id=kind==='compare'?'tcCompareModal':'tcTradeModal',box=$(id)?.querySelector('.tc-feature-box');
+  if(!box)return;
+  let back=box.querySelector('[data-tc-service-back]');if(!back){box.insertAdjacentHTML('afterbegin',backButton())}
+  if(kind==='compare'){tcRenderGrowthFeatures();tcGrowthOpen(id);tcRenderCompare()}
+  else{tcGrowthOpen(id);if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken);else if(kind==='valuation-result'&&$('tcValuationResult'))$('tcValuationResult').textContent='Hozircha yuborilgan baholash arizangiz topilmadi.'}
+  return;
+ }
+ if(kind==='currency'){
+  tcRenderGrowthFeatures();$('tcGrowth').hidden=true;$('tcCurrency').hidden=false;
+  $('tcExtraTitle').textContent='Dollar kursi';$('tcExtraClose').textContent='‹';$('tcExtraClose').classList.add('tc-service-back');$('tcExtraClose').removeAttribute('aria-label');$('tcExtraClose').setAttribute('data-tc-service-back','');
+  tcExtraOverlay.hidden=false;return;
+ }
+ if(kind==='archive'){
+  $('catalog').style.display='none';$('soldArchive').style.display='block';window.scrollTo({top:0,behavior:'smooth'});return;
+ }
+ if(kind==='order'){
+  const token=localStorage.getItem('tc-last-order-token');
+  if(token){sessionStorage.setItem('tc-restore-services-menu','1');location.href='./tracking.html?token='+encodeURIComponent(token)}
+  else{openDrawer();const msg=$('myOrderMessage');msg.hidden=false;msg.textContent='Sizda hali hech qanday buyurtma yo‘q.'}
+ }
+}
+$('requestOpen').onclick=()=>tcOpenService('request');
+$('tcCompareService')?.addEventListener('click',()=>tcOpenService('compare'));
+$('tcValuationService')?.addEventListener('click',()=>tcOpenService('valuation'));
+$('tcValuationResultService')?.addEventListener('click',()=>tcOpenService('valuation-result'));
+$('myOrderOpen').onclick=()=>tcOpenService('order');
+$('archiveOpen').onclick=()=>tcOpenService('archive');
+$('tcCurrencyService')?.addEventListener('click',()=>tcOpenService('currency'));
+$('soldBack').onclick=()=>tcRestoreServiceMenu();
 $('tcDrawerGemini')?.addEventListener('click',()=>{closeDrawer();$('tcAdvisorLaunch')?.click()});
 $('socialOpen').onclick=()=>{$('socialLinks').hidden=!$('socialLinks').hidden};
 const translations={
@@ -1222,6 +1286,26 @@ tcTradeForm?.addEventListener('submit',async e=>{
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('TELCOMFORT PWA:',error));});
 })();
+
+// TELCOMFORT xizmat ichki navigatsiyasi: har bir xizmatdan menyuga bir qadamda qaytish.
+function tcServiceBack(){
+ const active=window.__tcServiceActive;
+ if(!active)return;
+ if(active==='currency'){
+  $('tcExtraFeatures').hidden=true;$('tcGrowth').hidden=false;$('tcExtraTitle').textContent='✨ Qo‘shimcha funksiyalar';$('tcExtraClose').textContent='×';$('tcExtraClose').classList.remove('tc-service-back');$('tcExtraClose').removeAttribute('data-tc-service-back');$('tcExtraClose').setAttribute('aria-label','Yopish');
+ }
+ tcRestoreServiceMenu();
+}
+document.addEventListener('click',e=>{
+ const back=e.target.closest('[data-tc-service-back]');if(back){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}},true);
+['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{
+ const el=$(id);if(!el)return;let start=null;
+ el.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+ el.addEventListener('touchend',e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();tcServiceBack()}},{passive:false});
+});
+window.addEventListener('pageshow',()=>{if(sessionStorage.getItem('tc-restore-services-menu')==='1'){sessionStorage.removeItem('tc-restore-services-menu');const toggle=$('tcServicesToggle'),list=$('tcServicesList');if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}openDrawer()}});
 </script>
 <style>
 .tc-home-valuation{padding:12px 0 0}
