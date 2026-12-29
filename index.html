@@ -864,7 +864,7 @@ function tcOpenService(kind){
  if(kind==='request'){
   const modal=$('tcRequestServiceModal'),content=$('tcRequestServiceContent'),form=$('requestForm');
   $('tcRequestServiceTitle').textContent='Kerakli telefonni so‘rash';
-  $('tcOrderEmpty').hidden=true;
+  if($('tcOrderEmpty'))$('tcOrderEmpty').hidden=true;
   if(form&&content&&!content.contains(form)){content.appendChild(form)}
   if(form){form.hidden=false;form.style.display='block'}
   if(modal){
