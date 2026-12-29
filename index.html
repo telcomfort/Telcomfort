@@ -851,7 +851,7 @@ async function tcAdvisorSubmit(value){
   const modelSearchText=normalizePhoneQuery(q);
   const queryTokens=modelSearchText.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
   const rankedCatalog=needsCatalog?liveCatalog.map(p=>{
-   const name=normalizePhoneQuery(p.name+' '+(p.storage||''));
+   const name=normalizePhoneQuery(p.name+' '+(p.category||'')+' '+(p.storage||''));
    const tokens=new Set(name.split(' '));
    const overlap=queryTokens.filter(t=>tokens.has(t)).length;
    const compactQuery=modelSearchText.replace(/\s/g,'');
