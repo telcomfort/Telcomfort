@@ -127,10 +127,10 @@ Deno.serve(async (request: Request) => {
   if (body?.action === "lead-submit") {
     const model = safeText(body?.model, 150);
     const rawContact = safeText(body?.contact, 80);
-    const digits = rawContact.replace(/\\D/g, "");
+    const digits = rawContact.replace(/\D/g, "");
     const contact = digits.length === 9 ? "+998" + digits : digits.length === 12 && digits.startsWith("998") ? "+" + digits : rawContact;
     if (!model) return sendJson({ error: "Qaysi telefon kerakligi aniqlanmadi. Model nomini qayta yozing." }, 400);
-    if (!/^\\+998\\d{9}$/.test(contact)) return sendJson({ error: "O‘zbekiston telefon raqamini to‘liq kiriting. Masalan: 88 570 22 55." }, 400);
+    if (!/^\+998\d{9}$/.test(contact)) return sendJson({ error: "O‘zbekiston telefon raqamini to‘liq kiriting. Masalan: 88 570 22 55." }, 400);
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!supabaseUrl || !serviceKey) return sendJson({ error: "Murojaatni saqlash xizmati sozlanmagan." }, 500);
@@ -149,7 +149,7 @@ Deno.serve(async (request: Request) => {
           body: JSON.stringify({
             chat_id: "1227764924",
             text: "📩 <b>Gemini orqali yangi mijoz murojaati</b>\\n📱 Kerakli telefon: " + model.replace(/[&<>]/g, "") +
-              "\\n☎️ Mijoz raqami: <b>" + contact + "</b>\\n🆔 Ariza: <code>" + safeText(saved?.id || saved?.access_code, 80) + "</code>\\n🌐 TELCOMFORT: https://telcomfort.uz",
+              "\n☎️ Mijoz raqami: <b>" + contact + "</b>\\n🆔 Ariza: <code>" + safeText(saved?.id || saved?.access_code, 80) + "</code>\\n🌐 TELCOMFORT: https://telcomfort.uz",
             parse_mode: "HTML", disable_web_page_preview: true,
           }),
         });
