@@ -53,6 +53,20 @@ const sha256 = async (value: string) => {
   return Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,"0")).join("");
 };
 
+
+const wrapText = (value: unknown, limit = 34) => {
+  const paragraphs = String(value ?? "").trim().split(/\r?\n/);
+  return paragraphs.map(paragraph => {
+    const words=paragraph.trim().split(/\s+/).filter(Boolean), out:string[]=[]; let line="";
+    for(const word of words){if(!line)line=word;else if((line+" "+word).length<=limit)line+=" "+word;else{out.push(line);line=word;}
+      while(line.length>limit){out.push(line.slice(0,limit));line=line.slice(limit);}}
+    if(line)out.push(line); return out.join("\n");
+  }).join("\n");
+};
+const fieldLine=(label:string,value:unknown,emoji:string)=>{
+  const parts=wrapText(value).split("\n");
+  return parts[0]?emoji+" "+label+": "+esc(parts[0])+parts.slice(1).map(s=>"\n"+esc(s)).join(""):null;
+};
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
@@ -139,7 +153,7 @@ Deno.serve(async (req) => {
     ) => {
       const safePage = Math.max(0, Math.min(100, Math.floor(page)));
       const safeSize = Math.max(1, Math.min(5, Math.floor(pageSize)));
-      const columns = "id,name,category,storage,sim_esim,battery,condition,color,description,price,image_url,image_urls,created_at";
+      const columns = "id,name,category,storage,ram,sim_esim,battery,box_status,condition,color,region,description,price,image_url,image_urls,created_at";
       let query = supabase.from("products")
         .select(columns, { count: "exact" })
         .eq("is_active", true)
@@ -202,106 +216,34 @@ Deno.serve(async (req) => {
         const priceText = price ? (price.startsWith("$") ? price : "$" + price) : "";
         const sellerMessage = "Assalomu alaykum! " + String(p.name) + (p.storage ? " " + String(p.storage) : "") + (priceText ? ", " + priceText : "") + " telefoni haqida ma'lumot olmoqchi edim.";
         const sellerUrl = "https://t.me/zokirjon2255?text=" + encodeURIComponent(sellerMessage);
-        const lines = [
-          "📱 <b>" + esc(p.name) + "</b>",
-          "━━━━━━━━━━━━━━━━",
-          p.storage ? "💾 Xotira: " + esc(p.storage) : null,
-          p.battery ? "🔋 Batareya: " + esc(p.battery) : null,
-          p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : null,
-          p.condition ? "✨ Holati: " + esc(p.condition) : null,
-          p.color ? "🎨 Rang: " + esc(p.color) : null,
-          p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : null,
-          "━━━━━━━━━━━━━━━━",
-          priceText ? "💰 Narxi: " + esc(priceText) : null,
-          "",
-          '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
-          '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
-        ].filter((line) => line !== null);
-        const photo = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls[0] : p.image_url;
-        const valuationUrl = "https://telcomfort.uz/?open=valuation";
-        const keyboard = { inline_keyboard: [
-          [{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlash", url: valuationUrl }],
-          [{ text: "💬 Sotuvchiga yozish", url: sellerUrl }],
-        ] };
-
-        if (typeof photo === "string" && /^https:\/\//i.test(photo)) {
-          try {
-            await telegram("sendPhoto", {
-              chat_id: target,
-              photo,
-              caption: lines.join("\n").slice(0, 1024),
-              parse_mode: "HTML",
-              reply_markup: keyboard,
-            });
-          } catch (_photoError) {
-            await telegram("sendMessage", {
-              chat_id: target,
-              text: lines.join("\n") + "\n" + productUrl,
-              parse_mode: "HTML",
-              reply_markup: keyboard,
-              disable_web_page_preview: true,
-            });
-          }
-        } else {
-          await telegram("sendMessage", {
-            chat_id: target,
-            text: lines.join("\n") + "\n" + productUrl,
-            parse_mode: "HTML",
-            reply_markup: keyboard,
-            disable_web_page_preview: true,
-          });
-        }
-      }
-
-      const total = Number(count || 0);
-      const lastPage = Math.max(0, Math.ceil(total / safeSize) - 1);
-      const nav: Array<Array<Record<string, string>>> = [];
-      if (safeSize === 5 && safePage > 0) {
-        nav.push([{ text: "⬅️ Oldingi", callback_data: "tc_page_" + (category || "all") + "_" + (safePage - 1) }]);
-      }
-      if (safeSize === 5 && safePage < lastPage) {
-        nav.push([{ text: "Keyingi ➡️", callback_data: "tc_page_" + (category || "all") + "_" + (safePage + 1) }]);
-      }
-      nav.push([{ text: "⬅️ Bosh menyu", callback_data: "tc_home" }]);
-      await telegram("sendMessage", {
-        chat_id: target,
-        text: "Ko‘rsatilmoqda: " + (from + 1) + "–" + (from + rows.length) + " / " + total + " ta telefon.",
-        reply_markup: { inline_keyboard: nav },
-        disable_web_page_preview: true,
-      });
-    };
-
-    const sendOneProduct = async (p: any, target: string | number = chatId) => {
-      const url="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
-      const price=String(p.price ?? "").trim();
-      const priceText=price?(price.startsWith("$")?price:"$"+price):"";
-      const sellerMessage="Assalomu alaykum! "+String(p.name)+(p.storage?" "+String(p.storage):"")+(priceText?", "+priceText:"")+" telefoni haqida ma'lumot olmoqchi edim.";
-      const sellerUrl="https://t.me/zokirjon2255?text="+encodeURIComponent(sellerMessage);
-      const lines=[
-        "📱 <b>"+esc(p.name)+"</b>",
-        "━━━━━━━━━━━━━━━━",
-        p.storage?"💾 Xotira: "+esc(p.storage):null,
-        p.ram?"⚡ RAM: "+esc(p.ram):null,
-        p.battery?"🔋 Batareya: "+esc(p.battery):null,
-        p.sim_esim?"📶 SIM: "+esc(p.sim_esim):null,
-        p.condition?"✨ Holati: "+esc(p.condition):null,
-        p.color?"🎨 Rang: "+esc(p.color):null,
-        p.description?"📝 Qo‘shimcha tavsif: "+esc(p.description):null,
-        "━━━━━━━━━━━━━━━━",
-        priceText?"💰 Narxi: "+esc(priceText):null,
-        "",
+        const lines=[
+        "📱 <b>"+esc(p.name)+"</b>","━━━━━━━━━━━━━━━━",
+        fieldLine("Xotira",p.storage,"💾"),fieldLine("RAM",p.ram,"⚡"),
+        fieldLine("Batareya",p.battery,"🔋"),fieldLine("SIM",p.sim_esim,"📶"),
+        fieldLine("Karobka",p.box_status,"📦"),fieldLine("Region",p.region,"📍"),
+        fieldLine("Holati",p.condition,"✨"),fieldLine("Rang",p.color,"🎨"),
+        fieldLine("Qo‘shimcha tavsif",p.description,"📝"),"━━━━━━━━━━━━━━━━",
+        priceText?"💰 Narxi: "+esc(priceText):null,"",
         '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
         '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
-      ].filter((line)=>line!==null);
-      const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
+      ].filter(line=>line!==null);
+      const photos=(Array.isArray(p.image_urls)?p.image_urls:[p.image_url])
+        .filter((u:unknown):u is string=>typeof u==="string"&&u.startsWith("https://"))
+        .filter((u:string,i:number,all:string[])=>all.indexOf(u)===i).slice(0,10);
       const keyboard={inline_keyboard:[
         [{text:"🛍 Katalog",url},{text:"💰 Narxlash",url:"https://telcomfort.uz/?open=valuation"}],
         [{text:"💬 Sotuvchiga yozish",url:sellerUrl}],
       ]};
-      if(typeof photo==="string"&&/^https:\/\//i.test(photo)){
-        try{await telegram("sendPhoto",{chat_id:target,photo,caption:lines.join("\n").slice(0,1024),parse_mode:"HTML",reply_markup:keyboard});}
-        catch{await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
-      } else await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
+      const caption=lines.join("\n").slice(0,1024);
+      if(photos.length>=2){
+        try{
+          await telegram("sendMediaGroup",{chat_id:target,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
+          await telegram("sendMessage",{chat_id:target,text:"📲 Mahsulot havolasi va murojaat:",reply_markup:keyboard,disable_web_page_preview:true});
+        }catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
+      }else if(photos.length===1){
+        try{await telegram("sendPhoto",{chat_id:target,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
+        catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
+      }else await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
     };
 
     if (body?.callback_query) {
