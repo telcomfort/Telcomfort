@@ -283,19 +283,21 @@ Deno.serve(async (req) => {
         .filter((u:unknown):u is string=>typeof u==="string"&&u.startsWith("https://"))
         .filter((u:string,i:number,all:string[])=>all.indexOf(u)===i).slice(0,10);
       const keyboard={inline_keyboard:[
-        [{text:"🛍 Katalog",url},{text:"💰 Narxlash",url:"https://telcomfort.uz/?open=valuation"}],
+        [{text:"🛍 Katalog",url:productUrl},{text:"💰 Narxlash",url:"https://telcomfort.uz/?open=valuation"}],
         [{text:"💬 Sotuvchiga yozish",url:sellerUrl}],
       ]};
       const caption=lines.join("\n").slice(0,1024);
       if(photos.length>=2){
         try{
-          await telegram("sendMediaGroup",{chat_id:target,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
-          await telegram("sendMessage",{chat_id:target,text:"📲 Mahsulot havolasi va murojaat:",reply_markup:keyboard,disable_web_page_preview:true});
-        }catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
+          const album=await telegram("sendMediaGroup",{chat_id:target,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
+          const firstPhoto=Array.isArray(album.result)?album.result[0]:null;
+          if(!firstPhoto?.message_id) throw new Error("Albom xabari topilmadi.");
+          await telegram("editMessageReplyMarkup",{chat_id:target,message_id:firstPhoto.message_id,reply_markup:keyboard});
+        }catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+productUrl,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
       }else if(photos.length===1){
         try{await telegram("sendPhoto",{chat_id:target,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
-        catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
-      }else await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
+        catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+productUrl,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
+      }else await telegram("sendMessage",{chat_id:target,text:caption+"\n"+productUrl,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
       }
     };
 
@@ -518,9 +520,10 @@ Deno.serve(async (req) => {
     const exactMatches=scored.filter(p=>p._exact)
       .sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
     if(exactMatches.length){
-      // So‘ralgan model aniq topilganda faqat shu model yuboriladi; tasodifiy boshqa model tanlanmaydi.
-      await sendOneProduct(exactMatches[0]);
-      return reply({ok:true,exact_match:true});
+      // Bir xil modelning alohida mahsulotlarini takrorlamasdan ko‘rsatamiz.
+      const uniqueMatches=Array.from(new Map(exactMatches.map(p=>[String(p.id),p])).values()).slice(0,5);
+      for(const product of uniqueMatches) await sendOneProduct(product);
+      return reply({ok:true,exact_match:true,results:uniqueMatches.length});
     }
 
     // Topilmagan model uchun yaqin takliflar: avval brend va avlod mosligi, keyin so‘z o‘xshashligi.
