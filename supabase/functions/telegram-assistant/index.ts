@@ -71,8 +71,8 @@ const wrapText = (value: unknown, limit = 34) => {
   }).join("\n");
 };
 const fieldLine=(label:string,value:unknown,emoji:string)=>{
-  const parts=wrapText(value).split("\n");
-  return parts[0]?emoji+" "+label+": "+esc(parts[0])+parts.slice(1).map(s=>"\n"+esc(s)).join(""):null;
+  const full=emoji+" "+label+": "+String(value??"").trim();
+  return String(value??"").trim()?wrapText(full,34).split("\n").map(esc).join("\n"):null;
 };
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
