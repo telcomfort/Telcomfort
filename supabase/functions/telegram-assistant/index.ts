@@ -472,22 +472,29 @@ Deno.serve(async (req) => {
     const orderStart = rawText.match(/^\/start(?:@\w+)?\s+order_([A-Za-z0-9_-]{32,60})$/i);
     if (orderStart) {
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-      if (!serviceKey) throw new Error("Server sozlamasi topilmadi.");
+      if (!serviceKey) throw new Error("Server sozlamasi topilmadi: service role kaliti mavjud emas.");
       const adminDb = createClient(supabaseUrl, serviceKey, { auth:{persistSession:false,autoRefreshToken:false} });
       const {data:order,error:orderError}=await adminDb.from("telcomfort_orders")
-        .select("id,product_name,stage,payment_confirmed,cancelled")
+        .select("id,tracking_token,product_name,product_price,price_uzs,customer_phone,region,district,street,delivery,stage,payment_confirmed,cancelled,telegram_chat_id")
         .eq("tracking_token",orderStart[1]).maybeSingle();
-      if(orderError) throw orderError;
+      if(orderError) throw new Error("Buyurtma bazasidan o‘qishda xato: "+orderError.message);
       if(!order) {
-        await sendMessage("⚠️ Buyurtma havolasi topilmadi yoki noto‘g‘ri. TELCOMFORT saytidagi kuzatuv sahifasidan qayta ulang.");
+        await sendMessage("⚠️ Buyurtma havolasi topilmadi yoki eskirgan. Saytdagi “Buyurtma holati” sahifasidan Telegram tugmasini qayta bosing.");
         return reply({ok:true,order_linked:false});
       }
+      const wasLinked=String(order.telegram_chat_id||"")===String(chatId);
       const {error:bindError}=await adminDb.from("telcomfort_orders")
-        .update({telegram_chat_id:String(chatId),telegram_last_notified_key:null}).eq("id",order.id);
-      if(bindError) throw bindError;
+        .update({telegram_chat_id:String(chatId)}).eq("id",order.id);
+      if(bindError) throw new Error("Telegram hisobini buyurtmaga ulashda xato: "+bindError.message);
       const orderStages=["Buyurtma qabul qilindi","To‘lov tasdiqlandi","Buyurtma tayyorlanmoqda","BTS xizmatiga topshirildi","Yo‘lda","BTS bo‘limiga yetib keldi","Mijozga topshirildi"];
       const current=order.cancelled?"Xarid bekor qilingan":orderStages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
-      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\n\n📱 "+esc(order.product_name)+"\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\n\nBuyurtmangiz holati o‘zgarganda shu bot orqali xabar yuboramiz.");
+      const trackingUrl="https://telcomfort.uz/tracking.html?token="+encodeURIComponent(order.tracking_token);
+      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\n\n📱 "+esc(order.product_name)+"\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\n\n<a href=\""+trackingUrl+"\">Buyurtmam holatini ko‘rish</a>\n\nHolat o‘zgarsa, shu bot orqali xabar yuboramiz.");
+      if(!wasLinked){
+        const adminText="🛒 <b>Yangi TELCOMFORT buyurtmasi Telegram botga ulandi</b>\n\n📱 "+esc(order.product_name)+"\n💵 Narxi: "+esc(order.product_price||"Aniqlashtiriladi")+(order.price_uzs?" · "+Number(order.price_uzs).toLocaleString("uz-UZ")+" so‘m":"")+"\n☎️ Telefon: "+esc(order.customer_phone||"—")+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n🚚 Yetkazish: "+esc(order.delivery||"—")+"\n💳 To‘lov: "+(order.payment_confirmed?"tasdiqlangan":"tekshirilmoqda")+"\n📦 Holat: "+esc(current)+"\n\n<a href=\""+trackingUrl+"\">Mijozning buyurtma holati sahifasi</a>";
+        try { await telegram("sendMessage",{chat_id:"1227764924",text:adminText,parse_mode:"HTML",disable_web_page_preview:true}); }
+        catch(adminNotifyError){console.error("TELCOMFORT admin buyurtma xabari yuborilmadi:",adminNotifyError);}
+      }
       return reply({ok:true,order_linked:true});
     }
 
