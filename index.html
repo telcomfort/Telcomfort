@@ -811,7 +811,7 @@ function tcRestoreServiceMenu(){
  window.__tcServiceActive='';
  ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{const el=$(id);if(el)el.hidden=true});
  if(tcServiceForm&&tcServiceContent?.contains(tcServiceForm)){tcServiceForm.hidden=true;tcServiceFormHome?.insertBefore(tcServiceForm,$('tcDrawerGemini')?.parentElement||null)}
- const archive=$('soldArchive');if(archive&&archive.style.display!=='none'){archive.style.display='none';$('catalog').style.display='block'}
+ const archive=$('soldArchive');if(archive&&archive.style.display!=='none'){archive.style.display='none';$('catalog').style.display='block'}$('tcGrowth').hidden=false;$('tcCurrency').hidden=false;
  const toggle=$('tcServicesToggle'),list=$('tcServicesList');if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}
  openDrawer();document.body.style.overflow='';
 }
