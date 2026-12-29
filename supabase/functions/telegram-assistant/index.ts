@@ -333,13 +333,16 @@ Deno.serve(async (req) => {
       const cb = body.callback_query;
       const action = String(cb.data || "");
       const target = cb.message?.chat?.id || cb.from?.id;
-      try {
-        await telegram("answerCallbackQuery", { callback_query_id: cb.id });
-      } catch (_callbackError) {
-        // Eski callback javoblari Telegram tomonidan rad etilishi mumkin.
+      const isCustomerChoice = action.startsWith("tc_customer_sell_") || action.startsWith("tc_customer_later_");
+      if (!isCustomerChoice) {
+        try {
+          await telegram("answerCallbackQuery", { callback_query_id: cb.id });
+        } catch (_callbackError) {
+          // Eski callback javoblari Telegram tomonidan rad etilishi mumkin.
+        }
       }
 
-      if (action.startsWith("tc_customer_sell_") || action.startsWith("tc_customer_later_")) {
+      if (isCustomerChoice) {
         const isSell = action.startsWith("tc_customer_sell_");
         const valuationId = action.slice(isSell ? "tc_customer_sell_".length : "tc_customer_later_".length);
         const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -352,6 +355,7 @@ Deno.serve(async (req) => {
           .maybeSingle();
         if(valuationError) throw valuationError;
         if(!valuation || valuation.status!=="quoted") {
+          try { await telegram("answerCallbackQuery",{callback_query_id:cb.id,text:"Baholash natijasi topilmadi yoki eskirgan.",show_alert:true}); } catch(_e) {}
           await telegram("sendMessage",{chat_id:target,text:"Bu baholash natijasi topilmadi yoki eskirgan. Iltimos, TELCOMFORT bilan bog‘laning."});
         } else {
           const choice=isSell?"sell":"later";
@@ -360,11 +364,27 @@ Deno.serve(async (req) => {
             .eq("id",valuation.id)
             .eq("telegram_chat_id",String(target));
           if(updateError) throw updateError;
+          // Asl xabardagi uchala tugmani qayta biriktiramiz: mijoz keyin ham tanlovini o‘zgartira oladi.
+          await telegram("editMessageReplyMarkup",{
+            chat_id:target,
+            message_id:cb.message?.message_id,
+            reply_markup:{inline_keyboard:[
+              [{text:"🌐 Saytda ko‘rish",url:"https://telcomfort.uz"}],
+              [{text:"💰 Sotaman",callback_data:"tc_customer_sell_"+valuation.id}],
+              [{text:"⏳ Keyinroq",callback_data:"tc_customer_later_"+valuation.id}]
+            ]}
+          });
+          try {
+            await telegram("answerCallbackQuery",{
+              callback_query_id:cb.id,
+              text:isSell?"Sotish tanlovingiz saqlandi. Tugmalar qoladi.":"Tanlovingiz saqlandi. Keyin ham “Sotaman”ni bosishingiz mumkin."
+            });
+          } catch(_callbackError) {}
           await telegram("sendMessage",{
             chat_id:target,
             text:isSell
-              ? "✅ <b>Sotish istagingiz qabul qilindi!</b>\n📱 "+esc(valuation.model)+"\nTELCOMFORT xodimi siz bilan bog‘lanadi."
-              : "⏳ <b>Tanlovingiz saqlandi.</b>\n📱 "+esc(valuation.model)+"\nKeyinroq qaror qilsangiz, TELCOMFORT bilan bog‘lanishingiz mumkin.",
+              ? "✅ <b>Sotish istagingiz qabul qilindi!</b>\n📱 "+esc(valuation.model)+"\nTELCOMFORT xodimi siz bilan bog‘lanadi.\n\nIstasangiz, yuqoridagi tugmalar orqali tanlovingizni keyin ham o‘zgartirishingiz mumkin."
+              : "⏳ <b>Tanlovingiz saqlandi.</b>\n📱 "+esc(valuation.model)+"\nYuqoridagi <b>💰 Sotaman</b> tugmasi qoladi — istalgan payt bosishingiz mumkin.",
             parse_mode:"HTML",
             disable_web_page_preview:true
           });
