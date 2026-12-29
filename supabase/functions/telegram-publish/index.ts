@@ -109,8 +109,10 @@ Deno.serve(async (req) => {
 
     if(photos.length>=2){
       try{
-        await send("sendMediaGroup",{chat_id:channelId,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
-        await send("sendMessage",{chat_id:channelId,text:"📲 Mahsulot havolasi va murojaat:",reply_markup:keyboard,disable_web_page_preview:true});
+        const album = await send("sendMediaGroup",{chat_id:channelId,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
+        const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
+        if (!firstPhoto?.message_id) throw new Error("Albom xabari topilmadi.");
+        await send("editMessageReplyMarkup",{chat_id:channelId,message_id:firstPhoto.message_id,reply_markup:keyboard});
       }catch{await send("sendMessage",{chat_id:channelId,text:caption,parse_mode:"HTML",reply_markup:keyboard});}
     }else if(photos.length===1){
       try{await send("sendPhoto",{chat_id:channelId,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
