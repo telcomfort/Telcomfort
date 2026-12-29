@@ -192,11 +192,19 @@ Deno.serve(async (req) => {
           photoSent = !!firstPhoto?.message_id;
           if (photoSent) {
             try {
-              await telegram("editMessageReplyMarkup", {
-                chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard,
+              await telegram("editMessageCaption", {
+                chat_id: target, message_id: firstPhoto.message_id,
+                caption, parse_mode: "HTML", reply_markup: keyboard,
               });
-            } catch (markupError) {
-              console.error("Mahsulot albomiga tugma biriktirishda xato:", markupError);
+            } catch (captionError) {
+              console.error("Albom izohi va tugmalarini biriktirishda xato:", captionError);
+              try {
+                await telegram("editMessageReplyMarkup", {
+                  chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard,
+                });
+              } catch (markupError) {
+                console.error("Albom tugmalarini biriktirishda xato:", markupError);
+              }
             }
           }
         } catch (albumError) {
@@ -321,11 +329,19 @@ Deno.serve(async (req) => {
           photoSent = !!firstPhoto?.message_id;
           if (photoSent) {
             try {
-              await telegram("editMessageReplyMarkup", {
-                chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard,
+              await telegram("editMessageCaption", {
+                chat_id: target, message_id: firstPhoto.message_id,
+                caption, parse_mode: "HTML", reply_markup: keyboard,
               });
-            } catch (markupError) {
-              console.error("Katalog albomiga tugma biriktirishda xato:", markupError);
+            } catch (captionError) {
+              console.error("Katalog albom izohi va tugmalarini biriktirishda xato:", captionError);
+              try {
+                await telegram("editMessageReplyMarkup", {
+                  chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard,
+                });
+              } catch (markupError) {
+                console.error("Katalog albom tugmalarini biriktirishda xato:", markupError);
+              }
             }
           }
         } catch (albumError) {
