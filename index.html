@@ -810,11 +810,11 @@ async function tcAdvisorSubmit(value){
  const typing=document.createElement('div');typing.className='tc-advisor-msg';typing.textContent='Gemini javob tayyorlamoqda…';tcAdvisorResults.before(typing);
  tcAdvisorHistory.push({role:'user',text:q});
  try{
-  const contactDigits=q.replace(/\\D/g,'');
-  const isPhoneContact=/^(?:\\+?998)?\\d{9}$/.test(contactDigits);
+  const contactDigits=q.replace(/\D/g,'');
+  const isPhoneContact=/^(?:\+?998)?\d{9}$/.test(contactDigits);
   if(isPhoneContact){
    const previousUsers=tcAdvisorHistory.slice(0,-1).filter(m=>m.role==='user').map(m=>m.text);
-   const requestedModel=[...previousUsers].reverse().find(t=>/\\d/.test(t)&&/(iphone|\\bip\\b|айфон|pro|max|plus|ultra|samsung|redmi|xiaomi|poco|galaxy)/i.test(t));
+   const requestedModel=[...previousUsers].reverse().find(t=>/\d/.test(t)&&/(iphone|\bip\b|айфон|pro|max|plus|ultra|samsung|redmi|xiaomi|poco|galaxy)/i.test(t));
    if(!requestedModel)throw new Error('Qaysi telefon kerakligini aniqlay olmadim. Avval model nomini yozing.');
    const leadResponse=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/phone-compare',{
     method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},
@@ -830,7 +830,7 @@ async function tcAdvisorSubmit(value){
    return;
   }
   const conversationText=tcAdvisorHistory.map(m=>m.text).join(' ').toLocaleLowerCase('uz');
-  const needsCatalog=/telefon|iphone|\\bip\\b|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model/.test(conversationText);
+  const needsCatalog=/telefon|iphone|\bip\b|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model/.test(conversationText);
   let liveCatalog=allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at);
   if(needsCatalog){
    // Har bir telefon savolidan oldin katalogni Supabase'dan yangilaymiz.
