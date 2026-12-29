@@ -805,30 +805,36 @@ const benefitsModal=$('benefitsModal');$('benefitsOpen').onclick=()=>{benefitsMo
 $('tcServicesToggle')?.addEventListener('click',()=>{const button=$('tcServicesToggle'),list=$('tcServicesList'),expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));list.hidden=expanded;});
 const tcServiceForm=$('requestForm'),tcServiceModal=$('tcRequestServiceModal'),tcServiceContent=$('tcRequestServiceContent');
 let tcServiceFormHome=tcServiceForm?.parentElement;
-function tcActivateServiceSlide(el){if(!el)return;el.classList.add('tc-service-slide-open');tcBindServiceBackNavigation();requestAnimationFrame(()=>el.classList.add('is-open'))}
+function tcActivateServiceSlide(el){if(!el)return;el.classList.add('tc-service-slide-open');requestAnimationFrame(()=>el.classList.add('is-open'))}
 function tcRestoreServiceMenu(){
  window.__tcServiceActive='';
  ['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].forEach(id=>{const el=$(id);if(el){el.classList.remove('tc-service-slide-open','is-open');el.hidden=true}});
  $('soldArchive')?.classList.remove('tc-service-slide-open','is-open');$('tcOrderEmpty').hidden=true;
  if(tcServiceForm&&tcServiceContent?.contains(tcServiceForm)){tcServiceForm.hidden=true;tcServiceFormHome?.insertBefore(tcServiceForm,$('tcDrawerGemini')?.parentElement||null)}
- const archive=$('soldArchive');if(archive&&archive.style.display!=='none'){archive.style.display='none';$('catalog').style.display='block'}$('tcGrowth').hidden=false;$('tcCurrency').hidden=false;
+ const archive=$('soldArchive');if(archive&&archive.style.display!=='none'){archive.style.display='none';$('catalog').style.display='block'}
+ $('tcGrowth').hidden=false;$('tcCurrency').hidden=false;
  const toggle=$('tcServicesToggle'),list=$('tcServicesList');if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}
  openDrawer();document.body.style.overflow='';
 }
-function tcBindServiceBackNavigation(){
- const ids=['tcRequestServiceModal','tcCompareModal','tcTradeModal','tcExtraFeatures','soldArchive'];
- ids.forEach(id=>{
-  const panel=$(id);if(!panel||panel.dataset.tcBackBound==='1')return;panel.dataset.tcBackBound='1';
-  let start=null;
-  panel.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;start={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
-  panel.addEventListener('touchend',e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(dx>75&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();tcRestoreServiceMenu()}},{passive:false});
- });
+function tcServiceBack(){
+ const active=window.__tcServiceActive;
+ if(!active)return;
+ if(active==='currency'){
+  $('tcExtraFeatures').hidden=true;$('tcGrowth').hidden=false;$('tcExtraTitle').textContent='✨ Qo‘shimcha funksiyalar';$('tcExtraClose').textContent='×';$('tcExtraClose').classList.remove('tc-service-back');$('tcExtraClose').removeAttribute('data-tc-service-back');$('tcExtraClose').setAttribute('aria-label','Yopish');
+ }
+ tcRestoreServiceMenu();
 }
 document.addEventListener('click',e=>{
- const back=e.target.closest('[data-tc-service-back],#soldBack');
- if(!back)return;
- e.preventDefault();e.stopPropagation();tcRestoreServiceMenu();
+ const back=e.target.closest('[data-tc-service-back],#soldBack,[data-tc-close],.tc-feature-close');
+ if(back&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack();return}
+ if(window.__tcServiceActive&&['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].includes(e.target?.id)){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}
 },true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}},true);
+['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal','soldArchive'].forEach(id=>{
+ const el=$(id);if(!el)return;let start=null;
+ el.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+ el.addEventListener('touchend',e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(dx>75&&Math.abs(dx)>Math.abs(dy)*1.25&&window.__tcServiceActive){e.preventDefault();tcServiceBack()}},{passive:false});
+});
 function tcOpenService(kind){
  window.__tcServiceActive=kind;closeDrawer();document.body.style.overflow='hidden';
  const backButton=()=>'<button type="button" class="tc-service-back" data-tc-service-back aria-label="Orqaga">‹</button>';
@@ -1299,25 +1305,6 @@ tcTradeForm?.addEventListener('submit',async e=>{
 })();
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('TELCOMFORT PWA:',error));});
-// TELCOMFORT xizmat ichki navigatsiyasi: har bir xizmatdan menyuga bir qadamda qaytish.
-function tcServiceBack(){
- const active=window.__tcServiceActive;
- if(!active)return;
- if(active==='currency'){
-  $('tcExtraFeatures').hidden=true;$('tcGrowth').hidden=false;$('tcExtraTitle').textContent='✨ Qo‘shimcha funksiyalar';$('tcExtraClose').textContent='×';$('tcExtraClose').classList.remove('tc-service-back');$('tcExtraClose').removeAttribute('data-tc-service-back');$('tcExtraClose').setAttribute('aria-label','Yopish');
- }
- tcRestoreServiceMenu();
-}
-document.addEventListener('click',e=>{
- const back=e.target.closest('[data-tc-service-back], [data-tc-close], .tc-feature-close');if(back&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack();return}
- if(window.__tcServiceActive&&['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal'].includes(e.target?.id)){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}
-},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.__tcServiceActive){e.preventDefault();e.stopImmediatePropagation();tcServiceBack()}},true);
-['tcCompareModal','tcTradeModal','tcExtraFeatures','tcRequestServiceModal','soldArchive'].forEach(id=>{
- const el=$(id);if(!el)return;let start=null;
- el.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
- el.addEventListener('touchend',e=>{if(!start||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();tcServiceBack()}},{passive:false});
-});
 window.addEventListener('pageshow',()=>{if(sessionStorage.getItem('tc-restore-services-menu')==='1'){sessionStorage.removeItem('tc-restore-services-menu');const toggle=$('tcServicesToggle'),list=$('tcServicesList');if(toggle&&list){toggle.setAttribute('aria-expanded','true');list.hidden=false}openDrawer()}});
 
 })();
