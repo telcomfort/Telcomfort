@@ -217,7 +217,7 @@ Deno.serve(async (req) => {
         const sellerMessage = "Assalomu alaykum! " + String(p.name) + (p.storage ? " " + String(p.storage) : "") + (priceText ? ", " + priceText : "") + " telefoni haqida ma'lumot olmoqchi edim.";
         const sellerUrl = "https://t.me/zokirjon2255?text=" + encodeURIComponent(sellerMessage);
         const lines=[
-        "📱 <b>"+esc(p.name)+"</b>","━━━━━━━━━━━━━━━━",
+        "📱 <b>"+esc(wrapText(p.name))+"</b>","━━━━━━━━━━━━━━━━",
         fieldLine("Xotira",p.storage,"💾"),fieldLine("RAM",p.ram,"⚡"),
         fieldLine("Batareya",p.battery,"🔋"),fieldLine("SIM",p.sim_esim,"📶"),
         fieldLine("Karobka",p.box_status,"📦"),fieldLine("Region",p.region,"📍"),
