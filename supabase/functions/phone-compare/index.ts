@@ -47,6 +47,35 @@ function extractJson(text: string) {
   return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
 }
 
+async function fetchGeminiChatWithRetry(url: string, init: RequestInit) {
+  const retryableStatuses = new Set([429, 500, 502, 503, 504]);
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, {
+        ...init,
+        signal: AbortSignal.timeout(45000),
+      });
+
+      if (!retryableStatuses.has(response.status) || attempt === 1) {
+        return response;
+      }
+
+      console.warn("Gemini vaqtinchalik xatosi; qayta urinilmoqda:", response.status);
+      await response.text();
+      await new Promise((resolve) => setTimeout(resolve, 900));
+    } catch (error) {
+      lastError = error;
+      if (attempt === 1) throw error;
+      console.warn("Gemini so‘rovi uzildi; qayta urinilmoqda:", error);
+      await new Promise((resolve) => setTimeout(resolve, 900));
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error("Gemini xizmatiga ulanib bo‘lmadi.");
+}
+
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin") || "";
 
@@ -152,7 +181,7 @@ Deno.serve(async (request: Request) => {
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
         encodeURIComponent(apiKey);
 
-      const geminiResponse = await fetch(apiUrl, {
+      const geminiResponse = await fetchGeminiChatWithRetry(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -164,7 +193,6 @@ Deno.serve(async (request: Request) => {
             maxOutputTokens: 750,
           },
         }),
-        signal: AbortSignal.timeout(45000),
       });
 
       const responseText = await geminiResponse.text();
@@ -181,7 +209,12 @@ Deno.serve(async (request: Request) => {
           300,
         );
         console.error("Gemini chat API xatosi:", geminiResponse.status, apiMessage);
-        return sendJson({ error: apiMessage }, 502);
+        const temporaryUnavailable = [429, 500, 502, 503, 504].includes(geminiResponse.status);
+        return sendJson({
+          error: temporaryUnavailable
+            ? "Gemini hozir band. Avtomatik qayta urinish ham bajarildi, lekin xizmat hali javob bermadi. Iltimos, 20–30 soniyadan keyin yana yuboring."
+            : apiMessage,
+        }, 502);
       }
 
       const candidate = geminiData?.candidates?.[0];
