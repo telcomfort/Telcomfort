@@ -93,4 +93,4 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 
-# Redeploy Telegram functions after assistant update.
+# Redeploy Telegram functions after product RAM migration and assistant update.
