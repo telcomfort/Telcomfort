@@ -824,6 +824,7 @@ function tcOpenService(kind){
  if(kind==='compare'||kind==='valuation'||kind==='valuation-result'){
   const id=kind==='compare'?'tcCompareModal':'tcTradeModal',box=$(id)?.querySelector('.tc-feature-box'),modal=$(id);
   if(!box||!modal){tcRestoreServiceMenu();return}
+  if(!box.querySelector('[data-tc-service-back]'))box.insertAdjacentHTML('afterbegin',backButton());
   if(kind==='compare'){tcRenderGrowthFeatures();tcGrowthOpen(id);tcRenderCompare()}
   else{tcGrowthOpen(id);if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken);else if(kind==='valuation-result'&&$('tcValuationResult'))$('tcValuationResult').textContent='Hozircha yuborilgan baholash arizangiz topilmadi.'}
   tcActivateServiceSlide(modal);return;
