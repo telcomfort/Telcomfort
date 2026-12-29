@@ -57,8 +57,8 @@ const sha256 = async (value: string) => {
 // SIM qiymati bazada 1/2 bo‘lib qoladi; mijozga 1 ta/2 ta ko‘rsatiladi.
 const formatSimLabel = (value: unknown) => {
   const s = String(value ?? "").trim();
-  if (/^1(?:\\s*ta)?$/i.test(s)) return "1 ta";
-  if (/^2(?:\\s*ta)?$/i.test(s)) return "2 ta";
+  if (/^1(?:\s*ta)?$/i.test(s)) return "1 ta";
+  if (/^2(?:\s*ta)?$/i.test(s)) return "2 ta";
   return s;
 };
 const wrapText = (value: unknown, limit = 34) => {
@@ -251,6 +251,7 @@ Deno.serve(async (req) => {
         try{await telegram("sendPhoto",{chat_id:target,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
         catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
       }else await telegram("sendMessage",{chat_id:target,text:caption+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
+      }
     };
 
     if (body?.callback_query) {
