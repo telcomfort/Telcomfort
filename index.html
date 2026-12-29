@@ -839,7 +839,14 @@ function tcOpenService(kind){
  window.__tcServiceActive=kind;closeDrawer();document.body.style.overflow='hidden';
  const backButton=()=>'<button type="button" class="tc-service-back" data-tc-service-back aria-label="Orqaga">‹</button>';
  if(kind==='request'){
-  $('tcRequestServiceTitle').textContent='Kerakli telefonni so‘rash';$('tcOrderEmpty').hidden=true;tcServiceContent.appendChild(tcServiceForm);tcServiceForm.hidden=false;tcServiceModal.hidden=false;tcActivateServiceSlide(tcServiceModal);$('requestModel')?.focus();return;
+  $('tcRequestServiceTitle').textContent='Kerakli telefonni so‘rash';
+  $('tcOrderEmpty').hidden=true;
+  if(tcServiceForm){tcServiceContent.appendChild(tcServiceForm);tcServiceForm.hidden=false}
+  tcServiceModal.hidden=false;
+  tcServiceModal.style.display='flex';
+  tcActivateServiceSlide(tcServiceModal);
+  requestAnimationFrame(()=>$('requestModel')?.focus());
+  return;
  }
  if(kind==='compare'||kind==='valuation'||kind==='valuation-result'){
   const id=kind==='compare'?'tcCompareModal':'tcTradeModal',box=$(id)?.querySelector('.tc-feature-box'),modal=$(id);
@@ -1365,12 +1372,12 @@ body.dark .tc-demo-panel{background:#fff;color:#18212b;border-color:#e5e9ef}
 
 <style id="tc-service-navigation-polish">
 /* Xizmat sahifalari yon menyu kabi sirg‘alib ochiladi */
-.tc-request-service-modal,.tc-feature-modal,.tc-extra-overlay{justify-content:flex-start!important;align-items:stretch!important;padding:0!important;background:rgba(8,25,48,.34)!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-.tc-request-service-box,.tc-feature-modal .tc-feature-box,.tc-extra-panel{position:relative!important;flex:0 0 min(340px,88vw)!important;width:min(340px,88vw)!important;max-width:min(340px,88vw)!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin:0!important;overflow-y:auto!important;border-radius:0 18px 18px 0!important;padding:17px 15px calc(22px + env(safe-area-inset-bottom))!important;box-shadow:12px 0 40px #0714262c!important;transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.75,.25,1)!important}
+.tc-request-service-modal,.tc-feature-modal,.tc-extra-overlay{justify-content:flex-end!important;align-items:stretch!important;padding:0!important;background:rgba(8,25,48,.34)!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.tc-request-service-box,.tc-feature-modal .tc-feature-box,.tc-extra-panel{position:relative!important;flex:0 0 min(340px,88vw)!important;width:min(340px,88vw)!important;max-width:min(340px,88vw)!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin:0!important;overflow-y:auto!important;border-radius:18px 0 0 18px!important;padding:17px 15px calc(22px + env(safe-area-inset-bottom))!important;box-shadow:-12px 0 40px #0714262c!important;transform:translateX(105%);transition:transform .25s cubic-bezier(.2,.75,.25,1)!important}
 .tc-request-service-modal.is-open .tc-request-service-box,.tc-feature-modal.is-open .tc-feature-box,.tc-extra-overlay.is-open .tc-extra-panel{transform:translateX(0)}
 .tc-service-page-head{position:sticky;top:-17px;z-index:3;padding:9px 0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
 .tc-feature-box>.tc-service-back{display:inline-grid;place-items:center;margin:0 0 12px}
-#soldArchive.tc-service-slide-open{display:block!important;position:fixed!important;z-index:10050;inset:0 auto 0 0;width:min(340px,88vw);height:100dvh;min-height:100dvh;overflow-y:auto;margin:0;padding:17px 15px calc(22px + env(safe-area-inset-bottom));border-radius:0 18px 18px 0;background:var(--panel);box-shadow:12px 0 40px #0714262c;transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.75,.25,1)}
+#soldArchive.tc-service-slide-open{display:block!important;position:fixed!important;z-index:10050;inset:0 0 0 auto;width:min(340px,88vw);height:100dvh;min-height:100dvh;overflow-y:auto;margin:0;padding:17px 15px calc(22px + env(safe-area-inset-bottom));border-radius:18px 0 0 18px;background:var(--panel);box-shadow:-12px 0 40px #0714262c;transform:translateX(105%);transition:transform .25s cubic-bezier(.2,.75,.25,1)}
 #soldArchive.tc-service-slide-open.is-open{transform:translateX(0)}
 #soldArchive .heading{align-items:flex-start}
 .tc-services-list{padding-left:0!important}
