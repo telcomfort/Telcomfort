@@ -17,6 +17,20 @@ const esc = (value: unknown) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
   );
 
+
+const wrapText = (value: unknown, limit = 34) => {
+  const paragraphs = String(value ?? "").trim().split(/\r?\n/);
+  return paragraphs.map(paragraph => {
+    const words=paragraph.trim().split(/\s+/).filter(Boolean), out:string[]=[]; let line="";
+    for(const word of words){if(!line)line=word;else if((line+" "+word).length<=limit)line+=" "+word;else{out.push(line);line=word;}
+      while(line.length>limit){out.push(line.slice(0,limit));line=line.slice(limit);}}
+    if(line)out.push(line); return out.join("\n");
+  }).join("\n");
+};
+const fieldLine=(label:string,value:unknown,emoji:string)=>{
+  const parts=wrapText(value).split("\n");
+  return parts[0]?emoji+" "+label+": "+esc(parts[0])+parts.slice(1).map(s=>"\n"+esc(s)).join(""):null;
+};
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
@@ -53,22 +67,20 @@ Deno.serve(async (req) => {
     const sellerMessage = "Assalomu alaykum! " + String(p.name) + (p.storage ? " " + String(p.storage) : "") + (priceText ? ", " + priceText : "") + " telefoni haqida ma'lumot olmoqchi edim.";
     const sellerUrl = "https://t.me/zokirjon2255?text=" + encodeURIComponent(sellerMessage);
     const lines = [
-      "📱 <b>" + esc(p.name) + "</b>",
-      "━━━━━━━━━━━━━━━━",
-      p.storage ? "💾 Xotira: " + esc(p.storage) : null,
-      p.ram ? "⚡ RAM: " + esc(p.ram) : null,
-      p.battery ? "🔋 Batareya: " + esc(p.battery) : null,
-      p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : null,
-      p.condition ? "✨ Holati: " + esc(p.condition) : null,
-      p.color ? "🎨 Rang: " + esc(p.color) : null,
-      p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : null,
-      "━━━━━━━━━━━━━━━━",
-      priceText ? "💰 Narxi: " + esc(priceText) : null,
-      "",
+      "📱 <b>"+esc(p.name)+"</b>","━━━━━━━━━━━━━━━━",
+      fieldLine("Xotira",p.storage,"💾"),fieldLine("RAM",p.ram,"⚡"),
+      fieldLine("Batareya",p.battery,"🔋"),fieldLine("SIM",p.sim_esim,"📶"),
+      fieldLine("Karobka",p.box_status,"📦"),fieldLine("Region",p.region,"📍"),
+      fieldLine("Holati",p.condition,"✨"),fieldLine("Rang",p.color,"🎨"),
+      fieldLine("Qo‘shimcha tavsif",p.description,"📝"),"━━━━━━━━━━━━━━━━",
+      priceText?"💰 Narxi: "+esc(priceText):null,"",
       '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
       '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
-    ].filter((line) => line !== null);
-    const caption = lines.join("\n").slice(0, 1024);
+    ].filter(line=>line!==null);
+    const caption=lines.join("\n").slice(0,1024);
+    const photos=(Array.isArray(p.image_urls)?p.image_urls:[p.image_url])
+      .filter((u:unknown):u is string=>typeof u==="string"&&u.startsWith("https://"))
+      .filter((u:string,i:number,all:string[])=>all.indexOf(u)===i).slice(0,10);
     const valuationUrl = "https://telcomfort.uz/?open=valuation";
     const keyboard = { inline_keyboard: [
       [{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlash", url: valuationUrl }],
@@ -89,23 +101,15 @@ Deno.serve(async (req) => {
       return result;
     };
 
-    if (photo && /^https:\/\//i.test(photo)) {
-      try {
-        await send("sendPhoto", {
-          chat_id: channelId, photo, caption, parse_mode: "HTML", reply_markup: keyboard,
-        });
-      } catch {
-        await send("sendMessage", {
-          chat_id: channelId, text: caption, parse_mode: "HTML", reply_markup: keyboard,
-          disable_web_page_preview: false,
-        });
-      }
-    } else {
-      await send("sendMessage", {
-        chat_id: channelId, text: caption, parse_mode: "HTML", reply_markup: keyboard,
-        disable_web_page_preview: false,
-      });
-    }
+    if(photos.length>=2){
+      try{
+        await send("sendMediaGroup",{chat_id:channelId,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
+        await send("sendMessage",{chat_id:channelId,text:"📲 Mahsulot havolasi va murojaat:",reply_markup:keyboard,disable_web_page_preview:true});
+      }catch{await send("sendMessage",{chat_id:channelId,text:caption,parse_mode:"HTML",reply_markup:keyboard});}
+    }else if(photos.length===1){
+      try{await send("sendPhoto",{chat_id:channelId,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
+      catch{await send("sendMessage",{chat_id:channelId,text:caption,parse_mode:"HTML",reply_markup:keyboard});}
+    }else await send("sendMessage",{chat_id:channelId,text:caption,parse_mode:"HTML",reply_markup:keyboard});
     return reply({ ok: true, message: "Telegram kanalga e’lon yuborildi." });
   } catch (error) {
     return reply({ error: error instanceof Error ? error.message : "Noma’lum xato" }, 500);
