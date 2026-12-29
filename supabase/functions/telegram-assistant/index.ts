@@ -152,6 +152,49 @@ Deno.serve(async (req) => {
       text:"♻️ <b>Telefoningizni TELCOMFORT’da baholating</b>\n\nSayt orqali telefon modeli, xotirasi, batareya holati va 1–10 ta rasmini yuboring. Xodim odatda 5 daqiqadan 2 soatgacha javob beradi.\n\n👇 Baholash sahifasini oching:",
       parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"📲 Telefonni narxlatish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true,
     });
+    const sendOneProduct = async (p: any, target: string | number = chatId) => {
+      const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
+      const price = String(p.price ?? "").trim();
+      const priceText = price ? (price.startsWith("$") ? price : "$" + price) : "";
+      const sellerMessage = "Assalomu alaykum! " + String(p.name) + (p.storage ? " " + String(p.storage) : "") + (priceText ? ", " + priceText : "") + " telefoni haqida ma'lumot olmoqchi edim.";
+      const sellerUrl = "https://t.me/zokirjon2255?text=" + encodeURIComponent(sellerMessage);
+      const lines = [
+        "📱 <b>" + esc(wrapText(p.name)) + "</b>", "━━━━━━━━━━━━━━━━",
+        fieldLine("Xotira", p.storage, "💾"), fieldLine("RAM", p.ram, "⚡"),
+        fieldLine("Batareya", p.battery, "🔋"), fieldLine("SIM", formatSimLabel(p.sim_esim), "📶"),
+        fieldLine("Karobka", p.box_status, "📦"), fieldLine("Region", p.region, "📍"),
+        fieldLine("Holati", p.condition, "✨"), fieldLine("Rang", p.color, "🎨"),
+        fieldLine("Qo‘shimcha tavsif", p.description, "📝"), "━━━━━━━━━━━━━━━━",
+        priceText ? "💰 Narxi: " + esc(priceText) : null, "",
+        '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
+        '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
+      ].filter(line => line !== null);
+      const photos = (Array.isArray(p.image_urls) ? p.image_urls : [p.image_url])
+        .filter((u: unknown): u is string => typeof u === "string" && u.startsWith("https://"))
+        .filter((u: string, i: number, all: string[]) => all.indexOf(u) === i).slice(0, 10);
+      const keyboard = { inline_keyboard: [
+        [{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlash", url: "https://telcomfort.uz/?open=valuation" }],
+        [{ text: "💬 Sotuvchiga yozish", url: sellerUrl }],
+      ] };
+      const caption = lines.join("\n").slice(0, 1024);
+      if (photos.length >= 2) {
+        try {
+          await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
+          await telegram("sendMessage", { chat_id: target, text: "📲 Mahsulot havolasi va murojaat:", reply_markup: keyboard, disable_web_page_preview: true });
+        } catch {
+          await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
+        }
+      } else if (photos.length === 1) {
+        try {
+          await telegram("sendPhoto", { chat_id: target, photo: photos[0], caption, parse_mode: "HTML", reply_markup: keyboard });
+        } catch {
+          await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
+        }
+      } else {
+        await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
+      }
+    };
+
     const sendProducts = async (
       target: string | number = chatId,
       category = "",
