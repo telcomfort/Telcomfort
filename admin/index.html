@@ -216,7 +216,7 @@ function resetProductForm(){
  $('editMode').classList.add('hidden');$('saveBtn').textContent='Mahsulotni saqlash';
  try{sessionStorage.removeItem(PRODUCT_DRAFT_KEY)}catch(e){}
 }
-['name','imei','category','storage','sim_esim','battery','box_status','color','region','condition','price','description'].forEach(k=>$(k).addEventListener('input',saveProductDraft));
+['name','imei','category','storage','ram','sim_esim','battery','box_status','color','region','condition','price','description'].forEach(k=>$(k).addEventListener('input',saveProductDraft));
 $('productForm').addEventListener('change',saveProductDraft);
 restoreProductDraft();
 function updateRamField(){const isIphone=$('category').value==='iPhone';$('ramField').classList.toggle('hidden',isIphone);if(isIphone)$('ram').value='';}
