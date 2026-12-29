@@ -551,7 +551,7 @@ Deno.serve(async (req) => {
     }).sort((a,b)=>b._score-a._score||String(b.created_at||"").localeCompare(String(a.created_at||"")));
     const candidates=exactMatches.length?exactMatches:closeMatches;
     if(!candidates.length){
-      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\n\n🌐 <a href="https://telcomfort.uz">TELCOMFORT katalogini ochish</a>");
+      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\n\n🌐 <a href=\'https://telcomfort.uz\'>TELCOMFORT katalogini ochish</a>");
       return reply({ok:true,not_found:true});
     }
     const queryKey=queryTokens.join(" ");
