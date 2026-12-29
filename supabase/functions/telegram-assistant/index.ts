@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
     ) => {
       const safePage = Math.max(0, Math.min(100, Math.floor(page)));
       const safeSize = Math.max(1, Math.min(5, Math.floor(pageSize)));
-      const columns = "id,name,category,storage,sim_esim,battery,condition,color,region,price,image_url,image_urls,created_at";
+      const columns = "id,name,category,storage,sim_esim,battery,condition,color,description,price,image_url,image_urls,created_at";
       let query = supabase.from("products")
         .select(columns, { count: "exact" })
         .eq("is_active", true)
@@ -197,22 +197,32 @@ Deno.serve(async (req) => {
       }
 
       for (const p of rows) {
+        const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
+        const price = String(p.price ?? "").trim();
+        const priceText = price ? (price.startsWith("$") ? price : "$" + price) : "";
+        const sellerMessage = "Assalomu alaykum! " + String(p.name) + (p.storage ? " " + String(p.storage) : "") + (priceText ? ", " + priceText : "") + " telefoni haqida ma'lumot olmoqchi edim.";
+        const sellerUrl = "https://t.me/zokirjon2255?text=" + encodeURIComponent(sellerMessage);
         const lines = [
           "📱 <b>" + esc(p.name) + "</b>",
-          p.storage ? "💾 Xotira: " + esc(p.storage) : "",
-          p.battery ? "🔋 Batareya: " + esc(p.battery) : "",
-          p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : "",
-          p.condition ? "✨ Holati: " + esc(p.condition) : "",
-          p.color ? "🎨 Rang: " + esc(p.color) : "",
-          p.region ? "🌍 Hudud: " + esc(p.region) : "",
-          p.price !== null && p.price !== undefined && String(p.price) !== "" ? "💰 Narxi: " + esc(p.price) : "",
-          '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT Namangan</a>',
-          '<a href="tel:+998336902255">📞 Tel qilish: +998336902255</a>',
-        ].filter(Boolean);
-        const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
+          "━━━━━━━━━━━━━━━━",
+          p.storage ? "💾 Xotira: " + esc(p.storage) : null,
+          p.battery ? "🔋 Batareya: " + esc(p.battery) : null,
+          p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : null,
+          p.condition ? "✨ Holati: " + esc(p.condition) : null,
+          p.color ? "🎨 Rang: " + esc(p.color) : null,
+          p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : null,
+          "━━━━━━━━━━━━━━━━",
+          priceText ? "💰 Narxi: " + esc(priceText) : null,
+          "",
+          '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
+          '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
+        ].filter((line) => line !== null);
         const photo = Array.isArray(p.image_urls) && p.image_urls.length ? p.image_urls[0] : p.image_url;
         const valuationUrl = "https://telcomfort.uz/?open=valuation";
-        const keyboard = { inline_keyboard: [[{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlatish", url: valuationUrl }]] };
+        const keyboard = { inline_keyboard: [
+          [{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlash", url: valuationUrl }],
+          [{ text: "💬 Sotuvchiga yozish", url: sellerUrl }],
+        ] };
 
         if (typeof photo === "string" && /^https:\/\//i.test(photo)) {
           try {
@@ -263,20 +273,30 @@ Deno.serve(async (req) => {
 
     const sendOneProduct = async (p: any, target: string | number = chatId) => {
       const url="https://telcomfort.uz/#phone-"+encodeURIComponent(String(p.id));
+      const price=String(p.price ?? "").trim();
+      const priceText=price?(price.startsWith("$")?price:"$"+price):"";
+      const sellerMessage="Assalomu alaykum! "+String(p.name)+(p.storage?" "+String(p.storage):"")+(priceText?", "+priceText:"")+" telefoni haqida ma'lumot olmoqchi edim.";
+      const sellerUrl="https://t.me/zokirjon2255?text="+encodeURIComponent(sellerMessage);
       const lines=[
         "📱 <b>"+esc(p.name)+"</b>",
-        p.storage?"💾 Xotira: "+esc(p.storage):"",
-        p.battery?"🔋 Batareya: "+esc(p.battery):"",
-        p.sim_esim?"📶 SIM: "+esc(p.sim_esim):"",
-        p.condition?"✨ Holati: "+esc(p.condition):"",
-        p.color?"🎨 Rang: "+esc(p.color):"",
-        p.region?"🌍 Hudud: "+esc(p.region):"",
-        p.price!==null&&p.price!==undefined&&String(p.price)!==""?"💰 Narxi: "+esc(p.price):"",
-        '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT · Namangan</a>',
+        "━━━━━━━━━━━━━━━━",
+        p.storage?"💾 Xotira: "+esc(p.storage):null,
+        p.battery?"🔋 Batareya: "+esc(p.battery):null,
+        p.sim_esim?"📶 SIM: "+esc(p.sim_esim):null,
+        p.condition?"✨ Holati: "+esc(p.condition):null,
+        p.color?"🎨 Rang: "+esc(p.color):null,
+        p.description?"📝 Qo‘shimcha tavsif: "+esc(p.description):null,
+        "━━━━━━━━━━━━━━━━",
+        priceText?"💰 Narxi: "+esc(priceText):null,
+        "",
+        '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
         '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
-      ].filter(Boolean);
+      ].filter((line)=>line!==null);
       const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;
-      const keyboard={inline_keyboard:[[{text:"🛍 Katalog",url},{text:"💰 Narxlatish",url:"https://telcomfort.uz/?open=valuation"}]]};
+      const keyboard={inline_keyboard:[
+        [{text:"🛍 Katalog",url},{text:"💰 Narxlash",url:"https://telcomfort.uz/?open=valuation"}],
+        [{text:"💬 Sotuvchiga yozish",url:sellerUrl}],
+      ]};
       if(typeof photo==="string"&&/^https:\/\//i.test(photo)){
         try{await telegram("sendPhoto",{chat_id:target,photo,caption:lines.join("\n").slice(0,1024),parse_mode:"HTML",reply_markup:keyboard});}
         catch{await telegram("sendMessage",{chat_id:target,text:lines.join("\n")+"\n"+url,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
