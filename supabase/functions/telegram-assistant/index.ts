@@ -178,22 +178,34 @@ Deno.serve(async (req) => {
         [{ text: "💬 Sotuvchiga yozish", url: sellerUrl }],
       ] };
       const caption = lines.join("\n").slice(0, 1024);
+      let photoSent = false;
       if (photos.length >= 2) {
         try {
           const album = await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
           const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
-          if (!firstPhoto?.message_id) throw new Error("Albom xabari topilmadi.");
-          await telegram("editMessageReplyMarkup", { chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard });
-        } catch {
-          await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
+          photoSent = !!firstPhoto?.message_id;
+          if (photoSent) {
+            try { await telegram("editMessageReplyMarkup", { chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard }); }
+            catch (markupError) { console.error("Albom tugmalarini biriktirish:", markupError); }
+          }
+        } catch (albumError) {
+          console.error("Telegram albom yuborilmadi, rasmlar bittalab sinab ko‘riladi:", albumError);
         }
-      } else if (photos.length === 1) {
-        try {
-          await telegram("sendPhoto", { chat_id: target, photo: photos[0], caption, parse_mode: "HTML", reply_markup: keyboard });
-        } catch {
-          await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
+      }
+      if (!photoSent) {
+        for (let i = 0; i < photos.length; i++) {
+          try {
+            await telegram("sendPhoto", {
+              chat_id: target, photo: photos[i],
+              ...(i === 0 ? { caption, parse_mode: "HTML", reply_markup: keyboard } : {}),
+            });
+            photoSent = true;
+          } catch (photoError) {
+            console.error("Mahsulot rasmi yuborilmadi:", photoError);
+          }
         }
-      } else {
+      }
+      if (!photoSent) {
         await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
       }
     };
@@ -288,17 +300,27 @@ Deno.serve(async (req) => {
         [{text:"💬 Sotuvchiga yozish",url:sellerUrl}],
       ]};
       const caption=lines.join("\n").slice(0,1024);
-      if(photos.length>=2){
-        try{
-          const album=await telegram("sendMediaGroup",{chat_id:target,media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))});
-          const firstPhoto=Array.isArray(album.result)?album.result[0]:null;
-          if(!firstPhoto?.message_id) throw new Error("Albom xabari topilmadi.");
-          await telegram("editMessageReplyMarkup",{chat_id:target,message_id:firstPhoto.message_id,reply_markup:keyboard});
-        }catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+productUrl,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
-      }else if(photos.length===1){
-        try{await telegram("sendPhoto",{chat_id:target,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
-        catch{await telegram("sendMessage",{chat_id:target,text:caption+"\n"+productUrl,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});}
-      }else await telegram("sendMessage",{chat_id:target,text:caption+"\n"+productUrl,parse_mode:"HTML",reply_markup:keyboard,disable_web_page_preview:true});
+      let photoSent = false;
+      if (photos.length >= 2) {
+        try {
+          const album = await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
+          const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
+          photoSent = !!firstPhoto?.message_id;
+          if (photoSent) {
+            try { await telegram("editMessageReplyMarkup", { chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard }); }
+            catch (markupError) { console.error("Katalog albom tugmalari:", markupError); }
+          }
+        } catch (albumError) { console.error("Katalog albomi yuborilmadi:", albumError); }
+      }
+      if (!photoSent) {
+        for (let i = 0; i < photos.length; i++) {
+          try {
+            await telegram("sendPhoto", { chat_id: target, photo: photos[i], ...(i === 0 ? { caption, parse_mode: "HTML", reply_markup: keyboard } : {}) });
+            photoSent = true;
+          } catch (photoError) { console.error("Katalog rasmi yuborilmadi:", photoError); }
+        }
+      }
+      if (!photoSent) await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
       }
     };
 
@@ -520,31 +542,42 @@ Deno.serve(async (req) => {
     });
     const exactMatches=scored.filter(p=>p._exact)
       .sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
-    if(exactMatches.length){
-      // Bir xil modelning alohida mahsulotlarini takrorlamasdan ko‘rsatamiz.
-      const uniqueMatches=Array.from(new Map(exactMatches.map(p=>[String(p.id),p])).values()).slice(0,5);
-      for(const product of uniqueMatches) await sendOneProduct(product);
-      return reply({ok:true,exact_match:true,results:uniqueMatches.length});
-    }
-
-    // Topilmagan model uchun yaqin takliflar: avval brend va avlod mosligi, keyin so‘z o‘xshashligi.
-    const numericQuery=queryTokens.filter(t=>/^\d+$/.test(t));
+    const numericQuery=queryTokens.filter(t=>/^\\d+$/.test(t));
     const brandQuery=queryTokens.find(t=>["iphone","samsung","xiaomi","redmi","google","pixel","honor","huawei","oppo","vivo","tecno","infinix","realme"].includes(t));
-    const suggestions=scored.filter(p=>{
+    const closeMatches=scored.filter(p=>{
       const hasBrand=!brandQuery||p._tokens.includes(brandQuery);
       const sameGeneration=!numericQuery.length||numericQuery.some(n=>p._tokens.includes(n));
       return hasBrand&&sameGeneration;
-    }).sort((a,b)=>b._score-a._score||String(b.created_at||"").localeCompare(String(a.created_at||""))).slice(0,2);
-
-    if(!suggestions.length){
-      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\n\n🌐 <a href=\"https://telcomfort.uz\">TELCOMFORT katalogini ochish</a>");
+    }).sort((a,b)=>b._score-a._score||String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    const candidates=exactMatches.length?exactMatches:closeMatches;
+    if(!candidates.length){
+      await sendMessage("Afsuski, <b>"+esc(rawText)+"</b> hozir katalogimizda mavjud emas. Hozircha shu modelga yaqin telefon topilmadi. Boshqa model nomini yozib ko‘ring.\\n\\n🌐 <a href=\\"https://telcomfort.uz\\">TELCOMFORT katalogini ochish</a>");
       return reply({ok:true,not_found:true});
     }
-    const buttons=suggestions.map(p=>[{text:"📱 "+String(p.name)+(p.storage?" · "+String(p.storage):""),callback_data:"tc_model_"+String(p.id)}]);
-    buttons.push([{text:"🌐 To‘liq katalog",url:"https://telcomfort.uz"}]);
-    const suggestionText = "Hozirda <b>" + esc(rawText) + "</b> modeli katalogimizda yo‘q.\n\nShu modelga yaqin quyidagi 2 ta telefon bor. Qaysi biri kerak?";
-    await telegram("sendMessage", { chat_id: chatId, text: suggestionText, parse_mode: "HTML", reply_markup: { inline_keyboard: buttons }, disable_web_page_preview: true });
-    return reply({ok:true,not_found:true,suggestions:suggestions.length});
+    const queryKey=queryTokens.join(" ");
+    const serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    let previousIds:string[]=[];
+    const sessionDb=serviceKey?createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}}):null;
+    if(sessionDb){
+      const {data:session,error:sessionError}=await sessionDb.from("telegram_product_suggestion_sessions")
+        .select("query_key,shown_product_ids").eq("chat_id",String(chatId)).maybeSingle();
+      if(sessionError) throw sessionError;
+      if(session?.query_key===queryKey && Array.isArray(session.shown_product_ids)) previousIds=session.shown_product_ids.map(String);
+    }
+    const nextProduct=candidates.find(p=>!previousIds.includes(String(p.id)));
+    if(!nextProduct){
+      await sendMessage("Bu so‘rov bo‘yicha boshqa takrorlanmagan telefon qolmadi. Boshqa model yoki brend nomini yozib ko‘ring.");
+      return reply({ok:true,no_more_unique:true});
+    }
+    const shownIds=[...previousIds,String(nextProduct.id)].slice(-100);
+    if(sessionDb){
+      const {error:saveError}=await sessionDb.from("telegram_product_suggestion_sessions").upsert({
+        chat_id:String(chatId),query_key:queryKey,shown_product_ids:shownIds,updated_at:new Date().toISOString()
+      },{onConflict:"chat_id"});
+      if(saveError) throw saveError;
+    }
+    await sendOneProduct(nextProduct);
+    return reply({ok:true,exact_match:!!nextProduct._exact,results:1});
   } catch (error) {
     const errorText = (value: unknown): string => {
       if (value instanceof Error) return value.message;
