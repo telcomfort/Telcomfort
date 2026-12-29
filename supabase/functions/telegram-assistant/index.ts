@@ -54,6 +54,7 @@ const sha256 = async (value: string) => {
 };
 
 
+// SIM qiymati bazada 1/2 bo‘lib qoladi; mijozga 1 ta/2 ta ko‘rsatiladi.
 const formatSimLabel = (value: unknown) => {
   const s = String(value ?? "").trim();
   if (/^1(?:\\s*ta)?$/i.test(s)) return "1 ta";
