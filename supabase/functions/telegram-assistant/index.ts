@@ -281,6 +281,7 @@ Deno.serve(async (req) => {
         "📱 <b>"+esc(p.name)+"</b>",
         "━━━━━━━━━━━━━━━━",
         p.storage?"💾 Xotira: "+esc(p.storage):null,
+        p.ram?"⚡ RAM: "+esc(p.ram):null,
         p.battery?"🔋 Batareya: "+esc(p.battery):null,
         p.sim_esim?"📶 SIM: "+esc(p.sim_esim):null,
         p.condition?"✨ Holati: "+esc(p.condition):null,
@@ -333,7 +334,7 @@ Deno.serve(async (req) => {
       } else if (action.startsWith("tc_model_")) {
         const productId=action.slice("tc_model_".length);
         const {data:selected,error:selectedError}=await supabase.from("products")
-          .select("id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at")
+          .select("id,name,category,storage,ram,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at")
           .eq("id",productId).eq("is_active",true).is("sold_at",null).maybeSingle();
         if(selectedError) throw selectedError;
         if(selected) await sendOneProduct(selected,target);
@@ -487,7 +488,7 @@ Deno.serve(async (req) => {
     }
 
     const {data:products,error}=await supabase.from("products")
-      .select("id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at")
+      .select("id,name,category,storage,ram,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at")
       .eq("is_active",true).order("created_at",{ascending:false}).limit(150);
     if (error) throw error;
     const all=products||[];
