@@ -17,7 +17,8 @@ const normalize = (s: unknown) => String(s ?? "").toLowerCase()
 const normalizeModelTokens = (value: unknown) => {
   let raw = String(value ?? "").toLowerCase()
     .replace(/(iphone|ayfon|aifon|ip)(\d+)/g, "$1 $2")
-    .replace(/(\d+)(pro|max|plus|ultra|mini)/g, "$1 $2")
+    .replace(/(pro)(max)/g, "$1 $2")
+    .replace(/(\d+)(promax|pro|max|plus|ultra|mini|fe)/g, (_m, n, variant) => n + " " + variant.replace(/promax/g, "pro max"))
     .replace(/(\d+)\s*gb/g, "$1 ");
   const aliases: Record<string,string> = {
     ip:"iphone", ayfon:"iphone", aifon:"iphone", ayphone:"iphone",
@@ -507,7 +508,7 @@ Deno.serve(async (req) => {
       const allTokensMatch=matched===queryTokens.length;
       const hasNumbers=numeric.every(n=>modelTokens.includes(n));
       const hasBrand=!brand||modelTokens.includes(brand);
-      const variantConflict=actualVariants.some(v=>!requestedVariants.includes(v));
+      const variantConflict=actualVariants.some(v=>!requestedVariants.includes(v)&&!(v==="pro"&&requestedVariants.includes("max")));
       const exact=allTokensMatch&&hasNumbers&&hasBrand&&!variantConflict;
       let score=0;
       for(const token of queryTokens) if(tokenMatches(token,modelTokens)) score+=/^\d+$/.test(token)?8:token.length>=4?5:3;
