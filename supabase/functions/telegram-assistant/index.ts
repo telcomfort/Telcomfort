@@ -339,7 +339,37 @@ Deno.serve(async (req) => {
         // Eski callback javoblari Telegram tomonidan rad etilishi mumkin.
       }
 
-      if (action.startsWith("tc_quote_")) {
+      if (action.startsWith("tc_customer_sell_") || action.startsWith("tc_customer_later_")) {
+        const isSell = action.startsWith("tc_customer_sell_");
+        const valuationId = action.slice(isSell ? "tc_customer_sell_".length : "tc_customer_later_".length);
+        const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+        if (!serviceKey) throw new Error("Server kaliti topilmadi.");
+        const adminDb = createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+        const {data:valuation,error:valuationError}=await adminDb.from("customer_phone_valuations")
+          .select("id,model,telegram_chat_id,status")
+          .eq("id",valuationId)
+          .eq("telegram_chat_id",String(target))
+          .maybeSingle();
+        if(valuationError) throw valuationError;
+        if(!valuation || valuation.status!=="quoted") {
+          await telegram("sendMessage",{chat_id:target,text:"Bu baholash natijasi topilmadi yoki eskirgan. Iltimos, TELCOMFORT bilan bog‘laning."});
+        } else {
+          const choice=isSell?"sell":"later";
+          const {error:updateError}=await adminDb.from("customer_phone_valuations")
+            .update({customer_choice:choice,updated_at:new Date().toISOString()})
+            .eq("id",valuation.id)
+            .eq("telegram_chat_id",String(target));
+          if(updateError) throw updateError;
+          await telegram("sendMessage",{
+            chat_id:target,
+            text:isSell
+              ? "✅ <b>Sotish istagingiz qabul qilindi!</b>\n📱 "+esc(valuation.model)+"\nTELCOMFORT xodimi siz bilan bog‘lanadi."
+              : "⏳ <b>Tanlovingiz saqlandi.</b>\n📱 "+esc(valuation.model)+"\nKeyinroq qaror qilsangiz, TELCOMFORT bilan bog‘lanishingiz mumkin.",
+            parse_mode:"HTML",
+            disable_web_page_preview:true
+          });
+        }
+      } else if (action.startsWith("tc_quote_")) {
         if (String(cb.from?.id) !== "1227764924") {
           await telegram("sendMessage",{chat_id:target,text:"Bu amal faqat TELCOMFORT administratoriga ruxsat etilgan."});
         } else {
@@ -413,7 +443,7 @@ Deno.serve(async (req) => {
           await sendMessage("✅ <b>Narx mijoz arizasiga saqlandi.</b>\n📱 "+esc(valuation.model)+"\n💵 <b>$"+session.price_min+" – $"+session.price_max+"</b>\n📝 "+esc(quoteNote||"Izoh kiritilmadi."),);
           if(botToken && valuation.telegram_chat_id) {
             const customerText="📱 <b>TELCOMFORT telefon bahosi tayyor!</b>\nModel: "+esc(valuation.model)+"\nTaxminiy narx: <b>$"+session.price_min+" – $"+session.price_max+"</b>"+(quoteNote?"\n📝 Izoh: "+esc(quoteNote):"")+"\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang.";
-            try { await telegram("sendMessage",{chat_id:valuation.telegram_chat_id,text:customerText,parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"🌐 Narxni ko‘rish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true}); }
+            try { await telegram("sendMessage",{chat_id:valuation.telegram_chat_id,text:customerText,parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url:"https://telcomfort.uz"}],[{text:"💰 Sotaman",callback_data:"tc_customer_sell_"+valuation.id}],[{text:"⏳ Keyinroq",callback_data:"tc_customer_later_"+valuation.id}]]},disable_web_page_preview:true}); }
             catch(e) { console.error("Mijozga baho yuborilmadi:",e); }
           }
           return reply({ok:true,valuation_quoted:true});
@@ -513,7 +543,11 @@ Deno.serve(async (req) => {
           const linkedMessage = valuation.price_min !== null && valuation.price_min !== undefined && valuation.price_max !== null && valuation.price_max !== undefined
             ? "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n💵 <b>Avval belgilangan baho: $"+esc(valuation.price_min)+" – $"+esc(valuation.price_max)+"</b>"+(valuation.quote_note?"\n📝 Izoh: "+esc(valuation.quote_note):"")+"\n\nSaytda <b>Sotaman</b> yoki <b>Keyinroq</b> tugmasini tanlang."
             : "✅ <b>TELCOMFORT arizangiz Telegramga ulandi!</b>\n📱 " + esc(valuation.model) + "\n\nXodim narxni belgilagach, shu bot orqali xabar olasiz.";
-          await sendMessage(linkedMessage);
+          if(valuation.status==="quoted" && valuation.price_min!==null && valuation.price_max!==null) {
+            await telegram("sendMessage",{chat_id:chatId,text:linkedMessage,parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"🌐 Saytda ko‘rish",url:"https://telcomfort.uz"}],[{text:"💰 Sotaman",callback_data:"tc_customer_sell_"+valuation.id}],[{text:"⏳ Keyinroq",callback_data:"tc_customer_later_"+valuation.id}]]},disable_web_page_preview:true});
+          } else {
+            await sendMessage(linkedMessage);
+          }
           return reply({ok:true,valuation_linked:true});
         }
       }
