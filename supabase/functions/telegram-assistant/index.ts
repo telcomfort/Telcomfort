@@ -309,22 +309,11 @@ Deno.serve(async (req) => {
             })),
             reply_markup: keyboard,
           });
-          photoSent = true;);
-            } catch (captionError) {
-              console.error("Katalog albom izohi va tugmalarini biriktirishda xato:", captionError);
-              try {
-                await telegram("editMessageReplyMarkup", {
-                  chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard,
-                });
-              } catch (markupError) {
-                console.error("Katalog albom tugmalarini biriktirishda xato:", markupError);
-              }
-            }
-          }
+          photoSent = true;
         } catch (albumError) {
           console.error("Katalog albomini yuborishda xato:", albumError);
         }
-      } else if (photos.length === 1) {
+} else if (photos.length === 1) {
         try {
           await telegram("sendPhoto", {
             chat_id: target, photo: photos[0], caption, parse_mode: "HTML", reply_markup: keyboard,
