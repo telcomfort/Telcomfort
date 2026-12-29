@@ -30,12 +30,7 @@ jobs:
         run: |
           SQL="$(cat supabase/migrations/20261226_telegram_valuation_quote.sql)"
           BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
-          curl --fail-with-body --silent --show-error \
-            --request POST \
-            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
-            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
-            --header "Content-Type: application/json" \
-            --data "$BODY"
+          curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
       - name: Apply detailed phone valuation fields
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
