@@ -191,7 +191,7 @@ Deno.serve(async (req) => {
           });
           photoSent = true;
         } catch (albumError) {
-          console.error("Katalog albomini yuborishda xato:", albumError);
+          console.error("Mahsulot albomini yuborishda xato:", albumError);
         }
       } else if (photos.length === 1) {
         try {
@@ -313,7 +313,7 @@ Deno.serve(async (req) => {
         } catch (albumError) {
           console.error("Katalog albomini yuborishda xato:", albumError);
         }
-} else if (photos.length === 1) {
+      } else if (photos.length === 1) {
         try {
           await telegram("sendPhoto", {
             chat_id: target, photo: photos[0], caption, parse_mode: "HTML", reply_markup: keyboard,
