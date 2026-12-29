@@ -433,8 +433,8 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 <p class="tc-feature-note tc-trade-span">TELCOMFORT xodimi telefoningizni ko‘rib chiqib, odatda 5 daqiqadan 2 soatgacha javob beradi.</p>
 <button type="submit" id="tcTradeSubmit" class="tc-trade-span">Baholash uchun yuborish</button>
 <p class="tc-feature-note tc-trade-span" id="tcTradeStatus" role="status"></p>
-<div id="tcValuationResult" class="tc-feature-note tc-trade-span" aria-live="polite" style="margin-top:12px"></div>
-</div></form><p class="tc-feature-note">Yakuniy bahoni telefon tekshirilgandan keyin TELCOMFORT xodimi aytadi.</p></div></div>
+
+</div></form><div id="tcValuationResult" class="tc-feature-note" aria-live="polite" style="margin-top:12px" hidden></div><p class="tc-feature-note">Yakuniy bahoni telefon tekshirilgandan keyin TELCOMFORT xodimi aytadi.</p></div></div>
 <section id="soldArchive" style="display:none"><button type="button" id="soldBack" class="drawer-item" style="width:auto;margin:0 0 14px;padding:10px 14px">← Orqaga</button><div class="heading"><div><div class="kicker">XARIDORLAR TANLOVI</div><h2>Sotilgan telefonlar</h2></div><span class="muted" id="soldCount">Yuklanmoqda...</span></div><p class="muted">Bu yerda TELCOMFORT orqali sotilgan telefonlar tarixi. Qaysi model qancha vaqtda sotilganini ko‘ring.</p><div class="products" id="soldProducts"><div class="empty">Arxiv yuklanmoqda...</div></div></section>
 
 
@@ -884,8 +884,17 @@ function tcOpenService(kind){
   if(kind==='compare'){tcRenderGrowthFeatures();tcGrowthOpen(id);tcRenderCompare()}
   else{
    const empty=$('tcValuationEmptyState'),form=$('tcTradeForm'),intro=$('tcTradeIntro'),title=$('tcTradeTitle');
-   if(kind==='valuation-result'){if(title)title.textContent='Baho natijasi';if(intro)intro.hidden=true;if(form)form.hidden=true;if(empty)empty.hidden=false;if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)}
-   else{if(title)title.textContent='Telefoningizni baholating';if(intro)intro.hidden=false;if(form)form.hidden=false;if(empty)empty.hidden=true;if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)}
+   const result=$('tcValuationResult');
+   if(kind==='valuation-result'){
+    if(title)title.textContent='Baho natijasi';if(intro)intro.hidden=true;
+    if(tcCurrentValuationToken){if(form){form.hidden=true;form.style.display='none'}if(empty)empty.hidden=true;if(result){result.hidden=false;result.style.display='block'}tcLoadValuation(tcCurrentValuationToken)}
+    else{if(form){form.hidden=true;form.style.display='none'}if(empty)empty.hidden=false;if(result){result.hidden=true;result.style.display='none';result.innerHTML=''}}
+   }else{
+    if(title)title.textContent='Telefoningizni baholating';if(intro)intro.hidden=false;
+    if(form){form.hidden=false;form.style.display='grid'}if(empty)empty.hidden=true;
+    if(result){result.hidden=true;result.style.display='none'}
+    if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)
+   }
    tcGrowthOpen(id);
   }
   tcActivateServiceSlide(modal);return;
@@ -1885,6 +1894,13 @@ body.dark .tc-valuation-empty-button{background:#397fc5;border-color:#397fc5;col
  color:#fff!important;font-weight:700!important;box-shadow:none!important;
 }
 body.dark #tcValuationEmptyState.tc-valuation-empty{background:transparent!important;border:0!important}
+</style>
+
+
+<style id="tc-valuation-result-view-fix">
+#tcTradeForm[hidden]{display:none!important}
+#tcValuationResult[hidden]{display:none!important}
+#tcValuationResult:not([hidden]){display:block!important}
 </style>
 
 </body></html>
