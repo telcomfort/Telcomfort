@@ -430,9 +430,47 @@ function observeProductViews(){
 }
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tcSearchNormalize(value){
+ return String(value??'').toLocaleLowerCase('uz').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+}
+function tcSearchDistance(a,b){
+ if(a===b)return 0;
+ if(Math.abs(a.length-b.length)>1)return 2;
+ let i=0,j=0,edits=0;
+ while(i<a.length&&j<b.length){
+  if(a[i]===b[j]){i++;j++;continue}
+  if(++edits>1)return 2;
+  if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}
+ }
+ if(i<a.length||j<b.length)edits++;
+ return edits;
+}
+function tcSearchScore(product,query){
+ const raw=[product.name,product.storage,product.sim_esim,product.battery,product.box_status,product.color,product.region,product.description,product.imei].join(' ');
+ const tokens=tcSearchNormalize(raw).split(' ').filter(Boolean);
+ const queryTokens=tcSearchNormalize(query).split(' ').filter(Boolean);
+ if(!queryTokens.length)return 0;
+ let score=0;
+ for(let q of queryTokens){
+  if(q==='ip'||q==='айфон')q='iphone';
+  let best=0;
+  for(const token of tokens){
+   if(token===q){best=100;break}
+   if(q.length>=4&&token.length>=4&&tcSearchDistance(q,token)===1)best=Math.max(best,55);
+  }
+  if(!best)return -1;
+  score+=best;
+ }
+ if(queryTokens.includes('max')&&tokens.includes('pro'))score+=15;
+ return score;
+}
 function render(){
- const q=$('search').value.toLowerCase().trim();
- const list=allProducts.filter(p=>(chosen==='Barchasi'||p.category===chosen)&&[p.name,p.storage,p.sim_esim,p.battery,p.box_status,p.color,p.region,p.description,p.imei].join(' ').toLowerCase().includes(q));
+ const q=$('search').value.trim();
+ const list=allProducts.filter(p=>{
+  if(chosen!=='Barchasi'&&p.category!==chosen)return false;
+  return !q||tcSearchScore(p,q)>=0;
+ });
+ if(q)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
  // Tanlangan saralash: tavsiya etilgan, narx yoki qo‘shilgan sana.
  const sortMode=$('productSort')?.value||'recommended';
  const priceOf=p=>Number(String(p.price||'').replace(/[^0-9]/g,''))||0;
