@@ -111,9 +111,9 @@ Deno.serve(async (req) => {
       try{
         await send("sendMediaGroup",{
           chat_id:channelId,
-          media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})})),
-          reply_markup:keyboard
+          media:photos.map((media,i)=>({type:"photo",media,...(i===0?{caption,parse_mode:"HTML"}:{})}))
         });
+        await send("sendMessage",{chat_id:channelId,text:"👇",reply_markup:keyboard,disable_web_page_preview:true});
       }catch{await send("sendMessage",{chat_id:channelId,text:caption,parse_mode:"HTML",reply_markup:keyboard});}
     }else if(photos.length===1){
       try{await send("sendPhoto",{chat_id:channelId,photo:photos[0],caption,parse_mode:"HTML",reply_markup:keyboard});}
