@@ -48,22 +48,31 @@ Deno.serve(async (req) => {
     if (!p?.id || !p?.name) return reply({ error: "Telefon ma’lumotlari yetarli emas." }, 400);
 
     const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
+    const price = String(p.price ?? "").trim();
+    const priceText = price ? (price.startsWith("$") ? price : "$" + price) : "";
+    const sellerMessage = "Assalomu alaykum! " + String(p.name) + (p.storage ? " " + String(p.storage) : "") + (priceText ? ", " + priceText : "") + " telefoni haqida ma'lumot olmoqchi edim.";
+    const sellerUrl = "https://t.me/zokirjon2255?text=" + encodeURIComponent(sellerMessage);
     const lines = [
       "📱 <b>" + esc(p.name) + "</b>",
-      p.storage ? "💾 Xotira: " + esc(p.storage) : "",
-      p.battery ? "🔋 Batareya: " + esc(p.battery) : "",
-      p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : "",
-      p.condition ? "✨ Holati: " + esc(p.condition) : "",
-      p.color ? "🎨 Rang: " + esc(p.color) : "",
-      p.price ? "💰 Narxi: " + esc(p.price) : "",
-      p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : "",
+      "━━━━━━━━━━━━━━━━",
+      p.storage ? "💾 Xotira: " + esc(p.storage) : null,
+      p.battery ? "🔋 Batareya: " + esc(p.battery) : null,
+      p.sim_esim ? "📶 SIM: " + esc(p.sim_esim) : null,
+      p.condition ? "✨ Holati: " + esc(p.condition) : null,
+      p.color ? "🎨 Rang: " + esc(p.color) : null,
+      p.description ? "📝 Qo‘shimcha tavsif: " + esc(p.description) : null,
+      "━━━━━━━━━━━━━━━━",
+      priceText ? "💰 Narxi: " + esc(priceText) : null,
       "",
-      '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT Namangan</a>',
-      '<a href="tel:+998336902255">📞 Tel qilish: +998336902255</a>',
-    ].filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""));
+      '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
+      '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
+    ].filter((line) => line !== null);
     const caption = lines.join("\n").slice(0, 1024);
     const valuationUrl = "https://telcomfort.uz/?open=valuation";
-    const keyboard = { inline_keyboard: [[{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlatish", url: valuationUrl }]] };
+    const keyboard = { inline_keyboard: [
+      [{ text: "🛍 Katalog", url: productUrl }, { text: "💰 Narxlash", url: valuationUrl }],
+      [{ text: "💬 Sotuvchiga yozish", url: sellerUrl }],
+    ] };
     const photo = Array.isArray(p.image_urls) && p.image_urls.length
       ? p.image_urls[0]
       : p.image_url;
