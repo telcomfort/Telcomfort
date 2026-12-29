@@ -179,8 +179,10 @@ Deno.serve(async (req) => {
       const caption = lines.join("\n").slice(0, 1024);
       if (photos.length >= 2) {
         try {
-          await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
-          await telegram("sendMessage", { chat_id: target, text: "📲 Mahsulot havolasi va murojaat:", reply_markup: keyboard, disable_web_page_preview: true });
+          const album = await telegram("sendMediaGroup", { chat_id: target, media: photos.map((media, i) => ({ type: "photo", media, ...(i === 0 ? { caption, parse_mode: "HTML" } : {}) })) });
+          const firstPhoto = Array.isArray(album.result) ? album.result[0] : null;
+          if (!firstPhoto?.message_id) throw new Error("Albom xabari topilmadi.");
+          await telegram("editMessageReplyMarkup", { chat_id: target, message_id: firstPhoto.message_id, reply_markup: keyboard });
         } catch {
           await telegram("sendMessage", { chat_id: target, text: caption + "\n" + productUrl, parse_mode: "HTML", reply_markup: keyboard, disable_web_page_preview: true });
         }
