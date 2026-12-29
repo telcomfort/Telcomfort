@@ -862,13 +862,19 @@ function tcOpenService(kind){
  window.__tcServiceActive=kind;closeDrawer();document.body.style.overflow='hidden';
  const backButton=()=>'<button type="button" class="tc-service-back" data-tc-service-back aria-label="Orqaga">‹</button>';
  if(kind==='request'){
+  const modal=$('tcRequestServiceModal'),content=$('tcRequestServiceContent'),form=$('requestForm');
   $('tcRequestServiceTitle').textContent='Kerakli telefonni so‘rash';
   $('tcOrderEmpty').hidden=true;
-  if(tcServiceForm){tcServiceContent.appendChild(tcServiceForm);tcServiceForm.hidden=false;tcServiceForm.style.display='block'}
-  tcServiceModal.hidden=false;
-  tcServiceModal.style.display='flex';
-  tcActivateServiceSlide(tcServiceModal);
-  requestAnimationFrame(()=>{$('requestModel')?.focus();tcServiceModal.scrollTop=0});
+  if(form&&content&&!content.contains(form)){content.appendChild(form)}
+  if(form){form.hidden=false;form.style.display='block'}
+  if(modal){
+   modal.hidden=false;modal.removeAttribute('hidden');modal.setAttribute('aria-hidden','false');
+   modal.style.setProperty('display','flex','important');modal.style.setProperty('visibility','visible','important');
+   modal.style.setProperty('opacity','1','important');modal.style.setProperty('z-index','10080','important');
+   modal.classList.add('is-open');
+  }
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{if(modal)modal.scrollTop=0;$('requestModel')?.focus({preventScroll:true})});
   return;
  }
  if(kind==='compare'||kind==='valuation'||kind==='valuation-result'){
@@ -899,7 +905,7 @@ function tcOpenService(kind){
   else{$('tcRequestServiceTitle').textContent='Buyurtma holati';$('tcOrderEmpty').hidden=false;tcServiceForm.hidden=true;tcServiceModal.hidden=false;tcActivateServiceSlide(tcServiceModal)}
  }
 }
-$('requestOpen')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();tcOpenService('request')});
+$('requestOpen')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();tcOpenService('request')},true);
 $('tcCompareService')?.addEventListener('click',()=>tcOpenService('compare'));
 $('tcValuationService')?.addEventListener('click',()=>tcOpenService('valuation'));
 $('tcValuationResultService')?.addEventListener('click',()=>tcOpenService('valuation-result'));
