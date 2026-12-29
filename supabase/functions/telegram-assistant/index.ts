@@ -469,7 +469,7 @@ Deno.serve(async (req) => {
       return reply({ok:true});
     }
 
-    const orderStart = rawText.match(/^\/start(?:@\\w+)?\\s+order_([A-Za-z0-9_-]{32,60})$/i);
+    const orderStart = rawText.match(/^\/start(?:@\w+)?\s+order_([A-Za-z0-9_-]{32,60})$/i);
     if (orderStart) {
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (!serviceKey) throw new Error("Server sozlamasi topilmadi.");
@@ -487,11 +487,11 @@ Deno.serve(async (req) => {
       if(bindError) throw bindError;
       const orderStages=["Buyurtma qabul qilindi","To‘lov tasdiqlandi","Buyurtma tayyorlanmoqda","BTS xizmatiga topshirildi","Yo‘lda","BTS bo‘limiga yetib keldi","Mijozga topshirildi"];
       const current=order.cancelled?"Xarid bekor qilingan":orderStages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
-      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\\n\\n📱 "+esc(order.product_name)+"\\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\\n\\nBuyurtmangiz holati o‘zgarganda shu bot orqali xabar yuboramiz.");
+      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\n\n📱 "+esc(order.product_name)+"\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\n\nBuyurtmangiz holati o‘zgarganda shu bot orqali xabar yuboramiz.");
       return reply({ok:true,order_linked:true});
     }
 
-    const valuationStart = rawText.match(/^\/start(?:@\\w+)?\\s+([A-Za-z0-9_-]{40,60})$/i);
+    const valuationStart = rawText.match(/^\/start(?:@\w+)?\s+([A-Za-z0-9_-]{40,60})$/i);
     if (valuationStart) {
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (serviceKey) {
