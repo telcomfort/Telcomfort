@@ -842,6 +842,17 @@ async function tcAdvisorSubmit(value){
    if(freshCatalogResult.error)throw new Error('Telefonlar katalogini yangilab bo‘lmadi. Iltimos, qayta urinib ko‘ring.');
    liveCatalog=(freshCatalogResult.data||[]).filter(p=>p&&p.id&&p.name&&!p.sold_at);
   }
+  // Katalog soni haqida savolga Gemini'ga uzatiladigan 20 talik tanlovdan emas,
+  // Supabase'dan yangilangan to'liq faol katalog ro'yxatidan javob beramiz.
+  const asksCatalogCount=/\\b(jami|umumiy|hammasi|nechta|soni|miqdori)\\b/.test(q.toLocaleLowerCase('uz')) &&
+   /(katalog|telefon|mahsulot|model)/.test(q.toLocaleLowerCase('uz'));
+  if(asksCatalogCount){
+   const countAnswer='Hozir katalogimizda jami '+liveCatalog.length+' ta faol, sotuvdagi telefon mavjud. 📱';
+   typing.remove();tcAdvisorSay(countAnswer);
+   tcAdvisorHistory.push({role:'model',text:countAnswer});
+   if(tcAdvisorHistory.length>12)tcAdvisorHistory.splice(0,tcAdvisorHistory.length-12);
+   return;
+  }
   const normalizePhoneQuery=value=>String(value||'').toLocaleLowerCase('uz')
    .replace(/iphone/gi,' iphone ').replace(/айфон/gi,' iphone ').replace(/\bip\b/gi,' iphone ')
    .replace(/plus/gi,' plus ').replace(/плюс/gi,' plus ').replace(/\+/g,' plus ')
