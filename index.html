@@ -1141,11 +1141,25 @@ function tcGrowthPrice(p){return Number(String(p.price||'').replace(/[^0-9]/g,''
 function tcGrowthProducts(){return allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at)}
 function tcGrowthOpen(id){const el=$(id);if(el){el.hidden=false;document.body.style.overflow='hidden'}}
 function tcGrowthClose(id){const el=$(id);if(el){el.hidden=true;document.body.style.overflow=''}}
-function tcRenderGrowthFeatures(){
+async function tcRenderGrowthFeatures(){
  const selects=$('tcCompareSelects');if(!selects)return;
- const opts=tcGrowthProducts().map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</option>').join('');
+ selects.innerHTML='<p class="tc-feature-note">📱 Sotuvdagi telefonlar yuklanmoqda...</p>';
+ // Katalog Supabase’dan asinxron keladi; tanlash ro‘yxatini ma’lumot kelgandan keyin tuzamiz.
+ const started=Date.now();
+ while(productsLoading&&Date.now()-started<20000) await new Promise(resolve=>setTimeout(resolve,150));
+ if(!allProducts.length&&Date.now()-started<20000){
+  await new Promise(resolve=>setTimeout(resolve,350));
+ }
+ const products=tcGrowthProducts();
+ if(!products.length){
+  selects.innerHTML='<p class="tc-feature-note">Telefonlar ro‘yxatini yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.</p><button type="button" class="tc-google-link" id="tcCompareLoadRetry">Qayta yuklash</button>';
+  $('tcCompareLoadRetry')?.addEventListener('click',()=>{loadProducts().then(()=>tcRenderGrowthFeatures())});
+  return;
+ }
+ const opts=products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</option>').join('');
  selects.innerHTML=[0,1].map((n)=>'<select aria-label="Taqqoslash uchun telefon '+(n+1)+'" data-tc-compare="'+n+'"><option value="">'+(n===0?'Birinchi modelni tanlang':'Ikkinchi modelni tanlang')+'</option>'+opts+'</select>').join('');
  selects.querySelectorAll('select').forEach(el=>el.addEventListener('change',tcRenderCompare));
+ tcRenderCompare();
 }
 let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
@@ -1237,12 +1251,14 @@ const tcExtraOverlay=$('tcExtraFeatures');
 function tcCloseExtraFeatures(){if(tcExtraOverlay){tcExtraOverlay.hidden=true;document.body.style.overflow=''}}
 $('tcExtraOpen')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeatures();tcExtraOverlay.hidden=false;document.body.style.overflow='hidden'});
 $('tcExtraClose')?.addEventListener('click',tcCloseExtraFeatures);
-// Telegram kanalidagi maxsus havola: sahifa yuklangach, telefon narxlatish oynasini ochadi.
+// Telegram havolasi: barcha skript o‘zgaruvchilari, jumladan baholash tokeni tayyor bo‘lgach oynani ochamiz.
 const tcOpenParam=new URLSearchParams(location.search).get('open');
 if(tcOpenParam==='valuation'||tcOpenParam==='compare'){
- const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('open');history.replaceState({},'',cleanUrl.pathname+cleanUrl.hash);
- if(tcOpenParam==='valuation')tcOpenService('valuation');
- else tcOpenService('compare');
+ setTimeout(()=>{
+  const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('open');history.replaceState({},'',cleanUrl.pathname+cleanUrl.hash);
+  if(tcOpenParam==='valuation')tcOpenService('valuation');
+  else tcOpenService('compare');
+ },0);
 }
 
 tcExtraOverlay?.addEventListener('click',e=>{if(e.target===tcExtraOverlay)tcCloseExtraFeatures()});
