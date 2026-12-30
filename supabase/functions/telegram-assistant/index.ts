@@ -562,7 +562,8 @@ Deno.serve(async (req) => {
       const trackingUrl="https://telcomfort.uz/tracking.html?token="+encodeURIComponent(order.tracking_token);
       await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\n\n📱 "+esc(order.product_name)+"\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\n\n<a href=\""+trackingUrl+"\">Buyurtmam holatini ko‘rish</a>\n\nHolat o‘zgarsa, shu bot orqali xabar yuboramiz.");
       if(!wasLinked){
-        const adminText="🛒 <b>Yangi TELCOMFORT buyurtmasi Telegram botga ulandi</b>\n\n📱 "+esc(order.product_name)+"\n💵 Narxi: "+esc(order.product_price||"Aniqlashtiriladi")+(order.price_uzs?" · "+Number(order.price_uzs).toLocaleString("uz-UZ")+" so‘m":"")+"\n☎️ Telefon: "+esc(order.customer_phone||"—")+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n🚚 Yetkazish: "+esc(order.delivery||"—")+"\n💳 To‘lov: "+(order.payment_confirmed?"tasdiqlangan":"tekshirilmoqda")+"\n📦 Holat: "+esc(current)+"\n\n<a href=\""+trackingUrl+"\">Mijozning buyurtma holati sahifasi</a>";
+        const adminUrl="https://telcomfort.uz/admin/";
+        const adminText="🛒 <b>Yangi TELCOMFORT buyurtmasi Telegram botga ulandi</b>\n\n📱 "+esc(order.product_name)+"\n💵 Narxi: "+esc(order.product_price||"Aniqlashtiriladi")+(order.price_uzs?" · "+Number(order.price_uzs).toLocaleString("uz-UZ")+" so‘m":"")+"\n☎️ Telefon: "+esc(order.customer_phone||"—")+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n🚚 Yetkazish: "+esc(order.delivery||"—")+"\n💳 To‘lov: "+(order.payment_confirmed?"tasdiqlangan":"tekshirilmoqda")+"\n📦 Holat: "+esc(current)+"\n\n<a href=\""+adminUrl+"\">Admin panel — buyurtmani boshqarish</a>";
         try { await telegram("sendMessage",{chat_id:"1227764924",text:adminText,parse_mode:"HTML",disable_web_page_preview:true}); }
         catch(adminNotifyError){console.error("TELCOMFORT admin buyurtma xabari yuborilmadi:",adminNotifyError);}
       }
