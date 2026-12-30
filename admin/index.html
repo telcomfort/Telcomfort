@@ -251,11 +251,20 @@ async function restoreProduct(id){if(!confirm('Telefonni yana sotuvdagi katalogg
 async function deleteItem(id){if(!confirm('Mahsulotni butunlay o‘chirasizmi? Bu amalni ortga qaytarib bo‘lmaydi.'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)alert(error.message);else loadItems()}
 const ORDER_STAGES=['Buyurtma qabul qilindi','To‘lov tasdiqlandi','Buyurtma tayyorlanmoqda','BTS xizmatiga topshirildi','Yo‘lda','BTS bo‘limiga yetib keldi','Mijozga topshirildi'];
 async function notifyOrderCustomer(id){
- try{
-  const {data,error}=await db.functions.invoke('order-notify',{body:{order_id:id}});
-  if(error)console.warn('Telegram mijoz xabari yuborilmadi:',error.message||error);
-  else if(data?.sent===false&&data?.reason!=='not_linked')console.info('Telegram xabari yuborilmadi:',data?.reason||'');
- }catch(error){console.warn('Telegram xabari yuborilmadi; sayt buyurtmasi saqlandi:',error)}
+ let lastError='';
+ for(let attempt=1;attempt<=2;attempt++){
+  try{
+   const {data,error}=await db.functions.invoke('order-notify',{body:{order_id:id}});
+   if(error){lastError=error.message||String(error);if(attempt<2){await new Promise(resolve=>setTimeout(resolve,900));continue}break}
+   if(data?.sent===true||data?.reason==='already_sent')return true;
+   if(data?.reason==='not_linked'){alert('Buyurtma saqlandi, ammo mijoz Telegram botini buyurtmaga hali ulamagan. Mijoz botdagi buyurtma havolasi orqali /start ni bossa, xabarlar ulanadi.');return false}
+   lastError=data?.error||data?.reason||'Telegram xabari yuborilmadi.';
+   if(attempt<2){await new Promise(resolve=>setTimeout(resolve,900));continue}
+  }catch(error){lastError=error?.message||String(error);if(attempt<2){await new Promise(resolve=>setTimeout(resolve,900));continue}}
+ }
+ console.error('TELCOMFORT Telegram buyurtma xabari xatosi:',lastError);
+ alert('Buyurtma holati saytda saqlandi, ammo Telegram xabari yuborilmadi. Xatolik: '+lastError);
+ return false;
 }
 async function loadOrders(){
  const box=$('orders');if(!box)return;box.textContent='Buyurtmalar yuklanmoqda...';
