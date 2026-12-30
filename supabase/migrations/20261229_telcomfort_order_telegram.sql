@@ -9,3 +9,6 @@ comment on column public.telcomfort_orders.telegram_chat_id is
   'Telegram chat ID linked by the customer through the order tracking token.';
 comment on column public.telcomfort_orders.telegram_last_notified_key is
   'Last order status key successfully sent to the customer Telegram chat.';
+
+-- Telegram assistant reads and links orders using the server-side service role key.
+grant select, update on table public.telcomfort_orders to service_role;
