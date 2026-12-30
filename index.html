@@ -1253,11 +1253,12 @@ $('tcExtraOpen')?.addEventListener('click',()=>{closeDrawer();tcRenderGrowthFeat
 $('tcExtraClose')?.addEventListener('click',tcCloseExtraFeatures);
 // Telegram havolasi: barcha skript o‘zgaruvchilari, jumladan baholash tokeni tayyor bo‘lgach oynani ochamiz.
 const tcOpenParam=new URLSearchParams(location.search).get('open');
-if(tcOpenParam==='valuation'||tcOpenParam==='compare'){
+if(tcOpenParam==='valuation'||tcOpenParam==='compare'||tcOpenParam==='gemini'){
  setTimeout(()=>{
   const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('open');history.replaceState({},'',cleanUrl.pathname+cleanUrl.hash);
   if(tcOpenParam==='valuation')tcOpenService('valuation');
-  else tcOpenService('compare');
+  else if(tcOpenParam==='compare')tcOpenService('compare');
+  else $('tcGeminiSearch')?.click();
  },0);
 }
 
