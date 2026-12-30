@@ -508,7 +508,7 @@ Deno.serve(async (req) => {
       const stage=order.cancelled?"Xarid bekor qilingan":stages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
       const payment=order.cancelled?"Bekor qilingan":order.payment_confirmed?"Tasdiqlangan ✓":"Tekshirilmoqda";
       const trackingUrl="https://telcomfort.uz/tracking.html?token="+encodeURIComponent(order.tracking_token);
-      await telegram("sendMessage",{chat_id:chatId,text:"📦 <b>TELCOMFORT — buyurtmangiz holati</b>\n\n📱 "+esc(order.product_name||"Telefon buyurtmasi")+"\n💳 To‘lov: <b>"+payment+"</b>\n📍 Joriy holat: <b>"+esc(stage)+"</b>\n\n🔎 <a href=\\""+trackingUrl+"\\">Batafsil holatni ko‘rish</a>",parse_mode:"HTML",disable_web_page_preview:true});
+      await telegram("sendMessage",{chat_id:chatId,text:`📦 <b>TELCOMFORT — buyurtmangiz holati</b>\n\n📱 ${esc(order.product_name||"Telefon buyurtmasi")}\n💳 To‘lov: <b>${payment}</b>\n📍 Joriy holat: <b>${esc(stage)}</b>\n\n🔎 <a href="${trackingUrl}">Batafsil holatni ko‘rish</a>`,parse_mode:"HTML",disable_web_page_preview:true});
       return reply({ok:true,order_found:true});
     }
     if(rawText === "/telefon_katalogi"){await telegram("sendMessage",{chat_id:chatId,text:"📱 TELCOMFORT telefon katalogi:",reply_markup:{inline_keyboard:[[{text:"Telefon katalogini ochish",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
