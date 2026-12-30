@@ -168,7 +168,7 @@ Deno.serve(async (req) => {
         fieldLine("Qo‘shimcha tavsif", p.description, "📝"), "━━━━━━━━━━━━━━━━",
         priceText ? "💰 Narxi: " + esc(priceText) : null, "",
         '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
-        '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
+        '<a href="https://t.me/zokirjon2255">📞 +998 33 690 22 55</a>',
       ].filter(line => line !== null);
       const photos = (Array.isArray(p.image_urls) ? p.image_urls : [p.image_url])
         .filter((u: unknown): u is string => typeof u === "string" && u.startsWith("https://"))
@@ -290,7 +290,7 @@ Deno.serve(async (req) => {
         fieldLine("Qo‘shimcha tavsif",p.description,"📝"),"━━━━━━━━━━━━━━━━",
         priceText?"💰 Narxi: "+esc(priceText):null,"",
         '<a href="https://maps.app.goo.gl/31ezjsxRPvNcph7X9">🏬 TELCOMFORT NAMANGAN</a>',
-        '<a href="tel:+998336902255">📞 +998 33 690 22 55</a>',
+        '<a href="https://t.me/zokirjon2255">📞 +998 33 690 22 55</a>',
       ].filter(line=>line!==null);
       const photos=(Array.isArray(p.image_urls)?p.image_urls:[p.image_url])
         .filter((u:unknown):u is string=>typeof u==="string"&&u.startsWith("https://"))
@@ -495,7 +495,7 @@ Deno.serve(async (req) => {
     if(rawText === "/taqqoslash"){await sendMessage("⚖️ Taqqoslamoqchi bo‘lgan ikki telefon modelini yozing. Masalan: iPhone 15 Pro va iPhone 16 Pro.");return reply({ok:true});}
     if(rawText === "/narxlatish"){await sendValuation();return reply({ok:true});}
     if(rawText === "/manzil"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
-    if(rawText === "/sotuvchi_raqami"){await telegram("sendMessage",{chat_id:chatId,text:"📞 TELCOMFORT sotuvchisi: +998 33 690 22 55",reply_markup:{inline_keyboard:[[{text:"Qo‘ng‘iroq qilish",url:"tel:+998336902255"}]]}});return reply({ok:true});}
+    if(rawText === "/sotuvchi_raqami"){await telegram("sendMessage",{chat_id:chatId,text:"📞 TELCOMFORT sotuvchisi: +998 33 690 22 55",reply_markup:{inline_keyboard:[[{text:"Qo‘ng‘iroq qilish",url:"https://t.me/zokirjon2255"}]]}});return reply({ok:true});}
 
     if(/^\/kanalmenyu(?:@\w+)?$/i.test(rawText)){
       if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
