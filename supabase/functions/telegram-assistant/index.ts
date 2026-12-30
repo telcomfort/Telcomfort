@@ -479,6 +479,7 @@ Deno.serve(async (req) => {
       {command:"narxlatish",description:"Telefoningiz narxlatish"},
       {command:"manzil",description:"Do‘kon manzili"},
       {command:"sotuvchi_raqami",description:"Sotuvchi raqami"},
+      {command:"buyurtmam",description:"Buyurtmam holatini ko‘rish"},
     ];
     if(/^\/yangila(?:@\w+)?$/i.test(rawText)){
       if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
@@ -490,6 +491,26 @@ Deno.serve(async (req) => {
       return reply({ok:true});
     }
 
+    if(/^\/buyurtmam(?:@\w+)?$/i.test(rawText)){
+      const serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      if(!serviceKey)throw new Error("Buyurtma ma’lumotlarini olish uchun server sozlamasi topilmadi.");
+      const customerDb=createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+      const {data:orders,error:ordersError}=await customerDb.from("telcomfort_orders")
+        .select("tracking_token,product_name,stage,payment_confirmed,cancelled,created_at")
+        .eq("telegram_chat_id",String(chatId)).order("created_at",{ascending:false}).limit(1);
+      if(ordersError)throw new Error("Buyurtma holatini olishda xato: "+ordersError.message);
+      const order=orders?.[0];
+      if(!order){
+        await sendMessage("📦 Sizga ulangan buyurtma topilmadi. Buyurtma sahifasidagi “Telegramda buyurtma xabarlarini olish” tugmasini bosib, botda Start ni bosing.");
+        return reply({ok:true,order_found:false});
+      }
+      const stages=["Buyurtma qabul qilindi","To‘lov tasdiqlandi","Buyurtma tayyorlanmoqda","BTS xizmatiga topshirildi","Yo‘lda","BTS bo‘limiga yetib keldi","Mijozga topshirildi"];
+      const stage=order.cancelled?"Xarid bekor qilingan":stages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
+      const payment=order.cancelled?"Bekor qilingan":order.payment_confirmed?"Tasdiqlangan ✓":"Tekshirilmoqda";
+      const trackingUrl="https://telcomfort.uz/tracking.html?token="+encodeURIComponent(order.tracking_token);
+      await telegram("sendMessage",{chat_id:chatId,text:"📦 <b>TELCOMFORT — buyurtmangiz holati</b>\n\n📱 "+esc(order.product_name||"Telefon buyurtmasi")+"\n💳 To‘lov: <b>"+payment+"</b>\n📍 Joriy holat: <b>"+esc(stage)+"</b>\n\n🔎 <a href=\\""+trackingUrl+"\\">Batafsil holatni ko‘rish</a>",parse_mode:"HTML",disable_web_page_preview:true});
+      return reply({ok:true,order_found:true});
+    }
     if(rawText === "/telefon_katalogi"){await telegram("sendMessage",{chat_id:chatId,text:"📱 TELCOMFORT telefon katalogi:",reply_markup:{inline_keyboard:[[{text:"Telefon katalogini ochish",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
     if(rawText === "/telefon_qidirish"){await sendMessage("🔎 Qidirayotgan telefoningiz modelini yozing. Masalan: iPhone 13 Pro 128GB.");return reply({ok:true});}
     if(rawText === "/taqqoslash"){await sendMessage("⚖️ Taqqoslamoqchi bo‘lgan ikki telefon modelini yozing. Masalan: iPhone 15 Pro va iPhone 16 Pro.");return reply({ok:true});}
