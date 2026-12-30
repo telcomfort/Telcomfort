@@ -54,7 +54,7 @@ body{background:radial-gradient(ellipse at top,#e7f1ff 0,#f5f8fd 42%,#eef4fc 100
 <div class="error" id="formError">Iltimos, barcha majburiy maydonlarni to‘ldiring.</div>
 </form>
 <section class="card"><h3 class="section-title">To‘lov</h3><div class="muted">To‘lanadigan aniq summa</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="premium-card-wrap"><div class="premium-card" aria-label="TELCOMFORT to‘lov kartasi">
-<div class="pc-top"><span class="pc-brand">🛒 TELCOMFORT</span><span class="pc-network">UZCARD</span></div>
+<div class="pc-top"><span class="pc-brand">🛒 TELCOMFORT</span><span class="pc-network">HUMO</span></div>
 <div class="pc-chip" aria-hidden="true"></div><div class="pc-number" id="cardNumber">9860&nbsp; 1701&nbsp; 1310&nbsp; 0086</div>
 <div class="pc-bottom"><div><small>KARTA EGASI</small><strong>NURMATOV ZOKIRXON</strong></div><button class="pc-copy" type="button" id="copyCard">▣ Nusxa olish</button></div>
 </div></div><div class="notice" style="margin-top:14px"><b>Qanday to‘lash kerak?</b><br>1. Karta raqamini nusxa oling.<br>2. Istalgan bank ilovasiga kiring va shu kartaga yuqorida ko‘rsatilgan summani o‘tkazing.<br>3. To‘lovdan so‘ng shu sahifaga qayting va «To‘lov qildim» tugmasini bosing. Saytni qayta ochish shart emas.</div><div class="payment-help" style="margin-top:12px"><b>Bank ilovasini tanlang</b><br>Ilova o‘rnatilgan bo‘lsa, ochilgan sahifada «Ochish» tugmasini bosing. So‘ng kartadan kartaga o‘tkazmada yuqoridagi TELCOMFORT karta raqami va summasini kiriting.</div>
@@ -137,7 +137,7 @@ $('warrantyToggle').onclick=()=>{const box=$('warrantyContent');box.hidden=!box.
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
 const cashOption=$('cashOption'),cashDetails=$('cashDetails');
-cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
+cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));paymentSubmit.textContent=open?'Naqd buyurtmani rasmiylashtirish':'To‘lov qildim (Telegramda tasdiqlash)';if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
 const themeToggle=$('themeToggle'),root=document.documentElement;let savedTheme='';try{savedTheme=localStorage.getItem('tc-checkout-theme')||''}catch(e){}
 if(savedTheme==='dark'||savedTheme==='light')root.setAttribute('data-theme',savedTheme);
 const paintTheme=()=>{const dark=root.getAttribute('data-theme')==='dark'||(!root.hasAttribute('data-theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches);themeToggle.textContent=dark?'☀':'☾';themeToggle.setAttribute('aria-label',dark?'Kunduzgi rejimga o‘tish':'Tungi rejimga o‘tish');};
