@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
       [{text:"📱 Katalog"},{text:"🔎 Qidirish"}],
       [{text:"⚖️ Taqqoslash"},{text:"💰 Narxlatish"}],
       [{text:"📦 Buyurtmam"},{text:"📍 Manzil"}],
-      [{text:"☎️ Sotuvchi"},{text:"🌐 Sayt"}],
+      [{text:"☎️ Sotuvchi"},{text:"🤖 Gemini yordamchi"}],
     ], resize_keyboard:true, one_time_keyboard:false, is_persistent:true, input_field_placeholder:"TELCOMFORT xizmatini tanlang" };
     const categoriesKeyboard = { inline_keyboard:[
       [{text:"iPhone",callback_data:"tc_cat_iphone"},{text:"Samsung",callback_data:"tc_cat_samsung"}],
@@ -503,7 +503,10 @@ Deno.serve(async (req) => {
       await telegram("sendMessage",{chat_id:chatId,text:`📦 <b>TELCOMFORT — buyurtmangiz holati</b>\n\n📱 ${esc(order.product_name||"Telefon buyurtmasi")}\n💳 To‘lov: <b>${payment}</b>\n📍 Joriy holat: <b>${esc(stage)}</b>\n\n🔎 <a href="${trackingUrl}">Batafsil holatni ko‘rish</a>`,parse_mode:"HTML",reply_markup:homeKeyboard,disable_web_page_preview:true});
       return reply({ok:true,order_found:true});
     }
-    if(rawText === "/telefon_katalogi" || rawText==="📱 Katalog"){await sendProducts();return reply({ok:true});}
+    if(rawText === "/telefon_katalogi" || rawText==="📱 Katalog"){
+      await sendMessage("📱 <b>TELCOMFORT telefon katalogini ko‘rish</b>\n\n🌐 <a href=\"https://telcomfort.uz\">https://telcomfort.uz</a>",homeKeyboard);
+      return reply({ok:true});
+    }
     if(rawText === "/telefon_qidirish" || rawText==="🔎 Qidirish"){await sendMessage("🔎 Qidirayotgan telefoningiz modelini yozing. Masalan: iPhone 13 Pro 128GB.");return reply({ok:true});}
     if(rawText === "/taqqoslash" || rawText==="⚖️ Taqqoslash"){await sendMessage("⚖️ <b>Telefonlarni taqqoslash</b> bo‘limini oching:",{inline_keyboard:[[{text:"⚖️ Taqqoslashni ochish",url:"https://telcomfort.uz/?open=compare"}]]});return reply({ok:true});}
     if(rawText === "/narxlatish" || rawText==="💰 Narxlatish"){await sendValuation();return reply({ok:true});}
@@ -601,7 +604,7 @@ Deno.serve(async (req) => {
     if(rawText==="📋 Qisqa katalog"){await sendProducts(chatId,"",0,3);return reply({ok:true});}
     if(rawText==="♻️ Telefon narxlatish"){await sendValuation();return reply({ok:true});}
     if(rawText==="💵 Dollar kursi"){await sendRate();return reply({ok:true});}
-    if(rawText==="🌐 Saytga kirish" || rawText==="🌐 Sayt"){await sendMessage("🌐 <b>TELCOMFORT onlayn do‘koni</b>",{inline_keyboard:[[{text:"🌐 TELCOMFORT.UZ saytini ochish",url:"https://telcomfort.uz"}]]});return reply({ok:true});}
+    if(rawText==="🤖 Gemini yordamchi"){await sendMessage("🤖 <b>Gemini AI yordamchisi</b>\nSavollaringizga javob olish va telefon tanlashda yordam so‘rash uchun quyidagi tugmani bosing.",{inline_keyboard:[[{text:"🤖 Gemini yordamchini ochish",url:"https://telcomfort.uz/?open=gemini"}]]});return reply({ok:true});}
     if(rawText==="📍 Do‘kon manzili"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
 
 
