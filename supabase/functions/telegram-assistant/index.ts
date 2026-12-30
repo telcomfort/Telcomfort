@@ -152,7 +152,7 @@ Deno.serve(async (req) => {
     const sendValuation = async (target: string | number = chatId) => telegram("sendMessage",{
       chat_id:target,
       text:"♻️ <b>Telefoningizni TELCOMFORT’da baholating</b>\n\nSayt orqali telefon modeli, xotirasi, batareya holati va 1–10 ta rasmini yuboring. Xodim odatda 5 daqiqadan 2 soatgacha javob beradi.\n\n👇 Baholash sahifasini oching:",
-      parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"📲 Telefonni narxlatish",url:"https://telcomfort.uz"}]]},disable_web_page_preview:true,
+      parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"📲 Telefonni narxlatish",url:"https://telcomfort.uz/?open=valuation"}]]},disable_web_page_preview:true,
     });
     const sendOneProduct = async (p: any, target: string | number = chatId) => {
       const productUrl = "https://telcomfort.uz/#phone-" + encodeURIComponent(String(p.id));
@@ -493,22 +493,22 @@ Deno.serve(async (req) => {
       if(ordersError)throw new Error("Buyurtma holatini olishda xato: "+ordersError.message);
       const order=orders?.[0];
       if(!order){
-        await sendMessage("📦 Sizga ulangan buyurtma topilmadi. Buyurtma sahifasidagi “Telegramda buyurtma xabarlarini olish” tugmasini bosib, botda Start ni bosing.");
+        await sendMessage("📦 Sizga ulangan buyurtma topilmadi. Buyurtma sahifasidagi “Telegramda buyurtma xabarlarini olish” tugmasini bosib, botda Start ni bosing.",homeKeyboard);
         return reply({ok:true,order_found:false});
       }
       const stages=["Buyurtma qabul qilindi","To‘lov tasdiqlandi","Buyurtma tayyorlanmoqda","BTS xizmatiga topshirildi","Yo‘lda","BTS bo‘limiga yetib keldi","Mijozga topshirildi"];
       const stage=order.cancelled?"Xarid bekor qilingan":stages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
       const payment=order.cancelled?"Bekor qilingan":order.payment_confirmed?"Tasdiqlangan ✓":"Tekshirilmoqda";
       const trackingUrl="https://telcomfort.uz/tracking.html?token="+encodeURIComponent(order.tracking_token);
-      await telegram("sendMessage",{chat_id:chatId,text:`📦 <b>TELCOMFORT — buyurtmangiz holati</b>\n\n📱 ${esc(order.product_name||"Telefon buyurtmasi")}\n💳 To‘lov: <b>${payment}</b>\n📍 Joriy holat: <b>${esc(stage)}</b>\n\n🔎 <a href="${trackingUrl}">Batafsil holatni ko‘rish</a>`,parse_mode:"HTML",disable_web_page_preview:true});
+      await telegram("sendMessage",{chat_id:chatId,text:`📦 <b>TELCOMFORT — buyurtmangiz holati</b>\n\n📱 ${esc(order.product_name||"Telefon buyurtmasi")}\n💳 To‘lov: <b>${payment}</b>\n📍 Joriy holat: <b>${esc(stage)}</b>\n\n🔎 <a href="${trackingUrl}">Batafsil holatni ko‘rish</a>`,parse_mode:"HTML",reply_markup:homeKeyboard,disable_web_page_preview:true});
       return reply({ok:true,order_found:true});
     }
-    if(rawText === "/telefon_katalogi" || rawText==="📱 Katalog"){await telegram("sendMessage",{chat_id:chatId,text:"📱 TELCOMFORT telefon katalogi:",reply_markup:{inline_keyboard:[[{text:"Telefon katalogini ochish",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
+    if(rawText === "/telefon_katalogi" || rawText==="📱 Katalog"){await sendProducts();return reply({ok:true});}
     if(rawText === "/telefon_qidirish" || rawText==="🔎 Qidirish"){await sendMessage("🔎 Qidirayotgan telefoningiz modelini yozing. Masalan: iPhone 13 Pro 128GB.");return reply({ok:true});}
-    if(rawText === "/taqqoslash" || rawText==="⚖️ Taqqoslash"){await sendMessage("⚖️ Taqqoslamoqchi bo‘lgan ikki telefon modelini yozing. Masalan: iPhone 15 Pro va iPhone 16 Pro.");return reply({ok:true});}
+    if(rawText === "/taqqoslash" || rawText==="⚖️ Taqqoslash"){await sendMessage("⚖️ <b>Telefonlarni taqqoslash</b> bo‘limini oching:",{inline_keyboard:[[{text:"⚖️ Taqqoslashni ochish",url:"https://telcomfort.uz/?open=compare"}]]});return reply({ok:true});}
     if(rawText === "/narxlatish" || rawText==="💰 Narxlatish"){await sendValuation();return reply({ok:true});}
-    if(rawText === "/manzil" || rawText==="📍 Manzil"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
-    if(rawText === "/sotuvchi_raqami" || rawText==="☎️ Sotuvchi"){await telegram("sendMessage",{chat_id:chatId,text:"📞 TELCOMFORT sotuvchisi: +998 33 690 22 55",reply_markup:{inline_keyboard:[[{text:"Qo‘ng‘iroq qilish",url:"https://t.me/zokirjon2255"}]]}});return reply({ok:true});}
+    if(rawText === "/manzil" || rawText==="📍 Manzil"){await sendMessage("📍 <b>TELCOMFORT — Namangan Chorsu</b>\nSultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",{inline_keyboard:[[{text:"📍 Xaritada ochish",url:"https://maps.app.goo.gl/sc6cs11AmNdp8jqr6"}]]});return reply({ok:true});}
+    if(rawText === "/sotuvchi_raqami" || rawText==="☎️ Sotuvchi"){await sendMessage("📞 <b>TELCOMFORT sotuvchisi</b>\n+998 33 690 22 55",{inline_keyboard:[[{text:"💬 Sotuvchiga yozish",url:"https://t.me/zokirjon2255"}]]});return reply({ok:true});}
 
     if(/^\/kanalmenyu(?:@\w+)?$/i.test(rawText)){
       if(String(message?.from?.id)!=="1227764924"){await sendMessage("Bu buyruq faqat TELCOMFORT administratoriga ruxsat etilgan.");return reply({ok:true});}
@@ -601,7 +601,7 @@ Deno.serve(async (req) => {
     if(rawText==="📋 Qisqa katalog"){await sendProducts(chatId,"",0,3);return reply({ok:true});}
     if(rawText==="♻️ Telefon narxlatish"){await sendValuation();return reply({ok:true});}
     if(rawText==="💵 Dollar kursi"){await sendRate();return reply({ok:true});}
-    if(rawText==="🌐 Saytga kirish" || rawText==="🌐 Sayt"){await telegram("sendMessage",{chat_id:chatId,text:"🌐 TELCOMFORT onlayn do‘koni:",reply_markup:{inline_keyboard:[[{text:"TELCOMFORT.UZ",url:"https://telcomfort.uz"}]]}});return reply({ok:true});}
+    if(rawText==="🌐 Saytga kirish" || rawText==="🌐 Sayt"){await sendMessage("🌐 <b>TELCOMFORT onlayn do‘koni</b>",{inline_keyboard:[[{text:"🌐 TELCOMFORT.UZ saytini ochish",url:"https://telcomfort.uz"}]]});return reply({ok:true});}
     if(rawText==="📍 Do‘kon manzili"){await telegram("sendMessage",{chat_id:chatId,text:"📍 TELCOMFORT — Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",reply_markup:{inline_keyboard:[[{text:"Xaritada ochish",url:"https://maps.app.goo.gl/31ezjsxRPvNcph7X9"}]]}});return reply({ok:true});}
 
 
