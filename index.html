@@ -489,38 +489,54 @@ function observeProductViews(){
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tcSearchNormalize(value){
- return String(value??'').toLocaleLowerCase('uz').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+ return String(value??'').toLocaleLowerCase('uz').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcSearchDistance(a,b){
  if(a===b)return 0;
  if(Math.abs(a.length-b.length)>1)return 2;
- let i=0,j=0,edits=0;
- while(i<a.length&&j<b.length){
-  if(a[i]===b[j]){i++;j++;continue}
-  if(++edits>1)return 2;
-  if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}
+ const prev=Array.from({length:b.length+1},(_,i)=>i);
+ let row;
+ for(let i=1;i<=a.length;i++){
+  row=[i];
+  for(let j=1;j<=b.length;j++){
+   row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],prev[j-2]+1);
+  }
+  for(let j=0;j<=b.length;j++)prev[j]=row[j];
  }
- if(i<a.length||j<b.length)edits++;
- return edits;
+ return prev[b.length];
+}
+function tcSearchTokens(value){
+ return tcSearchNormalize(value).split(' ').filter(Boolean).map(t=>t==='ip'||t==='айфон'?'iphone':t==='galaxy'?'samsung':t);
 }
 function tcSearchScore(product,query){
- const raw=[product.name,product.storage,product.sim_esim,product.battery,product.box_status,product.color,product.region,product.description,product.imei].join(' ');
- const tokens=tcSearchNormalize(raw).split(' ').filter(Boolean);
- const queryTokens=tcSearchNormalize(query).split(' ').filter(Boolean);
- if(!queryTokens.length)return 0;
+ const q=tcSearchTokens(query);
+ if(!q.length)return 0;
+ const name=tcSearchTokens(product.name||'');
+ const fields=tcSearchTokens([product.storage,product.sim_esim,product.battery,product.box_status,product.color,product.region,product.description,product.imei].join(' '));
+ const numeric=q.filter(t=>/^\d{1,2}$/.test(t));
+ if(numeric.some(t=>!name.includes(t)))return -1;
  let score=0;
- for(let q of queryTokens){
-  if(q==='ip'||q==='айфон')q='iphone';
+ for(const term of q){
   let best=0;
-  for(const token of tokens){
-   if(token===q){best=100;break}
-   // Raqamli model avlodlari (12, 13, 14, 15...) taxminiy moslashtirilmaydi.
-    if(!/\d/.test(q)&&!/\d/.test(token)&&q.length>=4&&token.length>=4&&tcSearchDistance(q,token)===1)best=Math.max(best,55);
+  for(const token of name){
+   if(token===term){best=Math.max(best,120);continue}
+   if(!/\d/.test(term)&&!/\d/.test(token)&&term.length>=4&&token.startsWith(term))best=Math.max(best,85);
+   if(!/\d/.test(term)&&!/\d/.test(token)&&term.length>=4&&tcSearchDistance(term,token)===1)best=Math.max(best,70);
+  }
+  if(!best){
+   for(const token of fields){
+    if(token===term)best=Math.max(best,25);
+    else if(!/\d/.test(term)&&!/\d/.test(token)&&term.length>=4&&tcSearchDistance(term,token)===1)best=Math.max(best,15);
+   }
   }
   if(!best)return -1;
   score+=best;
  }
- if(queryTokens.includes('max')&&tokens.includes('pro'))score+=15;
+ const phrase=tcSearchTokens(product.name||'').join(' ');
+ const queryPhrase=q.join(' ');
+ if(phrase.includes(queryPhrase))score+=60;
+ if(phrase.startsWith(queryPhrase))score+=30;
  return score;
 }
 function render(){
@@ -589,7 +605,7 @@ function render(){
 
  }else{
   // Muqobil natijalar avlod raqamiga yaqinligi bo‘yicha tartiblanadi.
-  const target=Number(tcSearchNormalize(q).split(' ').find(t=>/^\\d{1,2}$/.test(t))||0);
+  const target=Number(tcSearchNormalize(q).split(' ').find(t=>/^\d{1,2}$/.test(t))||0);
   const gen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
   list.sort((a,b)=>Math.abs(gen(a)-target)-Math.abs(gen(b)-target)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
  } $('count').textContent=list.length+' ta mahsulot';
