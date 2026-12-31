@@ -1249,7 +1249,7 @@ async function tcRenderGrowthFeatures(){
    product:{id:String(spec.id||tcNormalizePhoneName(spec.model)),name:spec.model,storage:'',image_url:spec.imageUrl||null},
    spec,storages:new Set()
   })).sort((a,b)=>String(a.spec.model).localeCompare(String(b.spec.model),'uz',{numeric:true,sensitivity:'base'}));
-  tcCompareSelected=[];tcCompareBrand='all';const total=tcCompareCatalogItems.length,images=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl).length,fps=tcCompareCatalogItems.filter(x=>Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,filled=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl&&Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,percent=total?Math.round(filled/total*100):0;const progressText=$('tcCompareProgressText'),progressFill=$('tcCompareProgressFill');if(progressText)progressText.textContent='Rasm: '+images+'/'+total+' ta · FPS: '+fps+'/'+total+' ta · Ikkalasi to‘liq: '+filled+'/'+total+' ta';if(progressFill)progressFill.style.width=percent+'%';tcRenderComparePicker();
+  tcCompareSelected=[];tcCompareBrand='all';const total=tcCompareCatalogItems.length,images=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl).length,fps=tcCompareCatalogItems.filter(x=>Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,filled=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl&&Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,percent=total?Math.round(filled/total*100):0;const progressText=$('tcCompareProgressText'),progressFill=$('tcCompareProgressFill');if(progressText)progressText.textContent='Rasm: '+images+'/'+total+' ta · FPS: '+fps+'/'+total+' ta · Ikkalasi to‘liq: '+filled+'/'+total+' ta · Manba: '+(database.source||'JSON');if(progressFill)progressFill.style.width=percent+'%';tcRenderComparePicker();
  }catch(error){list.innerHTML='<p class="tc-feature-note">Telefonlar bazasini yuklab bo‘lmadi. Internetni tekshirib qayta urinib ko‘ring.</p><button type="button" class="tc-google-link" id="tcCompareLoadRetry">Qayta yuklash</button>';$('tcCompareLoadRetry')?.addEventListener('click',tcRenderGrowthFeatures)}
 }
 function tcRenderComparePicker(){
@@ -1272,7 +1272,15 @@ $('tcCompareStart')?.addEventListener('click',()=>{tcRenderCompare()});
 let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
 function tcLoadPhoneSpecs(){
- if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=fetch('./data/phone-specs.json?v=15',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Telefonlar bazasi yuklanmadi');return r.json()}).catch(e=>{tcPhoneSpecsPromise=null;throw e});
+ if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=(async()=>{
+  try{
+   const {data,error}=await db.from('phone_comparison_specs').select('payload').order('model');
+   if(!error&&Array.isArray(data)&&data.length)return {version:16,models:data.map(row=>row.payload).filter(Boolean),source:'Supabase'};
+  }catch(_error){}
+  const response=await fetch('./data/phone-specs.json?v=16',{cache:'no-cache'});
+  if(!response.ok)throw new Error('Telefonlar bazasi yuklanmadi');
+  const fallback=await response.json();fallback.source='JSON zaxira';return fallback;
+ })().catch(e=>{tcPhoneSpecsPromise=null;throw e});
  return tcPhoneSpecsPromise;
 }
 function tcNormalizePhoneName(value){
