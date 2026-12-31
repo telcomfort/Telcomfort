@@ -103,3 +103,11 @@ set payload = payload || jsonb_build_object(
   'imageSource','Apple press-reliz mahsulot tasviri; The Apple Wiki'
 ), updated_at=now()
 where id='iphone-xs-max';
+
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://i02.appmifile.com/mi-com-product/fly-birds/redmi-note-13-pro-5g/pc/pro-5g.png',
+  'imageSource','Xiaomi rasmiy mahsulot sahifasi'
+), updated_at=now()
+where id='redmi-note-13-pro-5g';
