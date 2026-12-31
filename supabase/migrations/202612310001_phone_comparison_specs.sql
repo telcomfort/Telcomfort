@@ -141,3 +141,5 @@ on conflict (id) do update set
   model = excluded.model,
   payload = excluded.payload,
   updated_at = now();
+
+-- Trigger deployment workflow for initial database setup.
