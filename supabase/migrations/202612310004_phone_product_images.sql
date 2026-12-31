@@ -157,3 +157,28 @@ where id="redmi-note-14-pro-plus-5g";
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl',"https://www.phoneplacekenya.com/wp-content/uploads/2022/06/Samsung-Galaxy-A54-5G-b.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy A54 5G'), updated_at=now()
 where id="samsung-a54";
+
+-- Six additional exact product images.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://phucanhcdn.com/media/product/48773_iphone_14_plus_starlight_1.jpg",'imageSource',"Phuc Anh mahsulot rasmi"), updated_at=now()
+where id="iphone-14-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://i5.walmartimages.com/asr/d6348e37-1d85-4bc4-bb28-fd073b237c65.a88d6a966b7b3cd3d029ab25538945f3.jpeg",'imageSource',"Walmart mahsulot rasmi"), updated_at=now()
+where id="iphone-15-pro";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.pbtech.co.nz/imgprod/M/P/MPHAPP216211__1.jpg",'imageSource',"PB Tech mahsulot rasmi"), updated_at=now()
+where id="iphone-16-pro";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://store.gorecell.ca/cdn/shop/files/fd3ccab2eb5b4236ae90e9fe413d9f89.jpg?v=1744386628&width=1500",'imageSource',"Gorecell mahsulot rasmi"), updated_at=now()
+where id="samsung-s25-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.resetdigitale.it/128621-thickbox_default/smartphone-samsung-galaxy-a53-128gb-nero.jpg",'imageSource',"Reset Digitale mahsulot rasmi"), updated_at=now()
+where id="samsung-a53";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://down-br.img.susercontent.com/file/sg-11134201-7qveg-lhffty4hzngz75",'imageSource',"Shopee mahsulot rasmi"), updated_at=now()
+where id="redmi-note-11-pro-5g";
