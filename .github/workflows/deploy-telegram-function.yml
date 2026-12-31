@@ -82,13 +82,6 @@ jobs:
           SQL="$(cat supabase/migrations/202612310002_phone_comparison_enrichment.sql)"
           BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
           curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
-      - name: Seed measured and estimated FPS for all 122 phones
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: |
-          SQL="$(cat supabase/migrations/202612310003_phone_comparison_fps_estimates.sql)"
-          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
-          curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
       - name: Update phone comparison product images
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
