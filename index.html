@@ -527,7 +527,13 @@ function render(){
  const q=$('search').value.trim();
  let list=allProducts.filter(p=>{
   if(chosen!=='Barchasi'&&p.category!==chosen)return false;
-  return !q||tcSearchScore(p,q)>=0;
+  if(!q)return true;
+  const queryTokens=tcSearchNormalize(q).split(' ').filter(Boolean);
+  const nameTokens=tcSearchNormalize(p.name||'').split(' ').filter(Boolean);
+  // Model avlodi telefon nomining o‘zida aynan mos bo‘lishi shart.
+  const numericTokens=queryTokens.filter(t=>/^\d{1,2}$/.test(t));
+  if(numericTokens.some(t=>!nameTokens.includes(t)))return false;
+  return tcSearchScore(p,q)>=0;
  });
  let tcSearchNotice='';
  if(q&&!list.length){
@@ -574,6 +580,7 @@ function render(){
   while(left>0||right<ranked.length){if(left>0)mixed.push(ranked[--left]);if(right<ranked.length)mixed.push(ranked[right++]);}
   list.length=0;mixed.forEach(group=>list.push(...group.items));
  }
+ if(q)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
  $('count').textContent=list.length+' ta mahsulot';
  const visibleList=list.slice(0,visibleProductLimit);
 function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/^1(?:\s*ta)?$/i.test(s))return '1 ta';if(/^2(?:\s*ta)?$/i.test(s))return '2 ta';return s;}
