@@ -540,9 +540,9 @@ function render(){
  if(q&&!list.length){
   const queryTokens=tcSearchNormalize(q).split(' ').filter(Boolean);
   const brand=queryTokens.find(t=>['iphone','samsung','galaxy','redmi','xiaomi','poco','honor'].includes(t));
-  const generation=Number(queryTokens.find(t=>/^\\d{1,2}$/.test(t))||0);
+  const generation=Number(queryTokens.find(t=>/^\d{1,2}$/.test(t))||0);
   const suffix=queryTokens.filter(t=>['pro','max','plus','ultra','mini','lite','fold','flip'].includes(t));
-  const getGen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
+  const getGen=p=>Number((tcSearchNormalize(p.name||'').match(/\b\d{1,2}\b/)||[])[0]||0);
   list=allProducts.filter(p=>{
    if(p.sold_at||(chosen!=='Barchasi'&&p.category!==chosen))return false;
    const tokens=tcSearchNormalize(p.name||'').split(' ');
