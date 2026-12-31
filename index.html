@@ -514,7 +514,8 @@ function tcSearchScore(product,query){
   let best=0;
   for(const token of tokens){
    if(token===q){best=100;break}
-   if(q.length>=4&&token.length>=4&&tcSearchDistance(q,token)===1)best=Math.max(best,55);
+   // Raqamli model avlodlari (12, 13, 14, 15...) taxminiy moslashtirilmaydi.
+    if(!/\d/.test(q)&&!/\d/.test(token)&&q.length>=4&&token.length>=4&&tcSearchDistance(q,token)===1)best=Math.max(best,55);
   }
   if(!best)return -1;
   score+=best;
@@ -1104,10 +1105,16 @@ async function tcAdvisorSubmit(value){
    const compactName=name.replace(/\s/g,'');
    const exact=compactQuery.length>=5&&compactName.includes(compactQuery);
    return {p,score:overlap+(exact?100:0),coverage:queryTokens.length?overlap/queryTokens.length:0};
-  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score):[];
+  }).filter(x=>{
+   if(x.score<=0)return false;
+   // Avlod raqami so‘ralganda barcha so‘rov tokenlari mos kelishi shart.
+   const asksGeneration=queryTokens.some(t=>/^\d{1,2}$/.test(t));
+   return !asksGeneration||x.coverage===1;
+  }).sort((a,b)=>b.score-a.score):[];
+  const asksSpecificModel=queryTokens.some(t=>/^\d{1,2}$/.test(t))&&/(iphone|samsung|galaxy|xiaomi|redmi|poco)/i.test(modelSearchText);
   const selectedCatalog=rankedCatalog.length
    ?rankedCatalog.slice(0,20).map(x=>x.p)
-   :liveCatalog.slice(0,20);
+   :asksSpecificModel?[]:liveCatalog.slice(0,20);
   const products=needsCatalog?selectedCatalog.map(p=>({
    model:p.name,storage:p.storage,price:p.price,battery:p.battery,
    condition:p.condition,color:p.color,region:p.region,sim:p.sim_esim,box:p.box_status
