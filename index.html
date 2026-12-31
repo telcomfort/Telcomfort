@@ -536,25 +536,30 @@ function render(){
   return tcSearchScore(p,q)>=0;
  });
  let tcSearchNotice='';
+ let tcSearchFallback=false;
  if(q&&!list.length){
   const queryTokens=tcSearchNormalize(q).split(' ').filter(Boolean);
   const brand=queryTokens.find(t=>['iphone','samsung','galaxy','redmi','xiaomi','poco','honor'].includes(t));
   const generation=Number(queryTokens.find(t=>/^\\d{1,2}$/.test(t))||0);
   const suffix=queryTokens.filter(t=>['pro','max','plus','ultra','mini','lite','fold','flip'].includes(t));
+  const getGen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
   list=allProducts.filter(p=>{
    if(p.sold_at||(chosen!=='Barchasi'&&p.category!==chosen))return false;
    const tokens=tcSearchNormalize(p.name||'').split(' ');
    if(brand&&!tokens.includes(brand))return false;
-   return suffix.every(t=>tokens.includes(t));
+   if(suffix.length&&!suffix.every(t=>tokens.includes(t)))return false;
+   return true;
   }).sort((a,b)=>{
-   const getGen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
-   return (generation?Math.abs(getGen(a)-generation)-Math.abs(getGen(b)-generation):0)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true});
+   const da=getGen(a),db=getGen(b);
+   return (generation?Math.abs(da-generation)-Math.abs(db-generation):0)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true});
   });
+  tcSearchFallback=true;
   tcSearchNotice=list.length
-   ?'<div class="small" style="grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)">“'+esc(q)+'” hozir katalogda mavjud emas. Quyida shunga yaqin telefonlar ko‘rsatilgan.</div>'
-   :'<div class="small" style="grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)">“'+esc(q)+'” hozir katalogda mavjud emas. Boshqa model nomi bilan qidirib ko‘ring.</div>';
+   ?'<div class=\"small\" style=\"grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)\">“'+esc(q)+'” hozir katalogda mavjud emas. Quyida eng yaqin modellar ko‘rsatilgan.</div>'
+   :'<div class=\"small\" style=\"grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)\">“'+esc(q)+'” hozir katalogda mavjud emas. Boshqa model nomi bilan qidirib ko‘ring.</div>';
  }
- if(q)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
+ if(q&&!tcSearchFallback)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
+ if(!tcSearchFallback){
  // Tanlangan saralash: tavsiya etilgan, narx yoki qo‘shilgan sana.
  const sortMode=$('productSort')?.value||'recommended';
  const priceOf=p=>Number(String(p.price||'').replace(/[^0-9]/g,''))||0;
@@ -581,7 +586,13 @@ function render(){
   list.length=0;mixed.forEach(group=>list.push(...group.items));
  }
  if(q)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
- $('count').textContent=list.length+' ta mahsulot';
+
+ }else{
+  // Muqobil natijalar avlod raqamiga yaqinligi bo‘yicha tartiblanadi.
+  const target=Number(tcSearchNormalize(q).split(' ').find(t=>/^\\d{1,2}$/.test(t))||0);
+  const gen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
+  list.sort((a,b)=>Math.abs(gen(a)-target)-Math.abs(gen(b)-target)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
+ } $('count').textContent=list.length+' ta mahsulot';
  const visibleList=list.slice(0,visibleProductLimit);
 function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/^1(?:\s*ta)?$/i.test(s))return '1 ta';if(/^2(?:\s*ta)?$/i.test(s))return '2 ta';return s;}
  $('products').innerHTML=tcSearchNotice+(list.length?visibleList.map(p=>{
