@@ -1314,17 +1314,21 @@ function tcLoadPhoneSpecs(){
    if(Array.isArray(data)){
     data.forEach(row=>{
      const remote=row?.payload;if(!remote?.model)return;
-     const id=String(remote.id||tcNormalizePhoneName(remote.model));
-     const local=byId.get(id);
-     if(!local)return;
+     const rawId=String(remote.id||tcNormalizePhoneName(remote.model));
      remoteCount++;
      if(remote.imageUrl&&Array.isArray(remote.fps?.games)&&remote.fps.games.length)remoteCompleteCount++;
+     let id=rawId,local=byId.get(id);
+     if(!local){
+      const sameModel=[...byId.entries()].find(([,item])=>tcNormalizePhoneName(item.model)===tcNormalizePhoneName(remote.model));
+      if(sameModel){id=sameModel[0];local=sameModel[1];}
+     }
+     if(!local){byId.set(id,remote);return;}
      const remoteGames=Array.isArray(remote.fps?.games)?remote.fps.games:[];
      const localGames=Array.isArray(local.fps?.games)?local.fps.games:[];
      const remoteHasMeasured=remoteGames.length>0&&!remote.fps?.estimated;
      const localHasMeasured=localGames.length>0&&!local.fps?.estimated;
      byId.set(id,{
-      ...local,...remote,
+      ...local,...remote,id:local.id||id,
       aliases:[...new Set([...(local.aliases||[]),...(remote.aliases||[])])],
       facts:{...(local.facts||{}),...(remote.facts||{})},
       scores:{...(local.scores||{}),...(remote.scores||{})},
@@ -1335,8 +1339,8 @@ function tcLoadPhoneSpecs(){
     });
    }
   }catch(_error){}
-  const models=localModels.map(item=>byId.get(String(item.id||tcNormalizePhoneName(item.model)))||item);
-  const allRemoteComplete=remoteCount===localModels.length&&remoteCompleteCount===localModels.length;
+  const models=[...byId.values()].sort((a,b)=>String(a.model).localeCompare(String(b.model),'uz',{numeric:true,sensitivity:'base'}));
+  const allRemoteComplete=remoteCount===byId.size&&remoteCompleteCount===byId.size;
   fallback.models=models;
   fallback.source=allRemoteComplete?'Supabase':'Supabase + zaxira';
   return fallback;
