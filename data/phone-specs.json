@@ -393,7 +393,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://theapplewiki.com/images/applewiki/7/77/IPhone_XR.png",
+      "imageSource": "Apple mahsulot tasviri; The Apple Wiki"
     },
     {
       "id": "iphone-xs",
@@ -475,7 +477,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://theapplewiki.com/images/applewiki/3/37/IPhone_XS_Max.jpg",
+      "imageSource": "Apple press-reliz mahsulot tasviri; The Apple Wiki"
     },
     {
       "id": "iphone-11",
