@@ -1234,8 +1234,8 @@ function tcCompareBrandOf(spec){
 }
 function tcCompareOptimizedImageUrl(value,width=480,height=600){
  const raw=String(value||'').trim();
- if(!/^https?:\\/\\//i.test(raw))return raw;
- const source=raw.replace(/^https?:\\/\\//i,'');
+ if(!(raw.startsWith('https://')||raw.startsWith('http://')))return raw;
+ const source=raw.slice(raw.indexOf('://')+3);
  return 'https://images.weserv.nl/?url='+encodeURIComponent(source)+'&w='+width+'&h='+height+'&fit=contain&output=webp&q=68';
 }
 async function tcRenderGrowthFeatures(){
