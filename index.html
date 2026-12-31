@@ -336,6 +336,34 @@ body.dark .tc-choice button.is-selected{background:#203e5e!important;color:#d9eb
 .tc-feature-modal .tc-feature-box{position:relative}
 @media(max-width:390px){.tc-drawer-ai-card{min-height:108px;padding:7px 5px}.tc-drawer-robot{flex-basis:65px;width:65px;height:72px}.tc-drawer-ai-copy strong{font-size:11px}.tc-drawer-ai-copy small{font-size:9px}.tc-drawer-ai-arrow{flex-basis:23px;width:23px;height:23px}}
 </style>
+<style id="tc-compare-sticky-action">
+/* Taqqoslash tugmasi model tanlash davomida doim ko‘rinib turadi */
+#tcCompareModal .tc-compare-bottom{
+  position:sticky;
+  bottom:0;
+  z-index:6;
+  flex:0 0 auto;
+  box-shadow:0 -8px 22px rgba(15,35,65,.10);
+  border-top:1px solid #cbd8e8;
+}
+#tcCompareModal .tc-compare-list{
+  min-height:0;
+  overscroll-behavior:contain;
+}
+#tcCompareModal .tc-compare-bottom button{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+@media(max-width:520px){
+  #tcCompareModal .tc-compare-bottom{
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+}
+body.dark #tcCompareModal .tc-compare-bottom{
+  box-shadow:0 -8px 22px rgba(0,0,0,.28);
+  border-top-color:#ffffff24;
+}
+</style>
 </head><body>
 <header><div class="wrap"><nav><button class="menu-open" id="menuOpen" aria-label="Menyuni ochish">☰</button><div class="brand-lockup"><img class="brand-logo" src="https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg" alt="TELCOMFORT logotipi"><div><div class="logo">TEL<span>COMFORT</span></div><div class="tag">TELEFON VA AKSESSUARLAR</div></div><div class="install show" id="installBox"><div class="installbox"><div class="install-action"><button class="btn" id="installBtn" type="button" aria-label="Ilovani o‘rnatish" title="Ilovani o‘rnatish">📥</button><span class="install-label" id="installLabel">Ilovani o‘rnatish</span></div></div></div></div></nav></div></header><div class="drawer-backdrop" id="drawerBackdrop"></div><div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle" hidden><div class="install-guide-card"><button class="install-guide-close" id="iosGuideClose" type="button" aria-label="Yopish">×</button><h2 id="iosGuideTitle">TELCOMFORT ilovasini o‘rnatish</h2><p>Saytni iPhone bosh ekraniga qo‘shib, ilova kabi ochishingiz mumkin.</p><div id="iosSafariSteps"><div class="ios-step"><b>1</b><span>Safari brauzerining pastidagi <strong>Ulashish</strong> tugmasini bosing <span class="ios-share-symbol">□↑</span></span></div><div class="ios-step"><b>2</b><span>Menyudan <strong>“Bosh ekranga qo‘shish”</strong> bandini tanlang.</span></div><div class="ios-step"><b>3</b><span><strong>“Veb-ilova sifatida ochish”</strong> yoqilganini tekshirib, <strong>“Qo‘shish”</strong> tugmasini bosing.</span></div></div><div class="ios-note" id="iosSafariNote" hidden>Hozir Safari brauzerida emassiz. Havolani nusxalab, iPhone’dagi Safari’da oching. Keyin yuqoridagi amallarni bajaring.</div><button class="ios-copy" id="iosCopyLink" type="button">Havolani nusxalash</button></div></div><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Telefon rasmlari" hidden><div class="viewer-backdrop"><img id="viewerBackdropImage" alt=""></div><button type="button" id="photoViewerClose" aria-label="Rasmni yopish">×</button><div class="viewer-gallery" id="viewerGallery"></div><div class="viewer-info" id="viewerInfo"><div class="viewer-title" id="viewerTitle"></div><div class="viewer-price" id="viewerPrice"></div><div class="viewer-details" id="viewerDetails"></div><div class="viewer-description" id="viewerDescription"></div><a class="viewer-order" id="viewerOrder" href="#" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
 <aside class="drawer" id="drawer" aria-label="Yon menyu" aria-hidden="true">
