@@ -29,7 +29,19 @@
         "name": "HONOR rasmiy taqqoslash sahifasi",
         "url": "https://www.honor.com/uz-ru/phones/comparison/"
       },
-      "note": "Rasmiy texnik xususiyatlar asosida. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Rasmiy texnik xususiyatlar asosida. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-15-pro-plus-5g",
@@ -58,7 +70,19 @@
         "name": "Xiaomi Global rasmiy texnik tavsiflari",
         "url": "https://www.mi.com/global/product/redmi-note-15-pro-plus-5g/specs/"
       },
-      "note": "Texnik tavsiflar rasmiy Xiaomi mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Texnik tavsiflar rasmiy Xiaomi mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-galaxy-s10",
@@ -87,7 +111,19 @@
         "name": "Samsung rasmiy Galaxy S10 texnik varaqasi",
         "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/spec-sheet/Galaxy-S10e-S10-S10-Plus-Unlocked-Spec-Sheet.pdf"
       },
-      "note": "Protsessor hududga qarab farq qiladi. Bu yozuv Snapdragon 855 variantiga mos; xaridor telefonining aniq model kodi tekshirilishi kerak."
+      "note": "Protsessor hududga qarab farq qiladi. Bu yozuv Snapdragon 855 variantiga mos; xaridor telefonining aniq model kodi tekshirilishi kerak.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-galaxy-a12",
@@ -116,7 +152,19 @@
         "name": "Samsung rasmiy Galaxy A12 texnik varaqasi",
         "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy_A12_Series_Datasheet_Verizon.pdf"
       },
-      "note": "Rasmiy Samsung texnik varaqasi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Rasmiy Samsung texnik varaqasi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 25 FPS",
+            "fps": 25
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-galaxy-a57",
@@ -146,7 +194,19 @@
         "name": "Samsung O‘zbekiston rasmiy Galaxy A57 sahifasi",
         "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a57-5g-awesome-lilac-128gb-sm-a576bzvesoz/"
       },
-      "note": "Samsung rasmiy texnik tavsiflari. Chipset modeli sahifada ochiq ko‘rsatilmagan; ball taxminiy."
+      "note": "Samsung rasmiy texnik tavsiflari. Chipset modeli sahifada ochiq ko‘rsatilmagan; ball taxminiy.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-galaxy-s26-ultra",
@@ -234,7 +294,19 @@
         "name": "Apple rasmiy iPhone 18 Pro Max texnik tavsiflari",
         "url": "https://www.apple.com/iphone-18-pro/specs/"
       },
-      "note": "Apple rasmiy texnik tavsiflari. Batareya mAh ko‘rsatkichi Apple tomonidan e’lon qilinmagan; ballar TELCOMFORTning taxminiy bahosi."
+      "note": "Apple rasmiy texnik tavsiflari. Batareya mAh ko‘rsatkichi Apple tomonidan e’lon qilinmagan; ballar TELCOMFORTning taxminiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-x",
@@ -263,7 +335,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-am/111864"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 30 FPS",
+            "fps": 30
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-xr",
@@ -292,7 +376,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111868"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-xs",
@@ -321,7 +417,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111880"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-xs-max",
@@ -350,7 +458,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111880"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-11",
@@ -379,7 +499,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-il/111865"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-11-pro",
@@ -408,7 +540,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111879"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-11-pro-max",
@@ -437,7 +581,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111879"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-12-mini",
@@ -466,7 +622,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111877"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-12",
@@ -495,7 +663,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111876"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-12-pro",
@@ -524,7 +704,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111875"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-12-pro-max",
@@ -553,7 +745,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111874"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-13-mini",
@@ -582,7 +786,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111873"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-13",
@@ -611,7 +827,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111872"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-13-pro",
@@ -640,7 +868,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111871"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-13-pro-max",
@@ -669,7 +909,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111870"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-14",
@@ -698,7 +950,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111850"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-14-plus",
@@ -727,7 +991,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111854"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-14-pro",
@@ -756,7 +1032,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111849"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-14-pro-max",
@@ -785,7 +1073,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111846"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-15",
@@ -814,7 +1114,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111831"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-15-plus",
@@ -843,7 +1155,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111830"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-15-pro",
@@ -872,7 +1196,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111829"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-15-pro-max",
@@ -901,7 +1237,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/111828"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-16",
@@ -973,7 +1321,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/121030"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-16-pro",
@@ -1002,7 +1362,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/121031"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-16-pro-max",
@@ -1031,7 +1403,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/121032"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-17",
@@ -1116,7 +1500,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://www.apple.com/iphone-air/specs/"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-17-pro",
@@ -1202,7 +1598,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/125091"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note8",
@@ -1231,7 +1639,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://news.samsung.com/global/do-bigger-things-with-samsung-galaxy-note8-the-next-level-note"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note9",
@@ -1260,7 +1680,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://images.samsung.com/is/content/samsung/p5/sg/smartphones/galaxy-note9/GalaxyNote9_eBrochure.pdf"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note10",
@@ -1289,7 +1721,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_note10?tab=specs"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note10-plus",
@@ -1318,7 +1762,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://news.samsung.com/us/introducing-galaxy-note10-unpacked-2019/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note20",
@@ -1347,7 +1803,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_note20?tab=specs"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note20-ultra",
@@ -1419,7 +1887,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s10-plus",
@@ -1448,7 +1928,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s20",
@@ -1521,7 +2013,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s20-ultra",
@@ -1550,7 +2054,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s21",
@@ -1579,7 +2095,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s21-plus",
@@ -1608,7 +2136,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s21-ultra",
@@ -1641,7 +2181,19 @@
         "name": "Samsung Mobile Press — Galaxy S21 Ultra rasmiy texnik xususiyatlari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s21-ultra?tab=specs"
       },
-      "note": "Chipset hududga qarab farq qiladi. S Pen qo‘llab-quvvatlanadi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi, ishlab chiqaruvchi reytingi emas."
+      "note": "Chipset hududga qarab farq qiladi. S Pen qo‘llab-quvvatlanadi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi, ishlab chiqaruvchi reytingi emas.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s22",
@@ -1670,7 +2222,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s22-plus",
@@ -1699,7 +2263,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s22-ultra",
@@ -1731,7 +2307,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s23",
@@ -1760,7 +2348,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s23-plus",
@@ -1789,7 +2389,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s23-ultra",
@@ -1818,7 +2430,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s24",
@@ -1847,7 +2471,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s24-plus",
@@ -1876,7 +2512,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s24-ultra",
@@ -1905,7 +2553,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s25",
@@ -1934,7 +2594,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s25-plus",
@@ -1963,7 +2635,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s25-ultra",
@@ -1992,7 +2676,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s26",
@@ -2070,7 +2766,19 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a13",
@@ -2099,7 +2807,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a14",
@@ -2128,7 +2848,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a14-black-mist-64gb-sm-a145fzkuskz/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a15",
@@ -2157,7 +2889,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a16",
@@ -2186,7 +2930,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a17",
@@ -2215,7 +2971,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a22",
@@ -2244,7 +3012,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a22?tab=specs"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 35 FPS",
+            "fps": 35
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a23",
@@ -2273,7 +3053,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a24",
@@ -2302,7 +3094,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a25",
@@ -2331,7 +3135,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a25-5g-blue-black-128gb-sm-a256ezkdskz/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a26",
@@ -2360,7 +3176,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-a56-5g-a36-5g-and-a26-5g/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a32",
@@ -2389,7 +3217,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 35 FPS",
+            "fps": 35
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a33",
@@ -2418,7 +3258,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a34",
@@ -2447,7 +3299,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a35",
@@ -2476,7 +3340,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a36",
@@ -2505,7 +3381,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-a56-5g-a36-5g-and-a26-5g/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a37",
@@ -2534,7 +3422,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a42",
@@ -2563,7 +3463,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a52",
@@ -2592,7 +3504,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a52s",
@@ -2621,7 +3545,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a53",
@@ -2650,7 +3586,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a55",
@@ -2679,7 +3627,19 @@
         "name": "Samsung rasmiy Galaxy A texnik ma’lumotlari va model sahifalari",
         "url": "https://www.samsung.com/au/mobile/buying-guide/best-samsung-a-series-phone/"
       },
-      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a56",
@@ -2709,7 +3669,19 @@
         "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-a56-5g-a36-5g-and-a26-5g/"
       },
       "note": "Modelning 4G/5G va mintaqaviy versiyalari farq qilishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
-      "imageUrl": "https://api.samsungmobilepress.com/file/B9C14E432C1BF897D582FE817FC9367183CF59051B1BA191E37F356972A83FA5F2E483CAEE6B522BA5182EC2A5DEC534E5BBB11DB1CFE09ABEB42DA7DFE9582C02A952AB0C191CC44037C4AA4D5AECDF279EADD2DA9D3D510ACB58B642DEB837223F9ADA59715AED09DE235FD3D9B16D6BB2C77DFB4581F10703541C70F89707D1FA27591BC5FF5B0FE44D07BEF05D1F"
+      "imageUrl": "https://api.samsungmobilepress.com/file/B9C14E432C1BF897D582FE817FC9367183CF59051B1BA191E37F356972A83FA5F2E483CAEE6B522BA5182EC2A5DEC534E5BBB11DB1CFE09ABEB42DA7DFE9582C02A952AB0C191CC44037C4AA4D5AECDF279EADD2DA9D3D510ACB58B642DEB837223F9ADA59715AED09DE235FD3D9B16D6BB2C77DFB4581F10703541C70F89707D1FA27591BC5FF5B0FE44D07BEF05D1F",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-11",
@@ -2738,7 +3710,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product/redmi-note-11/specs/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-11s",
@@ -2767,7 +3751,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-11-pro-5g",
@@ -2796,7 +3792,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-11-pro-plus-5g",
@@ -2825,7 +3833,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-12",
@@ -2854,7 +3874,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product/redmi-note-12/specs/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-12-pro-5g",
@@ -2883,7 +3915,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-12-pro-plus-5g",
@@ -2912,7 +3956,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-13",
@@ -2941,7 +3997,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-13-pro-4g",
@@ -2970,7 +4038,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-13-pro-5g",
@@ -2999,7 +4079,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-13-pro-plus-5g",
@@ -3028,7 +4120,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product/redmi-note-13-pro-plus-5g/specs/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-14",
@@ -3057,7 +4161,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product-list/phone/redmi/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-14-pro-5g",
@@ -3086,7 +4202,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product-list/phone/redmi/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-14-pro-plus-5g",
@@ -3171,7 +4299,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product-list/phone/redmi/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-15-pro",
@@ -3200,7 +4340,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product-list/phone/redmi/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "redmi-note-15-pro-5g",
@@ -3229,7 +4381,19 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product-list/phone/redmi/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-18-pro",
@@ -3258,7 +4422,19 @@
         "name": "Apple rasmiy iPhone 18 Pro texnik tavsiflari",
         "url": "https://www.apple.com/iphone-18-pro/specs/"
       },
-      "note": "Rasmiy texnik tavsiflar; ballar TELCOMFORTning qiyosiy bahosi."
+      "note": "Rasmiy texnik tavsiflar; ballar TELCOMFORTning qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-16e",
@@ -3287,7 +4463,19 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/122208"
       },
-      "note": "Rasmiy texnik tavsiflar; ballar TELCOMFORT bahosi."
+      "note": "Rasmiy texnik tavsiflar; ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "iphone-17e",
@@ -3316,7 +4504,19 @@
         "name": "Apple rasmiy iPhone 17e sahifasi",
         "url": "https://www.apple.com/iphone/17e/"
       },
-      "note": "Rasmiy sahifa ma’lumotlari; ballar TELCOMFORT bahosi."
+      "note": "Rasmiy sahifa ma’lumotlari; ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a27",
@@ -3346,7 +4546,19 @@
         "name": "Samsung Mobile Press rasmiy Galaxy A27 5G tavsiflari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy-a27-5g?tab=specs"
       },
-      "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s26-fe",
@@ -3376,7 +4588,19 @@
         "name": "Samsung Mobile Press rasmiy Galaxy S26 FE tavsiflari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s26-fe?tab=specs"
       },
-      "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Samsung rasmiy texnik tavsiflari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a21s",
@@ -3406,7 +4630,19 @@
         "name": "Samsung Newsroom — Galaxy A21s",
         "url": "https://news.samsung.com/uk/samsung-adds-the-new-galaxy-a21s-to-the-galaxy-a-family"
       },
-      "note": "Rasmiy Samsung ma’lumotlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Rasmiy Samsung ma’lumotlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 35 FPS",
+            "fps": 35
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a31",
@@ -3436,7 +4672,19 @@
         "name": "Samsung rasmiy Galaxy A31 ma’lumotlari",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a31"
       },
-      "note": "Texnik xususiyatlar Samsung e-katalogi va rasmiy mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORT bahosi."
+      "note": "Texnik xususiyatlar Samsung e-katalogi va rasmiy mahsulot ma’lumotlariga tayangan. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 35 FPS",
+            "fps": 35
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a41",
@@ -3466,7 +4714,19 @@
         "name": "Samsung Mobile Press — Galaxy A41",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a41"
       },
-      "note": "Chipset va ayrim xususiyatlar bozor versiyasiga qarab farq qilishi mumkin. Ballar TELCOMFORT bahosi."
+      "note": "Chipset va ayrim xususiyatlar bozor versiyasiga qarab farq qilishi mumkin. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 35 FPS",
+            "fps": 35
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a51",
@@ -3497,7 +4757,19 @@
         "name": "Samsung Mobile Press — Galaxy A51",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_a51?tab=specs"
       },
-      "note": "A51 4G versiyasi. A51 5G alohida chipset va xususiyatlarga ega. Ballar TELCOMFORT bahosi."
+      "note": "A51 4G versiyasi. A51 5G alohida chipset va xususiyatlarga ega. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 35 FPS",
+            "fps": 35
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a54",
@@ -3529,7 +4801,19 @@
         "name": "Samsung Uzbekistan — Galaxy A54 5G",
         "url": "https://www.samsung.com/uz_uz/smartphones/galaxy-a/galaxy-a54-5g-awesome-white-256gb-sm-a546ezwdskz/"
       },
-      "note": "Samsung Uzbekistan texnik xususiyatlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Samsung Uzbekistan texnik xususiyatlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 50 FPS",
+            "fps": 50
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-a71",
@@ -3559,7 +4843,19 @@
         "name": "Samsung Newsroom — Galaxy A71 va A51",
         "url": "https://news.samsung.com/global/samsung-announces-new-galaxy-a71-and-galaxy-a51"
       },
-      "note": "Rasmiy Samsung ma’lumotlari. Ballar TELCOMFORT bahosi."
+      "note": "Rasmiy Samsung ma’lumotlari. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 45 FPS",
+            "fps": 45
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s10-lite",
@@ -3589,7 +4885,19 @@
         "name": "Samsung Newsroom — S10 Lite va Note10 Lite",
         "url": "https://news.samsung.com/global/samsung-brings-galaxy-to-more-people-introducing-galaxy-s10-lite-and-note10-lite"
       },
-      "note": "Rasmiy global versiya ma’lumotlari. Ballar TELCOMFORT bahosi."
+      "note": "Rasmiy global versiya ma’lumotlari. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s20-fe",
@@ -3620,7 +4928,19 @@
         "name": "Samsung Mobile Press — Galaxy S20 FE",
         "url": "https://www.samsungmobilepress.com/articles/unveiling-samsung-galaxy-s20-fe-fan-favorite-features-at-an-accessible-price-point"
       },
-      "note": "Chipset LTE/5G va hududiy variantga qarab farq qiladi. Ballar TELCOMFORT bahosi."
+      "note": "Chipset LTE/5G va hududiy variantga qarab farq qiladi. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s21-fe",
@@ -3652,7 +4972,19 @@
         "name": "Samsung Mobile Press — Galaxy S21 FE 5G",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_s21_fe_5g?tab=specs"
       },
-      "note": "Chipset hudud va operatorga qarab farq qiladi. Ballar TELCOMFORT bahosi."
+      "note": "Chipset hudud va operatorga qarab farq qiladi. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 60 FPS",
+            "fps": 60
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s25-edge",
@@ -3682,7 +5014,19 @@
         "name": "Samsung Mobile Press — Galaxy S25 Edge",
         "url": "https://www.samsungmobilepress.com/articles/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation"
       },
-      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORT bahosi."
+      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 120 FPS",
+            "fps": 120
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-s25-fe",
@@ -3712,7 +5056,19 @@
         "name": "Samsung Mobile Press — Galaxy S25 FE",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy-s25-fe?tab=specs"
       },
-      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORT bahosi."
+      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 90 FPS",
+            "fps": 90
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     },
     {
       "id": "samsung-note10-lite",
@@ -3742,7 +5098,19 @@
         "name": "Samsung Mobile Press — Galaxy Note10 Lite",
         "url": "https://www.samsungmobilepress.com/media-assets/galaxy_note10_lite?tab=specs"
       },
-      "note": "Rasmiy Samsung Mobile Press ma’lumotlari. Ballar TELCOMFORT bahosi."
+      "note": "Rasmiy Samsung Mobile Press ma’lumotlari. Ballar TELCOMFORT bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: taxminan 40 FPS",
+            "fps": 40
+          }
+        ],
+        "estimated": true,
+        "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
+      }
     }
   ]
 }
