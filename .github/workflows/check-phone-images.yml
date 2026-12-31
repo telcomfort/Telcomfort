@@ -6,10 +6,11 @@ on:
     paths:
       - "data/phone-specs.json"
       - "scripts/check-phone-images.py"
+      - "scripts/repair-dead-phone-images.py"
       - ".github/workflows/check-phone-images.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit:
@@ -17,6 +18,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Repair only confirmed dead image URLs
+        run: python3 scripts/repair-dead-phone-images.py
+      - name: Save verified image URL repairs
+        run: |
+          if ! git diff --quiet -- data/phone-specs.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/phone-specs.json
+            git commit -m "Repair confirmed broken phone image links"
+            git push
+          fi
       - name: Check all phone image URLs
         run: python3 scripts/check-phone-images.py
       - name: Upload audit report
