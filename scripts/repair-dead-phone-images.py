@@ -19,7 +19,7 @@ def verified_image(url):
         ctype = response.headers.get("Content-Type", "").lower()
         final_url = response.geturl()
     # Require a real image response and a plausible image payload.
-    signatures = (b"\\xff\\xd8\\xff", b"\\x89PNG\\r\\n\\x1a\\n", b"GIF87a", b"GIF89a", b"RIFF")
+    signatures = (bytes.fromhex("ffd8ff"), bytes.fromhex("89504e470d0a1a0a"), b"GIF87a", b"GIF89a", b"RIFF")
     return ctype.startswith("image/") and len(body) > 1000 and body.startswith(signatures), final_url
 
 data = json.loads(PATH.read_text(encoding="utf-8"))
