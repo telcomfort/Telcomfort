@@ -130,3 +130,5 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 
 # Deploy Telegram functions after product RAM migration and assistant update.
+
+# Sync the latest verified phone image catalog revision.
