@@ -1251,7 +1251,7 @@ function tcRenderComparePicker(){
  const query=String($('tcCompareSearch')?.value||'').trim().toLowerCase();
  const visible=tcCompareCatalogItems.filter(x=>{const brand=tcCompareBrandOf(x.spec),ok=tcCompareBrand==='all'||(tcCompareBrand==='other'?brand==='other':brand===tcCompareBrand);return ok&&(!query||String(x.spec.model+' '+(x.spec.aliases||[]).join(' ')).toLowerCase().includes(query))}).sort((a,b)=>Number(tcCompareSelected.includes(b.id))-Number(tcCompareSelected.includes(a.id)));
  list.innerHTML=visible.length?visible.map((x,i)=>{
-  const p=x.product,s=x.spec,pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
+  const p=x.product,s=x.spec,pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:(s?.imageUrl?[s.imageUrl]:[]));
   const checked=tcCompareSelected.includes(x.id),img=pics[0]?'<img class="tc-compare-thumb" src="'+esc(pics[0])+'" alt="'+esc(s.model)+'" loading="lazy">':'<div class="tc-compare-thumb">📱</div>';
   const storage=[...x.storages].sort((a,b)=>a.localeCompare(b,'uz',{numeric:true})).join(' / ');
   return '<label class="tc-compare-item'+(checked?' selected':'')+'"><input class="tc-compare-check" type="checkbox" data-tc-compare-id="'+esc(x.id)+'" '+(checked?'checked':'')+' '+(!checked&&tcCompareSelected.length>=2?'disabled':'')+'>'+img+'<div><h4>'+esc(s.model)+'</h4><div class="tc-compare-storage">'+(storage?esc(storage):'Xotira ko‘rsatilmagan')+'</div>'+(i===0?'<span class="tc-compare-exact">Ma’lumotlari to‘liq</span>':'')+'</div><div class="tc-compare-facts"><b>▣ '+esc(s.facts.display)+'</b><b>⚙ '+esc(s.facts.processor)+'</b><b>▰ '+esc(s.facts.battery)+'</b></div><span class="tc-compare-arrow">›</span></label>';
