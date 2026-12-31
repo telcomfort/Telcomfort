@@ -539,6 +539,22 @@ function tcSearchScore(product,query){
  if(phrase.startsWith(queryPhrase))score+=30;
  return score;
 }
+function tcSearchVariantRank(product,query){
+ const q=tcSearchTokens(query);
+ if(!q.some(t=>/^\\d{1,2}$/.test(t)))return 0;
+ const requestedVariant=q.some(t=>['pro','max','plus','ultra','mini','lite','fold','flip'].includes(t));
+ if(requestedVariant)return 0;
+ const tokens=tcSearchTokens(product.name||'');
+ const has=t=>tokens.includes(t);
+ if(has('pro')&&has('max'))return 2;
+ if(has('pro'))return 1;
+ if(has('mini'))return 3;
+ if(has('plus'))return 4;
+ if(has('ultra'))return 5;
+ if(has('lite'))return 6;
+ if(has('fold')||has('flip'))return 7;
+ return 0;
+}
 function render(){
  const q=$('search').value.trim();
  let list=allProducts.filter(p=>{
@@ -574,7 +590,7 @@ function render(){
    ?'<div class=\"small\" style=\"grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)\">“'+esc(q)+'” hozir katalogda mavjud emas. Quyida eng yaqin modellar ko‘rsatilgan.</div>'
    :'<div class=\"small\" style=\"grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)\">“'+esc(q)+'” hozir katalogda mavjud emas. Boshqa model nomi bilan qidirib ko‘ring.</div>';
  }
- if(q&&!tcSearchFallback)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
+ if(q&&!tcSearchFallback)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q)||tcSearchVariantRank(a,q)-tcSearchVariantRank(b,q)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
  if(!tcSearchFallback){
  // Tanlangan saralash: tavsiya etilgan, narx yoki qo‘shilgan sana.
  const sortMode=$('productSort')?.value||'recommended';
@@ -609,7 +625,7 @@ function render(){
   // Muqobil natijalar avlod raqamiga yaqinligi bo‘yicha tartiblanadi.
   const target=Number(tcSearchNormalize(q).split(' ').find(t=>/^\d{1,2}$/.test(t))||0);
   const gen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
-  list.sort((a,b)=>Math.abs(gen(a)-target)-Math.abs(gen(b)-target)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
+  list.sort((a,b)=>Math.abs(gen(a)-target)-Math.abs(gen(b)-target)||tcSearchVariantRank(a,q)-tcSearchVariantRank(b,q)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
  } $('count').textContent=list.length+' ta mahsulot';
  const visibleList=list.slice(0,visibleProductLimit);
 function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/^1(?:\s*ta)?$/i.test(s))return '1 ta';if(/^2(?:\s*ta)?$/i.test(s))return '2 ta';return s;}
