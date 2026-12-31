@@ -997,7 +997,8 @@
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
       },
-      "imageUrl": "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP814001.jpg?h=2939260435"
+      "imageUrl": "https://t-mobile.scene7.com/is/image/Tmusprod/Apple-iPhone-14-Midnight-backimage?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off",
+      "imageSource": "Apple/T-Mobile mahsulot rasmi"
     },
     {
       "id": "iphone-14-plus",
@@ -1210,8 +1211,8 @@
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
       },
-      "imageUrl": "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP215104.jpg?h=338657000",
-      "imageSource": "PB Tech; iPhone 15 Plus"
+      "imageUrl": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-7inch-pink?wid=5120&hei=2880&fmt=png-alpha&.v=1692923784895",
+      "imageSource": "Apple/T-Mobile mahsulot rasmi"
     },
     {
       "id": "iphone-15-pro",
@@ -3259,8 +3260,8 @@
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
       },
-      "imageUrl": "https://www.flanco.ro/media/catalog/product/cache/e53d4628cd85067723e6ea040af871ec/t/e/telefon_mobil_samsung_galaxy_a25_5g_albastru.jpg",
-      "imageSource": "Flanco; Galaxy A25 5G"
+      "imageUrl": "https://shop.samsung.com/latin/pub/media/catalog/product/s/m/sm-a256b_galaxy-a25-5g-all-logo_thumb.png",
+      "imageSource": "Samsung rasmiy do‘koni mahsulot rasmi"
     },
     {
       "id": "samsung-a26",
