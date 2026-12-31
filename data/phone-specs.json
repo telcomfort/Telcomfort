@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "description": "TELCOMFORT telefon taqqoslash bazasi. Apple, Samsung Galaxy S/Note/A va Redmi Note oilalarining asosiy modellari kiritilgan; ayrim mintaqaviy variantlar hali tekshirilmoqda.",
+  "version": 12,
+  "description": "TELCOMFORT telefon taqqoslash bazasi. Katalogda sotuvda bor-yo‘qligidan qat’i nazar, bazaga kiritilgan 122 ta model ko‘rsatiladi. O‘yin FPS ko‘rsatkichlari faqat aniq sinov manbasi mavjud bo‘lganda beriladi.",
   "models": [
     {
       "id": "honor-400-lite",
@@ -1353,7 +1353,7 @@
         "camera": "12 MP keng + 12 MP ultra-keng + 64 MP telefoto",
         "battery": "Modelga qarab batareya sig‘imi va quvvatlash farq qiladi; aniq variantni tekshirish kerak",
         "display": "6.2 dyuym Dynamic AMOLED 2X, 120 Hz",
-        "gaming": "Exynos 990 / Snapdragon 865 (hududga qarab) platformasi; o‘yin ishlashi hududiy chipset va sovitishga bog‘liq"
+        "gaming": "O‘yin FPS natijalari alohida sinov yozuvida berilgan; Exynos 990 sinov qurilmasi."
       },
       "scores": {
         "processor": 6.5,
@@ -1366,7 +1366,28 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://www.samsung.com/"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "value": "taxminan 39–40 FPS (Smooth/HD sinovlari)"
+          },
+          {
+            "name": "Arena of Valor",
+            "value": "taxminan 60 FPS"
+          },
+          {
+            "name": "Asphalt 9",
+            "value": "taxminan 59 FPS"
+          }
+        ],
+        "source": {
+          "name": "Notebookcheck — Galaxy S20 Exynos 990 sinovi",
+          "url": "https://www.notebookcheck.net/Samsung-Galaxy-S20-Smartphone-Review-High-Quality-Smartphone-with-Quirks.458910.0.html"
+        },
+        "note": "2020-yildagi Exynos 990 test qurilmasi natijalari; boshqa chipset, o‘yin versiyasi, grafik sozlama va qizish holatida FPS farq qiladi. 120 Hz ekran FPS kafolati emas."
+      }
     },
     {
       "id": "samsung-s20-plus",
