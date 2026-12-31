@@ -182,3 +182,28 @@ where id="samsung-a53";
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl',"https://down-br.img.susercontent.com/file/sg-11134201-7qveg-lhffty4hzngz75",'imageSource',"Shopee mahsulot rasmi"), updated_at=now()
 where id="redmi-note-11-pro-5g";
+
+-- Six more sourced product images.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://cdn.idealo.com/folder/Product/5738/7/5738785/s1_produktbild_max/apple-iphone-x-256gb-silber.jpg",'imageSource',"idealo mahsulot rasmi"), updated_at=now()
+where id="iphone-x";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://myline.ge/image/cache/catalog/easyphoto/184/img-1402-jpeg-1-800x800.jpeg",'imageSource',"Myline mahsulot rasmi"), updated_at=now()
+where id="iphone-xs";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://media.ldlc.com/r1600/ld/products/00/05/81/84/LD0005818428_1.jpg",'imageSource',"LDLC mahsulot rasmi"), updated_at=now()
+where id="iphone-12-mini";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.discoazul.co.uk/uploads/media/images/smartphone-xiaomi-redmi-note-11s-nfc-6gb-128gb-6-43-gris-grafito-13.jpg",'imageSource',"Discoazul mahsulot rasmi"), updated_at=now()
+where id="redmi-note-11s";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://ogo1.ru/upload/iblock/5e0/5e0be9be80a95450003b73ca307c8c97.jpeg",'imageSource',"OGO mahsulot rasmi"), updated_at=now()
+where id="samsung-s20-fe";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://img.datacomp.sk/samsung-g990b2-galaxy-s21-fe-5g-128-gb-dual-sim-fialovy_i443050.jpg",'imageSource',"Datacomp mahsulot rasmi"), updated_at=now()
+where id="samsung-s21-fe";
