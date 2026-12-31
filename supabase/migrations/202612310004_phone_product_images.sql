@@ -319,3 +319,28 @@ where id='samsung-s25-edge';
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl', 'https://media.ldlc.com/r1600/ld/products/00/06/27/30/LD0006273081.jpg', 'imageSource', 'LDLC — Galaxy S25 FE'), updated_at=now()
 where id='samsung-s25-fe';
+
+-- Additional six model images
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://expert24.com.ua/upload/iblock/10c/10cce4c8fe538ea0cf2c54ec9c2190c6.jpg', 'imageSource', 'Expert24 — Redmi Note 15 Pro+ 5G'), updated_at=now()
+where id='redmi-note-15-pro-plus-5g';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://mediasb2c.mts.rs/medias/iPhone-16e-Black-Aluminum-2.png', 'imageSource', 'MTS — Apple iPhone 16e'), updated_at=now()
+where id='iphone-16e';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.eberry.cz/skycms/public/images/339/223/large/samsma217fzkueue.jpg', 'imageSource', 'eberry — Galaxy A21s'), updated_at=now()
+where id='samsung-a21s';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.beebom.com/mobile/samsung-galaxy-a31-front-and-back-4.0.png', 'imageSource', 'Beebom — Galaxy A31'), updated_at=now()
+where id='samsung-a31';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://castore.uz/upload/iblock/8c6/oy6q257ak6163t3069senodo350p3075/smartfon-samsung-galaxy-a41-sm-a415f-dsn-64gb-black-1.jpg', 'imageSource', 'CA Store — Galaxy A41'), updated_at=now()
+where id='samsung-a41';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://news.samsung.com/us/download.php?sp=2020%2F06%2F21230103%2FA-Series_A51LTE_Blue.jpg', 'imageSource', 'Samsung Newsroom — Galaxy A51'), updated_at=now()
+where id='samsung-a51';
