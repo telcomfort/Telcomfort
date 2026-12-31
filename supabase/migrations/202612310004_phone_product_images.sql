@@ -207,3 +207,36 @@ where id="samsung-s20-fe";
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl',"https://img.datacomp.sk/samsung-g990b2-galaxy-s21-fe-5g-128-gb-dual-sim-fialovy_i443050.jpg",'imageSource',"Datacomp mahsulot rasmi"), updated_at=now()
 where id="samsung-s21-fe";
+
+-- Eight additional model-specific product images.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://daboom.ru/wp-content/uploads/2021/09/izobrazhenie-apple-iphone-13-mini-speriedi-i-szadi-min-1024x1024-optimized.jpg",'imageSource',"daboom.ru; iPhone 13 mini"), updated_at=now()
+where id="iphone-13-mini";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.pbtech.co.nz/imgprod/M/P/MPHAPP215104.jpg?h=338657000",'imageSource',"PB Tech; iPhone 15 Plus"), updated_at=now()
+where id="iphone-15-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.telecomarmenia.am/eshop/images/product/8/17274186081067.jpeg",'imageSource',"Telecom Armenia; iPhone 16 Plus"), updated_at=now()
+where id="iphone-16-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.mobilepoint.com.bd/wp-content/uploads/2022/11/Samsung-Galaxy-Note10.jpg",'imageSource',"Mobile Point BD; Galaxy Note10"), updated_at=now()
+where id="samsung-note10";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://image-us.samsung.com/SamsungUS/samsungbusiness/products/mobile/phones/galaxy-note20-5g/19_SAP_3A14V1S1_Lockup_Front_Back_MysticBronze_RGB_1200x1200.jpg",'imageSource',"Samsung rasmiy; Galaxy Note20 5G"), updated_at=now()
+where id="samsung-note20";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://i.allo.ua/media/catalog/product/cache/1/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/2/3/234234234_4.webp",'imageSource',"Allo; Galaxy A52"), updated_at=now()
+where id="samsung-a52";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://external.webstorage.gr/mmimages/image/62/92/81/46/1897899-XIAOMI-MZB0FWWEU-hero-560x560.jpg",'imageSource',"Public; Redmi Note 13 Pro 4G"), updated_at=now()
+where id="redmi-note-13-pro-4g";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://backend.gigatron.rs/media/catalog/product/i/m/image67867624e251e.jpg",'imageSource',"Gigatron; Redmi Note 14"), updated_at=now()
+where id="redmi-note-14";
