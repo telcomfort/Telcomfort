@@ -2331,3 +2331,87 @@ body.dark #tcValuationEmptyState.tc-valuation-empty{background:transparent!impor
  },{passive:true});
 })();
 </script>
+
+
+<style id="tc-compare-ios-result-polish">
+/* Faqat taqqoslash natijasining pastki qismi: iOS oynasimon ko‘rinish */
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid rgba(139,177,222,.34)!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(241,247,255,.88))!important;
+  box-shadow:0 8px 24px rgba(34,75,125,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel h4{
+  padding:0 0 8px!important;
+  border-bottom:1px solid rgba(128,163,204,.22)!important;
+  color:#173b66!important;
+  letter-spacing:-.2px!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-spec:not(.tc-demo-fps){
+  border-bottom:1px solid rgba(132,164,201,.2)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-label{
+  color:#355b84!important;
+  font-weight:750!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fact{
+  color:#536b85!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-score-track{
+  height:7px!important;
+  border:1px solid rgba(180,197,218,.32)!important;
+  border-radius:99px!important;
+  background:linear-gradient(90deg,#e9f0f8,#f7faff)!important;
+  box-shadow:inset 0 1px 2px rgba(31,61,96,.08)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-score-fill{
+  border-radius:99px!important;
+  box-shadow:0 1px 7px rgba(242,195,0,.28)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-image{
+  border:1px solid rgba(139,177,222,.32)!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#f8fbff,#eaf2fb)!important;
+  box-shadow:0 6px 18px rgba(37,76,119,.07)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-hint{
+  border:1px solid rgba(139,177,222,.22)!important;
+  border-radius:11px!important;
+  background:rgba(242,247,253,.82)!important;
+  color:#627a94!important;
+}
+@media(max-width:390px){
+  #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel{
+    border-radius:14px!important;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel,
+  #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-image{
+    animation:tcCompareGlassIn .32s ease-out both;
+  }
+  @keyframes tcCompareGlassIn{
+    from{opacity:.82;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel{
+  border-color:rgba(139,177,222,.2)!important;
+  background:linear-gradient(145deg,rgba(22,43,67,.96),rgba(13,29,48,.94))!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel h4,
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-label{color:#dcecff!important}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fact{color:#b4c8de!important}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-image{
+  border-color:#ffffff20!important;
+  background:linear-gradient(145deg,#1a3552,#10243b)!important;
+}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-hint{
+  background:rgba(25,49,74,.8)!important;color:#b9cde2!important;
+}
+</style>
