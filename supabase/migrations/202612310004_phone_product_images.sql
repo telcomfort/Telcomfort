@@ -294,3 +294,28 @@ where id='samsung-s10-lite';
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl', 'https://www.e-shop.gr/images/TEL/ART2/TEL.092546_1.jpg', 'imageSource', 'e-shop — Galaxy Note10 Lite'), updated_at=now()
 where id='samsung-note10-lite';
+
+-- Additional six Samsung model images
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.lastprice.co.il/uploadimages/S22-16.jpg', 'imageSource', 'LastPrice — Galaxy S22 5G'), updated_at=now()
+where id='samsung-s22';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.obchod-samsung.cz/files/photos/1600/2/278c3bd23f3f71c37ebe62d5fba14a740994e246.webp', 'imageSource', 'obchod-samsung.cz — Galaxy A26 5G'), updated_at=now()
+where id='samsung-a26';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://mobileplanet.ua/uploads/product/2025-05-05/samsung-galaxy-a36-5g-8-256gb-awesome-white-sm-a36-338699.webp', 'imageSource', 'MobilePlanet — Galaxy A36 5G'), updated_at=now()
+where id='samsung-a36';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://castore.uz/upload/iblock/f53/lmqj1n20wz7rlzv2hfmiqmwvlrjppsjq/smartfon-samsung-galaxy-a37-5g-sm-a376e-ds-256gb-awesome-lavender.jpg', 'imageSource', 'CA Store — Galaxy A37 5G'), updated_at=now()
+where id='samsung-a37';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://touch.com.ua/upload/iblock/f24/cos3nu47i0vgxzhv13mo44jq7fkh6eu4.jpg', 'imageSource', 'TOUCH — Galaxy S25 Edge'), updated_at=now()
+where id='samsung-s25-edge';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://media.ldlc.com/r1600/ld/products/00/06/27/30/LD0006273081.jpg', 'imageSource', 'LDLC — Galaxy S25 FE'), updated_at=now()
+where id='samsung-s25-fe';
