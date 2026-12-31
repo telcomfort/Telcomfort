@@ -1371,23 +1371,17 @@
         "games": [
           {
             "name": "PUBG Mobile",
-            "value": "taxminan 39–40 FPS (Smooth/HD sinovlari)"
-          },
-          {
-            "name": "Arena of Valor",
-            "value": "taxminan 60 FPS"
-          },
-          {
-            "name": "Asphalt 9",
-            "value": "taxminan 59 FPS"
+            "value": "O‘rtacha 39.4 FPS (Smooth, Exynos 990 sinovi)",
+            "fps": 39.4
           }
         ],
         "source": {
-          "name": "Notebookcheck — Galaxy S20 Exynos 990 sinovi",
+          "name": "Notebookcheck — Galaxy S20 sinovi",
           "url": "https://www.notebookcheck.net/Samsung-Galaxy-S20-Smartphone-Review-High-Quality-Smartphone-with-Quirks.458910.0.html"
         },
-        "note": "2020-yildagi Exynos 990 test qurilmasi natijalari; boshqa chipset, o‘yin versiyasi, grafik sozlama va qizish holatida FPS farq qiladi. 120 Hz ekran FPS kafolati emas."
-      }
+        "note": "Notebookcheck sinovida PUBG Mobile 0.17.0 versiyasida Smooth sozlamasida o‘rtacha 39.4 FPS (35–42 FPS) qayd etilgan. Natija Exynos 990 sinov qurilmasiga tegishli; boshqa chipset va o‘yin versiyasida farq qiladi."
+      },
+      "imageUrl": "https://api.samsungmobilepress.com/file/CB6814F3B827117DE81CB4217CEF4B0CE06A8258F8816B8380620A18A0260E65BF2BAB5D5B851997D3B3093C0E80E8D86B68C701EDFCA26E05788F06629273C944324155B9E0076E334284371AE817D0E2FBA60F2C7094F174FBF242B24BDA027206F9E6582D29260A53E290575176EFCA8A57648E7D28F707EE460C2C4FE15EF534EDA13D1B17557833ABB78B0D7993"
     },
     {
       "id": "samsung-s20-plus",
