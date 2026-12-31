@@ -128,3 +128,32 @@ where id='samsung-galaxy-a52s-5g';
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl','https://kainos-img.dgn.lt/photos2_25_155622173/img.jpg','imageSource','Kainos mahsulot rasmi; Redmi Note 12 Pro 5G'), updated_at=now()
 where id='redmi-note-12-pro-5g';
+
+-- Seven additional model-specific product images.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://media.ldlc.com/r1600/ld/products/00/06/06/45/LD0006064506_0006064534_0006064555.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; iPhone 15 Pro Max'), updated_at=now()
+where id="iphone-15-pro-max";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://static01.galaxus.com/productimages/5/9/1/2/4/1/9/2/6/5/8/3/0/9/0/0/6/2/7ff4ca9c-9ea3-4318-b04a-51a391dfaedc_cropped.jpg_sea.jpeg",'imageSource','Internetdagi mos model mahsulot rasmi; iPhone 16 Pro Max'), updated_at=now()
+where id="iphone-16-pro-max";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://cdn.new-brz.net/app/public/models/SM-S916BLIGSEK/large/w/230419160024205058.webp",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy S23+'), updated_at=now()
+where id="samsung-s23-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://cdn.beebom.com/mobile/samsung-galaxy-s24-plus-front-and-back-1.png",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy S24+'), updated_at=now()
+where id="samsung-s24-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://visanta.com/79504-large_default/xiaomi-redmi-note-12-pro-plus-5g-8ram-256gb-negro.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; Redmi Note 12 Pro+ 5G'), updated_at=now()
+where id="redmi-note-12-pro-plus-5g";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://cdn.new-brz.net/app/public/models/REDMINOTE14PROPLUS5G-8256MBK/large/w/250325130012346155.webp",'imageSource','Internetdagi mos model mahsulot rasmi; Redmi Note 14 Pro+ 5G'), updated_at=now()
+where id="redmi-note-14-pro-plus-5g";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.phoneplacekenya.com/wp-content/uploads/2022/06/Samsung-Galaxy-A54-5G-b.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy A54 5G'), updated_at=now()
+where id="samsung-a54";
