@@ -1664,7 +1664,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://image.vandenborre.be/WEB/images/products/superzoom/apple_iphone-17-pmax-512gb-oran_7654170_1.jpg",
+      "imageSource": "Vanden Borre — iPhone 17 Pro Max"
     },
     {
       "id": "samsung-note8",
@@ -4499,7 +4501,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://cdn.cimri.io/image/1000x1000/xiaomi-redmi-note-15-pro-512gb-12gb-ram_1027328606.jpg",
+      "imageSource": "Cimri — Redmi Note 15 Pro"
     },
     {
       "id": "redmi-note-15-pro-5g",
@@ -4583,7 +4587,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://media.techoper.com/mobiles/apple/apple-iphone-18-pro/apple-iphone-18-pro-techoper.webp?v=1790319515",
+      "imageSource": "⚠ Taxminiy konsept rasm — Techoper, iPhone 18 Pro"
     },
     {
       "id": "iphone-16e",
@@ -4667,7 +4673,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17e.png",
+      "imageSource": "Apple Support — iPhone 17e"
     },
     {
       "id": "samsung-a27",
