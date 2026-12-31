@@ -19,6 +19,7 @@ on:
       - "supabase/migrations/202612310001_phone_comparison_specs.sql"
       - "supabase/migrations/202612310002_phone_comparison_enrichment.sql"
       - "supabase/migrations/202612310003_phone_comparison_fps_estimates.sql"
+      - "supabase/migrations/202612310004_phone_product_images.sql"
       - ".github/workflows/deploy-telegram-function.yml"
   workflow_dispatch:
 
