@@ -505,7 +505,7 @@ body.dark #tcCompareModal .tc-compare-bottom{
 </section>
  </div>
 </div>
-<div class="tc-feature-modal" id="tcCompareModal" hidden><div class="tc-feature-box tc-compare-box" role="dialog" aria-modal="true" aria-labelledby="tcCompareTitle"><button class="tc-feature-close" type="button" data-tc-close="tcCompareModal" aria-label="Yopish">×</button><div class="tc-compare-heading"><div class="tc-compare-mark">⚖</div><div><h3 id="tcCompareTitle">Telefonlarni taqqoslash</h3><p>Davom etish uchun 2 ta model tanlang</p></div></div><div class="tc-compare-picked" id="tcComparePicked" aria-live="polite"><span class="tc-compare-picked-label">Tanlangan telefonlar</span><div class="tc-compare-picked-names" id="tcComparePickedNames">Hali telefon tanlanmagan</div><button type="button" id="tcCompareChangePhones">O‘zgartirish</button></div><label class="tc-compare-search"><span>⌕</span><input id="tcCompareSearch" type="search" placeholder="Telefon modelini yozing..." autocomplete="off"></label><div class="tc-compare-filters" id="tcCompareFilters"><button type="button" class="active" data-brand="all">Barchasi</button><button type="button" data-brand="Apple">iPhone</button><button type="button" data-brand="Samsung">Samsung</button><button type="button" data-brand="Xiaomi">Xiaomi</button><button type="button" data-brand="other">Boshqa</button></div><div class="tc-compare-progress" id="tcCompareProgress" aria-live="polite"><strong>📚 Ma’lumotlar to‘ldirilishi</strong><div class="tc-compare-progress-track"><span id="tcCompareProgressFill"></span></div><p id="tcCompareProgressText">Rasmlar: tekshirilmoqda · FPS: tekshirilmoqda</p></div><div class="tc-compare-list" id="tcCompareSelects"><p class="tc-feature-note">Modellar yuklanmoqda...</p></div><div class="tc-compare-bottom" id="tcCompareBottom"><button type="button" class="tc-compare-move" id="tcCompareMove" aria-label="Tanlash panelini tepaga yoki pastga ko‘chirish" title="Tepaga/pastga ko‘chirish">↕</button><span id="tcCompareSelectedCount">Tanlangan: 0 ta model</span><button type="button" id="tcCompareStart" disabled>⚖ Taqqoslashni boshlash</button></div><div id="tcCompareResult"></div></div></div>
+<div class="tc-feature-modal" id="tcCompareModal" hidden><div class="tc-feature-box tc-compare-box" role="dialog" aria-modal="true" aria-labelledby="tcCompareTitle"><button class="tc-feature-close" type="button" data-tc-close="tcCompareModal" aria-label="Yopish">×</button><div class="tc-compare-heading"><div class="tc-compare-mark">⚖</div><div><h3 id="tcCompareTitle">Telefonlarni taqqoslash</h3><p>Davom etish uchun 2 ta model tanlang</p></div></div><div class="tc-compare-picked" id="tcComparePicked" aria-live="polite"><span class="tc-compare-picked-label">Tanlangan telefonlar</span><div class="tc-compare-picked-names" id="tcComparePickedNames">Hali telefon tanlanmagan</div><button type="button" id="tcCompareChangePhones">O‘zgartirish</button></div><label class="tc-compare-search"><span>⌕</span><input id="tcCompareSearch" type="search" placeholder="Telefon modelini yozing..." autocomplete="off"></label><div class="tc-compare-filters" id="tcCompareFilters"><button type="button" class="active" data-brand="all">Barchasi</button><button type="button" data-brand="Apple">iPhone</button><button type="button" data-brand="Samsung">Samsung</button><button type="button" data-brand="Xiaomi">Xiaomi</button><button type="button" data-brand="other">Boshqa</button></div><div class="tc-compare-progress" id="tcCompareProgress" aria-live="polite"><strong>📚 Ma’lumotlar to‘ldirilishi</strong><div class="tc-compare-progress-track"><span id="tcCompareProgressFill"></span></div><p id="tcCompareProgressText">Rasmlar: tekshirilmoqda · FPS: tekshirilmoqda</p></div><div class="tc-compare-list" id="tcCompareSelects"><p class="tc-feature-note">Modellar yuklanmoqda...</p></div><div class="tc-compare-bottom" id="tcCompareBottom"><span id="tcCompareSelectedCount">Tanlangan: 0 ta model</span><button type="button" id="tcCompareStart" disabled>⚖ Taqqoslashni boshlash</button></div><div id="tcCompareResult"></div></div></div>
 <div class="tc-feature-modal" id="tcTradeModal" hidden><div class="tc-feature-box" role="dialog" aria-modal="true" aria-labelledby="tcTradeTitle"><button class="tc-feature-close" type="button" data-tc-close="tcTradeModal" aria-label="Yopish">×</button><h3 id="tcTradeTitle">Telefoningizni baholating</h3><p id="tcTradeIntro">Bu yerda avtomatik narx va’da qilinmaydi. Ma’lumotlaringiz TELCOMFORT mutaxassisiga yuboriladi, yakuniy baho tekshiruvdan keyin aytiladi.</p><div id="tcValuationEmptyState" class="tc-valuation-empty" hidden><button type="button" class="tc-valuation-empty-button" id="tcValuationEmptyStart">📱 Telefonni baholatish</button></div><form class="tc-trade-form" id="tcTradeForm">
 <div class="tc-trade-grid">
 <label>Telefon modeli<input name="model" required placeholder="Masalan: iPhone 13 Pro"></label>
@@ -1379,7 +1379,6 @@ function tcRenderComparePicker(){
  tcUpdateCompareCount();
 }
 function tcUpdateCompareCount(){const count=$('tcCompareSelectedCount'),start=$('tcCompareStart'),names=$('tcComparePickedNames'),modal=$('tcCompareModal');if(modal)modal.classList.toggle('tc-compare-has-selection',tcCompareSelected.length>0);if(count)count.textContent='Tanlangan: '+tcCompareSelected.length+' ta model';if(start)start.disabled=tcCompareSelected.length!==2;if(names){const chosen=tcCompareSelected.map(id=>tcCompareCatalogItems.find(x=>String(x.id)===String(id))?.spec?.model).filter(Boolean);names.textContent=chosen.length?chosen.join('  ↔  '):'Hali telefon tanlanmagan';}}
-$('tcCompareMove')?.addEventListener('click',()=>{const modal=$('tcCompareModal'),bar=$('tcCompareBottom'),search=$('tcCompareSearch')?.closest('.tc-compare-search');if(!modal||!bar||!search)return;const up=!modal.classList.contains('tc-compare-bar-up');modal.classList.toggle('tc-compare-bar-up',up);if(up)bar.parentNode.insertBefore(bar,search);else bar.parentNode.insertBefore(bar,$('tcCompareResult'));$('tcCompareMove').textContent=up?'↓':'↕';});
 $('tcCompareSearch')?.addEventListener('input',tcRenderComparePicker);
 $('tcCompareFilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;tcCompareBrand=b.dataset.brand;$('tcCompareFilters').querySelectorAll('[data-brand]').forEach(x=>x.classList.toggle('active',x===b));tcRenderComparePicker()});
 $('tcCompareStart')?.addEventListener('click',()=>{tcRenderCompare();$('tcCompareModal')?.classList.add('tc-compare-results-mode');$('tcCompareResult')?.scrollTo({top:0,behavior:'smooth'});});
@@ -2306,7 +2305,29 @@ body.dark #tcValuationEmptyState.tc-valuation-empty{background:transparent!impor
 </style>
 </body></html>
 
-<style id="tc-compare-remove-empty-gap">
-/* Natija hali yo‘q paytda bo‘sh natija konteyneri pastda ortiqcha joy egallamasin */
-#tcCompareModal #tcCompareResult:empty{display:none!important;flex:0 0 0!important;margin:0!important;padding:0!important}
+
+<style id="tc-compare-final-flow">
+/* Natija bo‘sh turganda joy egallamasin; tanlash paneli faqat tanlash oynasida qolsin */
+#tcCompareModal #tcCompareResult:empty{display:none!important;flex:0 0 0!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}
+#tcCompareModal .tc-compare-bottom{order:5!important}
+#tcCompareModal .tc-compare-bottom .tc-compare-move{display:none!important}
+#tcCompareModal.tc-compare-results-mode .tc-compare-bottom{display:none!important}
 </style>
+<script id="tc-compare-swipe-back">
+(()=>{
+ const modal=document.getElementById('tcCompareModal');
+ const result=document.getElementById('tcCompareResult');
+ if(!modal||!result)return;
+ let startY=0,startX=0;
+ result.addEventListener('touchstart',e=>{const t=e.touches&&e.touches[0];if(t){startY=t.clientY;startX=t.clientX;}},{passive:true});
+ result.addEventListener('touchend',e=>{
+  const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+  const dy=t.clientY-startY,dx=t.clientX-startX;
+  if(modal.classList.contains('tc-compare-results-mode')&&dy>85&&Math.abs(dy)>Math.abs(dx)*1.25&&result.scrollTop<=2){
+   modal.classList.remove('tc-compare-results-mode');
+   document.getElementById('tcCompareSelects')?.scrollIntoView({behavior:'smooth',block:'start'});
+   document.getElementById('tcCompareSearch')?.focus({preventScroll:true});
+  }
+ },{passive:true});
+})();
+</script>
