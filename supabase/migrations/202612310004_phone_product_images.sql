@@ -344,3 +344,36 @@ where id='samsung-a41';
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl', 'https://news.samsung.com/us/download.php?sp=2020%2F06%2F21230103%2FA-Series_A51LTE_Blue.jpg', 'imageSource', 'Samsung Newsroom — Galaxy A51'), updated_at=now()
 where id='samsung-a51';
+
+-- Additional eight model images
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://sotohit.ru/d/iphone_17_lavander_4.png', 'imageSource', 'Sotohit — iPhone 17'), updated_at=now()
+where id='iphone-17';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://creativehub.teliacompany.com/m/4ad5d7bdee9e5b2e/webimage-apple-iphone-air-sky-blue-01.png', 'imageSource', 'Telia — iPhone Air'), updated_at=now()
+where id='iphone-17-air';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://bfasset.costco-static.com/U447IH35/as/js99z6rqvfmpj7z9m64qcm/4000443636-894_cobaltviolet_1?auto=webp&format=jpg', 'imageSource', 'Costco — Galaxy S26+'), updated_at=now()
+where id='samsung-s26-plus';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.avxperten.dk/images/product/304098/800x800/d4d28632-eb3b-4b1d-9fd1-010372595cc1.jpg', 'imageSource', 'AVXperten — Redmi Note 15'), updated_at=now()
+where id='redmi-note-15';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.otelo.de/files/2026-01/Redmi-Note-15-Pro-5G_P16_Titanium_Kombi_freeDisplay_1000px.png', 'imageSource', 'Otelo — Redmi Note 15 Pro 5G'), updated_at=now()
+where id='redmi-note-15-pro-5g';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.tet.lv/tetveikals-prd-images/product_popup_image/products/viedtelefons-samsung-galaxy-a27-black-5-6a323cd7e1255.jpg', 'imageSource', 'Tet — Galaxy A27 5G'), updated_at=now()
+where id='samsung-a27';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.samsungmobile.co.il/pub/media/catalog/product/cache/07c27feb0b57ff821c444b41a5827060/e/0/E000001194_0-17884961561746791.jpg', 'imageSource', 'Samsung Mobile — Galaxy S26 FE'), updated_at=now()
+where id='samsung-s26-fe';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp', 'imageSource', 'Price in Kenya — iPhone 18 Pro Max'), updated_at=now()
+where id='iphone-18-pro-max';
