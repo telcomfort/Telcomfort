@@ -1307,7 +1307,7 @@ function tcLoadPhoneSpecs(){
   const fallback=await response.json();
   const localModels=Array.isArray(fallback.models)?fallback.models:[];
   const byId=new Map(localModels.map(item=>[String(item.id||tcNormalizePhoneName(item.model)),item]));
-  let remoteCount=0;
+  let remoteCount=0,remoteCompleteCount=0;
   try{
    const {data,error}=await db.from('phone_comparison_specs').select('payload').order('model');
    if(error)throw error;
@@ -1318,6 +1318,7 @@ function tcLoadPhoneSpecs(){
      const local=byId.get(id);
      if(!local)return;
      remoteCount++;
+     if(remote.imageUrl&&Array.isArray(remote.fps?.games)&&remote.fps.games.length)remoteCompleteCount++;
      const remoteGames=Array.isArray(remote.fps?.games)?remote.fps.games:[];
      const localGames=Array.isArray(local.fps?.games)?local.fps.games:[];
      const remoteHasMeasured=remoteGames.length>0&&!remote.fps?.estimated;
@@ -1335,7 +1336,7 @@ function tcLoadPhoneSpecs(){
    }
   }catch(_error){}
   const models=localModels.map(item=>byId.get(String(item.id||tcNormalizePhoneName(item.model)))||item);
-  const allRemoteComplete=remoteCount===localModels.length;
+  const allRemoteComplete=remoteCount===localModels.length&&remoteCompleteCount===localModels.length;
   fallback.models=models;
   fallback.source=allRemoteComplete?'Supabase':'Supabase + zaxira';
   return fallback;
