@@ -88,3 +88,18 @@ set payload = payload || jsonb_build_object(
   'imageSource','Apple mahsulot tasviri; The Apple Wiki'
 ), updated_at=now()
 where id='iphone-14-pro-max';
+
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://theapplewiki.com/images/applewiki/7/77/IPhone_XR.png',
+  'imageSource','Apple mahsulot tasviri; The Apple Wiki'
+), updated_at=now()
+where id='iphone-xr';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://theapplewiki.com/images/applewiki/3/37/IPhone_XS_Max.jpg',
+  'imageSource','Apple press-reliz mahsulot tasviri; The Apple Wiki'
+), updated_at=now()
+where id='iphone-xs-max';
