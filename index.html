@@ -2176,17 +2176,13 @@ body.dark #tcValuationEmptyState.tc-valuation-empty{background:transparent!impor
 #tcTradeForm[hidden]{display:none!important}
 #tcValuationResult[hidden]{display:none!important}
 #tcValuationResult:not([hidden]){display:block!important}
+/* Telefon tanlash oynasi: ekranni to'liq ishlatish */
+#tcCompareModal{padding:4px!important;align-items:stretch!important;place-items:stretch!important}
+#tcCompareModal .tc-compare-box{width:100%;height:calc(100vh - 8px);height:calc(100dvh - 8px);max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px);min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#tcCompareModal .tc-compare-list{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:30px;scroll-padding-bottom:30px}
+@supports(height:100dvh){#tcCompareModal .tc-compare-box{height:calc(100dvh - 8px);max-height:calc(100dvh - 8px)}}
 </style>
 
 </body></html>
 
 
-/* Telefon tanlash oynasi: ekranni to'liqroq ishlatish va ro'yxatni oxirigacha aylantirish */
-#tcCompareModal{padding:6px;align-items:stretch}
-#tcCompareModal .tc-compare-box{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);min-height:0;overflow:hidden}
-#tcCompareModal .tc-compare-list{flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:28px;scroll-padding-bottom:28px}
-@media(max-width:520px){
- #tcCompareModal{padding:4px}
- #tcCompareModal .tc-compare-box{height:calc(100dvh - 8px);max-height:calc(100dvh - 8px);border-radius:15px}
- #tcCompareModal .tc-compare-list{min-height:0;padding:0 11px 30px;scroll-padding-bottom:30px}
-}
