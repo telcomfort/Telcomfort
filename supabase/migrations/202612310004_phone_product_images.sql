@@ -394,3 +394,20 @@ where id='iphone-18-pro';
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl', 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17e.png', 'imageSource', 'Apple Support — iPhone 17e'), updated_at=now()
 where id='iphone-17e';
+
+-- Image source verification refresh (2026-12-31)
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://media.ldlc.com/r1600/ld/products/00/05/93/07/LD0005930760_1.jpg', 'imageSource', 'LDLC — iPhone 13 Pro, Alpine Blue (oldi va orqa ko‘rinish)'), updated_at=now()
+where id='iphone-13-pro';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageSource', 'LDLC — iPhone 14 Pro, Space Black (oldi va orqa ko‘rinish)'), updated_at=now()
+where id='iphone-14-pro';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageSource', 'Samsung Mobile Press — Galaxy S26 Ultra (rasmiy mahsulot tasviri)'), updated_at=now()
+where id='samsung-galaxy-s26-ultra';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.mobileciti.com.au/media/catalog/product/r/e/redmi-note-14-pro-5g-256gb-purple-5.jpg?height=1320&image-type=image&store=mobileciti&width=1000', 'imageSource', 'Mobileciti — Redmi Note 14 Pro+ 5G, Lavender Purple'), updated_at=now()
+where id='redmi-note-14-pro-plus-5g';
