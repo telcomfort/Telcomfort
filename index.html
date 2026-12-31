@@ -1278,7 +1278,7 @@ async function tcRenderGrowthFeatures(){
    product:{id:String(spec.id||tcNormalizePhoneName(spec.model)),name:spec.model,storage:'',image_url:spec.imageUrl||null},
    spec,storages:new Set()
   })).sort((a,b)=>String(a.spec.model).localeCompare(String(b.spec.model),'uz',{numeric:true,sensitivity:'base'}));
-  tcCompareSelected=[];tcCompareBrand='all';const total=tcCompareCatalogItems.length,images=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl).length,fps=tcCompareCatalogItems.filter(x=>Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,estimated=tcCompareCatalogItems.filter(x=>x.spec?.fps?.estimated).length,measured=fps-estimated,filled=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl&&Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,percent=total?Math.round(filled/total*100):0;const progressText=$('tcCompareProgressText'),progressFill=$('tcCompareProgressFill');if(progressText)progressText.textContent='Rasm: '+images+'/'+total+' ta · FPS: '+fps+'/'+total+' ta · Ikkalasi to‘liq: '+filled+'/'+total+' ta · Manba: '+(database.source||'JSON');if(progressFill)progressFill.style.width=percent+'%';tcRenderComparePicker();
+  tcCompareSelected=[];tcCompareBrand='all';const total=tcCompareCatalogItems.length,images=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl).length,withFps=tcCompareCatalogItems.filter(x=>Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,estimated=tcCompareCatalogItems.filter(x=>x.spec?.fps?.estimated).length,measured=withFps-estimated,filled=tcCompareCatalogItems.filter(x=>x.spec?.imageUrl&&Array.isArray(x.spec?.fps?.games)&&x.spec.fps.games.length).length,percent=total?Math.round(filled/total*100):0;const progressText=$('tcCompareProgressText'),progressFill=$('tcCompareProgressFill');if(progressText)progressText.textContent='Rasm: '+images+'/'+total+' ta · FPS sinovi: '+measured+'/'+total+' ta · Taxminiy FPS: '+estimated+' ta · Ikkalasi to‘liq: '+filled+'/'+total+' ta · Manba: '+(database.source||'JSON zaxira');if(progressFill)progressFill.style.width=percent+'%';tcRenderComparePicker();
  }catch(error){list.innerHTML='<p class="tc-feature-note">Telefonlar bazasini yuklab bo‘lmadi. Internetni tekshirib qayta urinib ko‘ring.</p><button type="button" class="tc-google-link" id="tcCompareLoadRetry">Qayta yuklash</button>';$('tcCompareLoadRetry')?.addEventListener('click',tcRenderGrowthFeatures)}
 }
 function tcRenderComparePicker(){
@@ -1302,13 +1302,43 @@ let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
 function tcLoadPhoneSpecs(){
  if(!tcPhoneSpecsPromise) tcPhoneSpecsPromise=(async()=>{
+  const response=await fetch('./data/phone-specs.json?v=17',{cache:'no-store'});
+  if(!response.ok)throw new Error('Telefonlar bazasi yuklanmadi');
+  const fallback=await response.json();
+  const localModels=Array.isArray(fallback.models)?fallback.models:[];
+  const byId=new Map(localModels.map(item=>[String(item.id||tcNormalizePhoneName(item.model)),item]));
+  let remoteCount=0;
   try{
    const {data,error}=await db.from('phone_comparison_specs').select('payload').order('model');
-   if(!error&&Array.isArray(data)&&data.length)return {version:16,models:data.map(row=>row.payload).filter(Boolean),source:'Supabase'};
+   if(error)throw error;
+   if(Array.isArray(data)){
+    data.forEach(row=>{
+     const remote=row?.payload;if(!remote?.model)return;
+     const id=String(remote.id||tcNormalizePhoneName(remote.model));
+     const local=byId.get(id);
+     if(!local)return;
+     remoteCount++;
+     const remoteGames=Array.isArray(remote.fps?.games)?remote.fps.games:[];
+     const localGames=Array.isArray(local.fps?.games)?local.fps.games:[];
+     const remoteHasMeasured=remoteGames.length>0&&!remote.fps?.estimated;
+     const localHasMeasured=localGames.length>0&&!local.fps?.estimated;
+     byId.set(id,{
+      ...local,...remote,
+      aliases:[...new Set([...(local.aliases||[]),...(remote.aliases||[])])],
+      facts:{...(local.facts||{}),...(remote.facts||{})},
+      scores:{...(local.scores||{}),...(remote.scores||{})},
+      imageUrl:remote.imageUrl||local.imageUrl||null,
+      imageSource:remote.imageSource||local.imageSource||'',
+      fps:(remoteHasMeasured||(!localHasMeasured&&remoteGames.length))?remote.fps:(localGames.length?local.fps:(remote.fps||local.fps))
+     });
+    });
+   }
   }catch(_error){}
-  const response=await fetch('./data/phone-specs.json?v=16',{cache:'no-cache'});
-  if(!response.ok)throw new Error('Telefonlar bazasi yuklanmadi');
-  const fallback=await response.json();fallback.source='JSON zaxira';return fallback;
+  const models=localModels.map(item=>byId.get(String(item.id||tcNormalizePhoneName(item.model)))||item);
+  const allRemoteComplete=remoteCount===localModels.length;
+  fallback.models=models;
+  fallback.source=allRemoteComplete?'Supabase':'Supabase + zaxira';
+  return fallback;
  })().catch(e=>{tcPhoneSpecsPromise=null;throw e});
  return tcPhoneSpecsPromise;
 }
