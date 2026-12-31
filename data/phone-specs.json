@@ -271,7 +271,8 @@
         },
         "note": "GameBench; PUBG Mobile sinovi. Smooth 112–120 FPS, HD 80–91 FPS, Ultra HD 53–60 FPS oralig‘i."
       },
-      "imageUrl": "https://api.samsungmobilepress.com/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891"
+      "imageUrl": "https://api.samsungmobilepress.com/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891",
+      "imageSource": "Samsung Mobile Press — Galaxy S26 Ultra (rasmiy mahsulot tasviri)"
     },
     {
       "id": "iphone-18-pro-max",
@@ -910,7 +911,8 @@
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
       },
-      "imageUrl": "https://d1eh9yux7w8iql.cloudfront.net/product_images/512403_bb0c9ea1-f956-4a4c-b7d7-d597be0a2226.jpg"
+      "imageUrl": "https://media.ldlc.com/r1600/ld/products/00/05/93/07/LD0005930760_1.jpg",
+      "imageSource": "LDLC — iPhone 13 Pro, Alpine Blue (oldi va orqa ko‘rinish)"
     },
     {
       "id": "iphone-13-pro-max",
@@ -1080,7 +1082,8 @@
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
       },
-      "imageUrl": "https://media.ldlc.com/r1600/ld/products/00/05/97/75/LD0005977520_0005977544_0005977577_0005977613.jpg"
+      "imageUrl": "https://media.ldlc.com/r1600/ld/products/00/05/97/75/LD0005977520_0005977544_0005977577_0005977613.jpg",
+      "imageSource": "LDLC — iPhone 14 Pro, Space Black (oldi va orqa ko‘rinish)"
     },
     {
       "id": "iphone-14-pro-max",
@@ -4417,7 +4420,8 @@
         },
         "note": "GameBench; PUBG Mobile 3.6.0. Smooth 39–61 FPS, HD 37–61 FPS, Ultra HD 32–42 FPS oralig‘i. Global model sinovi."
       },
-      "imageUrl": "https://cdn.new-brz.net/app/public/models/REDMINOTE14PROPLUS5G-8256MBK/large/w/250325130012346155.webp"
+      "imageUrl": "https://www.mobileciti.com.au/media/catalog/product/r/e/redmi-note-14-pro-5g-256gb-purple-5.jpg?height=1320&image-type=image&store=mobileciti&width=1000",
+      "imageSource": "Mobileciti — Redmi Note 14 Pro+ 5G, Lavender Purple"
     },
     {
       "id": "redmi-note-15",
