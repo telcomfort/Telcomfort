@@ -111,3 +111,20 @@ set payload = payload || jsonb_build_object(
   'imageSource','Xiaomi rasmiy mahsulot sahifasi'
 ), updated_at=now()
 where id='redmi-note-13-pro-5g';
+
+-- Four more model-specific product images.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl','https://i.simpalsmedia.com/marketplace/products/original/d12ec1b84d0c7ae90144b67ee576387f.jpg','imageSource','MAXIMUM mahsulot rasmi; iPhone 12 Pro Max'), updated_at=now()
+where id='iphone-12-pro-max';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl','https://cdn.cimri.io/image/1200x1200/samsung-galaxy-s21-ultra-5g-256gb-12gb-ram-siyah_873310819.jpg','imageSource','Cimri mahsulot rasmi; Samsung Galaxy S21 Ultra 5G'), updated_at=now()
+where id='samsung-galaxy-s21-ultra-5g';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl','https://img-prd-pim.poorvika.com/cdn-cgi/image/width%3D500%2Cheight%3D500%2Cquality%3D75/product/samsung-galaxy-a52s-5g-awesome-black-128gb-6gb-ram-front-back-view.png','imageSource','Poorvika mahsulot rasmi; Samsung Galaxy A52s 5G'), updated_at=now()
+where id='samsung-galaxy-a52s-5g';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl','https://kainos-img.dgn.lt/photos2_25_155622173/img.jpg','imageSource','Kainos mahsulot rasmi; Redmi Note 12 Pro 5G'), updated_at=now()
+where id='redmi-note-12-pro-5g';
