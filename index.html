@@ -2303,6 +2303,129 @@ body.dark #tcValuationEmptyState.tc-valuation-empty{background:transparent!impor
 #tcCompareModal.tc-compare-has-selection .tc-compare-bottom .tc-compare-move{min-height:28px!important;height:28px!important;width:28px!important;flex-basis:28px!important}
 @media(max-width:520px){#tcCompareModal.tc-compare-bar-up .tc-compare-bottom{margin:0 9px 7px!important;padding:7px 8px!important}#tcCompareModal.tc-compare-has-selection .tc-compare-bottom{padding:5px 8px calc(5px + env(safe-area-inset-bottom))!important}#tcCompareModal.tc-compare-has-selection .tc-compare-bottom #tcCompareStart{font-size:10px!important;padding:7px 8px!important}}
 </style>
+
+<style id="tc-compare-lower-third-redesign-v2">
+/* TELCOMFORT: faqat taqqoslash natijasining pastki texnik-taqqoslash qismi */
+#tcCompareModal.tc-compare-results-mode #tcCompareResult{
+  padding:12px 10px 28px!important;
+  scroll-padding-bottom:24px!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phones{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  align-items:stretch!important;
+  margin:0!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phone{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:9px!important;
+  padding:9px!important;
+  border:1px solid rgba(132,169,211,.32)!important;
+  border-radius:20px!important;
+  background:linear-gradient(155deg,#f8fbff 0%,#edf4fc 100%)!important;
+  box-shadow:0 8px 22px rgba(24,62,105,.08)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:6px!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-image{
+  display:grid!important;
+  place-items:center!important;
+  min-height:112px!important;
+  height:126px!important;
+  overflow:hidden!important;
+  border:1px solid #dce8f6!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#fff,#e8f1fb)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-image img{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  object-fit:contain!important;padding:5px!important;box-sizing:border-box!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-hint{
+  margin:0!important;padding:6px 7px!important;
+  border:1px solid #e0eaf6!important;border-radius:10px!important;
+  background:#f4f8fd!important;color:#627a96!important;
+  font-size:9px!important;line-height:1.35!important;text-align:center!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  gap:0!important;min-width:0!important;height:auto!important;
+  padding:11px!important;overflow:hidden!important;
+  border:1px solid rgba(132,169,211,.34)!important;border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel h4{
+  margin:0 0 10px!important;padding:0 0 9px!important;
+  border-bottom:1px solid #e3ebf5!important;
+  color:#173b63!important;font-size:13px!important;line-height:1.35!important;
+  font-weight:800!important;overflow-wrap:anywhere!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-spec{
+  min-width:0!important;margin:0 0 10px!important;padding:0 0 9px!important;
+  border-bottom:1px solid #e8eef6!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-label{
+  margin-bottom:5px!important;color:#315a83!important;
+  font-size:10px!important;line-height:1.35!important;font-weight:800!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-score-track,
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-fps-track{
+  height:7px!important;overflow:hidden!important;border-radius:99px!important;
+  background:#e7edf5!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-score-fill,
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-fps-track span{
+  height:100%!important;border-radius:99px!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fact{
+  margin-top:5px!important;color:#536b83!important;
+  font-size:9px!important;line-height:1.4!important;overflow-wrap:anywhere!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fps{
+  margin:0!important;padding:9px!important;border:1px solid #e2ebf5!important;
+  border-radius:12px!important;background:#f6f9fd!important;
+}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-fps-source{
+  display:inline-block!important;margin-top:7px!important;font-size:9px!important;
+}
+@media(max-width:430px){
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult{padding:9px 6px 24px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phones{gap:7px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phone{padding:6px!important;gap:6px!important;border-radius:15px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-image{height:100px!important;min-height:100px!important;border-radius:11px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-hint{font-size:8px!important;padding:5px 3px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel{padding:7px!important;border-radius:12px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel h4{font-size:11px!important;margin-bottom:8px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-label{font-size:9px!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fact{font-size:8px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phone{animation:tcCompareLowerRise .28s ease-out both}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phone:nth-child(2){animation-delay:.05s}
+ @keyframes tcCompareLowerRise{from{opacity:.75;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phone{
+ border-color:#ffffff20!important;background:linear-gradient(155deg,#172d46,#102238)!important;
+}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel{
+ border-color:#ffffff20!important;background:rgba(18,37,58,.92)!important;
+}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel h4,
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-label{color:#dcecff!important}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fact{color:#b7c9dc!important}
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-fps,
+body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-hint{
+ border-color:#ffffff18!important;background:#1a3551!important;color:#b7c9dc!important;
+}
+</style>
+
 </body></html>
 
 
