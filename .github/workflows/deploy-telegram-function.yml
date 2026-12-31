@@ -19,7 +19,7 @@ on:
       - "supabase/migrations/202612310001_phone_comparison_specs.sql"
       - "supabase/migrations/202612310002_phone_comparison_enrichment.sql"
       - "supabase/migrations/202612310003_phone_comparison_fps_estimates.sql"
-      - "supabase/migrations/202612310004_phone_product_images.sql"
+      - "supabase/migrations/202612310005_phone_specs_*.sql"
       - ".github/workflows/deploy-telegram-function.yml"
   workflow_dispatch:
 
@@ -83,13 +83,32 @@ jobs:
           SQL="$(cat supabase/migrations/202612310002_phone_comparison_enrichment.sql)"
           BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
           curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
-      - name: Update phone comparison product images
+      - name: Sync complete comparison database in safe batches
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          SQL="$(cat supabase/migrations/202612310004_phone_product_images.sql)"
-          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
-          curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
+          set -e
+          for FILE in supabase/migrations/202612310005_phone_specs_*.sql; do
+            echo "Applying $FILE"
+            SQL="$(cat "$FILE")"
+            BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+            curl --fail-with-body --silent --show-error --request POST \
+              --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
+              --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+              --header "Content-Type: application/json" \
+              --data "$BODY"
+          done
+      - name: Verify comparison data coverage
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          SQL="select count(*) as total, count(*) filter (where payload ? 'imageUrl') as images, count(*) filter (where jsonb_typeof(payload->'fps'->'games')='array' and jsonb_array_length(payload->'fps'->'games')>0) as fps, count(*) filter (where payload ? 'imageUrl' and jsonb_typeof(payload->'fps'->'games')='array' and jsonb_array_length(payload->'fps'->'games')>0) as both from public.phone_comparison_specs;"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: true}')"
+          curl --fail-with-body --silent --show-error --request POST \
+            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
+            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$BODY"
       - name: Create Telegram product suggestion sessions
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
