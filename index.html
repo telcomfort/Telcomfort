@@ -1316,20 +1316,17 @@ async function tcRenderCompare(){
  try{
   const database=await tcLoadPhoneSpecs();if(requestId!==tcCompareRequest)return;
   const matched=items.map(p=>({product:p,spec:tcFindPhoneSpec(p,database)}));
-  const labels=[['Kamera','camera'],['Batareya','battery'],['Ekran','display']];
+  const labels=[['Protsessor','processor'],['Kamera','camera'],['Batareya','battery'],['Ekran','display'],['O‘yin quvvati','gaming']];
   const phoneCards=matched.map(({product:p,spec})=>{
    const pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
    const image=pics.length?'<img src="'+esc(pics[0])+'" alt="'+esc(p.name)+' rasmi" loading="lazy">':'<div class="tc-compare-no-photo">📱</div>';
-   const gameScore=spec&&Number.isFinite(Number(spec.scores?.gaming))?Math.max(0,Math.min(10,Number(spec.scores.gaming))):null;
-   const gameBar=gameScore===null?'<div class="tc-score-track tc-score-empty"><span>Baholanmagan</span></div>':'<div class="tc-score-track"><div class="tc-score-fill" data-score="'+gameScore+'"></div></div>';
-   const gameBlock='<div class="tc-demo-spec tc-demo-game"><div class="tc-demo-label">O‘yin quvvati'+(gameScore!==null?' · '+gameScore.toFixed(1)+'/10':'')+'</div>'+gameBar+'<div class="tc-demo-fact">'+esc(spec?.facts?.gaming||'Ma’lumot kiritilmagan')+'</div></div>';
    const rows=labels.map(([label,key])=>{
     const score=spec&&Number.isFinite(Number(spec.scores?.[key]))?Math.max(0,Math.min(10,Number(spec.scores[key]))):null;
     const fact=spec?.facts?.[key]||'Ma’lumot kiritilmagan';
     const bar=score===null?'<div class="tc-score-track tc-score-empty"><span>Baholanmagan</span></div>':'<div class="tc-score-track"><div class="tc-score-fill" data-score="'+score+'"></div></div>';
     return '<div class="tc-demo-spec"><div class="tc-demo-label">'+label+(score!==null?' · '+score.toFixed(1)+'/10':'')+'</div>'+bar+'<div class="tc-demo-fact">'+esc(fact)+'</div></div>';
    }).join('');
-   return '<article class="tc-demo-phone"><div class="tc-demo-side"><div class="tc-demo-image">'+image+'</div><p class="tc-demo-hint">Texnik ma’lumotlar bazasiga asoslangan. Ballar TELCOMFORTning qiyosiy bahosi.</p></div><div class="tc-demo-panel"><h4>'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</h4>'+gameBlock+rows+'</div></article>';
+   return '<article class="tc-demo-phone"><div class="tc-demo-side"><div class="tc-demo-image">'+image+'</div><p class="tc-demo-hint">Texnik ma’lumotlar bazasiga asoslangan. Ballar TELCOMFORTning qiyosiy bahosi.</p></div><div class="tc-demo-panel"><h4>'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</h4>'+rows+'</div></article>';
   }).join('');
   out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div>';tcAnimateScoreBars();
  }catch(error){
