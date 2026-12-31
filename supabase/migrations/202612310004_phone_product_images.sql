@@ -377,3 +377,20 @@ where id='samsung-s26-fe';
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl', 'https://api.priceinkenya.com/media/153139/conversions/iphone-18-pro---pro-max-a-original.webp', 'imageSource', 'Price in Kenya — iPhone 18 Pro Max'), updated_at=now()
 where id='iphone-18-pro-max';
+
+-- Final four model images
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://image.vandenborre.be/WEB/images/products/superzoom/apple_iphone-17-pmax-512gb-oran_7654170_1.jpg', 'imageSource', 'Vanden Borre — iPhone 17 Pro Max'), updated_at=now()
+where id='iphone-17-pro-max';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.cimri.io/image/1000x1000/xiaomi-redmi-note-15-pro-512gb-12gb-ram_1027328606.jpg', 'imageSource', 'Cimri — Redmi Note 15 Pro'), updated_at=now()
+where id='redmi-note-15-pro';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://media.techoper.com/mobiles/apple/apple-iphone-18-pro/apple-iphone-18-pro-techoper.webp?v=1790319515', 'imageSource', '⚠ Taxminiy konsept rasm — Techoper, iPhone 18 Pro'), updated_at=now()
+where id='iphone-18-pro';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17e.png', 'imageSource', 'Apple Support — iPhone 17e'), updated_at=now()
+where id='iphone-17e';
