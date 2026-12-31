@@ -525,10 +525,29 @@ function tcSearchScore(product,query){
 }
 function render(){
  const q=$('search').value.trim();
- const list=allProducts.filter(p=>{
+ let list=allProducts.filter(p=>{
   if(chosen!=='Barchasi'&&p.category!==chosen)return false;
   return !q||tcSearchScore(p,q)>=0;
  });
+ let tcSearchNotice='';
+ if(q&&!list.length){
+  const queryTokens=tcSearchNormalize(q).split(' ').filter(Boolean);
+  const brand=queryTokens.find(t=>['iphone','samsung','galaxy','redmi','xiaomi','poco','honor'].includes(t));
+  const generation=Number(queryTokens.find(t=>/^\\d{1,2}$/.test(t))||0);
+  const suffix=queryTokens.filter(t=>['pro','max','plus','ultra','mini','lite','fold','flip'].includes(t));
+  list=allProducts.filter(p=>{
+   if(p.sold_at||(chosen!=='Barchasi'&&p.category!==chosen))return false;
+   const tokens=tcSearchNormalize(p.name||'').split(' ');
+   if(brand&&!tokens.includes(brand))return false;
+   return suffix.every(t=>tokens.includes(t));
+  }).sort((a,b)=>{
+   const getGen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
+   return (generation?Math.abs(getGen(a)-generation)-Math.abs(getGen(b)-generation):0)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true});
+  });
+  tcSearchNotice=list.length
+   ?'<div class="small" style="grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)">“'+esc(q)+'” hozir katalogda mavjud emas. Quyida shunga yaqin telefonlar ko‘rsatilgan.</div>'
+   :'<div class="small" style="grid-column:1/-1;text-align:center;padding:8px 10px;color:var(--muted,#667085)">“'+esc(q)+'” hozir katalogda mavjud emas. Boshqa model nomi bilan qidirib ko‘ring.</div>';
+ }
  if(q)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q));
  // Tanlangan saralash: tavsiya etilgan, narx yoki qo‘shilgan sana.
  const sortMode=$('productSort')?.value||'recommended';
@@ -558,7 +577,7 @@ function render(){
  $('count').textContent=list.length+' ta mahsulot';
  const visibleList=list.slice(0,visibleProductLimit);
 function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/^1(?:\s*ta)?$/i.test(s))return '1 ta';if(/^2(?:\s*ta)?$/i.test(s))return '2 ta';return s;}
- $('products').innerHTML=list.length?visibleList.map(p=>{
+ $('products').innerHTML=tcSearchNotice+(list.length?visibleList.map(p=>{
   const imgs=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
   const gallery=imgs.length?'<div class="photo" style="display:flex;overflow-x:auto;gap:5px">'+imgs.map((url,i)=>'<img loading="lazy" decoding="async" src="'+esc(url)+'" alt="'+esc(p.name)+' rasmi '+(i+1)+'" data-full-image="'+esc(url)+'" style="min-width:100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in">').join('')+'</div>':'<div class="photo">📱</div>';
   const imeiDigits=String(p.imei||'').replace(/\D/g,'');const imeiTail=imeiDigits.slice(-4);const showRam=!!p.ram&&!/iphone/i.test(String(p.name||''));const leftDetails=[p.storage?'🧠 '+p.storage:'',showRam?'💾 RAM: '+p.ram:'',p.battery?'🔋 '+p.battery:'',p.box_status?'📦 Karobka: '+p.box_status:'',p.condition?'✨ '+p.condition:''];const rightDetails=[p.sim_esim?'📶 '+tcSimLabel(p.sim_esim):'',p.region?'🌍 '+p.region:'',imeiTail?'IMEI: ••••'+imeiTail:'',p.color?'🎨 '+p.color:'',''];
