@@ -902,7 +902,21 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/121029"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "value": "HD: 58.9 FPS · Ultra HD: 43.6 FPS",
+            "fps": 58.9
+          }
+        ],
+        "source": {
+          "name": "Notebookcheck — iPhone 16 sinovi",
+          "url": "https://www.notebookcheck.net/Apple-iPhone-16-smartphone-review-More-innovations-than-one-would-think.908118.0.html"
+        },
+        "note": "GameBench sinovi; PUBG Mobile 3.4.0 versiyasi."
+      }
     },
     {
       "id": "iphone-16-plus",
@@ -1076,7 +1090,8 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/125090"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "imageUrl": "https://www.apple.com/v/iphone-17-pro/e/images/overview/welcome/hero__bsveixlwbms2_xlarge.jpg"
     },
     {
       "id": "iphone-17-pro-max",
@@ -1279,7 +1294,21 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://news.samsung.com/global/samsung-unveils-five-new-power-devices-in-the-galaxy-ecosystem-to-empower-your-work-and-play"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "value": "Smooth: 39.8 FPS",
+            "fps": 39.8
+          }
+        ],
+        "source": {
+          "name": "Notebookcheck — Galaxy Note20 Ultra sinovi",
+          "url": "https://www.notebookcheck.net/Samsung-Galaxy-Note20-Ultra-review-Smartphone-with-powerful-features-and-S-Pen-included.492190.0.html"
+        },
+        "note": "PUBG Mobile 0.19.0 sinovi; grafik sozlamalari bo‘yicha natija deyarli 40 FPS bilan cheklangan."
+      }
     },
     {
       "id": "samsung-s10e",
@@ -1910,7 +1939,27 @@
         "name": "Samsung rasmiy mahsulot ma’lumotlari",
         "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
       },
-      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Chipset yoki ayrim funksiyalar hududiy variantga qarab farqlanishi mumkin. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "imageUrl": "https://api.samsungmobilepress.com/file/C795681BABCE11504609915AA7D1D287D7FCF7C7ABA5825DA1DC3A9E54EFA5908293CCCD1C5A1B6DD7BF698EFF3D9E88E0E17E1BA70EC47C5ECFFBE27951CE8578294EE7F404B012885C3A534120FBECD8D5EB98E18EE0B75A596BE55A81F866B9596FDA163DC89A5420C408EDAC4745E29FD977105A72580F40B43340B3606E",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "value": "Smooth: 118.5 FPS · HD: 89.1 FPS · Ultra HD: 59.4 FPS",
+            "fps": 118.5
+          },
+          {
+            "name": "Genshin Impact",
+            "value": "Lowest: 59.5 FPS · Highest: 59.7 FPS",
+            "fps": 59.5
+          }
+        ],
+        "source": {
+          "name": "Notebookcheck — Galaxy S26 sinovi",
+          "url": "https://www.notebookcheck.net/Exynos-and-more-battery-power-make-it-a-star-Samsung-Galaxy-S26-review.1284566.0.html"
+        },
+        "note": "GameBench sinovi; grafik sozlamasiga qarab FPS o‘zgaradi."
+      }
     },
     {
       "id": "samsung-s26-plus",
