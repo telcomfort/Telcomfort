@@ -209,7 +209,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://images.samsung.com/is/image/samsung/assets/us/smartphones/galaxy-a57-5g/03202026/A57_03-1_FT02-Design_PC.jpg?$1440_N_JPG$=",
+      "imageSource": "Samsung rasmiy mahsulot sahifasi"
     },
     {
       "id": "samsung-galaxy-s26-ultra",
@@ -931,7 +933,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://theapplewiki.com/images/applewiki/7/7d/IPhone_13_Pro_Max.png",
+      "imageSource": "Apple mahsulot tasviri; The Apple Wiki"
     },
     {
       "id": "iphone-14",
@@ -1097,7 +1101,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://theapplewiki.com/images/applewiki/5/58/IPhone_14_Pro_Max.png",
+      "imageSource": "Apple mahsulot tasviri; The Apple Wiki"
     },
     {
       "id": "iphone-15",
@@ -1918,7 +1924,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Galaxy_S10e.png",
+      "imageSource": "Wikimedia Commons; Galaxy S10e tasviri, CC BY 3.0"
     },
     {
       "id": "samsung-s10-plus",
