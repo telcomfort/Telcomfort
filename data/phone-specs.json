@@ -176,7 +176,35 @@
         "name": "Samsung Global rasmiy Galaxy S26 taqdimoti",
         "url": "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
       },
-      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Rasmiy Samsung texnik ma’lumotlari. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: 118.4 FPS",
+            "fps": 118.4
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "HD",
+            "value": "HD: 89.1 FPS",
+            "fps": 89.1
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "Ultra HD",
+            "value": "Ultra HD: 59.7 FPS",
+            "fps": 59.7
+          }
+        ],
+        "source": {
+          "name": "Samsung Galaxy S26 Ultra sinovi",
+          "url": "https://www.notebookcheck.net/Blocks-prying-eyes-Samsung-Galaxy-S26-Ultra-review.1278349.0.html"
+        },
+        "note": "GameBench; PUBG Mobile sinovi. Smooth 112–120 FPS, HD 80–91 FPS, Ultra HD 53–60 FPS oralig‘i."
+      },
+      "imageUrl": "https://api.samsungmobilepress.com/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891"
     },
     {
       "id": "iphone-18-pro-max",
@@ -1032,7 +1060,34 @@
         "name": "Apple rasmiy texnik tavsiflari",
         "url": "https://support.apple.com/en-us/125089"
       },
-      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan."
+      "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: 76.9 FPS",
+            "fps": 76.9
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "HD",
+            "value": "HD: 57.7 FPS",
+            "fps": 57.7
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "Ultra HD",
+            "value": "Ultra HD: 38.9 FPS",
+            "fps": 38.9
+          }
+        ],
+        "source": {
+          "name": "Apple iPhone 17 sinovi",
+          "url": "https://www.notebookcheck.net/Apple-iPhone-17-smartphone-review-The-best-iPhone-of-the-year-is-unbelievably-close-to-an-iPhone-Pro.1129296.0.html"
+        },
+        "note": "GameBench; PUBG Mobile 4.0.0. Sinovdagi qurilma natijasi, boshqa versiya yoki yangilanishda FPS farq qilishi mumkin."
+      }
     },
     {
       "id": "iphone-17-air",
@@ -1091,7 +1146,34 @@
         "url": "https://support.apple.com/en-us/125090"
       },
       "note": "Texnik tavsiflar Apple rasmiy sahifasidan. 0–10 baholar TELCOMFORTning taxminiy qiyosiy bahosi; batareya balli mAh emas, umumiy avlod va o‘lchamga asoslangan.",
-      "imageUrl": "https://www.apple.com/v/iphone-17-pro/e/images/overview/welcome/hero__bsveixlwbms2_xlarge.jpg"
+      "imageUrl": "https://www.apple.com/v/iphone-17-pro/e/images/overview/welcome/hero__bsveixlwbms2_xlarge.jpg",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: 116.6 FPS",
+            "fps": 116.6
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "HD",
+            "value": "HD: 57.3 FPS",
+            "fps": 57.3
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "Ultra HD",
+            "value": "Ultra HD: 38.4 FPS",
+            "fps": 38.4
+          }
+        ],
+        "source": {
+          "name": "Apple iPhone 17 Pro sinovi",
+          "url": "https://www.notebookcheck.net/Apple-iPhone-17-Pro-review-Faster-longer-further-Is-that-enough.1140998.0.html"
+        },
+        "note": "GameBench; PUBG Mobile sinovi. Smooth rejimida 88–120 FPS oralig‘i qayd etilgan; boshqa versiya yoki yangilanishda natija farq qiladi."
+      }
     },
     {
       "id": "iphone-17-pro-max",
@@ -3032,7 +3114,34 @@
         "name": "Xiaomi rasmiy Redmi mahsulot sahifalari",
         "url": "https://www.mi.com/global/product/redmi-note-14-pro-plus-5g/specs/"
       },
-      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi."
+      "note": "Redmi Note 4G/5G va hududiy versiyalar o‘zaro farq qiladi. Ballar TELCOMFORTning taxminiy qiyosiy bahosi.",
+      "fps": {
+        "games": [
+          {
+            "name": "PUBG Mobile",
+            "setting": "Smooth",
+            "value": "Smooth: 54.4 FPS",
+            "fps": 54.4
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "HD",
+            "value": "HD: 55.4 FPS",
+            "fps": 55.4
+          },
+          {
+            "name": "PUBG Mobile",
+            "setting": "Ultra HD",
+            "value": "Ultra HD: 39.7 FPS",
+            "fps": 39.7
+          }
+        ],
+        "source": {
+          "name": "Xiaomi Redmi Note 14 Pro+ 5G sinovi",
+          "url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-14-Pro-5G-review-Mid-range-heavyweight-with-a-200-MPix-camera.963252.0.html"
+        },
+        "note": "GameBench; PUBG Mobile 3.6.0. Smooth 39–61 FPS, HD 37–61 FPS, Ultra HD 32–42 FPS oralig‘i. Global model sinovi."
+      }
     },
     {
       "id": "redmi-note-15",
