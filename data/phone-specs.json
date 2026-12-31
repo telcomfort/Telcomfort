@@ -1665,7 +1665,9 @@
         ],
         "estimated": true,
         "note": "Taxminiy: chipset quvvati va o‘xshash telefonlar sinoviga qarab hisoblangan. Bu modelning bevosita FPS sinovi emas; o‘yin versiyasi, grafik sozlamasi, qizish va hududiy chipsetga qarab farq qiladi."
-      }
+      },
+      "imageUrl": "https://static.papergeek.fr/2017/08/galaxy-note-8-tout-savoir.jpg",
+      "imageNote": "Rasm internetdagi Samsung Galaxy Note8 tasviridan olingan; rang va ko‘rinish namunaviy."
     },
     {
       "id": "samsung-note9",
