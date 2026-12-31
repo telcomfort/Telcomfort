@@ -1363,7 +1363,19 @@ function tcRenderComparePicker(){
   return '<label class="tc-compare-item'+(checked?' selected':'')+'"><input class="tc-compare-check" type="checkbox" data-tc-compare-id="'+esc(x.id)+'" '+(checked?'checked':'')+' '+(!checked&&tcCompareSelected.length>=2?'disabled':'')+'>'+img+'<div><h4>'+esc(s.model)+'</h4><div class="tc-compare-storage">'+(storage?esc(storage):'Xotira ko‘rsatilmagan')+'</div>'+(tcCompareIsComplete(s)?'<span class="tc-compare-exact">Ma’lumotlari to‘liq</span>':'<span class="tc-compare-exact">Ma’lumot qisman</span>')+'</div><div class="tc-compare-facts"><b>▣ '+esc(s.facts.display)+'</b><b>⚙ '+esc(s.facts.processor)+'</b><b>▰ '+esc(s.facts.battery)+'</b></div><span class="tc-compare-arrow">›</span></label>';
  }).join(''):'<p class="tc-feature-note">Tanlangan filtrga mos, ma’lumotlari to‘liq model topilmadi.</p>';
  list.scrollTop=previousScrollTop;
- list.querySelectorAll('[data-tc-compare-id]').forEach(input=>input.addEventListener('change',()=>{const id=input.dataset.tcCompareId;if(input.checked){if(tcCompareSelected.length<2&&!tcCompareSelected.includes(id))tcCompareSelected.push(id);else input.checked=false}else tcCompareSelected=tcCompareSelected.filter(x=>x!==id);tcRenderComparePicker()}));
+ list.querySelectorAll('[data-tc-compare-id]').forEach(input=>input.addEventListener('change',()=>{
+  const id=input.dataset.tcCompareId;
+  if(input.checked){
+   if(tcCompareSelected.length<2&&!tcCompareSelected.includes(id))tcCompareSelected.push(id);
+   else input.checked=false;
+  }else tcCompareSelected=tcCompareSelected.filter(x=>x!==id);
+  const selected=tcCompareSelected.includes(id);
+  input.closest('.tc-compare-item')?.classList.toggle('selected',selected);
+  list.querySelectorAll('[data-tc-compare-id]').forEach(other=>{
+   other.disabled=!other.checked&&tcCompareSelected.length>=2;
+  });
+  tcUpdateCompareCount();
+ }));
  tcUpdateCompareCount();
 }
 function tcUpdateCompareCount(){const count=$('tcCompareSelectedCount'),start=$('tcCompareStart');if(count)count.textContent='Tanlangan: '+tcCompareSelected.length+' ta model';if(start)start.disabled=tcCompareSelected.length!==2}
