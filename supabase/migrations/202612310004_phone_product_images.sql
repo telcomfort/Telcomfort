@@ -58,3 +58,33 @@ on conflict (id) do update set
   payload = public.phone_comparison_specs.payload || excluded.payload,
   model = excluded.model,
   updated_at = now();
+
+
+-- Additional exact product images found in official / image-reference sources.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://images.samsung.com/is/image/samsung/assets/us/smartphones/galaxy-a57-5g/03202026/A57_03-1_FT02-Design_PC.jpg?$1440_N_JPG$=',
+  'imageSource','Samsung rasmiy mahsulot sahifasi'
+), updated_at=now()
+where id='samsung-galaxy-a57-5g';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://upload.wikimedia.org/wikipedia/commons/4/41/Galaxy_S10e.png',
+  'imageSource','Wikimedia Commons; Galaxy S10e tasviri, CC BY 3.0'
+), updated_at=now()
+where id='samsung-galaxy-s10e';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://theapplewiki.com/images/applewiki/7/7d/IPhone_13_Pro_Max.png',
+  'imageSource','Apple mahsulot tasviri; The Apple Wiki'
+), updated_at=now()
+where id='iphone-13-pro-max';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object(
+  'imageUrl','https://theapplewiki.com/images/applewiki/5/58/IPhone_14_Pro_Max.png',
+  'imageSource','Apple mahsulot tasviri; The Apple Wiki'
+), updated_at=now()
+where id='iphone-14-pro-max';
