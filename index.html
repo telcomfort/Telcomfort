@@ -1249,7 +1249,7 @@ async function tcRenderGrowthFeatures(){
 function tcRenderComparePicker(){
  const list=$('tcCompareSelects');if(!list)return;
  const query=String($('tcCompareSearch')?.value||'').trim().toLowerCase();
- const visible=tcCompareCatalogItems.filter(x=>{const brand=tcCompareBrandOf(x.spec),ok=tcCompareBrand==='all'||(tcCompareBrand==='other'?brand==='other':brand===tcCompareBrand);return ok&&(!query||String(x.spec.model+' '+(x.spec.aliases||[]).join(' ')).toLowerCase().includes(query))});
+ const visible=tcCompareCatalogItems.filter(x=>{const brand=tcCompareBrandOf(x.spec),ok=tcCompareBrand==='all'||(tcCompareBrand==='other'?brand==='other':brand===tcCompareBrand);return ok&&(!query||String(x.spec.model+' '+(x.spec.aliases||[]).join(' ')).toLowerCase().includes(query))}).sort((a,b)=>Number(tcCompareSelected.includes(b.id))-Number(tcCompareSelected.includes(a.id)));
  list.innerHTML=visible.length?visible.map((x,i)=>{
   const p=x.product,s=x.spec,pics=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]);
   const checked=tcCompareSelected.includes(x.id),img=pics[0]?'<img class="tc-compare-thumb" src="'+esc(pics[0])+'" alt="'+esc(s.model)+'" loading="lazy">':'<div class="tc-compare-thumb">📱</div>';
