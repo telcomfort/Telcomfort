@@ -265,3 +265,32 @@ where id="redmi-note-11-pro-plus-5g";
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl',"https://ak-asset.jarir.com/akeneo-prod/asset/m1images/5/4/541289.jpg",'imageSource',"Jarir; Galaxy A71"), updated_at=now()
 where id="samsung-a71";
+
+-- Additional seven model images
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://rewardmobile.co.uk/wp-content/uploads/2021/01/S21_5G_PhantomViolet_FrontBack-1.png', 'imageSource', 'Reward Mobile — Galaxy S21+ 5G'), updated_at=now()
+where id='samsung-s21-plus';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.shopify.com/s/files/1/0423/8937/3077/files/guadeloupe-martinique-galaxy-a14-noir.png?v=1684174850', 'imageSource', 'Shopify — Galaxy A14'), updated_at=now()
+where id='samsung-a14';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://i.allo.ua/media/catalog/product/cache/1/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/u/a/ua-galaxy-a24-sm-a245-sm-a245fzkvsek-536251666_result.webp', 'imageSource', 'Allo — Galaxy A24'), updated_at=now()
+where id='samsung-a24';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.nguyenkimmall.com/images/detailed/716/10048674-dien-thoai-samsung-galaxy-a32-4g-128gb-den-1.jpg', 'imageSource', 'Nguyen Kim — Galaxy A32 4G'), updated_at=now()
+where id='samsung-a32';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://a.allegroimg.com/original/11c109/80ce734e43e29f496ce48d067628/Samsung-Galaxy-A42-5G-4-128GB-Prism-Dot-Black-Czarny', 'imageSource', 'Allegro — Galaxy A42 5G'), updated_at=now()
+where id='samsung-a42';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://cdn.auchan.fr/media/2a9118d9-f5ab-43b9-9e87-569a15159e13_2048x2048/B2CD/?height=1200&width=1200', 'imageSource', 'Auchan — Galaxy S10 Lite'), updated_at=now()
+where id='samsung-s10-lite';
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl', 'https://www.e-shop.gr/images/TEL/ART2/TEL.092546_1.jpg', 'imageSource', 'e-shop — Galaxy Note10 Lite'), updated_at=now()
+where id='samsung-note10-lite';
