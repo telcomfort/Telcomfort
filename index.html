@@ -732,8 +732,8 @@ document.addEventListener('touchend',e=>{
 },{passive:true});
 const sortGlass=$('sortGlass'),sortTrigger=$('sortTrigger'),productSort=$('productSort');
 const sortValues=['recommended','price-asc','price-desc','newest'];
-const savedSort=localStorage.getItem('tc-product-sort');
-productSort.value=sortValues.includes(savedSort)?savedSort:'recommended';
+productSort.value='price-desc';
+localStorage.setItem('tc-product-sort','price-desc');
 function syncSortSelection(){sortGlass.querySelectorAll('[data-sort]').forEach(option=>option.classList.toggle('active',option.dataset.sort===productSort.value))}
 syncSortSelection();
 $('search').addEventListener('input',()=>{visibleProductLimit=10;render()});
