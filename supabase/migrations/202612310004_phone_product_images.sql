@@ -240,3 +240,28 @@ where id="redmi-note-13-pro-4g";
 update public.phone_comparison_specs
 set payload = payload || jsonb_build_object('imageUrl',"https://backend.gigatron.rs/media/catalog/product/i/m/image67867624e251e.jpg",'imageSource',"Gigatron; Redmi Note 14"), updated_at=now()
 where id="redmi-note-14";
+
+-- Six additional model-specific images.
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.devicerefresh.com/cdn/shop/products/image_500a13dc-c1c6-438d-8e14-6f1ec1310eb0_800x.jpg?v=1622652102",'imageSource',"Device Refresh; Galaxy S10+"), updated_at=now()
+where id="samsung-s10-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://s13emagst.akamaized.net/products/43178/43177471/images/res_51f6784afd2d8c34590a7266e09f6bdf.jpg",'imageSource',"eMAG; Galaxy S22+ 5G"), updated_at=now()
+where id="samsung-s22-plus";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.flanco.ro/media/catalog/product/cache/e53d4628cd85067723e6ea040af871ec/t/e/telefon_mobil_samsung_galaxy_a25_5g_albastru.jpg",'imageSource',"Flanco; Galaxy A25 5G"), updated_at=now()
+where id="samsung-a25";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://images.fravega.com/f1000/f8c32beb3495e1148d461349020607fe.jpg",'imageSource',"Fravega; Galaxy A33 5G"), updated_at=now()
+where id="samsung-a33";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://www.fonezone.ae/cdn/shop/files/Untitled_6a6d8135-67e7-4509-a137-8cccca003377.jpg?v=1732618582&width=1445",'imageSource',"Fonezone; Redmi Note 11 Pro+ 5G"), updated_at=now()
+where id="redmi-note-11-pro-plus-5g";
+
+update public.phone_comparison_specs
+set payload = payload || jsonb_build_object('imageUrl',"https://ak-asset.jarir.com/akeneo-prod/asset/m1images/5/4/541289.jpg",'imageSource',"Jarir; Galaxy A71"), updated_at=now()
+where id="samsung-a71";
