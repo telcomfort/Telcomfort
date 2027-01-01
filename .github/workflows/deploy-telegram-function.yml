@@ -127,9 +127,9 @@ jobs:
           SQL="select pg_total_relation_size('public.phone_comparison_specs') as total_bytes, round(pg_total_relation_size('public.phone_comparison_specs') / 1024.0 / 1024.0, 4) as total_mb, pg_relation_size('public.phone_comparison_specs') as table_bytes, pg_indexes_size('public.phone_comparison_specs') as indexes_bytes;"
           BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: true}')"
           curl --fail-with-body --silent --show-error --request POST \
-            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \\
-            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \\
-            --header "Content-Type: application/json" \\
+            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
+            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
             --data "$BODY"
       - name: Verify comparison data coverage
         env:
