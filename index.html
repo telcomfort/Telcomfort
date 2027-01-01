@@ -728,7 +728,7 @@ function render(){
  if(q&&!tcSearchFallback)list.sort((a,b)=>tcSearchScore(b,q)-tcSearchScore(a,q)||tcSearchVariantRank(a,q)-tcSearchVariantRank(b,q)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
  if(!tcSearchFallback){
  // Tanlangan saralash: tavsiya etilgan, narx yoki qo‘shilgan sana.
- const sortMode=$('productSort')?.value||'recommended';
+ const sortMode=$('productSort')?.value||'price-desc';
  const priceOf=p=>Number(String(p.price||'').replace(/[^0-9]/g,''))||0;
  const dateOf=p=>new Date(p.created_at||0).getTime()||0;
  const nameOf=p=>String(p.name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('uz');
