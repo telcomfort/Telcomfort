@@ -1293,7 +1293,7 @@ function tcAdvisorShowCatalogProducts(products){
   if(/^https?:\/\//i.test(imageUrl)){const img=document.createElement('img');img.src=imageUrl;img.alt=p.name;img.loading='lazy';img.style.cssText='width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:#f5f8fc;margin-bottom:8px';img.onerror=()=>img.remove();card.append(img)}
   const title=document.createElement('b');title.textContent=p.name+(p.storage?' · '+p.storage:'');
   const details=document.createElement('small');details.textContent='Narxi: '+(p.price||'Narx aniqlashtiriladi')+(p.battery?' · Batareya: '+p.battery:'')+(p.condition?' · Holati: '+p.condition:'')+(p.color?' · Rang: '+p.color:'');
-  const buy=document.createElement('button');buy.type='button';buy.textContent='🛒 Shu oynada buyurtma';buy.addEventListener('click',()=>{
+  const buy=document.createElement('button');buy.type='button';buy.className='tc-advisor-buy';buy.textContent='🛒 Buyurtma berish';buy.style.cssText='display:block;width:100%;min-height:42px;margin:8px 0 6px;padding:11px 14px;border:0;border-radius:10px;background:#1769c2;color:#fff;font-size:14px;font-weight:800;line-height:1.2;visibility:visible;opacity:1';buy.addEventListener('click',()=>{
    const existing=card.querySelector('.tc-advisor-checkout');
    if(existing){existing.scrollIntoView({behavior:'smooth',block:'start'});return}
    const wrap=document.createElement('div');wrap.className='tc-advisor-checkout';wrap.style.cssText='margin-top:10px;border:1px solid #cfe0f3;border-radius:12px;overflow:hidden;background:#fff';
