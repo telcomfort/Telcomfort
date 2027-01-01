@@ -1425,7 +1425,20 @@ function tcUpdateCompareCount(){const count=$('tcCompareSelectedCount'),start=$(
 $('tcCompareSearch')?.addEventListener('input',tcRenderComparePicker);
 $('tcCompareFilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;tcCompareBrand=b.dataset.brand;$('tcCompareFilters').querySelectorAll('[data-brand]').forEach(x=>x.classList.toggle('active',x===b));tcRenderComparePicker()});
 $('tcCompareStart')?.addEventListener('click',()=>{const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;tcRenderCompare();$('tcCompareModal')?.classList.add('tc-compare-results-mode');$('tcCompareResult')?.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});});
- $('tcCompareChangePhones')?.addEventListener('click',()=>{const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;$('tcCompareModal')?.classList.remove('tc-compare-results-mode');$('tcCompareSelects')?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});$('tcCompareSearch')?.focus({preventScroll:true})});
+ $('tcCompareChangePhones')?.addEventListener('click',()=>{
+  const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const modal=$('tcCompareModal'),list=$('tcCompareSelects'),search=$('tcCompareSearch'),result=$('tcCompareResult'),filters=$('tcCompareFilters');
+  modal?.classList.remove('tc-compare-results-mode','tc-compare-bar-up');
+  if(result)result.innerHTML='';
+  if(search)search.value='';
+  tcCompareBrand='all';
+  filters?.querySelectorAll('[data-brand]').forEach(button=>button.classList.toggle('active',button.dataset.brand==='all'));
+  tcRenderComparePicker();
+  if(list)list.scrollTop=0;
+  tcUpdateCompareCount();
+  list?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+  search?.focus({preventScroll:true});
+ });
 let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
 function tcLoadPhoneSpecs(){
