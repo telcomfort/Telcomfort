@@ -755,7 +755,7 @@ function render(){
  }else{
   // Muqobil natijalar avlod raqamiga yaqinligi bo‘yicha tartiblanadi.
   const target=Number(tcSearchNormalize(q).split(' ').find(t=>/^\d{1,2}$/.test(t))||0);
-  const gen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
+  const gen=p=>Number((tcSearchNormalize(p.name||'').match(/\b\d{1,2}\b/)||[])[0]||0);
   list.sort((a,b)=>Math.abs(gen(a)-target)-Math.abs(gen(b)-target)||tcSearchVariantRank(a,q)-tcSearchVariantRank(b,q)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
  } $('count').textContent='Jami '+tcProductsTotal+' ta telefon';
  const visibleList=list.slice(0,visibleProductLimit);
