@@ -12,8 +12,21 @@
   "description": "TELCOMFORT telefon va aksessuarlar do‘koni",
   "icons": [
     {
-      "src": "https://i.ibb.co/2Y7zWzpb/IMG-20260727-020348-045.jpg",
-      "type": "image/jpeg",
+      "src": "./icons/telcomfort-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/telcomfort-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/telcomfort.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
       "purpose": "any"
     }
   ]
