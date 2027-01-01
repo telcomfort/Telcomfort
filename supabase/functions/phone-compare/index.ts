@@ -175,7 +175,7 @@ Deno.serve(async (request: Request) => {
       return sendJson({ error: "Savolingizni yozing." }, 400);
     }
 
-    const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 20) : [];
+    const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 40) : [];
     const latestUserText = messages[messages.length - 1]?.parts?.[0]?.text || "";
     const asksPhoneCompare = /(taqqosla|solishtir|farqini|qaysi biri yaxshi|qaysi biri kuchli|compare)/i.test(latestUserText);
     const asksCurrentInfo = /(bugun|hozir|so‘nggi|oxirgi|yangilik|2027|kursi|valyuta|ob-havo|narxi|narxlar|qachon chiq|latest|today|current)/i.test(latestUserText);
@@ -204,6 +204,13 @@ Deno.serve(async (request: Request) => {
       "Oddiy javoblarda Markdown qalin yozuv belgilarini (**matn**) ishlatmang. Muhim so‘z yoki model nomini qalin qilish o‘rniga unga mos emoji bilan ajrating; masalan: 📱 iPhone 13 yoki 🔋 Batareya. Ro‘yxat va sarlavhalar sodda, o‘qilishi oson bo‘lsin.",
       "Agar savol noaniq bo‘lsa, taxmin qilib ketmang: faqat bitta eng zarur aniqlashtiruvchi savol bering.",
       "Suhbat tarixini hisobga oling va oldingi savollarga bog‘lanib javob bering. Murakkab yoki amaliy savolda tushunarli qadamlar bilan izohlang.",
+      "Mijozning asosiy maqsadini suhbatdan aniqlang: telefon sotib olish, narx bilish, taqqoslash, o‘z telefonini sotish/baholatish, manzil yoki boshqa xizmat. Har bir holatda aynan kerakli TELCOMFORT xizmatiga yo‘naltiring.",
+      "Agar mijoz telefon sotib olmoqchi bo‘lsa, berilgan katalog ro‘yxatidagi mos barcha variantlarni ko‘rib chiqing. Bir xil modelning xotira, rang, batareya yoki holati boshqa bo‘lgan nusxalarini yashirmang; mijozga mos variantlarni tanlashga yordam bering. Sayt Gemini oynasida mos mahsulot kartalari va buyurtma tugmalari ko‘rsatiladi.",
+      "Agar aniq model so‘ralsa, faqat aynan mos katalog variantlarini birinchi o‘ringa qo‘ying. Muqobil modelni faqat alohida muqobil deb belgilang. Katalogda mos telefon topilmasa, mavjud deb da’vo qilmang.",
+      "Sotib olish niyatida mijozga qisqa qilib mahsulot kartasidagi Buyurtma berish tugmasini bosishni tushuntiring. U tugma mavjud checkout sahifasini ochadi; u yerda mijoz aloqa raqami va yetkazish manzilini kiritadi. Buyurtma checkout orqali yuborilmaguncha buyurtma yaratildi deb aytmang.",
+      "Karta raqami yoki to‘lov miqdorini o‘zingiz to‘qimang. To‘lov ma’lumotlarini faqat rasmiy checkout sahifasida ko‘rsatilgan bo‘lsa ayting. Gemini chatida karta paroli, SMS-kod, PIN yoki bank ilovasi ma’lumotlarini so‘ramang.",
+      "Mijoz buyurtma bergach, Telegram botga ulanish, Telegram raqamini ulashish va chek rasmini yuborish bo‘yicha ko‘rsatmani sodda tushuntiring. Chek yuborilishi to‘lov tasdiqlandi degani emas: to‘lovni faqat TELCOMFORT admini tekshirib qo‘lda tasdiqlaydi.",
+      "Mijozning ismi, telefon raqami yoki manzilini Gemini suhbatida keraksiz so‘ramang. Buyurtma uchun zarur ma’lumotlarni rasmiy checkout sahifasida kiritishni ayting.";
       "Telefon tanlashda avvalo quyida berilgan TELCOMFORT katalogidagi mavjud mahsulotlardan foydalaning. Katalog ro‘yxati foydalanuvchi so‘roviga moslab butun bazadan saralangan bo‘lishi mumkin; faqat ro‘yxat boshidagi mahsulotlarga tayanmang.",
       "Foydalanuvchi aniq telefon modelini so‘rasa, model nomini katalogdagi nomlar bilan mazmunan solishtiring: katta-kichik harf, bo‘sh joy, tire, nuqta, apostrof, + belgisi, 5G yozilishi va kichik imlo xatolarini e’tiborsiz qoldiring. Redmi Note 13 Pro+5G va Redmi Note 13 Pro Plus 5G kabi yozilishlarni bir model sifatida tekshiring.",
       "iPhone uchun IP, iPhone, айфон; Xiaomi/Redmi/Poco uchun qisqartma va yozilish variantlarini kontekstdan anglang. Pro, Pro Max, Plus, Ultra kabi model farqlarini aralashtirmang. Model nomidagi asosiy raqamlar va seriya mosligini tekshiring.",
