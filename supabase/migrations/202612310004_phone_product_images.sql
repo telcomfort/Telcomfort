@@ -131,140 +131,140 @@ where id='redmi-note-12-pro-5g';
 
 -- Seven additional model-specific product images.
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://media.ldlc.com/r1600/ld/products/00/06/06/45/LD0006064506_0006064534_0006064555.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; iPhone 15 Pro Max'), updated_at=now()
-where id="iphone-15-pro-max";
+set payload = payload || jsonb_build_object('imageUrl','https://media.ldlc.com/r1600/ld/products/00/06/06/45/LD0006064506_0006064534_0006064555.jpg','imageSource','Internetdagi mos model mahsulot rasmi; iPhone 15 Pro Max'), updated_at=now()
+where id='iphone-15-pro-max';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://static01.galaxus.com/productimages/5/9/1/2/4/1/9/2/6/5/8/3/0/9/0/0/6/2/7ff4ca9c-9ea3-4318-b04a-51a391dfaedc_cropped.jpg_sea.jpeg",'imageSource','Internetdagi mos model mahsulot rasmi; iPhone 16 Pro Max'), updated_at=now()
-where id="iphone-16-pro-max";
+set payload = payload || jsonb_build_object('imageUrl','https://static01.galaxus.com/productimages/5/9/1/2/4/1/9/2/6/5/8/3/0/9/0/0/6/2/7ff4ca9c-9ea3-4318-b04a-51a391dfaedc_cropped.jpg_sea.jpeg','imageSource','Internetdagi mos model mahsulot rasmi; iPhone 16 Pro Max'), updated_at=now()
+where id='iphone-16-pro-max';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://cdn.new-brz.net/app/public/models/SM-S916BLIGSEK/large/w/230419160024205058.webp",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy S23+'), updated_at=now()
-where id="samsung-s23-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://cdn.new-brz.net/app/public/models/SM-S916BLIGSEK/large/w/230419160024205058.webp','imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy S23+'), updated_at=now()
+where id='samsung-s23-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://cdn.beebom.com/mobile/samsung-galaxy-s24-plus-front-and-back-1.png",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy S24+'), updated_at=now()
-where id="samsung-s24-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://cdn.beebom.com/mobile/samsung-galaxy-s24-plus-front-and-back-1.png','imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy S24+'), updated_at=now()
+where id='samsung-s24-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://visanta.com/79504-large_default/xiaomi-redmi-note-12-pro-plus-5g-8ram-256gb-negro.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; Redmi Note 12 Pro+ 5G'), updated_at=now()
-where id="redmi-note-12-pro-plus-5g";
+set payload = payload || jsonb_build_object('imageUrl','https://visanta.com/79504-large_default/xiaomi-redmi-note-12-pro-plus-5g-8ram-256gb-negro.jpg','imageSource','Internetdagi mos model mahsulot rasmi; Redmi Note 12 Pro+ 5G'), updated_at=now()
+where id='redmi-note-12-pro-plus-5g';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://cdn.new-brz.net/app/public/models/REDMINOTE14PROPLUS5G-8256MBK/large/w/250325130012346155.webp",'imageSource','Internetdagi mos model mahsulot rasmi; Redmi Note 14 Pro+ 5G'), updated_at=now()
-where id="redmi-note-14-pro-plus-5g";
+set payload = payload || jsonb_build_object('imageUrl','https://cdn.new-brz.net/app/public/models/REDMINOTE14PROPLUS5G-8256MBK/large/w/250325130012346155.webp','imageSource','Internetdagi mos model mahsulot rasmi; Redmi Note 14 Pro+ 5G'), updated_at=now()
+where id='redmi-note-14-pro-plus-5g';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.phoneplacekenya.com/wp-content/uploads/2022/06/Samsung-Galaxy-A54-5G-b.jpg",'imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy A54 5G'), updated_at=now()
-where id="samsung-a54";
+set payload = payload || jsonb_build_object('imageUrl','https://www.phoneplacekenya.com/wp-content/uploads/2022/06/Samsung-Galaxy-A54-5G-b.jpg','imageSource','Internetdagi mos model mahsulot rasmi; Samsung Galaxy A54 5G'), updated_at=now()
+where id='samsung-a54';
 
 -- Six additional exact product images.
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://phucanhcdn.com/media/product/48773_iphone_14_plus_starlight_1.jpg",'imageSource',"Phuc Anh mahsulot rasmi"), updated_at=now()
-where id="iphone-14-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://phucanhcdn.com/media/product/48773_iphone_14_plus_starlight_1.jpg','imageSource','Phuc Anh mahsulot rasmi'), updated_at=now()
+where id='iphone-14-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://i5.walmartimages.com/asr/d6348e37-1d85-4bc4-bb28-fd073b237c65.a88d6a966b7b3cd3d029ab25538945f3.jpeg",'imageSource',"Walmart mahsulot rasmi"), updated_at=now()
-where id="iphone-15-pro";
+set payload = payload || jsonb_build_object('imageUrl','https://i5.walmartimages.com/asr/d6348e37-1d85-4bc4-bb28-fd073b237c65.a88d6a966b7b3cd3d029ab25538945f3.jpeg','imageSource','Walmart mahsulot rasmi'), updated_at=now()
+where id='iphone-15-pro';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.pbtech.co.nz/imgprod/M/P/MPHAPP216211__1.jpg",'imageSource',"PB Tech mahsulot rasmi"), updated_at=now()
-where id="iphone-16-pro";
+set payload = payload || jsonb_build_object('imageUrl','https://www.pbtech.co.nz/imgprod/M/P/MPHAPP216211__1.jpg','imageSource','PB Tech mahsulot rasmi'), updated_at=now()
+where id='iphone-16-pro';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://store.gorecell.ca/cdn/shop/files/fd3ccab2eb5b4236ae90e9fe413d9f89.jpg?v=1744386628&width=1500",'imageSource',"Gorecell mahsulot rasmi"), updated_at=now()
-where id="samsung-s25-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://store.gorecell.ca/cdn/shop/files/fd3ccab2eb5b4236ae90e9fe413d9f89.jpg?v=1744386628&width=1500','imageSource','Gorecell mahsulot rasmi'), updated_at=now()
+where id='samsung-s25-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.resetdigitale.it/128621-thickbox_default/smartphone-samsung-galaxy-a53-128gb-nero.jpg",'imageSource',"Reset Digitale mahsulot rasmi"), updated_at=now()
-where id="samsung-a53";
+set payload = payload || jsonb_build_object('imageUrl','https://www.resetdigitale.it/128621-thickbox_default/smartphone-samsung-galaxy-a53-128gb-nero.jpg','imageSource','Reset Digitale mahsulot rasmi'), updated_at=now()
+where id='samsung-a53';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://down-br.img.susercontent.com/file/sg-11134201-7qveg-lhffty4hzngz75",'imageSource',"Shopee mahsulot rasmi"), updated_at=now()
-where id="redmi-note-11-pro-5g";
+set payload = payload || jsonb_build_object('imageUrl','https://down-br.img.susercontent.com/file/sg-11134201-7qveg-lhffty4hzngz75','imageSource','Shopee mahsulot rasmi'), updated_at=now()
+where id='redmi-note-11-pro-5g';
 
 -- Six more sourced product images.
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://cdn.idealo.com/folder/Product/5738/7/5738785/s1_produktbild_max/apple-iphone-x-256gb-silber.jpg",'imageSource',"idealo mahsulot rasmi"), updated_at=now()
-where id="iphone-x";
+set payload = payload || jsonb_build_object('imageUrl','https://cdn.idealo.com/folder/Product/5738/7/5738785/s1_produktbild_max/apple-iphone-x-256gb-silber.jpg','imageSource','idealo mahsulot rasmi'), updated_at=now()
+where id='iphone-x';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://myline.ge/image/cache/catalog/easyphoto/184/img-1402-jpeg-1-800x800.jpeg",'imageSource',"Myline mahsulot rasmi"), updated_at=now()
-where id="iphone-xs";
+set payload = payload || jsonb_build_object('imageUrl','https://myline.ge/image/cache/catalog/easyphoto/184/img-1402-jpeg-1-800x800.jpeg','imageSource','Myline mahsulot rasmi'), updated_at=now()
+where id='iphone-xs';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://media.ldlc.com/r1600/ld/products/00/05/81/84/LD0005818428_1.jpg",'imageSource',"LDLC mahsulot rasmi"), updated_at=now()
-where id="iphone-12-mini";
+set payload = payload || jsonb_build_object('imageUrl','https://media.ldlc.com/r1600/ld/products/00/05/81/84/LD0005818428_1.jpg','imageSource','LDLC mahsulot rasmi'), updated_at=now()
+where id='iphone-12-mini';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.discoazul.co.uk/uploads/media/images/smartphone-xiaomi-redmi-note-11s-nfc-6gb-128gb-6-43-gris-grafito-13.jpg",'imageSource',"Discoazul mahsulot rasmi"), updated_at=now()
-where id="redmi-note-11s";
+set payload = payload || jsonb_build_object('imageUrl','https://www.discoazul.co.uk/uploads/media/images/smartphone-xiaomi-redmi-note-11s-nfc-6gb-128gb-6-43-gris-grafito-13.jpg','imageSource','Discoazul mahsulot rasmi'), updated_at=now()
+where id='redmi-note-11s';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://ogo1.ru/upload/iblock/5e0/5e0be9be80a95450003b73ca307c8c97.jpeg",'imageSource',"OGO mahsulot rasmi"), updated_at=now()
-where id="samsung-s20-fe";
+set payload = payload || jsonb_build_object('imageUrl','https://ogo1.ru/upload/iblock/5e0/5e0be9be80a95450003b73ca307c8c97.jpeg','imageSource','OGO mahsulot rasmi'), updated_at=now()
+where id='samsung-s20-fe';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://img.datacomp.sk/samsung-g990b2-galaxy-s21-fe-5g-128-gb-dual-sim-fialovy_i443050.jpg",'imageSource',"Datacomp mahsulot rasmi"), updated_at=now()
-where id="samsung-s21-fe";
+set payload = payload || jsonb_build_object('imageUrl','https://img.datacomp.sk/samsung-g990b2-galaxy-s21-fe-5g-128-gb-dual-sim-fialovy_i443050.jpg','imageSource','Datacomp mahsulot rasmi'), updated_at=now()
+where id='samsung-s21-fe';
 
 -- Eight additional model-specific product images.
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://daboom.ru/wp-content/uploads/2021/09/izobrazhenie-apple-iphone-13-mini-speriedi-i-szadi-min-1024x1024-optimized.jpg",'imageSource',"daboom.ru; iPhone 13 mini"), updated_at=now()
-where id="iphone-13-mini";
+set payload = payload || jsonb_build_object('imageUrl','https://daboom.ru/wp-content/uploads/2021/09/izobrazhenie-apple-iphone-13-mini-speriedi-i-szadi-min-1024x1024-optimized.jpg','imageSource','daboom.ru; iPhone 13 mini'), updated_at=now()
+where id='iphone-13-mini';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.pbtech.co.nz/imgprod/M/P/MPHAPP215104.jpg?h=338657000",'imageSource',"PB Tech; iPhone 15 Plus"), updated_at=now()
-where id="iphone-15-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://www.pbtech.co.nz/imgprod/M/P/MPHAPP215104.jpg?h=338657000','imageSource','PB Tech; iPhone 15 Plus'), updated_at=now()
+where id='iphone-15-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.telecomarmenia.am/eshop/images/product/8/17274186081067.jpeg",'imageSource',"Telecom Armenia; iPhone 16 Plus"), updated_at=now()
-where id="iphone-16-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://www.telecomarmenia.am/eshop/images/product/8/17274186081067.jpeg','imageSource','Telecom Armenia; iPhone 16 Plus'), updated_at=now()
+where id='iphone-16-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.mobilepoint.com.bd/wp-content/uploads/2022/11/Samsung-Galaxy-Note10.jpg",'imageSource',"Mobile Point BD; Galaxy Note10"), updated_at=now()
-where id="samsung-note10";
+set payload = payload || jsonb_build_object('imageUrl','https://www.mobilepoint.com.bd/wp-content/uploads/2022/11/Samsung-Galaxy-Note10.jpg','imageSource','Mobile Point BD; Galaxy Note10'), updated_at=now()
+where id='samsung-note10';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://image-us.samsung.com/SamsungUS/samsungbusiness/products/mobile/phones/galaxy-note20-5g/19_SAP_3A14V1S1_Lockup_Front_Back_MysticBronze_RGB_1200x1200.jpg",'imageSource',"Samsung rasmiy; Galaxy Note20 5G"), updated_at=now()
-where id="samsung-note20";
+set payload = payload || jsonb_build_object('imageUrl','https://image-us.samsung.com/SamsungUS/samsungbusiness/products/mobile/phones/galaxy-note20-5g/19_SAP_3A14V1S1_Lockup_Front_Back_MysticBronze_RGB_1200x1200.jpg','imageSource','Samsung rasmiy; Galaxy Note20 5G'), updated_at=now()
+where id='samsung-note20';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://i.allo.ua/media/catalog/product/cache/1/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/2/3/234234234_4.webp",'imageSource',"Allo; Galaxy A52"), updated_at=now()
-where id="samsung-a52";
+set payload = payload || jsonb_build_object('imageUrl','https://i.allo.ua/media/catalog/product/cache/1/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/2/3/234234234_4.webp','imageSource','Allo; Galaxy A52'), updated_at=now()
+where id='samsung-a52';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://external.webstorage.gr/mmimages/image/62/92/81/46/1897899-XIAOMI-MZB0FWWEU-hero-560x560.jpg",'imageSource',"Public; Redmi Note 13 Pro 4G"), updated_at=now()
-where id="redmi-note-13-pro-4g";
+set payload = payload || jsonb_build_object('imageUrl','https://external.webstorage.gr/mmimages/image/62/92/81/46/1897899-XIAOMI-MZB0FWWEU-hero-560x560.jpg','imageSource','Public; Redmi Note 13 Pro 4G'), updated_at=now()
+where id='redmi-note-13-pro-4g';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://backend.gigatron.rs/media/catalog/product/i/m/image67867624e251e.jpg",'imageSource',"Gigatron; Redmi Note 14"), updated_at=now()
-where id="redmi-note-14";
+set payload = payload || jsonb_build_object('imageUrl','https://backend.gigatron.rs/media/catalog/product/i/m/image67867624e251e.jpg','imageSource','Gigatron; Redmi Note 14'), updated_at=now()
+where id='redmi-note-14';
 
 -- Six additional model-specific images.
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.devicerefresh.com/cdn/shop/products/image_500a13dc-c1c6-438d-8e14-6f1ec1310eb0_800x.jpg?v=1622652102",'imageSource',"Device Refresh; Galaxy S10+"), updated_at=now()
-where id="samsung-s10-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://www.devicerefresh.com/cdn/shop/products/image_500a13dc-c1c6-438d-8e14-6f1ec1310eb0_800x.jpg?v=1622652102','imageSource','Device Refresh; Galaxy S10+'), updated_at=now()
+where id='samsung-s10-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://s13emagst.akamaized.net/products/43178/43177471/images/res_51f6784afd2d8c34590a7266e09f6bdf.jpg",'imageSource',"eMAG; Galaxy S22+ 5G"), updated_at=now()
-where id="samsung-s22-plus";
+set payload = payload || jsonb_build_object('imageUrl','https://s13emagst.akamaized.net/products/43178/43177471/images/res_51f6784afd2d8c34590a7266e09f6bdf.jpg','imageSource','eMAG; Galaxy S22+ 5G'), updated_at=now()
+where id='samsung-s22-plus';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.flanco.ro/media/catalog/product/cache/e53d4628cd85067723e6ea040af871ec/t/e/telefon_mobil_samsung_galaxy_a25_5g_albastru.jpg",'imageSource',"Flanco; Galaxy A25 5G"), updated_at=now()
-where id="samsung-a25";
+set payload = payload || jsonb_build_object('imageUrl','https://www.flanco.ro/media/catalog/product/cache/e53d4628cd85067723e6ea040af871ec/t/e/telefon_mobil_samsung_galaxy_a25_5g_albastru.jpg','imageSource','Flanco; Galaxy A25 5G'), updated_at=now()
+where id='samsung-a25';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://images.fravega.com/f1000/f8c32beb3495e1148d461349020607fe.jpg",'imageSource',"Fravega; Galaxy A33 5G"), updated_at=now()
-where id="samsung-a33";
+set payload = payload || jsonb_build_object('imageUrl','https://images.fravega.com/f1000/f8c32beb3495e1148d461349020607fe.jpg','imageSource','Fravega; Galaxy A33 5G'), updated_at=now()
+where id='samsung-a33';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://www.fonezone.ae/cdn/shop/files/Untitled_6a6d8135-67e7-4509-a137-8cccca003377.jpg?v=1732618582&width=1445",'imageSource',"Fonezone; Redmi Note 11 Pro+ 5G"), updated_at=now()
-where id="redmi-note-11-pro-plus-5g";
+set payload = payload || jsonb_build_object('imageUrl','https://www.fonezone.ae/cdn/shop/files/Untitled_6a6d8135-67e7-4509-a137-8cccca003377.jpg?v=1732618582&width=1445','imageSource','Fonezone; Redmi Note 11 Pro+ 5G'), updated_at=now()
+where id='redmi-note-11-pro-plus-5g';
 
 update public.phone_comparison_specs
-set payload = payload || jsonb_build_object('imageUrl',"https://ak-asset.jarir.com/akeneo-prod/asset/m1images/5/4/541289.jpg",'imageSource',"Jarir; Galaxy A71"), updated_at=now()
-where id="samsung-a71";
+set payload = payload || jsonb_build_object('imageUrl','https://ak-asset.jarir.com/akeneo-prod/asset/m1images/5/4/541289.jpg','imageSource','Jarir; Galaxy A71'), updated_at=now()
+where id='samsung-a71';
 
 -- Additional seven model images
 update public.phone_comparison_specs
