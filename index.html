@@ -790,7 +790,7 @@ async function tcLoadMoreProducts(){
    const existing=new Set(allProducts.map(p=>String(p.id)));
    (data||[]).forEach(p=>{if(!existing.has(String(p.id)))allProducts.push(p)});
    tcProductsHasMore=allProducts.length<tcProductsTotal;
-  }catch(e){console.error('TELCOMFORT keyingi mahsulotlar:',e);tcProductsPageLoading=false;tcMoreLoading=false;render();return}
+  }catch(e){console.error('TELCOMFORT keyingi mahsulotlar:',e);tcProductsPageLoading=false;tcMoreLoading=false;render();const retryButton=$('loadMoreProducts');if(retryButton){retryButton.textContent='Yuklash amalga oshmadi — qayta bosing';retryButton.setAttribute('aria-label','Keyingi telefonlarni qayta yuklash')}return}
   tcProductsPageLoading=false;
  }
  visibleProductLimit=Math.min(allProducts.length,visibleProductLimit+10);render();tcMoreLoading=false;
