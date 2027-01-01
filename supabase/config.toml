@@ -22,3 +22,6 @@ verify_jwt = false
 
 [functions.order-notify]
 verify_jwt = true
+
+[functions.merchant-feed]
+verify_jwt = false
