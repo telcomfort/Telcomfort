@@ -125,6 +125,12 @@ Deno.serve(async (req) => {
       chat_id:chatId,text,parse_mode:"HTML",...(markup?{reply_markup:markup}:{}),disable_web_page_preview:true,
     });
 
+    const homeKeyboard = { keyboard:[
+      [{text:"📱 Katalog"},{text:"🔎 Qidirish"}],
+      [{text:"⚖️ Taqqoslash"},{text:"💰 Narxlatish"}],
+      [{text:"📦 Buyurtmam"},{text:"📍 Manzil"}],
+      [{text:"☎️ Sotuvchi"},{text:"🤖 Gemini yordamchi"}],
+    ], resize_keyboard:true, one_time_keyboard:false, is_persistent:true, input_field_placeholder:"TELCOMFORT xizmatini tanlang" };
     const orderContactKeyboard = { keyboard:[
       [{text:"📲 Telegram raqamimni ulashish",request_contact:true}],
       [{text:"📦 Buyurtmam"}],
@@ -169,12 +175,6 @@ Deno.serve(async (req) => {
       return reply({ok:true,receipt_forwarded:true});
     }
 
-    const homeKeyboard = { keyboard:[
-      [{text:"📱 Katalog"},{text:"🔎 Qidirish"}],
-      [{text:"⚖️ Taqqoslash"},{text:"💰 Narxlatish"}],
-      [{text:"📦 Buyurtmam"},{text:"📍 Manzil"}],
-      [{text:"☎️ Sotuvchi"},{text:"🤖 Gemini yordamchi"}],
-    ], resize_keyboard:true, one_time_keyboard:false, is_persistent:true, input_field_placeholder:"TELCOMFORT xizmatini tanlang" };
     const categoriesKeyboard = { inline_keyboard:[
       [{text:"iPhone",callback_data:"tc_cat_iphone"},{text:"Samsung",callback_data:"tc_cat_samsung"}],
       [{text:"Xiaomi",callback_data:"tc_cat_xiaomi"},{text:"Boshqa",callback_data:"tc_cat_other"}],
