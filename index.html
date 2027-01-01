@@ -2752,6 +2752,57 @@ body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side
  #tcCompareModal .tc-compare-bottom button{min-height:32px!important;padding:6px 9px!important}
 }
 </style>
+
+<style id="tc-light-premium-surface">
+/* TELCOMFORT: yengil premium ko‘rinish — blur va og‘ir grafik effektlarsiz */
+.drawer{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(94,166,245,.13),transparent 42%),
+  linear-gradient(155deg,rgba(255,255,255,.985),var(--panel) 58%)!important;
+ border-right:1px solid rgba(91,151,213,.18)!important;
+ box-shadow:12px 0 34px rgba(15,45,80,.16)!important;
+}
+.drawer .drawer-item{
+ transition:background-color .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+.drawer .drawer-item:active{transform:scale(.985)}
+.drawer .drawer-head button{
+ border:1px solid rgba(91,151,213,.2)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 7px rgba(23,65,108,.06)!important;
+}
+.btn:not(.ghost),
+#tcCompareModal .tc-compare-bottom #tcCompareStart,
+.tc-valuation-empty-button{
+ background:linear-gradient(155deg,#76b5fa 0%,#3989e8 34%,#1766c4 72%,#0e55aa 100%)!important;
+ border:1px solid rgba(255,255,255,.28)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 4px 12px rgba(24,101,190,.17)!important;
+ transition:transform .16s ease,box-shadow .16s ease,filter .16s ease!important;
+}
+.btn.ghost{
+ background:linear-gradient(150deg,#fff,#edf6ff)!important;
+ border:1px solid #c8dcf5!important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(34,91,151,.06)!important;
+ transition:transform .16s ease,box-shadow .16s ease!important;
+}
+.btn:not(:disabled):active,
+#tcCompareModal .tc-compare-bottom #tcCompareStart:not(:disabled):active,
+.tc-valuation-empty-button:active{transform:translateY(1px) scale(.985);filter:brightness(.97)}
+body.dark .drawer{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(48,139,231,.16),transparent 42%),
+  linear-gradient(155deg,rgba(12,29,49,.99),var(--panel) 58%)!important;
+ border-right-color:rgba(91,163,230,.2)!important;
+}
+body.dark .drawer .drawer-head button{
+ background:linear-gradient(145deg,#173452,#10253d)!important;
+ border-color:rgba(115,177,231,.2)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .drawer .drawer-item,.btn,#tcCompareModal .tc-compare-bottom #tcCompareStart,.tc-valuation-empty-button{transition:none!important}
+ .drawer .drawer-item:active,.btn:active,#tcCompareModal .tc-compare-bottom #tcCompareStart:active,.tc-valuation-empty-button:active{transform:none!important}
+}
+</style>
+
 <script id="tc-language-restore-service">
 (function(){
  let saved=null;
