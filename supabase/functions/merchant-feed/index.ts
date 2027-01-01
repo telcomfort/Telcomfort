@@ -1,0 +1,149 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const GOOGLE_NS = "http://base.google.com/ns/1.0";
+const CATEGORY = "267";
+
+function xml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function clean(value: unknown, max = 500): string {
+  return String(value ?? "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+function googleCondition(value: unknown): "new" | "used" | null {
+  const normalized = clean(value, 40).toLocaleLowerCase("uz");
+  if (normalized === "yangi") return "new";
+  if (normalized === "ideal") return "used";
+  return null;
+}
+
+function brandFor(product: any): string | null {
+  const category = clean(product.category, 50).toLocaleLowerCase("uz");
+  const name = clean(product.name, 120).toLocaleLowerCase("uz");
+  if (category.includes("iphone") || /\biphone\b|\bapple\b/.test(name)) return "Apple";
+  if (category.includes("samsung") || /\bgalaxy\b|\bsamsung\b/.test(name)) return "Samsung";
+  if (/^poco\b/.test(name)) return "POCO";
+  if (category.includes("xiaomi") || /\bredmi\b|\bxiaomi\b/.test(name)) return "Xiaomi";
+  if (category.includes("honor") || /\bhonor\b/.test(name)) return "HONOR";
+  if (/\bpixel\b|\bgoogle\b/.test(name)) return "Google";
+  if (/\bhuawei\b/.test(name)) return "Huawei";
+  if (/\brealme\b/.test(name)) return "realme";
+  if (/\boneplus\b/.test(name)) return "OnePlus";
+  if (/\bmotorola\b/.test(name)) return "Motorola";
+  return null;
+}
+
+function parsePrice(value: unknown): { amount: string; currency: string } | null {
+  const raw = clean(value, 80);
+  const match = raw.match(/[0-9][0-9\s,.]*/);
+  if (!match) return null;
+  const digits = match[0].replace(/[^0-9]/g, "");
+  if (!digits) return null;
+  const amount = Number(digits);
+  if (!Number.isSafeInteger(amount) || amount <= 0) return null;
+  const currency = /\b(uzs|so['’ʻ]?m|sum|сум)\b/i.test(raw) ? "UZS" : "USD";
+  return { amount: amount.toFixed(2), currency };
+}
+
+function productXml(product: any): string | null {
+  const condition = googleCondition(product.condition);
+  const price = parsePrice(product.price);
+  const name = clean(product.name, 150);
+  const imageList = [
+    ...(Array.isArray(product.image_urls) ? product.image_urls : []),
+    product.image_url,
+  ].map((url: unknown) => clean(url, 2048)).filter((url: string, index: number, all: string[]) =>
+    /^https:\/\//i.test(url) && all.indexOf(url) === index
+  ).slice(0, 11);
+
+  // Google uchun shart bo‘lgan ma’lumotlardan biri bo‘lmasa, noto‘g‘ri mahsulot yubormaymiz.
+  if (!condition || !price || !name || !imageList.length || !product.id) return null;
+
+  const storage = clean(product.storage, 40);
+  const ram = clean(product.ram, 30);
+  const color = clean(product.color, 50);
+  const battery = clean(product.battery, 40);
+  const brand = brandFor(product);
+  const title = [name, storage, ram].filter(Boolean).join(" ");
+  const description = [
+    "TELCOMFORT Namangan telefon katalogi.",
+    "Model: " + name,
+    storage ? "Xotira: " + storage : "",
+    ram ? "RAM: " + ram : "",
+    battery ? "Batareya: " + battery : "",
+    color ? "Rang: " + color : "",
+    "Mahsulot holati: " + (condition === "new" ? "Yangi" : "Ishlatilgan"),
+    "TELCOMFORT do‘konidan xarid qilish mumkin.",
+  ].filter(Boolean).join(" ");
+
+  const base = "https://telcomfort.uz";
+  const fields = [
+    ["g:id", "TELCOMFORT-" + product.id],
+    ["g:title", title],
+    ["g:description", description],
+    ["g:link", base + "/telefon/" + encodeURIComponent(String(product.id)) + "/"],
+    ["g:image_link", imageList[0]],
+    ...imageList.slice(1).map((url: string) => ["g:additional_image_link", url]),
+    ["g:availability", "in_stock"],
+    ["g:price", price.amount + " " + price.currency],
+    ["g:condition", condition],
+    ["g:google_product_category", CATEGORY],
+    ["g:product_type", "Electronics > Mobile Phones > Smartphones"],
+    ...(brand ? [["g:brand", brand]] : []),
+    ...(color ? [["g:color", color]] : []),
+  ] as string[][];
+
+  return "<item>" + fields.map(([key, value]) => "<" + key + ">" + xml(value) + "</" + key + ">").join("") + "</item>";
+}
+
+Deno.serve(async (request: Request) => {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) {
+    return new Response("Feed service is not configured", { status: 500 });
+  }
+
+  const db = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  const { data, error } = await db
+    .from("products")
+    .select("id,name,category,storage,ram,battery,color,price,condition,image_url,image_urls")
+    .eq("is_active", true)
+    .is("sold_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1000);
+
+  if (error) {
+    console.error("Merchant feed database error:", error);
+    return new Response("Could not load product catalog", { status: 500 });
+  }
+
+  const items = (data || []).map(productXml).filter((item): item is string => !!item);
+  const body = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<rss version="2.0" xmlns:g="' + GOOGLE_NS + '">' +
+    '<channel><title>TELCOMFORT Namangan — Telefonlar</title>' +
+    '<link>https://telcomfort.uz/</link>' +
+    '<description>TELCOMFORT do‘konidagi mavjud smartfonlar katalogi</description>' +
+    items.join("") + '</channel></rss>';
+
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, max-age=300, s-maxage=300",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
+});
