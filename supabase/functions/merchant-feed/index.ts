@@ -3,6 +3,21 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const GOOGLE_NS = "http://base.google.com/ns/1.0";
 const CATEGORY = "267";
 
+// Merchant Center’dagi mavjud 10 ta mahsulot ID’larini saqlab qolish uchun
+// Supabase product ID → hozirgi Google offer ID mosligi.
+const EXISTING_GOOGLE_IDS: Record<string, string> = {
+  "97": "G-88141394",
+  "92": "G-88141395",
+  "90": "G-88141396",
+  "102": "G-88141397",
+  "68": "G-88141398",
+  "58": "G-88141399",
+  "95": "G-88141400",
+  "77": "G-88141401",
+  "76": "G-88141402",
+  "51": "G-88141403",
+};
+
 function xml(value: unknown): string {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -85,7 +100,7 @@ function productXml(product: any): string | null {
 
   const base = "https://telcomfort.uz";
   const fields = [
-    ["g:id", "TELCOMFORT-" + product.id],
+    ["g:id", EXISTING_GOOGLE_IDS[String(product.id)] || ("TELCOMFORT-" + product.id)],
     ["g:title", title],
     ["g:description", description],
     ["g:link", base + "/telefon/" + encodeURIComponent(String(product.id)) + "/"],
