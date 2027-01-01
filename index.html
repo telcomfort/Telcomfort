@@ -1344,7 +1344,7 @@ async function tcAdvisorSubmit(value){
    // Har bir telefon savolidan oldin katalogni Supabase'dan yangilaymiz.
    // Yangilash xatosida eskirgan ro'yxat bilan noto'g'ri javob bermaymiz.
    const freshCatalogResult=await db.from('products')
-    .select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at')
+    .select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition')
     .eq('is_active',true).is('sold_at',null)
     .order('created_at',{ascending:false}).range(0,999);
    if(freshCatalogResult.error)throw new Error('Telefonlar katalogini yangilab bo‘lmadi. Iltimos, qayta urinib ko‘ring.');
@@ -1396,6 +1396,14 @@ async function tcAdvisorSubmit(value){
   const selectedCatalog=uniqueMatches.length
    ?uniqueMatches.slice(0,40).map(x=>x.p)
    :asksSpecificModel?[]:liveCatalog.slice(0,20);
+  // Rasmlarni butun katalog uchun emas, faqat mijozga ko‘rsatiladigan mos telefonlar uchun olamiz.
+  if(needsCatalog&&selectedCatalog.length){
+   const imageResult=await db.from('products').select('id,image_url,image_urls').in('id',selectedCatalog.map(p=>p.id));
+   if(!imageResult.error){
+    const imageMap=new Map((imageResult.data||[]).map(row=>[String(row.id),row]));
+    selectedCatalog.forEach(p=>Object.assign(p,imageMap.get(String(p.id))||{}));
+   }else console.warn('TELCOMFORT Gemini mahsulot rasmlari yuklanmadi:',imageResult.error);
+  }
   const products=needsCatalog?selectedCatalog.map(p=>({
    model:p.name,storage:p.storage,price:p.price,battery:p.battery,
    condition:p.condition,color:p.color,region:p.region,sim:p.sim_esim,box:p.box_status
