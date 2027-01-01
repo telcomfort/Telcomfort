@@ -811,7 +811,7 @@ function tcObserveLoadMoreButton(button){
 }
 async function loadProducts(){
  if(productsLoading||tcCatalogLoaded)return;
- if(!navigator.onLine){$('count').textContent='Internet aloqasi yo‘q';$('products').innerHTML='<div class="empty">Internet aloqasi tiklangach telefonlarni qayta yuklang.</div><button type="button" id="retryProducts" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';$('retryProducts').onclick=()=>loadProducts();return}
+ if(!navigator.onLine){$('count').textContent='Internet aloqasi yo‘q';$('products').innerHTML='<div class="empty">Internet aloqasi tiklangach telefonlarni qayta yuklang.</div><button type="button" id="retryProductsOffline" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';$('retryProductsOffline').onclick=()=>loadProducts();return}
  productsLoading=true;
  let result;
  try{
@@ -832,8 +832,8 @@ async function loadProducts(){
  if(result.error){
   console.error('TELCOMFORT katalog xatosi:',result.error);
 $('count').textContent='Katalog vaqtincha yuklanmadi';
-  $('products').innerHTML='<div class="empty">Internetga ulanib, sahifani qayta oching. Mahsulotlar yangilanmasa, qayta urinish tugmasini bosing.</div><button type="button" id="retryProducts" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';
-  $('retryProducts').onclick=()=>loadProducts();
+  $('products').innerHTML='<div class="empty">Internetga ulanib, sahifani qayta oching. Mahsulotlar yangilanmasa, qayta urinish tugmasini bosing.</div><button type="button" id="retryProductsError" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';
+  $('retryProductsError').onclick=()=>loadProducts();
   productsLoading=false;
   return;
  }
