@@ -1510,9 +1510,12 @@ function tcFindPhoneSpec(product, database){
  candidates.sort((a,b)=>b.score-a.score);
  return candidates[0]?.model||null;
 }
-function tcAnimateScoreBars(){
- document.querySelectorAll('.tc-score-fill[data-score]').forEach(el=>{
+function tcAnimateScoreBars(root){
+ if(!root)return;
+ const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ root.querySelectorAll('.tc-score-fill[data-score]').forEach(el=>{
   const score=Math.max(0,Math.min(10,Number(el.dataset.score)||0));
+  if(reduceMotion){el.style.width=(score*10)+'%';return}
   requestAnimationFrame(()=>{el.style.width=(score*10)+'%'});
  });
 }
@@ -1542,7 +1545,7 @@ async function tcRenderCompare(){
    const fpsBlock='<div class="tc-demo-spec tc-demo-fps"><div class="tc-demo-label">O‘yinlardagi FPS</div>'+games+fpsEstimate+(spec?.fps?.note?'<small>'+esc(spec.fps.note.length>180?spec.fps.note.slice(0,177).replace(/[,;\s]+$/,'')+'…':spec.fps.note)+'</small>':'')+fpsSource+'</div>';
    return '<article class="tc-demo-phone"><div class="tc-demo-side"><div class="tc-demo-image">'+image+'</div><p class="tc-demo-hint">📊 Ballar TELCOMFORT bahosi. 10 — eng yuqori.</p></div><div class="tc-demo-panel"><h4>'+esc(p.name)+(p.storage?' · '+esc(p.storage):'')+'</h4>'+rows+fpsBlock+'</div></article>';
   }).join('');
-  out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div>';tcAnimateScoreBars();setTimeout(()=>out.scrollIntoView({behavior:'smooth',block:'start'}),120);
+  out.innerHTML='<div class="tc-demo-phones">'+phoneCards+'</div>';tcAnimateScoreBars(out);const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>out.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}),reduceMotion?0:120);
  }catch(error){
   if(requestId!==tcCompareRequest)return;
   out.innerHTML='<p class="tc-feature-note">Telefonlar bazasini yuklab bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.</p><button type="button" class="tc-google-link" id="tcCompareRetry">Qayta yuklash</button>';
