@@ -672,7 +672,7 @@ function tcSearchScore(product,query){
 }
 function tcSearchVariantRank(product,query){
  const q=tcSearchTokens(query);
- if(!q.some(t=>/^\\d{1,2}$/.test(t)))return 0;
+ if(!q.some(t=>/^\d{1,2}$/.test(t)))return 0;
  const requestedVariant=q.some(t=>['pro','max','plus','ultra','mini','lite','fold','flip'].includes(t));
  if(requestedVariant)return 0;
  const tokens=tcSearchTokens(product.name||'');
