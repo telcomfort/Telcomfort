@@ -121,11 +121,17 @@ async function optimizeExistingProductImages() {
   let done = 0, skipped = 0, failed = 0;
   try {
     msg.textContent = 'Telefonlar ro‘yxati olinmoqda...';
-    const { data: products, error } = await db.from('products')
-      .select('id,name,image_urls,image_url')
-      .order('created_at', { ascending: true })
-      .limit(1000);
-    if (error) throw error;
+    let products = [];
+    const pageSize = 500;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data: page, error } = await db.from('products')
+        .select('id,name,image_urls,image_url')
+        .order('created_at', { ascending: true })
+        .range(offset, offset + pageSize - 1);
+      if (error) throw error;
+      products = products.concat(page || []);
+      if (!page || page.length < pageSize) break;
+    }
     const cache = new Map();
     for (let pi = 0; pi < products.length; pi++) {
       const p = products[pi];
