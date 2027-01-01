@@ -2651,41 +2651,55 @@ body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side
 }
 </style>
 <style id="tc-compare-picker-space-fix">
-/* Telefon tanlash ro‘yxatiga maksimal bo‘sh joy, boshlash tugmasi esa pastda */
+/* Tanlash oynasida yuqori boshqaruvlar ixcham, telefonlar ro‘yxati esa asosiy joyni oladi */
 #tcCompareModal .tc-compare-box{
  display:flex!important;
  flex-direction:column!important;
  min-height:0!important;
 }
+#tcCompareModal .tc-compare-heading,
+#tcCompareModal #tcComparePicked,
+#tcCompareModal .tc-compare-search,
+#tcCompareModal .tc-compare-filters,
+#tcCompareModal .tc-compare-progress{
+ flex:0 0 auto!important;
+}
 #tcCompareModal .tc-compare-list{
  order:4!important;
  flex:1 1 0!important;
- min-height:0!important;
+ min-height:160px!important;
  height:auto!important;
  max-height:none!important;
  overflow-y:auto!important;
+ overflow-x:hidden!important;
  overscroll-behavior-y:contain!important;
  -webkit-overflow-scrolling:touch!important;
- padding-bottom:18px!important;
+ padding:2px 10px 18px!important;
 }
 #tcCompareModal .tc-compare-bottom{
  order:5!important;
  flex:0 0 auto!important;
  position:relative!important;
- margin-top:0!important;
+ z-index:2!important;
+ margin:0 8px 8px!important;
+ padding:6px 9px!important;
+ min-height:0!important;
+ gap:8px!important;
+ box-shadow:none!important;
 }
+#tcCompareModal .tc-compare-bottom button{
+ min-height:34px!important;
+ padding:7px 10px!important;
+ font-size:11px!important;
+}
+#tcCompareModal #tcCompareResult{flex:0 0 auto!important}
 #tcCompareModal.tc-compare-results-mode .tc-compare-list,
 #tcCompareModal.tc-compare-results-mode .tc-compare-bottom{display:none!important}
 @media(max-width:520px){
- #tcCompareModal .tc-compare-list{
-  flex:1 1 0!important;
-  min-height:0!important;
-  max-height:none!important;
-  padding:2px 10px 18px!important;
- }
- #tcCompareModal .tc-compare-bottom{
-  padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;
- }
+ #tcCompareModal .tc-compare-box{height:calc(100dvh - 12px)!important;max-height:calc(100dvh - 12px)!important}
+ #tcCompareModal .tc-compare-list{flex:1 1 0!important;min-height:160px!important;max-height:none!important;padding:2px 9px 16px!important}
+ #tcCompareModal .tc-compare-bottom{margin:0 7px 7px!important;padding:5px 8px!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
+ #tcCompareModal .tc-compare-bottom button{min-height:32px!important;padding:6px 9px!important}
 }
 </style>
 </body>
