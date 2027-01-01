@@ -1298,11 +1298,12 @@ function tcAdvisorShowCatalogProducts(products){
    if(existing){existing.scrollIntoView({behavior:'smooth',block:'start'});return}
    const wrap=document.createElement('div');wrap.className='tc-advisor-checkout';wrap.style.cssText='margin-top:10px;border:1px solid #cfe0f3;border-radius:12px;overflow:hidden;background:#fff';
    const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:#eef5fd;color:#24496f;font-size:12px;font-weight:700';
-   const label=document.createElement('span');label.textContent='Buyurtma — '+p.name;
+   const productLabel=p.name+(p.storage?' · '+p.storage:'');
+   const label=document.createElement('span');label.textContent='Buyurtma — '+productLabel;
    const close=document.createElement('button');close.type='button';close.textContent='Yopish';close.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#dceafa;color:#24496f;font-weight:700';
    close.addEventListener('click',()=>wrap.remove());bar.append(label,close);
    const frame=document.createElement('iframe');frame.title='TELCOMFORT buyurtma rasmiylashtirish';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;height:760px;max-height:78vh;border:0;background:#f5f8fd';
-   const item={id:p.id,name:p.name,price:p.price||'',image:imageUrl};
+   const item={id:p.id,name:productLabel,price:p.price||'',image:imageUrl};
    frame.src='./checkout.html?item='+encodeURIComponent(JSON.stringify(item));
    wrap.append(bar,frame);card.append(wrap);wrap.scrollIntoView({behavior:'smooth',block:'start'});
   });
