@@ -18,9 +18,10 @@ function clean(value: unknown, max = 500): string {
 
 function googleCondition(value: unknown): "new" | "used" | null {
   const normalized = clean(value, 40).toLocaleLowerCase("uz");
+  if (!normalized) return null;
   if (normalized === "yangi") return "new";
-  if (normalized === "ideal") return "used";
-  return null;
+  // TELCOMFORT admin holatlari: Ideal, O‘rta va Urilib qolgan — barchasi ishlatilgan.
+  return "used";
 }
 
 function brandFor(product: any): string | null {
@@ -59,7 +60,7 @@ function productXml(product: any): string | null {
     ...(Array.isArray(product.image_urls) ? product.image_urls : []),
     product.image_url,
   ].map((url: unknown) => clean(url, 2048)).filter((url: string, index: number, all: string[]) =>
-    /^https:\/\//i.test(url) && all.indexOf(url) === index
+    /^https:\/\//i.test(url) && !/\.(mp4|webm|mov)(?:[?#]|$)/i.test(url) && all.indexOf(url) === index
   ).slice(0, 11);
 
   // Google uchun shart bo‘lgan ma’lumotlardan biri bo‘lmasa, noto‘g‘ri mahsulot yubormaymiz.
