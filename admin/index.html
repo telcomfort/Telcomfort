@@ -86,7 +86,7 @@ $('adminSearch').addEventListener('input',()=>{clearTimeout(window.tcAdminSearch
 let imeiCheckTimer=null, imeiCheckSerial=0;
 $('imei').addEventListener('input',()=>{
  clearTimeout(imeiCheckTimer);
- const value=$('imei').value.replace(/\\D/g,'');
+ const value=$('imei').value.replace(/\D/g,'');
  const msg=$('imeiDuplicateMsg');
  $('imei').style.borderColor='';
  msg.classList.add('hidden');
