@@ -20,6 +20,7 @@ for (let offset = 0; ; offset += 1000) {
 const outDir = path.join(root,'telefon');
 fs.rmSync(outDir,{recursive:true,force:true}); fs.mkdirSync(outDir,{recursive:true});
 const urls = [];
+const hubEntries = [];
 for (const p of rows) {
   const id = String(p.id ?? '').replace(/[^a-zA-Z0-9_-]/g,'');
   if (!id || !p.name) continue;
@@ -43,7 +44,19 @@ for (const p of rows) {
   ].join('');
   const dir=path.join(outDir,id); fs.mkdirSync(dir,{recursive:true}); fs.writeFileSync(path.join(dir,'index.html'),page);
   urls.push(canonical);
+  hubEntries.push('<li><a href="'+canonical+'">'+esc(title)+'</a><span> — '+esc(p.price||'Narx so‘rov asosida')+'</span></li>');
 }
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['https://telcomfort.uz/',...urls].map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
+const hubTitle = 'TELCOMFORT — sotuvdagi telefonlar katalogi';
+const hubDescription = 'TELCOMFORT Namangan do‘konida mavjud telefonlar ro‘yxati. Har bir telefonning xususiyatlari va narxini ko‘ring.';
+const hubCanonical = base+'/telefon/';
+const hubPage = [
+'<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+'<title>'+esc(hubTitle)+'</title><meta name="description" content="'+esc(hubDescription)+'">',
+'<meta name="robots" content="index,follow"><link rel="canonical" href="'+hubCanonical+'">',
+'<style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f8fc;color:#1b2c43}.wrap{max-width:900px;margin:auto;padding:20px}.card{background:#fff;border:1px solid #e2eaf4;border-radius:18px;padding:20px}a{color:#246bb5;text-decoration:none}a:hover{text-decoration:underline}li{padding:9px 0;border-bottom:1px solid #e8eef6;line-height:1.5}p{color:#68788d}</style></head>',
+'<body><main class="wrap"><a href="'+base+'/">← TELCOMFORT bosh sahifasi</a><article class="card"><h1>'+esc(hubTitle)+'</h1><p>'+esc(hubDescription)+'</p><ul>'+hubEntries.join('')+'</ul><p>TELCOMFORT · Namangan Chorsu · +998 33 690 22 55</p></article></main></body></html>'
+].join('');
+fs.writeFileSync(path.join(outDir,'index.html'),hubPage);
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['https://telcomfort.uz/',base+'/telefon/',...urls].map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
 fs.writeFileSync(path.join(root,'sitemap.xml'),sitemap);
 console.log('TELCOMFORT SEO: '+urls.length+' ta faol telefon sahifasi yaratildi.');
