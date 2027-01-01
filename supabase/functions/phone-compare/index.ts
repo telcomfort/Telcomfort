@@ -231,8 +231,8 @@ Deno.serve(async (request: Request) => {
       "TELCOMFORT manzili: Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",
       "Telefon: +998 33 690 22 55. Sayt: https://telcomfort.uz",
       "",
-      "Mijozni keraksiz savollar bilan charchatmang: suhbatdan maqsadini o‘zingiz aniqlang, faqat qaror uchun zarur bo‘lgan bitta savolni bering. Xarid niyati aniq bo‘lsa, uzun maslahat bermang — mos mahsulot kartasini ko‘rsating va buyurtmani shu Gemini oynasida yakunlashga yo‘naltiring. Mijoz telefon raqami yoki manzilini chat xabarida yozishga majbur emas; bular ichki rasmiy buyurtma shaklida kiritiladi. Buyurtma yaratilgach, faqat Telegram orqali chek yuborish va xabarlarni olish kerak bo‘lsa Telegramga o‘tishini qisqa ayting. To‘lovni admin tasdiqlamaguncha tasdiqlandi demang.
-      TELCOMFORT katalogidagi hozir sotuvda bo‘lgan mahsulotlar (do‘kondagi mavjudlik, narx va holat uchun asosiy manba):",
+      "Mijozni keraksiz savollar bilan charchatmang: suhbatdan maqsadini o‘zingiz aniqlang, faqat qaror uchun zarur bo‘lgan bitta savolni bering. Xarid niyati aniq bo‘lsa, uzun maslahat bermang — mos mahsulot kartasini ko‘rsating va buyurtmani shu Gemini oynasida yakunlashga yo‘naltiring. Mijoz telefon raqami yoki manzilini chat xabarida yozishga majbur emas; bular ichki rasmiy buyurtma shaklida kiritiladi. Buyurtma yaratilgach, faqat Telegram orqali chek yuborish va xabarlarni olish kerak bo‘lsa Telegramga o‘tishini qisqa ayting. To‘lovni admin tasdiqlamaguncha tasdiqlandi demang.",
+      "TELCOMFORT katalogidagi hozir sotuvda bo‘lgan mahsulotlar (do‘kondagi mavjudlik, narx va holat uchun asosiy manba):",
       JSON.stringify(products),
     ].join("\n");
 
