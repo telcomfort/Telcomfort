@@ -64,17 +64,28 @@ async function loadAnalytics(){
  $('analyticsStats').textContent='Statistika yuklanmoqda...';$('topProducts').textContent='Yuklanmoqda...';
  try{
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).toISOString(),week=new Date(Date.now()-7*86400000).toISOString(),month=new Date(Date.now()-30*86400000).toISOString();
-  const [total,todayCount,weekCount,views,products]=await Promise.all([
+  const [total,todayCount,weekCount]=await Promise.all([
    db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit'),
    db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit').gte('viewed_at',today),
-   db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit').gte('viewed_at',week),
-   db.from('visitor_events').select('product_id').eq('event_type','product_view').gte('viewed_at',month).limit(10000),
-   db.from('products').select('id,name')
+   db.from('visitor_events').select('id',{count:'exact',head:true}).eq('event_type','site_visit').gte('viewed_at',week)
   ]);
-  const err=total.error||todayCount.error||weekCount.error||views.error||products.error;if(err)throw err;
+  const err=total.error||todayCount.error||weekCount.error;if(err)throw err;
+  const viewsData=[],productsData=[],pageSize=5000;
+  for(let offset=0;;offset+=pageSize){
+   const {data,error}=await db.from('visitor_events').select('product_id').eq('event_type','product_view').gte('viewed_at',month).order('viewed_at',{ascending:true}).range(offset,offset+pageSize-1);
+   if(error)throw error;
+   viewsData.push(...(data||[]));
+   if(!data||data.length<pageSize)break;
+  }
+  for(let offset=0;;offset+=500){
+   const {data,error}=await db.from('products').select('id,name').range(offset,offset+499);
+   if(error)throw error;
+   productsData.push(...(data||[]));
+   if(!data||data.length<500)break;
+  }
   $('analyticsStats').innerHTML='<div class="row"><div><b>'+Number(total.count||0).toLocaleString('uz-UZ')+'</b><div class="muted">Jami tashrif</div></div><div><b>'+Number(todayCount.count||0).toLocaleString('uz-UZ')+'</b><div class="muted">Bugun</div></div><div><b>'+Number(weekCount.count||0).toLocaleString('uz-UZ')+'</b><div class="muted">Oxirgi 7 kun</div></div></div>';
-  const counts={};(views.data||[]).forEach(v=>{if(v.product_id)counts[v.product_id]=(counts[v.product_id]||0)+1});
-  const names=new Map((products.data||[]).map(p=>[String(p.id),p.name]));
+  const counts={};viewsData.forEach(v=>{if(v.product_id)counts[v.product_id]=(counts[v.product_id]||0)+1});
+  const names=new Map(productsData.map(p=>[String(p.id),p.name]));
   const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
   $('topProducts').innerHTML=top.length?top.map(([id,n],i)=>'<div class="item"><div class="meta"><b>'+(i+1)+'. '+esc(names.get(String(id))||'O‘chirilgan mahsulot')+'</b><div class="muted">'+n+' marta ko‘rilgan</div></div></div>').join(''):'Hozircha telefonlar ko‘rilmagan.';
  }catch(e){$('analyticsStats').textContent='Statistikani yuklashda xatolik: '+e.message;$('topProducts').textContent='Ma’lumot topilmadi.'}
