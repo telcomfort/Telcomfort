@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /admin-app.html
+Disallow: /checkout/
+Disallow: /checkout.html
+
+Sitemap: https://telcomfort.uz/sitemap.xml
