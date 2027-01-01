@@ -1694,7 +1694,21 @@ tcTradeForm?.addEventListener('submit',async e=>{
  }
  $c('tcCurrencyAmount')?.addEventListener('input',renderCurrency);
  $c('tcCurrencyMode')?.addEventListener('change',renderCurrency);
- loadRate();setInterval(loadRate,30*60*1000);
+ // Oxirgi kursni darhol ko‘rsatamiz; yangi kursni fon rejimida bekorga so‘ramaymiz.
+ try{const saved=JSON.parse(localStorage.getItem(cacheKey)||'null');if(saved&&Number(saved.rate))applyRate(saved,true)}catch(e){}
+ let rateRefreshTimer=null;
+ function startRateRefresh(){
+  if(rateRefreshTimer||document.visibilityState!=='visible')return;
+  rateRefreshTimer=setInterval(loadRate,30*60*1000);
+ }
+ function stopRateRefresh(){
+  if(rateRefreshTimer){clearInterval(rateRefreshTimer);rateRefreshTimer=null}
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){loadRate();startRateRefresh()}
+  else stopRateRefresh();
+ });
+ if(document.visibilityState==='visible'){loadRate();startRateRefresh()}
 })();
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('TELCOMFORT PWA:',error));});
