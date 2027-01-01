@@ -1611,7 +1611,7 @@ tcTradePhotos?.addEventListener('change',()=>{
  const chosen=[...(tcTradePhotos.files||[])];tcTradePreview.innerHTML='';
  if(chosen.length>10){tcTradePhotos.value='';tcTradeStatus.textContent='Eng ko‘pi bilan 10 ta rasm tanlang.';return}
  if(chosen.some(f=>!f.type.startsWith('image/'))){tcTradePhotos.value='';tcTradeStatus.textContent='Faqat rasm fayllarini tanlang.';return}
- chosen.forEach(file=>{const img=document.createElement('img');img.alt=file.name;const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);tcTradePreview.appendChild(img)});
+ chosen.forEach(file=>{const img=document.createElement('img');img.alt=file.name;const url=URL.createObjectURL(file);img.src=url;const releasePreviewUrl=()=>URL.revokeObjectURL(url);img.onload=releasePreviewUrl;img.onerror=releasePreviewUrl;tcTradePreview.appendChild(img)});
  if(chosen.length){const count=document.createElement('div');count.className='tc-trade-photo-count';count.textContent=chosen.length+' ta rasm tanlandi';tcTradePreview.appendChild(count)}
  tcTradeStatus.textContent='';
 });
