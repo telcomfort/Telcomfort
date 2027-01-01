@@ -176,6 +176,10 @@ Deno.serve(async (request: Request) => {
     }
 
     const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 20) : [];
+    const latestUserText = messages[messages.length - 1]?.parts?.[0]?.text || "";
+    const asksPhoneCompare = /(taqqosla|solishtir|farqini|qaysi biri yaxshi|qaysi biri kuchli|compare)/i.test(latestUserText);
+    const asksCurrentInfo = /(bugun|hozir|so‘nggi|oxirgi|yangilik|2027|kursi|valyuta|ob-havo|narxi|narxlar|qachon chiq|latest|today|current)/i.test(latestUserText);
+    const shouldUseGoogleSearch = asksPhoneCompare || (/(telefon|iphone|айфон|samsung|galaxy|xiaomi|redmi|poco|model)/i.test(latestUserText) && rawProducts.length === 0) || asksCurrentInfo;
     const products = rawProducts.map((p: any) => ({
       model: safeText(p?.model, 90),
       storage: safeText(p?.storage, 30),
@@ -207,7 +211,11 @@ Deno.serve(async (request: Request) => {
       "Bir nechta nomzod o‘xshash bo‘lsa, foydalanuvchi aytgan model raqami, Pro/Max/Plus/Ultra va 5G belgilariga eng ko‘p mos kelganini tanlang. Yetarli aniqlik bo‘lmasa, bor deb taxmin qilmang — bitta aniqlashtiruvchi savol bering.",
       "Telefon tavsiyasida foydalanuvchining budjeti va ehtiyojiga mos eng ko‘pi bilan 3 ta mavjud modelni tanlang. Har biri uchun model, xotira, katalogdagi narx va nima uchun mosligini juda qisqa yozing.",
       "Agar budjet yoki asosiy ehtiyoj noma’lum bo‘lsa, mos tavsiya berish uchun bittagina muhim savol bering; lekin katalogda aniq mos variant bo‘lsa, uni ham ko‘rsating.",
-      "Katalogdagi narx va xususiyatlarni aynan saqlang. Sotuvda yo‘q yoki ro‘yxatda berilmagan telefonni tavsiya sifatida ko‘rsatmang.",
+      "Katalogdagi narx, xotira, batareya foizi, rang, holat va sotuv mavjudligini faqat berilgan TELCOMFORT katalogi asosida ayting.",
+      "Agar foydalanuvchi taqqoslashni so‘rasa, ikki modelning zavod texnik xususiyatlarini Google Search orqali ishonchli va imkon qadar rasmiy manbalardan tekshiring. Katalogda yo‘q model bo‘lsa ham taqqoslashni bajaring.",
+      "Katalogda topilgan telefonni do‘konda mavjud deb belgilang; internetdan topilgan, lekin katalogda yo‘q telefonni do‘konda mavjud deb ko‘rsatmang.",
+      "Internetdan topilgan texnik ma’lumotni katalogdagi narx, xotira, batareya foizi yoki holat bilan aralashtirmang. Katalog qiymati bo‘lmasa, narx yoki mavjudlikni taxmin qilmang.",
+      "Internetdan foydalansangiz, javob oxirida foydalanilgan manbalarni alohida ko‘rsating. Manba bo‘lmasa, internetdan tekshirildi deb da’vo qilmang.",
       "Telefon bo‘lmagan savollarda TELCOMFORT mahsulotlarini tiqishtirmang; savolga o‘z mavzusida javob bering.",
       "Katalogda yo‘q modelni do‘konda bor deb aytmang. Narx, xotira, batareya yoki holatni to‘qimang.",
       "Agar katalog ma’lumoti yetarli bo‘lmasa, buni ochiq ayting va aniqlashtiruvchi savol bering.",
@@ -216,7 +224,7 @@ Deno.serve(async (request: Request) => {
       "TELCOMFORT manzili: Namangan Chorsu, Sultan Telefon Markazi, kirganda o‘ngdan 2-do‘kon.",
       "Telefon: +998 33 690 22 55. Sayt: https://telcomfort.uz",
       "",
-      "TELCOMFORT katalogidagi hozir sotuvda bo‘lgan mahsulotlar (faqat shu ma’lumotlarga tayaning):",
+      "TELCOMFORT katalogidagi hozir sotuvda bo‘lgan mahsulotlar (do‘kondagi mavjudlik, narx va holat uchun asosiy manba):",
       JSON.stringify(products),
     ].join("\n");
 
@@ -231,7 +239,7 @@ Deno.serve(async (request: Request) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: messages,
-          ...( /(bugun|hozir|so‘nggi|oxirgi|yangilik|2026|kursi|valyuta|ob-havo|narxi|narxlar|qachon chiq|latest|today|current)/i.test(messages[messages.length - 1].parts[0].text) ? { tools: [{ googleSearch: {} }] } : {} ),
+          ...(shouldUseGoogleSearch ? { tools: [{ googleSearch: {} }] } ),
           generationConfig: {
             temperature: 0.45,
             maxOutputTokens: 750,
@@ -271,7 +279,16 @@ Deno.serve(async (request: Request) => {
         return sendJson({ error: "Gemini bo‘sh javob qaytardi. Qayta urinib ko‘ring." }, 502);
       }
 
-      return sendJson({ answer, model: "Gemini 3.5 Flash-Lite" });
+      const grounding = candidate?.groundingMetadata || {};
+      const chunks = Array.isArray(grounding?.groundingChunks) ? grounding.groundingChunks : [];
+      const sources = chunks.map((chunk: any) => chunk?.web)
+        .filter((web: any) => web && typeof web.uri === "string" && /^https?:\/\//i.test(web.uri))
+        .slice(0, 8)
+        .map((web: any) => ({ title: safeText(web.title || web.uri, 160), url: web.uri }));
+      const searchQueries = Array.isArray(grounding?.webSearchQueries)
+        ? grounding.webSearchQueries.map((q: any) => safeText(q, 120)).filter(Boolean).slice(0, 4)
+        : [];
+      return sendJson({ answer, sources, searchQueries, model: "Gemini 3.5 Flash-Lite" });
     } catch (error) {
       const timedOut = error instanceof Error &&
         (error.name === "TimeoutError" || error.name === "AbortError");
