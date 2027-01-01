@@ -552,7 +552,7 @@ if(!window.supabase){document.getElementById('count').textContent='Katalogni och
 
 const freshFetch=(url,options={})=>fetch(url,{...options,...((options.method||'GET').toUpperCase()==='GET'?{cache:'no-store'}:{})});
 const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1',{global:{fetch:freshFetch}});
-let allProducts=[],chosen='Barchasi',visibleProductLimit=10,tcProductsTotal=0,tcProductsHasMore=true,tcProductsPageLoading=false;const $=id=>document.getElementById(id);
+let allProducts=[],chosen='Barchasi',visibleProductLimit=10,tcProductsTotal=0,tcProductsHasMore=true,tcProductsPageLoading=false,tcSoldProductsLoaded=false,tcSoldProductsLoading=false;const $=id=>document.getElementById(id);
 
 /* TELCOMFORT tashrif va mahsulot ko‘rish hisoblagichi */
 let tcVisitorId=localStorage.getItem('tc-visitor-id');
@@ -728,7 +728,7 @@ function render(){
   const target=Number(tcSearchNormalize(q).split(' ').find(t=>/^\d{1,2}$/.test(t))||0);
   const gen=p=>Number((tcSearchNormalize(p.name||'').match(/\\b\\d{1,2}\\b/)||[])[0]||0);
   list.sort((a,b)=>Math.abs(gen(a)-target)-Math.abs(gen(b)-target)||tcSearchVariantRank(a,q)-tcSearchVariantRank(b,q)||String(a.name).localeCompare(String(b.name),'uz',{numeric:true}));
- } $('count').textContent=list.length+' ta mahsulot';
+ } $('count').textContent='Jami '+tcProductsTotal+' ta telefon';
  const visibleList=list.slice(0,visibleProductLimit);
 function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/^1(?:\s*ta)?$/i.test(s))return '1 ta';if(/^2(?:\s*ta)?$/i.test(s))return '2 ta';return s;}
  $('products').innerHTML=tcSearchNotice+(list.length?visibleList.map(p=>{
@@ -816,29 +816,31 @@ $('count').textContent='Katalog vaqtincha yuklanmadi';
  render();
  productsLoading=false;
 }
-async function loadSoldProducts(){
+async function loadSoldProducts(force=false){
  const box=$('soldProducts'),count=$('soldCount');
- if(!box||!count)return;
+ if(!box||!count||tcSoldProductsLoading||(!force&&tcSoldProductsLoaded))return;
+ tcSoldProductsLoading=true;
  box.innerHTML='<div class="empty">Arxiv yuklanmoqda...</div>';count.textContent='Yuklanmoqda...';
  try{
-  const {data,error}=await db.from('products').select('id,name,storage,battery,price,condition,description,image_url,image_urls,sold_at,created_at').not('sold_at','is',null).order('sold_at',{ascending:false}).limit(200);
+  const {data,error,count:totalCount}=await db.from('products').select('id,name,storage,battery,price,condition,description,image_url,image_urls,sold_at,created_at',{count:'exact'}).not('sold_at','is',null).order('sold_at',{ascending:false}).limit(200);
   if(error)throw error;
   const sold=data||[];
-  count.textContent=sold.length+' ta telefon';
+  tcSoldProductsLoaded=true;
+  count.textContent=String(totalCount??sold.length)+' ta telefon';
   if(!sold.length){box.innerHTML='<div class="empty">Hozircha sotilgan telefonlar arxivda yo‘q.</div>';return}
   box.innerHTML=sold.map(p=>{
    const img=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:(p.image_url||'');
    const soldDate=p.sold_at?new Date(p.sold_at).toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'}):'';
    const days=p.sold_at&&p.created_at?Math.max(0,Math.floor((new Date(p.sold_at)-new Date(p.created_at))/86400000)):null;
-   return '<article class="product">'+(img?'<div class="photo"><img src="'+esc(img)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="photo">📱</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx ko‘rsatilmagan')+'</div><div class="small">'+[p.storage?'🧠 '+p.storage:'',p.battery?'🔋 '+p.battery:'',p.condition?'✨ '+p.condition:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<div class="small">🗓 Sotilgan sana: '+esc(soldDate)+(days!==null?' · '+days+' kunda sotildi':'')+'</div>'+'</div></article>';
+   return '<article class="product">'+(img?'<div class="photo"><img loading="lazy" decoding="async" src="'+esc(img)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="photo">📱</div>')+'<div class="info"><h3>'+esc(p.name)+'</h3><div class="price">'+esc(p.price||'Narx ko‘rsatilmagan')+'</div><div class="small">'+[p.storage?'🧠 '+p.storage:'',p.battery?'🔋 '+p.battery:'',p.condition?'✨ '+p.condition:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(p.description?'<div class="small">'+esc(p.description)+'</div>':'')+'<div class="small">🗓 Sotilgan sana: '+esc(soldDate)+(days!==null?' · '+days+' kunda sotildi':'')+'</div>'+'</div></article>';
   }).join('');
   if(localStorage.getItem('tc-lang')==='uz-Cyrl')applyUzbekCyrillic(box);
  }catch(e){
   console.error('TELCOMFORT arxiv xatosi:',e);
   count.textContent='Yuklashda xatolik';
   box.innerHTML='<div class="empty">Arxivni yuklab bo‘lmadi. Internetni tekshirib, sahifani qayta oching.</div><button id="retrySoldArchive" type="button" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';
-  const retry=$('retrySoldArchive');if(retry)retry.onclick=loadSoldProducts;
- }
+  const retry=$('retrySoldArchive');if(retry)retry.onclick=()=>loadSoldProducts(true);
+ }finally{tcSoldProductsLoading=false}
 }
 function selectCategory(category){const buttons=[...document.querySelectorAll('.filter')];buttons.forEach(x=>x.classList.toggle('active',x.dataset.cat===category));chosen=category;visibleProductLimit=10;render()}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>selectCategory(b.dataset.cat)));
@@ -874,7 +876,7 @@ sortTrigger.addEventListener('click',e=>{e.stopPropagation();sortGlass.hidden=!s
 sortGlass.querySelectorAll('[data-sort]').forEach(btn=>btn.addEventListener('click',()=>{const value=btn.dataset.sort;if(!sortValues.includes(value))return;productSort.value=value;localStorage.setItem('tc-product-sort',value);syncSortSelection();closeSortGlass();visibleProductLimit=10;render()}));
 document.addEventListener('click',e=>{if(!sortGlass.hidden&&!sortGlass.contains(e.target)&&!sortTrigger.contains(e.target))closeSortGlass()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSortGlass()});
-loadProducts();loadSoldProducts();
+loadProducts();
 window.addEventListener('online',()=>loadProducts());
 window.addEventListener('focus',()=>{if(navigator.onLine)loadProducts()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadProducts()});
