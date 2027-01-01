@@ -620,7 +620,11 @@ function observeProductViews(){
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tcSearchNormalize(value){
- return String(value??'').toLocaleLowerCase('uz').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+ return String(value??'').toLocaleLowerCase('uz').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/айфон/g,'iphone').replace(/айфони/g,'iphone').replace(/самсунг/g,'samsung').replace(/галакси[яи]?/g,'galaxy')
+  .replace(/редми/g,'redmi').replace(/сяоми/g,'xiaomi').replace(/хонор/g,'honor').replace(/про/g,'pro').replace(/макс/g,'max')
+  .replace(/плюс/g,'plus').replace(/ультра/g,'ultra').replace(/мини/g,'mini').replace(/лайт/g,'lite')
+  .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function tcSearchDistance(a,b){
  if(a===b)return 0;
