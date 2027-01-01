@@ -120,10 +120,54 @@ Deno.serve(async (req) => {
     const message = body?.message || body?.callback_query?.message;
     const chatId = message?.chat?.id;
     const rawText = String(message?.text || "").trim();
-    if (!chatId || (!rawText && !body?.callback_query)) return reply({ok:true});
+    if (!chatId || (!rawText && !body?.callback_query && !message?.photo && !message?.contact)) return reply({ok:true});
     const sendMessage = (text: string, markup?: unknown) => telegram("sendMessage",{
       chat_id:chatId,text,parse_mode:"HTML",...(markup?{reply_markup:markup}:{}),disable_web_page_preview:true,
     });
+
+    const orderContactKeyboard = { keyboard:[
+      [{text:"📲 Telegram raqamimni ulashish",request_contact:true}],
+      [{text:"📦 Buyurtmam"}],
+    ],resize_keyboard:true,one_time_keyboard:true };
+    const getLatestCustomerOrder = async () => {
+      const serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      if(!serviceKey) throw new Error("Buyurtma xizmati sozlanmagan.");
+      const adminDb=createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+      const {data,error}=await adminDb.from("telcomfort_orders")
+        .select("id,tracking_token,product_name,product_price,price_uzs,customer_phone,region,district,street,delivery,payment_confirmed,cancelled,stage,created_at")
+        .eq("telegram_chat_id",String(chatId)).order("created_at",{ascending:false}).limit(1);
+      if(error) throw error;
+      return {db:adminDb,order:data?.[0]||null};
+    };
+    if(message?.contact){
+      const contact=message.contact;
+      if(contact.user_id && String(contact.user_id)!==String(message.from?.id)){
+        await sendMessage("Xavfsizlik uchun faqat o‘zingizning Telegram raqamingizni ulashing.",orderContactKeyboard);
+        return reply({ok:true,contact_accepted:false});
+      }
+      const phone=String(contact.phone_number||"").replace(/[^+0-9]/g,"").slice(0,24);
+      const {order}=await getLatestCustomerOrder();
+      if(!order){await sendMessage("Avval saytdagi buyurtmangizni Telegram botga ulang. Buyurtma sahifasidagi Telegram tugmasini bosing.",homeKeyboard);return reply({ok:true,order_found:false});}
+      const customerName=[message.from?.first_name,message.from?.last_name].filter(Boolean).join(" ")||"Ko‘rsatilmagan";
+      const username=message.from?.username?"@"+message.from.username:"Ko‘rsatilmagan";
+      const adminText="📲 <b>Mijoz Telegram raqamini ulashdi</b>\n\n📱 "+esc(order.product_name||"Telefon buyurtmasi")+"\n☎️ Telegram raqami: <b>"+esc(phone)+"</b>\n☎️ Buyurtma raqami: "+esc(order.customer_phone||"—")+"\n👤 Ism: "+esc(customerName)+"\n🔗 Telegram: "+esc(username)+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n\n<a href=\"https://telcomfort.uz/admin/\">Admin panel</a>";
+      await telegram("sendMessage",{chat_id:"1227764924",text:adminText,parse_mode:"HTML",disable_web_page_preview:true});
+      await sendMessage("✅ Telegram raqamingiz sotuvchiga yuborildi. To‘lov qilganingizdan keyin chek rasmini shu chatga yuboring. Admin to‘lovni qo‘lda tekshiradi.",homeKeyboard);
+      return reply({ok:true,contact_forwarded:true});
+    }
+    if(Array.isArray(message?.photo)&&message.photo.length){
+      const {order}=await getLatestCustomerOrder();
+      if(!order){await sendMessage("Chekni qabul qilishdan oldin buyurtmangizni Telegram botga ulang. Saytdagi buyurtma sahifasidan Telegram tugmasini bosing.",homeKeyboard);return reply({ok:true,order_found:false});}
+      if(order.cancelled){await sendMessage("Bu buyurtma bekor qilingan. Yangi buyurtma yarating.");return reply({ok:true,order_cancelled:true});}
+      if(order.payment_confirmed){await sendMessage("Bu buyurtma to‘lovi allaqachon admin tomonidan tasdiqlangan. Rahmat!",homeKeyboard);return reply({ok:true,payment_already_confirmed:true});}
+      const photo=message.photo[message.photo.length-1];
+      const customerName=[message.from?.first_name,message.from?.last_name].filter(Boolean).join(" ")||"Ko‘rsatilmagan";
+      const username=message.from?.username?"@"+message.from.username:"Ko‘rsatilmagan";
+      const caption="🧾 <b>TELCOMFORT — TO‘LOV CHEKI KELDI</b>\n\n📱 "+esc(order.product_name||"Telefon buyurtmasi")+"\n💵 Summa: "+esc(order.product_price||"—")+(order.price_uzs?" · "+Number(order.price_uzs).toLocaleString("uz-UZ")+" so‘m":"")+"\n☎️ Telefon: "+esc(order.customer_phone||"—")+"\n👤 Mijoz: "+esc(customerName)+"\n🔗 Telegram: "+esc(username)+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n\n⚠️ <b>To‘lovni tekshiring. Hali tasdiqlanmagan.</b>\n<a href=\"https://telcomfort.uz/admin/\">Admin panelni ochish</a>";
+      await telegram("sendPhoto",{chat_id:"1227764924",photo:photo.file_id,caption,parse_mode:"HTML"});
+      await sendMessage("✅ Chekingiz TELCOMFORT adminiga yuborildi. To‘lov tekshirilmoqda. Tasdiqlash faqat admin tomonidan amalga oshiriladi.",homeKeyboard);
+      return reply({ok:true,receipt_forwarded:true});
+    }
 
     const homeKeyboard = { keyboard:[
       [{text:"📱 Katalog"},{text:"🔎 Qidirish"}],
@@ -555,7 +599,7 @@ Deno.serve(async (req) => {
       const orderStages=["Buyurtma qabul qilindi","To‘lov tasdiqlandi","Buyurtma tayyorlanmoqda","BTS xizmatiga topshirildi","Yo‘lda","BTS bo‘limiga yetib keldi","Mijozga topshirildi"];
       const current=order.cancelled?"Xarid bekor qilingan":orderStages[Math.max(1,Math.min(7,Number(order.stage)||1))-1];
       const trackingUrl="https://telcomfort.uz/tracking.html?token="+encodeURIComponent(order.tracking_token);
-      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\n\n📱 "+esc(order.product_name)+"\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\n\n<a href=\""+trackingUrl+"\">Buyurtmam holatini ko‘rish</a>\n\nHolat o‘zgarsa, shu bot orqali xabar yuboramiz.",homeKeyboard);
+      await sendMessage("✅ <b>TELCOMFORT buyurtmangiz Telegramga ulandi!</b>\n\n📱 "+esc(order.product_name)+"\n📦 Hozirgi holat: <b>"+esc(current)+"</b>\n\n<a href=\""+trackingUrl+"\">Buyurtmam holatini ko‘rish</a>\n\n📲 Telegram raqamingizni ulashing va to‘lov qilgach chek rasmini shu chatga yuboring. Admin to‘lovni qo‘lda tekshiradi.",orderContactKeyboard);
       if(!wasLinked){
         const adminUrl="https://telcomfort.uz/admin/";
         const adminText="🛒 <b>Yangi TELCOMFORT buyurtmasi Telegram botga ulandi</b>\n\n📱 "+esc(order.product_name)+"\n💵 Narxi: "+esc(order.product_price||"Aniqlashtiriladi")+(order.price_uzs?" · "+Number(order.price_uzs).toLocaleString("uz-UZ")+" so‘m":"")+"\n☎️ Telefon: "+esc(order.customer_phone||"—")+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n🚚 Yetkazish: "+esc(order.delivery||"—")+"\n💳 To‘lov: "+(order.payment_confirmed?"tasdiqlangan":"tekshirilmoqda")+"\n📦 Holat: "+esc(current)+"\n\n<a href=\""+adminUrl+"\">Admin panel — buyurtmani boshqarish</a>";
