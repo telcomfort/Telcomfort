@@ -1428,8 +1428,8 @@ function tcRenderComparePicker(){
 function tcUpdateCompareCount(){const count=$('tcCompareSelectedCount'),start=$('tcCompareStart'),names=$('tcComparePickedNames'),modal=$('tcCompareModal');if(modal)modal.classList.toggle('tc-compare-has-selection',tcCompareSelected.length>0);if(count)count.textContent='Tanlangan: '+tcCompareSelected.length+' ta model';if(start)start.disabled=tcCompareSelected.length!==2;if(names){const chosen=tcCompareSelected.map(id=>tcCompareCatalogItems.find(x=>String(x.id)===String(id))?.spec?.model).filter(Boolean);names.textContent=chosen.length?chosen.join('  ↔  '):'Hali telefon tanlanmagan';}}
 $('tcCompareSearch')?.addEventListener('input',tcRenderComparePicker);
 $('tcCompareFilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;tcCompareBrand=b.dataset.brand;$('tcCompareFilters').querySelectorAll('[data-brand]').forEach(x=>x.classList.toggle('active',x===b));tcRenderComparePicker()});
-$('tcCompareStart')?.addEventListener('click',()=>{tcRenderCompare();$('tcCompareModal')?.classList.add('tc-compare-results-mode');$('tcCompareResult')?.scrollTo({top:0,behavior:'smooth'});});
- $('tcCompareChangePhones')?.addEventListener('click',()=>{$('tcCompareModal')?.classList.remove('tc-compare-results-mode');$('tcCompareSelects')?.scrollIntoView({behavior:'smooth',block:'start'});$('tcCompareSearch')?.focus({preventScroll:true})});
+$('tcCompareStart')?.addEventListener('click',()=>{const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;tcRenderCompare();$('tcCompareModal')?.classList.add('tc-compare-results-mode');$('tcCompareResult')?.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});});
+ $('tcCompareChangePhones')?.addEventListener('click',()=>{const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;$('tcCompareModal')?.classList.remove('tc-compare-results-mode');$('tcCompareSelects')?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});$('tcCompareSearch')?.focus({preventScroll:true})});
 let tcCompareRequest = 0;
 let tcPhoneSpecsPromise = null;
 function tcLoadPhoneSpecs(){
@@ -2616,5 +2616,22 @@ body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side
 }
 body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-hint{
   background:rgba(25,49,74,.8)!important;color:#b9cde2!important;
+}
+</style>
+
+<style id="tc-compare-safe-viewport">
+/* Taqqoslash oynasi: dinamik ekran balandligi va xavfsiz hududlarni hisobga olish */
+#tcCompareModal .tc-compare-box{
+ height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ max-height:calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+}
+#tcCompareModal #tcCompareResult{overscroll-behavior-y:contain;scrollbar-gutter:stable;}
+@media(prefers-reduced-motion:reduce){
+ #tcCompareModal #tcCompareResult{scroll-behavior:auto!important}
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-phone,
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-panel,
+ #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side .tc-demo-image{animation:none!important;transition:none!important}
 }
 </style>
