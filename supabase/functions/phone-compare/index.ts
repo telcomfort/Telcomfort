@@ -288,7 +288,8 @@ Deno.serve(async (request: Request) => {
       const searchQueries = Array.isArray(grounding?.webSearchQueries)
         ? grounding.webSearchQueries.map((q: any) => safeText(q, 120)).filter(Boolean).slice(0, 4)
         : [];
-      return sendJson({ answer, sources, searchQueries, model: "Gemini 3.5 Flash-Lite" });
+      const searchEntryPoint = typeof grounding?.searchEntryPoint?.renderedContent === "string" ? grounding.searchEntryPoint.renderedContent : "";
+      return sendJson({ answer, sources, searchQueries, searchEntryPoint, model: "Gemini 3.5 Flash-Lite" });
     } catch (error) {
       const timedOut = error instanceof Error &&
         (error.name === "TimeoutError" || error.name === "AbortError");
