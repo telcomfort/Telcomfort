@@ -327,7 +327,7 @@ async function loadValuations(loadMore=false){
  if(tcValuationsOffset<tcValuationsTotal){box.insertAdjacentHTML('beforeend','<button class="btn" type="button" data-valuations-more style="width:100%;margin:12px 0">Yana '+Math.min(50,tcValuationsTotal-tcValuationsOffset)+' ta so‘rovni ko‘rsatish</button>');box.querySelector('[data-valuations-more]').onclick=()=>loadValuations(true)}
  tcValuationsLoading=false;
 }
-$('refreshValuations')?.addEventListener('click',loadValuations);
+$('refreshValuations')?.addEventListener('click',()=>loadValuations());
 async function confirmOrderPayment(id,b){
  if(!confirm('Pul kartaga tushganini tekshirdingizmi? Tasdiqlansa telefon sotilganlar arxiviga o‘tadi.'))return;b.disabled=true;
  const {data:o,error:r}=await db.from('telcomfort_orders').select('product_id,cancelled').eq('id',id).single();if(r||!o){alert(r?.message||'Buyurtma topilmadi');b.disabled=false;return}if(o.cancelled){alert('Buyurtma bekor qilingan');b.disabled=false;return}
