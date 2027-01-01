@@ -31,7 +31,10 @@ for (const p of rows) {
   const specs = [['Xotira',p.storage],['SIM / eSIM',p.sim_esim],['Batareya',p.battery],['Karobka',p.box_status],['Rangi',p.color],['Region',p.region],['Holati',p.condition],['Narxi',p.price]].filter(x=>x[1]);
   const gallery = imgs.map((src,i)=>'<img src="'+esc(src)+'" alt="'+esc(p.name)+' rasmi '+(i+1)+'" loading="'+(i?'lazy':'eager')+'" style="width:min(100%,520px);max-height:520px;object-fit:contain;border-radius:14px;background:#f3f7fc">').join('');
   const specHtml = specs.map(x=>'<li><b>'+esc(x[0])+':</b> '+esc(x[1])+'</li>').join('');
-  const schema = JSON.stringify({'@context':'https://schema.org','@type':'Product','name':p.name,'description':desc,'image':imgs,'url':canonical}).replace(/</g,'\\u003c');
+  const numericPrice = Number(String(p.price ?? '').replace(/[^0-9.]/g,''));
+  const productSchema = {'@context':'https://schema.org','@type':'Product','name':p.name,'description':desc,'image':imgs,'url':canonical};
+  if (Number.isFinite(numericPrice) && numericPrice > 0) productSchema.offers = {'@type':'Offer','price':numericPrice.toString(),'priceCurrency':'USD','availability':'https://schema.org/InStock','url':canonical};
+  const schema = JSON.stringify(productSchema).replace(/</g,'\\u003c');
   const page = [
 '<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
 '<title>'+esc(title)+'</title><meta name="description" content="'+esc(desc.slice(0,300))+'">',
