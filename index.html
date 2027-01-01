@@ -2404,13 +2404,13 @@ body.dark #tcValuationEmptyState.tc-valuation-empty{background:transparent!impor
 #tcCompareModal .tc-compare-gemini-search{width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;border-radius:14px!important;gap:0!important}
 #tcCompareModal .tc-compare-gemini-search img{width:25px!important;height:25px!important;flex:0 0 25px!important}
 #tcCompareModal .tc-compare-gemini-search span{display:none!important}
-#tcCompareModal .tc-compare-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:4px 12px 18px!important}
-#tcCompareModal .tc-compare-item{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;height:auto!important;min-height:0!important;padding:9px!important;border-radius:15px!important;overflow:hidden!important}
-#tcCompareModal .tc-compare-item.selected{padding:8px!important}
-#tcCompareModal .tc-compare-check{position:absolute!important;top:10px!important;left:10px!important;z-index:3!important;width:23px!important;height:23px!important;margin:0!important;box-shadow:0 1px 5px #193b6430!important}
-#tcCompareModal .tc-compare-thumb{display:block!important;width:100%!important;height:clamp(125px,34vw,190px)!important;max-height:190px!important;object-fit:contain!important;object-position:center!important;margin:0!important;border:0!important;border-radius:11px!important;background:linear-gradient(145deg,#f5f8fc,#eaf1f8)!important}
-#tcCompareModal .tc-compare-name{display:-webkit-box!important;min-height:36px!important;max-height:38px!important;padding:3px 2px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:normal!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;color:#1a3555!important;font-size:13px!important;line-height:1.35!important;font-weight:750!important}
-#tcCompareModal .tc-compare-arrow{display:none!important}
+#tcCompareModal .tc-compare-list{grid-template-columns:minmax(0,1fr)!important;gap:7px!important;padding:4px 12px 18px!important}
+#tcCompareModal .tc-compare-item{position:relative!important;display:grid!important;grid-template-columns:23px 48px minmax(0,1fr) 15px!important;flex-direction:initial!important;align-items:center!important;gap:11px!important;height:68px!important;min-height:68px!important;padding:8px 12px!important;border-radius:13px!important;overflow:hidden!important}
+#tcCompareModal .tc-compare-item.selected{padding:8px 12px!important}
+#tcCompareModal .tc-compare-check{position:static!important;z-index:1!important;width:23px!important;height:23px!important;margin:0!important;box-shadow:none!important}
+#tcCompareModal .tc-compare-thumb{display:block!important;width:44px!important;height:52px!important;max-height:52px!important;object-fit:contain!important;object-position:center!important;margin:0!important;border:1px solid #edf1f6!important;border-radius:9px!important;background:linear-gradient(145deg,#f5f8fc,#eaf1f8)!important}
+#tcCompareModal .tc-compare-name{display:block!important;min-height:0!important;max-height:2.7em!important;padding:3px 2px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:normal!important;color:#1a3555!important;font-size:13px!important;line-height:1.35!important;font-weight:750!important}
+#tcCompareModal .tc-compare-arrow{display:block!important;color:#9aacc1!important;font-size:22px!important;line-height:1!important;text-align:right!important}
 #tcCompareModal .tc-compare-item.is-disabled{opacity:.48!important}
 body.dark #tcCompareModal .tc-compare-item{background:#142b45!important;border-color:#ffffff24!important}
 body.dark #tcCompareModal .tc-compare-name{color:#edf5ff!important}
@@ -2419,11 +2419,11 @@ body.dark #tcCompareModal .tc-compare-thumb{background:linear-gradient(145deg,#1
  #tcCompareModal .tc-compare-search-row{grid-template-columns:minmax(0,1fr) 44px!important;gap:7px!important;margin:12px 12px 9px!important}
  #tcCompareModal .tc-compare-search-row .tc-compare-search{height:46px!important}
  #tcCompareModal .tc-compare-gemini-search{width:44px!important;min-width:44px!important;height:46px!important;min-height:46px!important}
- #tcCompareModal .tc-compare-list{gap:8px!important;padding:3px 10px 16px!important}
- #tcCompareModal .tc-compare-item{gap:6px!important;padding:8px!important;border-radius:13px!important}
- #tcCompareModal .tc-compare-item.selected{padding:7px!important}
- #tcCompareModal .tc-compare-thumb{height:clamp(118px,34vw,155px)!important}
- #tcCompareModal .tc-compare-name{font-size:12px!important;min-height:34px!important}
+ #tcCompareModal .tc-compare-list{grid-template-columns:minmax(0,1fr)!important;gap:6px!important;padding:3px 10px 16px!important}
+ #tcCompareModal .tc-compare-item{grid-template-columns:21px 42px minmax(0,1fr) 12px!important;gap:9px!important;height:60px!important;min-height:60px!important;padding:7px 9px!important;border-radius:11px!important}
+ #tcCompareModal .tc-compare-item.selected{padding:7px 9px!important}
+ #tcCompareModal .tc-compare-thumb{width:39px!important;height:46px!important;max-height:46px!important}
+ #tcCompareModal .tc-compare-name{font-size:12px!important;min-height:0!important}
 }
 </style>
 <style>
