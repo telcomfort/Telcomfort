@@ -746,6 +746,7 @@ function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/
  if(localStorage.getItem('tc-lang')==='uz-Cyrl'){applyUzbekCyrillic($('products'));applyUzbekCyrillic($('count'))}
 }
 let productsLoading=false;
+let tcCatalogLoaded=false;
 let tcMoreLoading=false;
 async function tcLoadMoreProducts(){
  const button=$('loadMoreProducts');
@@ -784,7 +785,7 @@ window.addEventListener('wheel',e=>{
  if(e.deltaY>0&&b&&b.getBoundingClientRect().top<window.innerHeight&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)tcLoadMoreProducts();
 },{passive:true});
 async function loadProducts(){
- if(productsLoading)return;
+ if(productsLoading||tcCatalogLoaded)return;
  productsLoading=true;
  let result;
  try{
@@ -807,6 +808,7 @@ $('count').textContent='Katalog vaqtincha yuklanmadi';
   productsLoading=false;
   return;
  }
+ tcCatalogLoaded=true;
  allProducts=result.data||[];
  tcProductsTotal=Number(result.count??allProducts.length);tcProductsHasMore=allProducts.length<tcProductsTotal;visibleProductLimit=10;
  $('count').textContent=tcProductsTotal+' ta mahsulot';
