@@ -566,7 +566,7 @@ function tcShowNetworkNotice(message,hideAfter=0){
  if(hideAfter)tcNetworkNoticeTimer=setTimeout(()=>{tcNetworkNotice.style.display='none'},hideAfter);
 }
 window.addEventListener('offline',()=>tcShowNetworkNotice('Internet uzildi. Aloqa tiklangach qayta urinib ko‘ring.'));
-window.addEventListener('online',()=>{tcShowNetworkNotice('Internet tiklandi.',3500);if(!tcCatalogLoaded)loadProducts()});
+window.addEventListener('online',()=>{tcShowNetworkNotice('Internet tiklandi.',3500);if(!tcCatalogLoaded)loadProducts();if(window.__tcServiceActive==='archive'&&!tcSoldProductsLoaded)loadSoldProducts(true);if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);tcStartValuationPolling()}});
 
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)e.target.closest('.photo.is-loading')?.classList.remove('is-loading')},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.closest('.photo.is-loading')?.classList.remove('is-loading')},true);
