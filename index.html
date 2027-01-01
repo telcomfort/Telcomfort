@@ -1222,6 +1222,7 @@ const tcAdvisorLaunch=$('tcAdvisorLaunch'),tcModelSearch=$('search');
   document.documentElement.style.setProperty('--tc-advisor-vv-height',vv.height+'px');
   document.documentElement.style.setProperty('--tc-advisor-vv-top',vv.offsetTop+'px');
   if(window.matchMedia('(max-width:600px)').matches&&!tcAdvisor.hidden){
+   if(tcAdvisor.classList.contains('tc-from-compare'))return;
    if(tcAdvisor.classList.contains('has-chat')){tcAdvisor.style.top=vv.offsetTop+'px';tcAdvisor.style.bottom='auto';tcAdvisor.style.height=vv.height+'px';}
    else{tcAdvisor.style.top='auto';tcAdvisor.style.bottom=Math.max(6,window.innerHeight-vv.height-vv.offsetTop+8)+'px';tcAdvisor.style.height='auto';}
   }
@@ -1242,7 +1243,7 @@ tcAdvisorLaunch.addEventListener('pointermove',e=>{if(!tcAdvisorDragStart||e.poi
 function tcAdvisorEndDrag(e){if(!tcAdvisorDragStart||e.pointerId!==tcAdvisorDragStart.id)return;clearTimeout(tcAdvisorHoldTimer);tcAdvisorLaunch.style.transform='';if(tcAdvisorDragged){try{const rect=tcAdvisorLaunch.getBoundingClientRect();localStorage.setItem('tcAdvisorButtonPosition',JSON.stringify({x:rect.left,y:rect.top}))}catch(err){}}tcAdvisorDragStart=null}
 tcAdvisorLaunch.addEventListener('pointerup',tcAdvisorEndDrag);tcAdvisorLaunch.addEventListener('pointercancel',tcAdvisorEndDrag);
 tcAdvisorLaunch.addEventListener('click',()=>{if(tcAdvisorDragged||tcAdvisorHold){tcAdvisorDragged=false;tcAdvisorHold=false;return}tcAdvisor.hidden=false;tcAdvisorLaunch.classList.add('tc-ai-hidden');tcAdvisorInput.focus()});
-$('tcAdvisorClose').addEventListener('click',()=>{const fromCompare=tcAdvisor.classList.contains('tc-from-compare');tcAdvisor.hidden=true;tcAdvisor.classList.remove('has-chat','tc-from-compare');tcAdvisor.style.height='';tcAdvisor.style.top='';tcAdvisor.style.bottom='';if(fromCompare){$('tcCompareModal').hidden=false;}else{document.body.style.overflow='';tcShowAdvisorButton();}});
+$('tcAdvisorClose').addEventListener('click',()=>{const fromCompare=tcAdvisor.classList.contains('tc-from-compare');tcAdvisor.hidden=true;tcAdvisor.classList.remove('has-chat','tc-from-compare');tcAdvisor.style.height='';tcAdvisor.style.top='';tcAdvisor.style.bottom='';if(fromCompare){$('tcCompareModal').hidden=false;if(tcAdvisor.parentElement!==document.body)document.body.appendChild(tcAdvisor);}else{document.body.style.overflow='';tcShowAdvisorButton();}});
 function tcAdvisorSay(message){const el=document.createElement('div');el.className='tc-advisor-msg';el.textContent=message;tcAdvisorResults.before(el);tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight}
 function tcAdvisorPrice(p){return Number(String(p.price||'').replace(/[^0-9]/g,''))||0}
 function tcAdvisorText(p){return [p.name,p.storage,p.battery,p.condition,p.region,p.sim,p.box,p.color,p.description,p.ram,p.camera].filter(Boolean).join(' ').toLocaleLowerCase('uz')}
@@ -1492,7 +1493,7 @@ function tcRenderComparePicker(){
 function tcUpdateCompareCount(){const count=$('tcCompareSelectedCount'),start=$('tcCompareStart'),names=$('tcComparePickedNames'),modal=$('tcCompareModal');if(modal)modal.classList.toggle('tc-compare-has-selection',tcCompareSelected.length>0);if(count)count.textContent='Tanlangan: '+tcCompareSelected.length+' ta model';if(start)start.disabled=tcCompareSelected.length!==2;if(names){const chosen=tcCompareSelected.map(id=>tcCompareCatalogItems.find(x=>String(x.id)===String(id))?.spec?.model).filter(Boolean);names.textContent=chosen.length?chosen.join('  ↔  '):'Hali telefon tanlanmagan';}}
 $('tcCompareSearch')?.addEventListener('input',tcRenderComparePicker);
 $('tcCompareFilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;tcCompareBrand=b.dataset.brand;$('tcCompareFilters').querySelectorAll('[data-brand]').forEach(x=>x.classList.toggle('active',x===b));tcRenderComparePicker()});
-$('tcCompareStart')?.addEventListener('click',()=>{const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;tcRenderCompare();$('tcCompareModal')?.classList.add('tc-compare-results-mode');$('tcCompareResult')?.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});});
+$('tcCompareStart')?.addEventListener('click',async()=>{if(tcCompareSelected.length!==2)return;const button=$('tcCompareStart');if(button?.disabled)return;if(button)button.disabled=true;const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;try{await tcRenderCompare();$('tcCompareModal')?.classList.add('tc-compare-results-mode');$('tcCompareResult')?.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});}finally{tcUpdateCompareCount();}});
  $('tcCompareChangePhones')?.addEventListener('click',()=>{
   const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const modal=$('tcCompareModal'),list=$('tcCompareSelects'),search=$('tcCompareSearch'),result=$('tcCompareResult'),filters=$('tcCompareFilters');
@@ -1607,7 +1608,7 @@ async function tcRenderCompare(){
   const matched=items.map(p=>({product:p,spec:tcFindPhoneSpec(p,database)}));
   const labels=[['⚙️ Protsessor','processor'],['📷 Kamera','camera'],['🔋 Batareya','battery'],['🖥️ Ekran','display']];
   const phoneCards=matched.map(({product:p,spec})=>{
-   const pics=spec?.imageUrl?[spec.imageUrl]:(p.image_url?[p.image_url]:[]);
+   const pics=spec?.imageUrl?[spec.imageUrl]:(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]));
    const optimized=pics.length?tcCompareOptimizedImageUrl(pics[0],480,600):'',proxy=pics.length?'https://images.weserv.nl/?url='+encodeURIComponent(String(pics[0]).replace('https://','').replace('http://',''))+'&w=480&h=600&fit=contain&output=webp&q=78':'',image=pics.length?'<img src="'+esc(optimized)+'" data-proxy="'+esc(proxy)+'" data-fallback-class="tc-compare-detail-fallback" referrerpolicy="no-referrer" onerror="tcCompareImageError(this)" alt="'+esc(p.name)+' rasmi" width="480" height="600" loading="lazy" decoding="async">':'<div class="tc-compare-no-photo">📱</div>';
    const rows=labels.map(([label,key])=>{
     const score=spec&&Number.isFinite(Number(spec.scores?.[key]))?Math.max(0,Math.min(10,Number(spec.scores[key]))):null;
@@ -2905,5 +2906,37 @@ body.dark .drawer .drawer-head button{
 }
 </style>
 
-\n<style id="tc-compare-gemini-search-style">\n/* Taqqoslash qidiruvi yonida katalogdagi aynan o‘sha Gemini tugmasi */\n#tcCompareModal .tc-compare-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(126px,auto);align-items:center;gap:7px;margin:10px 14px 8px}\n#tcCompareModal .tc-compare-search-row .tc-compare-search{min-width:0;margin:0;height:42px}\n#tcCompareModal .tc-compare-gemini-search{height:42px;border-radius:13px;padding:0 10px;font:600 12px inherit}\n#tcCompareModal .tc-compare-gemini-search img{width:20px;height:20px;flex-basis:20px}\n@media(max-width:380px){#tcCompareModal .tc-compare-search-row{grid-template-columns:minmax(0,1fr) 44px}#tcCompareModal .tc-compare-gemini-search{width:44px;padding:0;gap:0}#tcCompareModal .tc-compare-gemini-search span{display:none}}\nbody.dark #tcCompareModal .tc-compare-gemini-search{background:#142b45;color:#edf5ff;border-color:#ffffff24}\n</style>\n\n<style id="tc-gemini-compare-layer-fix">\n/* Taqqoslashdan ochilganda ham katalogdagi yagona Gemini oynasi ustki qatlamda ko‘rinsin */\n.tc-compare-box{position:relative!important}.tc-advisor.tc-from-compare{position:absolute!important;z-index:50!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none!important;border-radius:18px!important;box-shadow:none!important}.tc-advisor.tc-from-compare .tc-advisor-body{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}\n#tcCompareModal:has(+ .tc-advisor.tc-from-compare){z-index:150}\n</style>\n</body>
+
+<style id="tc-compare-gemini-search-style">
+/* Taqqoslash qidiruvi yonida katalogdagi aynan o‘sha Gemini tugmasi */
+#tcCompareModal .tc-compare-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(126px,auto);align-items:center;gap:7px;margin:10px 14px 8px}
+#tcCompareModal .tc-compare-search-row .tc-compare-search{min-width:0;margin:0;height:42px}
+#tcCompareModal .tc-compare-gemini-search{height:42px;border-radius:13px;padding:0 10px;font:600 12px inherit}
+#tcCompareModal .tc-compare-gemini-search img{width:20px;height:20px;flex-basis:20px}
+@media(max-width:380px){#tcCompareModal .tc-compare-search-row{grid-template-columns:minmax(0,1fr) 44px}#tcCompareModal .tc-compare-gemini-search{width:44px;padding:0;gap:0}#tcCompareModal .tc-compare-gemini-search span{display:none}}
+body.dark #tcCompareModal .tc-compare-gemini-search{background:#142b45;color:#edf5ff;border-color:#ffffff24}
+</style>
+
+<style id="tc-gemini-compare-layer-fix">
+/* Taqqoslashdan ochilganda ham katalogdagi yagona Gemini oynasi ustki qatlamda ko‘rinsin */
+.tc-compare-box{position:relative!important}.tc-advisor.tc-from-compare{position:absolute!important;z-index:50!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none!important;border-radius:18px!important;box-shadow:none!important}.tc-advisor.tc-from-compare .tc-advisor-body{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}
+#tcCompareModal:has(+ .tc-advisor.tc-from-compare){z-index:150}
+
+<style id="tc-compare-stability-fixes">
+#tcCompareModal .tc-compare-search-row{flex:0 0 auto!important;min-width:0!important;grid-template-columns:minmax(0,1fr) 44px!important;gap:8px!important;margin:10px 12px 9px!important}
+#tcCompareModal .tc-compare-search-row .tc-compare-search{width:100%!important;min-width:0!important;height:44px!important;margin:0!important}
+#tcCompareModal .tc-compare-gemini-search{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important}
+#tcCompareModal .tc-compare-gemini-search span{display:none!important}
+#tcCompareModal .tc-compare-list{flex:1 1 0!important;flex-basis:0!important;min-height:0!important;max-height:none!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+#tcCompareModal .tc-compare-picked,#tcCompareModal .tc-compare-bottom{flex:0 0 auto!important}
+#tcCompareModal.tc-compare-results-mode #tcCompareResult{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+#tcCompareModal .tc-compare-item{min-width:0!important}
+#tcCompareModal .tc-compare-name{overflow-wrap:anywhere!important}
+@media(max-width:520px){
+ #tcCompareModal .tc-compare-box{height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+ #tcCompareModal .tc-compare-list{flex:1 1 0!important;flex-basis:0!important;min-height:0!important;max-height:none!important}
+ #tcCompareModal .tc-compare-bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+}
+</style>
+</body>
 </html>
