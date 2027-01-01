@@ -2855,5 +2855,25 @@ body.dark .drawer .drawer-head button{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
 })();
 </script>
+
+<style id="tc-compare-button-readable">
+/* Taqqoslash oynasidagi asosiy tugma: matn har ikki rejimda aniq ko‘rinsin */
+#tcCompareModal .tc-compare-bottom #tcCompareStart,
+#tcCompareModal .tc-compare-bottom #tcCompareStart:not(:disabled){
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ opacity:1!important;
+ font-weight:800!important;
+ text-shadow:0 1px 1px rgba(0,35,80,.28)!important;
+}
+#tcCompareModal .tc-compare-bottom #tcCompareStart:disabled{
+ background:#dce5ef!important;
+ color:#34465b!important;
+ -webkit-text-fill-color:#34465b!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+</style>
+
 </body>
 </html>
