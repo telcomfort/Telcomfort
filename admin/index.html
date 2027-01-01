@@ -324,6 +324,8 @@ async function loadValuations(loadMore=false){
   alert(data.telegram_sent?'Narx saqlandi va mijozga Telegram orqali yuborildi.':data.telegram_linked?'Narx saqlandi. Telegramga yuborishda xatolik bo‘ldi; mijoz saytda ko‘ra oladi.':'Narx saqlandi. Mijoz Telegram botni hali Start qilmagan; narxni saytda ko‘ra oladi.');
   await loadValuations();
  });
+ if(tcValuationsOffset<tcValuationsTotal){box.insertAdjacentHTML('beforeend','<button class="btn" type="button" data-valuations-more style="width:100%;margin:12px 0">Yana '+Math.min(50,tcValuationsTotal-tcValuationsOffset)+' ta so‘rovni ko‘rsatish</button>');box.querySelector('[data-valuations-more]').onclick=()=>loadValuations(true)}
+ tcValuationsLoading=false;
 }
 $('refreshValuations')?.addEventListener('click',loadValuations);
 async function confirmOrderPayment(id,b){
