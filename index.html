@@ -1283,6 +1283,31 @@ function tcAdvisorAnswer(raw){
  found.forEach(p=>{const card=document.createElement('div');card.className='tc-advisor-product';const title=document.createElement('b');title.textContent=p.name+(p.storage?' · '+p.storage:'');const details=document.createElement('small');details.textContent='Narxi: '+(p.price||'Narx ko‘rsatilmagan')+(p.battery?' · Batareya: '+p.battery:'')+(p.condition?' · Holati: '+p.condition:'');const go=document.createElement('button');go.type='button';go.textContent='Saytdan ko‘rish';go.addEventListener('click',()=>{tcAdvisor.hidden=true;tcShowAdvisorButton();const target=[...document.querySelectorAll('#products .product')].find(el=>el.dataset.trackProduct===String(p.id));if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.style.outline='3px solid #5798ed';setTimeout(()=>target.style.outline='',2200)}else{$('search').value=p.name;selectCategory('Barchasi');render();$('catalog').scrollIntoView({behavior:'smooth'})}});card.append(title,details,go);tcAdvisorResults.append(card)});
  tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight
 }
+function tcAdvisorShowCatalogProducts(products){
+ const rows=Array.isArray(products)?products.filter(p=>p&&p.id&&p.name):[];
+ if(!rows.length)return;
+ const heading=document.createElement('div');heading.className='tc-advisor-msg';heading.textContent='📱 TELCOMFORT katalogida topilgan telefonlar — har birining buyurtmasini shu yerdan boshlashingiz mumkin.';tcAdvisorResults.before(heading);
+ rows.forEach(p=>{
+  const card=document.createElement('div');card.className='tc-advisor-product';
+  const imageUrl=String(p.image_url||(Array.isArray(p.image_urls)?p.image_urls[0]:'')||'');
+  if(/^https?:\/\//i.test(imageUrl)){const img=document.createElement('img');img.src=imageUrl;img.alt=p.name;img.loading='lazy';img.style.cssText='width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:#f5f8fc;margin-bottom:8px';img.onerror=()=>img.remove();card.append(img)}
+  const title=document.createElement('b');title.textContent=p.name+(p.storage?' · '+p.storage:'');
+  const details=document.createElement('small');details.textContent='Narxi: '+(p.price||'Narx aniqlashtiriladi')+(p.battery?' · Batareya: '+p.battery:'')+(p.condition?' · Holati: '+p.condition:'')+(p.color?' · Rang: '+p.color:'');
+  const buy=document.createElement('button');buy.type='button';buy.textContent='🛒 Buyurtma berish';buy.addEventListener('click',()=>{
+   const item={id:p.id,name:p.name,price:p.price||'',image:imageUrl};
+   const url='./checkout.html?item='+encodeURIComponent(JSON.stringify(item));
+   window.location.href=url;
+  });
+  const view=document.createElement('button');view.type='button';view.textContent='Katalogda ko‘rish';view.addEventListener('click',()=>{
+   tcAdvisor.hidden=true;tcShowAdvisorButton();
+   const target=[...document.querySelectorAll('#products .product')].find(el=>el.dataset.trackProduct===String(p.id));
+   if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.style.outline='3px solid #5798ed';setTimeout(()=>target.style.outline='',2200)}
+   else{$('search').value=p.name;selectCategory('Barchasi');render();$('catalog').scrollIntoView({behavior:'smooth'})}
+  });
+  card.append(title,details,buy,view);tcAdvisorResults.before(card);
+ });
+ tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight;
+}
 const tcAdvisorHistory=[];
 async function tcAdvisorSubmit(value){
  const q=String(value||'').trim();if(!q)return;
@@ -1319,7 +1344,7 @@ async function tcAdvisorSubmit(value){
    // Har bir telefon savolidan oldin katalogni Supabase'dan yangilaymiz.
    // Yangilash xatosida eskirgan ro'yxat bilan noto'g'ri javob bermaymiz.
    const freshCatalogResult=await db.from('products')
-    .select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,created_at')
+    .select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,image_url,image_urls,created_at')
     .eq('is_active',true).is('sold_at',null)
     .order('created_at',{ascending:false}).range(0,999);
    if(freshCatalogResult.error)throw new Error('Telefonlar katalogini yangilab bo‘lmadi. Iltimos, qayta urinib ko‘ring.');
@@ -1383,7 +1408,7 @@ async function tcAdvisorSubmit(value){
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.answer)throw new Error(data.error||'Gemini bilan aloqa o‘rnatilmadi.');
-  typing.remove();tcAdvisorSay(data.answer);tcAdvisorShowSources(data.sources,data.searchQueries,data.searchEntryPoint);
+  typing.remove();tcAdvisorSay(data.answer);if(needsCatalog&&selectedCatalog.length)tcAdvisorShowCatalogProducts(selectedCatalog);tcAdvisorShowSources(data.sources,data.searchQueries,data.searchEntryPoint);
   tcAdvisorHistory.push({role:'model',text:data.answer});
   if(tcAdvisorHistory.length>12)tcAdvisorHistory.splice(0,tcAdvisorHistory.length-12);
  }catch(error){
