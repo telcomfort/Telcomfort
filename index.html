@@ -1402,6 +1402,7 @@ async function tcRenderGrowthFeatures(){
      const g=m[1]==='x'?10:Number(m[1]);
      year=g<=10?2017:g===11?2019:g===12?2020:g===13?2021:g===14?2022:g===15?2023:g===16?2024:g===17?2025:2026;
      level=/pro max/.test(n)?9:/pro/.test(n)?8:/air/.test(n)?7:/plus/.test(n)?6:/mini/.test(n)?4:/e$/.test(n)?3:5;
+    }else if(n==='iphone air'){year=2025;level=7;
     }else if(n.includes('galaxy s')){
      m=n.match(/galaxy s(\d+)/);const g=Number(m?.[1]||10);
      year=g<=10?2019:g===20?2020:g===21?2021:g===22?2022:g===23?2023:g===24?2024:g===25?2025:2026;
