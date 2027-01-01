@@ -1341,8 +1341,11 @@ async function tcAdvisorSubmit(value){
    .replace(/plus/gi,' plus ').replace(/плюс/gi,' plus ').replace(/\+/g,' plus ')
    .replace(/promax/gi,' pro max ').replace(/pro-max/gi,' pro max ')
    .replace(/[^a-z0-9а-яё]+/gi,' ').replace(/\s+/g,' ').trim();
-  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','mavjud','olmoqchiman','olaman','xohlayman']);
+  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','ham','yoq','yo‘q','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','mavjud','olmoqchiman','olaman','xohlayman','chi','ekan']);
   const splitRequestedModels=value=>String(value||'').split(/\s+(?:va|and)\s+|[,;]+/i).map(x=>normalizePhoneQuery(x)).filter(Boolean);
+  const hasSpecificPhoneModel=value=>/\d{1,2}/.test(value)&&/(iphone|\bip\b|айфон|samsung|galaxy|xiaomi|redmi|poco|\d{1,2})/i.test(value);
+  const previousModelQuestion=[...tcAdvisorHistory.slice(0,-1)].reverse().filter(m=>m.role==='user').map(m=>m.text).find(hasSpecificPhoneModel)||'';
+  const catalogSearchText=hasSpecificPhoneModel(q)?q:(previousModelQuestion?(previousModelQuestion+' '+q):q);
   const rankModelSegment=segment=>{
    const tokens=segment.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
    if(!tokens.length)return [];
@@ -1360,11 +1363,11 @@ async function tcAdvisorSubmit(value){
    }).filter(x=>x.score>0&&x.numericMatched&&x.brandMatched&&x.coverage>=0.66)
      .sort((a,b)=>b.score-a.score).slice(0,6);
   };
-  const requestedSegments=splitRequestedModels(q);
+  const requestedSegments=splitRequestedModels(catalogSearchText);
   const modelMatches=requestedSegments.flatMap(rankModelSegment);
   const uniqueMatches=[...new Map(modelMatches.map(x=>[String(x.p.id),x])).values()]
    .sort((a,b)=>b.score-a.score);
-  const asksSpecificModel=requestedSegments.some(segment=>/\d{1,2}/.test(segment)&&/(iphone|samsung|galaxy|xiaomi|redmi|poco|\d)/i.test(segment));
+  const asksSpecificModel=hasSpecificPhoneModel(catalogSearchText);
   const selectedCatalog=uniqueMatches.length
    ?uniqueMatches.slice(0,20).map(x=>x.p)
    :asksSpecificModel?[]:liveCatalog.slice(0,20);
