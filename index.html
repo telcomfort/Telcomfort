@@ -1330,26 +1330,32 @@ async function tcAdvisorSubmit(value){
    .replace(/plus/gi,' plus ').replace(/плюс/gi,' plus ').replace(/\+/g,' plus ')
    .replace(/promax/gi,' pro max ').replace(/pro-max/gi,' pro max ')
    .replace(/[^a-z0-9а-яё]+/gi,' ').replace(/\s+/g,' ').trim();
-  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','bormi','mavjud','olmoqchiman','olaman','xohlayman']);
-  const modelSearchText=normalizePhoneQuery(q);
-  const queryTokens=modelSearchText.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
-  const rankedCatalog=needsCatalog?liveCatalog.map(p=>{
-   const name=normalizePhoneQuery(p.name+' '+(p.category||'')+' '+(p.storage||''));
-   const tokens=new Set(name.split(' '));
-   const overlap=queryTokens.filter(t=>tokens.has(t)).length;
-   const compactQuery=modelSearchText.replace(/\s/g,'');
-   const compactName=name.replace(/\s/g,'');
-   const exact=compactQuery.length>=5&&compactName.includes(compactQuery);
-   return {p,score:overlap+(exact?100:0),coverage:queryTokens.length?overlap/queryTokens.length:0};
-  }).filter(x=>{
-   if(x.score<=0)return false;
-   // Avlod raqami so‘ralganda barcha so‘rov tokenlari mos kelishi shart.
-   const asksGeneration=queryTokens.some(t=>/^\d{1,2}$/.test(t));
-   return !asksGeneration||x.coverage===1;
-  }).sort((a,b)=>b.score-a.score):[];
-  const asksSpecificModel=queryTokens.some(t=>/^\d{1,2}$/.test(t))&&/(iphone|samsung|galaxy|xiaomi|redmi|poco)/i.test(modelSearchText);
-  const selectedCatalog=rankedCatalog.length
-   ?rankedCatalog.slice(0,20).map(x=>x.p)
+  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','mavjud','olmoqchiman','olaman','xohlayman']);
+  const splitRequestedModels=value=>String(value||'').split(/\s+(?:va|and)\s+|[,;]+/i).map(x=>normalizePhoneQuery(x)).filter(Boolean);
+  const rankModelSegment=segment=>{
+   const tokens=segment.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
+   if(!tokens.length)return [];
+   return liveCatalog.map(p=>{
+    const name=normalizePhoneQuery(p.name+' '+(p.category||'')+' '+(p.storage||''));
+    const nameTokens=new Set(name.split(' '));
+    const overlap=tokens.filter(t=>nameTokens.has(t)).length;
+    const numeric=tokens.filter(t=>/^\d{1,2}$/.test(t));
+    const numericMatched=numeric.every(t=>nameTokens.has(t));
+    const coverage=overlap/tokens.length;
+    const brandTokens=tokens.filter(t=>/^(iphone|samsung|galaxy|xiaomi|redmi|poco)$/.test(t));
+    const brandMatched=!brandTokens.length||brandTokens.some(t=>nameTokens.has(t));
+    const exact=tokens.length>=2&&tokens.every(t=>nameTokens.has(t));
+    return {p,score:overlap+(exact?100:0),coverage,numericMatched,brandMatched};
+   }).filter(x=>x.score>0&&x.numericMatched&&x.brandMatched&&x.coverage>=0.66)
+     .sort((a,b)=>b.score-a.score).slice(0,6);
+  };
+  const requestedSegments=splitRequestedModels(q);
+  const modelMatches=requestedSegments.flatMap(rankModelSegment);
+  const uniqueMatches=[...new Map(modelMatches.map(x=>[String(x.p.id),x])).values()]
+   .sort((a,b)=>b.score-a.score);
+  const asksSpecificModel=requestedSegments.some(segment=>/\d{1,2}/.test(segment)&&/(iphone|samsung|galaxy|xiaomi|redmi|poco|\d)/i.test(segment));
+  const selectedCatalog=uniqueMatches.length
+   ?uniqueMatches.slice(0,20).map(x=>x.p)
    :asksSpecificModel?[]:liveCatalog.slice(0,20);
   const products=needsCatalog?selectedCatalog.map(p=>({
    model:p.name,storage:p.storage,price:p.price,battery:p.battery,
