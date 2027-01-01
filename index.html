@@ -546,7 +546,7 @@ body.dark #tcCompareModal .tc-compare-bottom{
 <footer><div class="wrap">© TELCOMFORT · Namangan, O‘zbekiston · <a href="tel:+998336902255">📞 33 690 22 55</a> · <a href="./admin.html">Boshqaruv</a></div></footer>
 <script>
 (async()=>{
-async function loadSupabaseLibrary(src){return new Promise(resolve=>{const tag=document.createElement('script');let done=false;const finish=v=>{if(done)return;done=true;resolve(v)};tag.src=src;tag.onload=()=>finish(true);tag.onerror=()=>finish(false);document.head.appendChild(tag);setTimeout(()=>finish(false),10000)})}
+async function loadSupabaseLibrary(src){return new Promise(resolve=>{const tag=document.createElement('script');let done=false,timer=0;const finish=v=>{if(done)return;done=true;clearTimeout(timer);tag.onload=null;tag.onerror=null;resolve(v)};tag.src=src;tag.onload=()=>finish(true);tag.onerror=()=>finish(false);timer=setTimeout(()=>finish(false),10000);document.head.appendChild(tag)})}
 if(!window.supabase){let ok=await loadSupabaseLibrary('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');if(!ok||!window.supabase)await loadSupabaseLibrary('https://unpkg.com/@supabase/supabase-js@2')}
 if(!window.supabase){document.getElementById('count').textContent='Katalogni ochib bo‘lmadi';document.getElementById('products').innerHTML='<div class="empty">Saytning yuklash xizmati bilan aloqa bo‘lmadi. Internetni tekshirib, sahifani yangilang.</div>';return}
 
@@ -821,10 +821,13 @@ async function loadProducts(){
  try{
   for(let attempt=0;attempt<3;attempt++){
    try{
-    result=await Promise.race([
-     db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls,created_at',{count:'exact'}).eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,9),
-     new Promise((_,reject)=>setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000))
-    ]);
+    let timeoutId=0;
+     try{
+      result=await Promise.race([
+       db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls,created_at',{count:'exact'}).eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,9),
+       new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000)})
+      ]);
+     }finally{clearTimeout(timeoutId)}
     if(!result.error)break;
    }catch(e){result={error:e}}
    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
