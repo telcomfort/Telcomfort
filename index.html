@@ -2599,7 +2599,7 @@ body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-hint
  result.addEventListener('touchend',e=>{
   const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
   const dy=t.clientY-startY,dx=t.clientX-startX;
-  if(modal.classList.contains('tc-compare-results-mode')&&dy>85&&Math.abs(dy)>Math.abs(dx)*1.25&&result.scrollTop<=2){
+  if(modal.classList.contains('tc-compare-results-mode')&&dy<-85&&Math.abs(dy)>Math.abs(dx)*1.25&&result.scrollTop<=2){
    modal.classList.remove('tc-compare-results-mode');
    document.getElementById('tcCompareSelects')?.scrollIntoView({behavior:'smooth',block:'start'});
    document.getElementById('tcCompareSearch')?.focus({preventScroll:true});
