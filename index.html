@@ -553,6 +553,21 @@ if(!window.supabase){document.getElementById('count').textContent='Katalogni och
 const freshFetch=(url,options={})=>fetch(url,{...options,...((options.method||'GET').toUpperCase()==='GET'?{cache:'no-store'}:{})});
 const db=window.supabase.createClient('https://ekkvjkuzhkrqtodpywmi.supabase.co','sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1',{global:{fetch:freshFetch}});
 let allProducts=[],chosen='Barchasi',visibleProductLimit=10,tcProductsTotal=0,tcProductsHasMore=true,tcProductsPageLoading=false,tcSoldProductsLoaded=false,tcSoldProductsLoading=false;const $=id=>document.getElementById(id);
+const tcNetworkNotice=document.createElement('div');
+tcNetworkNotice.id='tcNetworkNotice';
+tcNetworkNotice.setAttribute('role','status');
+tcNetworkNotice.setAttribute('aria-live','polite');
+tcNetworkNotice.style.cssText='position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;max-width:calc(100vw - 28px);padding:11px 16px;border-radius:12px;background:#26364a;color:#fff;box-shadow:0 5px 24px rgba(0,0,0,.2);font:600 13px/1.4 system-ui,sans-serif;text-align:center;display:none;pointer-events:none';
+document.body.appendChild(tcNetworkNotice);
+let tcNetworkNoticeTimer=0;
+function tcShowNetworkNotice(message,hideAfter=0){
+ tcNetworkNotice.textContent=message;tcNetworkNotice.style.display='block';
+ if(tcNetworkNoticeTimer)clearTimeout(tcNetworkNoticeTimer);
+ if(hideAfter)tcNetworkNoticeTimer=setTimeout(()=>{tcNetworkNotice.style.display='none'},hideAfter);
+}
+window.addEventListener('offline',()=>tcShowNetworkNotice('Internet uzildi. Aloqa tiklangach qayta urinib ko‘ring.'));
+window.addEventListener('online',()=>{tcShowNetworkNotice('Internet tiklandi.',3500);if(!tcCatalogLoaded)loadProducts()});
+
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)e.target.closest('.photo.is-loading')?.classList.remove('is-loading')},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.closest('.photo.is-loading')?.classList.remove('is-loading')},true);
 
@@ -800,6 +815,7 @@ window.addEventListener('wheel',e=>{
 },{passive:true});
 async function loadProducts(){
  if(productsLoading||tcCatalogLoaded)return;
+ if(!navigator.onLine){$('count').textContent='Internet aloqasi yo‘q';$('products').innerHTML='<div class="empty">Internet aloqasi tiklangach telefonlarni qayta yuklang.</div><button type="button" id="retryProducts" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';$('retryProducts').onclick=()=>loadProducts();return}
  productsLoading=true;
  let result;
  try{
