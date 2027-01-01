@@ -1185,7 +1185,7 @@ function applyUzbekCyrillic(root=document.body){
  });
 }
 function setLanguage(lang){localStorage.setItem('tc-lang',lang);document.documentElement.lang=lang==='uz-Cyrl'?'uz-Cyrl':lang;document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));const t=translations[lang]||translations.uz;$('catalog').querySelector('h2').textContent=t.catalog;document.querySelector('[data-cat="Barchasi"]').textContent=t.all;document.querySelector('[data-cat="iPhone"]').textContent=t.iphone;document.querySelector('[data-cat="Samsung"]').textContent=t.samsung;document.querySelector('[data-cat="Xiaomi"]').textContent=t.xiaomi;document.querySelector('[data-cat="Boshqa"]').textContent=t.other;$('search').placeholder=t.search;$('soldArchive').querySelector('h2').textContent=t.archive;document.querySelector('#requestOpen .tc-service-label').textContent=t.request;document.querySelector('#myOrderOpen .tc-service-label').textContent=t.myOrder.replace(/^📦\s*/,'');document.querySelector('#archiveOpen .tc-service-label').textContent=t.archiveButton.replace(/^🗂\s*/,'');$('socialOpen').textContent=t.social;$('installBtn').setAttribute('aria-label',t.install);$('installBtn').title=t.install;$('installLabel').textContent=t.install;$('requestForm').querySelector('h3').textContent=t.requestTitle;$('requestForm').querySelector('p').textContent=t.requestHint;$('requestForm').querySelector('label[for="requestModel"]').textContent=t.model;$('requestForm').querySelector('label[for="requestContact"]').textContent=t.contact;$('requestSend').textContent=t.send;$('themeToggle').textContent=(document.body.classList.contains('dark')?'☀️ ':'🌙 ')+(document.body.classList.contains('dark')?(lang==='ru'?'Включить светлую тему':lang==='en'?'Enable light mode':lang==='uz-Cyrl'?'Кундузги режимни ёқиш':'Kunduzgi rejimni yoqish'):' '+t.theme);if(lang==='uz-Cyrl'){applyUzbekCyrillic();document.title=uzbekLatinToCyrillic(document.title);const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=uzbekLatinToCyrillic(meta.content)}else if(lang==='ru'||lang==='en'){tcTranslateStaticUi(lang);document.title=lang==='ru'?'TELCOMFORT — телефоны и аксессуары':'TELCOMFORT — phones and accessories';const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=lang==='ru'?'Телефоны и аксессуары TELCOMFORT.':'TELCOMFORT phones and accessories.'}}
-document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{const lang=b.dataset.lang;if(lang===localStorage.getItem('tc-lang'))return;try{sessionStorage.setItem('tc-lang-return-scroll',String(window.scrollY||0));sessionStorage.setItem('tc-lang-return-hash',location.hash||'')}catch(e){}localStorage.setItem('tc-lang',lang);location.reload()});
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{const lang=b.dataset.lang;if(lang===localStorage.getItem('tc-lang'))return;try{const active=window.__tcServiceActive||'';const modalId=active==='compare'?'tcCompareModal':(active==='valuation'||active==='valuation-result'?'tcTradeModal':'');const modal=modalId?document.getElementById(modalId):null;const box=modal?.querySelector('.tc-feature-box');sessionStorage.setItem('tc-lang-return-state',JSON.stringify({active,compareSelected:active==='compare'&&Array.isArray(window.tcCompareSelected)?window.tcCompareSelected:[],compareResults:active==='compare'&&!!modal?.classList.contains('tc-compare-results-mode'),boxScroll:box?.scrollTop||0,windowScroll:window.scrollY||0}));}catch(e){}localStorage.setItem('tc-lang',lang);location.reload()});
 function setTheme(dark){document.body.classList.toggle('dark',dark);localStorage.setItem('tc-dark',dark?'1':'0');setLanguage(localStorage.getItem('tc-lang')||'uz')}
 $('themeToggle').onclick=()=>setTheme(!document.body.classList.contains('dark'));
 setTheme(localStorage.getItem('tc-dark')==='1');setLanguage(localStorage.getItem('tc-lang')||'uz');
@@ -2752,5 +2752,27 @@ body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side
  #tcCompareModal .tc-compare-bottom button{min-height:32px!important;padding:6px 9px!important}
 }
 </style>
+<script id="tc-language-restore-service">
+(function(){
+ let saved=null;
+ try{const raw=sessionStorage.getItem('tc-lang-return-state');if(raw){saved=JSON.parse(raw);sessionStorage.removeItem('tc-lang-return-state')}}catch(e){}
+ if(!saved||!saved.active)return;
+ const restore=()=>{
+  try{
+   if(saved.active==='compare'){
+    if(Array.isArray(saved.compareSelected))tcCompareSelected=saved.compareSelected.slice(0,2);
+    tcOpenService('compare');
+    const modal=document.getElementById('tcCompareModal');
+    if(saved.compareResults)requestAnimationFrame(()=>{tcRenderCompare();modal?.classList.add('tc-compare-results-mode')});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const box=modal?.querySelector('.tc-feature-box');if(box&&Number.isFinite(saved.boxScroll))box.scrollTop=saved.boxScroll}));
+   }else if(['valuation','valuation-result','request','currency','archive'].includes(saved.active)){
+    tcOpenService(saved.active);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const id=saved.active==='valuation'||saved.active==='valuation-result'?'tcTradeModal':'';const box=id?document.getElementById(id)?.querySelector('.tc-feature-box'):null;if(box&&Number.isFinite(saved.boxScroll))box.scrollTop=saved.boxScroll;else window.scrollTo(0,Number(saved.windowScroll)||0)}));
+   }else window.scrollTo(0,Number(saved.windowScroll)||0);
+  }catch(e){console.warn('Til almashtirilgandan keyin sahifa holatini tiklashda xato:',e)}
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
+})();
+</script>
 </body>
 </html>
