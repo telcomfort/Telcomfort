@@ -239,7 +239,7 @@ Deno.serve(async (request: Request) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: messages,
-          ...(shouldUseGoogleSearch ? { tools: [{ googleSearch: {} }] } ),
+          ...(shouldUseGoogleSearch ? { tools: [{ googleSearch: {} }] } : {}),
           generationConfig: {
             temperature: 0.45,
             maxOutputTokens: 750,
