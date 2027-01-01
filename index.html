@@ -576,7 +576,7 @@ function applyProductSocialStats(){
 }
 async function loadProductSocialStats(){
  const ids=allProducts.map(p=>String(p.id));if(!ids.length)return;
- if(tcSocialStatsLoadedAt&&Date.now()-tcSocialStatsLoadedAt<60000){applyProductSocialStats();return}
+ if(tcSocialStatsLoadedAt&&Date.now()-tcSocialStatsLoadedAt<60000&&!ids.some(id=>!tcSocialStatsCache.has(id))){applyProductSocialStats();return}
  if(tcSocialStatsLoading)return;
  tcSocialStatsLoading=true;
  try{
