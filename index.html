@@ -771,6 +771,7 @@ function tcSimLabel(value){const s=String(value??'').trim();if(!s)return '';if(/
  }).join('')+((list.length>visibleProductLimit||tcProductsHasMore)?'<button id="loadMoreProducts" type="button" style="grid-column:1/-1;width:100%;padding:13px;border:1px solid #c8dcf5;border-radius:10px;background:#edf5ff;color:#2866b2;font-weight:700;cursor:pointer">'+(tcProductsPageLoading?'⏳ Telefonlar yuklanmoqda...':'Yana '+Math.max(0,Math.min(10,tcProductsTotal-visibleProductLimit))+' ta mahsulot ko‘rsatish')+'</button>':''):'<div class="empty">Hozircha bu bo‘limda mahsulot yo‘q.</div>');
  const moreButton=$('loadMoreProducts');
  if(moreButton)moreButton.addEventListener('click',tcLoadMoreProducts);
+ tcObserveLoadMoreButton(moreButton);
  observeProductViews();
  if(localStorage.getItem('tc-lang')==='uz-Cyrl'){applyUzbekCyrillic($('products'));applyUzbekCyrillic($('count'))}
 }
@@ -795,24 +796,19 @@ async function tcLoadMoreProducts(){
  }
  visibleProductLimit=Math.min(allProducts.length,visibleProductLimit+10);render();tcMoreLoading=false;
 }
-// Tugma bosilmasa, tugma ko‘rinib turganda pastga yana surish ham keyingi 10 tasini ochadi.
-let tcCatalogTouchStart=null;
-document.addEventListener('touchstart',e=>{
- if(e.touches.length!==1)return;
- const b=$('loadMoreProducts');
- if(!b||b.getBoundingClientRect().top>window.innerHeight)return;
- tcCatalogTouchStart={y:e.touches[0].clientY};
-},{passive:true});
-document.addEventListener('touchend',e=>{
- if(!tcCatalogTouchStart||!e.changedTouches.length)return;
- const dy=e.changedTouches[0].clientY-tcCatalogTouchStart.y;tcCatalogTouchStart=null;
- const b=$('loadMoreProducts');
- if(dy< -35&&b&&b.getBoundingClientRect().top<window.innerHeight+20&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)tcLoadMoreProducts();
-},{passive:true});
-window.addEventListener('wheel',e=>{
- const b=$('loadMoreProducts');
- if(e.deltaY>0&&b&&b.getBoundingClientRect().top<window.innerHeight&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)tcLoadMoreProducts();
-},{passive:true});
+// Keyingi 10 ta mahsulot tugmasi ekranga yaqinlashganda avtomatik yuklanadi.
+let tcLoadMoreObserver=null;
+function tcObserveLoadMoreButton(button){
+ if(tcLoadMoreObserver){tcLoadMoreObserver.disconnect();tcLoadMoreObserver=null}
+ if(!button||!('IntersectionObserver'in window))return;
+ tcLoadMoreObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   tcLoadMoreObserver.disconnect();tcLoadMoreObserver=null;
+   tcLoadMoreProducts();
+  }
+ },{root:null,rootMargin:'140px 0px',threshold:0});
+ tcLoadMoreObserver.observe(button);
+}
 async function loadProducts(){
  if(productsLoading||tcCatalogLoaded)return;
  if(!navigator.onLine){$('count').textContent='Internet aloqasi yo‘q';$('products').innerHTML='<div class="empty">Internet aloqasi tiklangach telefonlarni qayta yuklang.</div><button type="button" id="retryProducts" style="margin:12px;padding:10px 16px;border:0;border-radius:10px;background:#dceeff;color:#14528a;font-weight:600">Qayta urinish</button>';$('retryProducts').onclick=()=>loadProducts();return}
@@ -2633,5 +2629,26 @@ body.dark #tcCompareModal.tc-compare-results-mode #tcCompareResult .tc-demo-side
 }
 </style>
 
+<style id="tc-mobile-drawer-stability">
+/* Mobil qurilmalarda menyu ochilishidagi titrashni kamaytirish */
+.drawer{
+ transform:translate3d(-105%,0,0)!important;
+ transition:transform .28s cubic-bezier(.22,.75,.25,1)!important;
+ will-change:transform;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+.drawer.open{transform:translate3d(0,0,0)!important}
+.drawer-backdrop{
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ transition:opacity .22s ease,visibility .22s ease!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .drawer,.drawer-backdrop{transition:none!important}
+}
+</style>
 </body>
 </html>
