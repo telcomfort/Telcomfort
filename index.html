@@ -1605,6 +1605,7 @@ async function tcValuationApi(payload){
 }
 function tcRenderValuation(data,token){
  const v=data.valuation||data;
+ tcLastValuationStatus=String(v.status||'pending');
  const statusText='Ariza holati: '+(v.status==='quoted'?'Narx tayyor':v.status==='later'?'Keyinroq':v.status==='sold'?'Sotildi':v.status==='rejected'?'Rad etildi':'Ko‘rib chiqilmoqda');
  const targets=[$('tcValuationResult'),$('tcHomeValuation')].filter(Boolean);
  targets.forEach(box=>{
@@ -1623,15 +1624,17 @@ function tcRenderValuation(data,token){
   const tgNote=document.createElement('p');tgNote.textContent='Telegramdan xabar kelishi uchun botni ulang: Telegram ochilgach, START tugmasini bir marta bosing.';tgNote.style.cssText='margin:12px 0 7px;color:#68788d;font-size:13px;line-height:1.45';box.appendChild(tgNote);
   const tg=document.createElement('a');tg.href='https://t.me/telcomfort_aibot?start='+encodeURIComponent(token);tg.target='_blank';tg.rel='noopener';tg.textContent='✈️ Telegramni ulash';tg.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin:4px 0 8px;padding:11px 15px;border-radius:10px;background:#279bd8;color:#fff;font-weight:700;text-decoration:none;min-height:42px';box.appendChild(tg);
   if(box.id==='tcHomeValuation'){
-   const close=document.createElement('button');close.type='button';close.className='tc-home-valuation-close';close.textContent='Baholashni yopish';close.onclick=()=>{localStorage.removeItem('tc-valuation-token');tcCurrentValuationToken=null;box.hidden=true;box.innerHTML='';const modal=$('tcValuationResult');if(modal)modal.innerHTML=''};box.appendChild(close);
+   const close=document.createElement('button');close.type='button';close.className='tc-home-valuation-close';close.textContent='Baholashni yopish';close.onclick=()=>{localStorage.removeItem('tc-valuation-token');tcCurrentValuationToken=null;if(tcValuationPollTimer){clearInterval(tcValuationPollTimer);tcValuationPollTimer=null}box.hidden=true;box.innerHTML='';const modal=$('tcValuationResult');if(modal)modal.innerHTML=''};box.appendChild(close);
   }
  });
  const home=$('tcHomeValuation');if(home)home.hidden=false;
 }
 async function tcLoadValuation(token){try{const data=await tcValuationApi({action:'get-status',request_token:token});tcRenderValuation(data,token);return data}catch(error){const box=$('tcValuationResult');if(box)box.textContent=error.message;return null}}
 let tcCurrentValuationToken=localStorage.getItem('tc-valuation-token');
+let tcLastValuationStatus='pending',tcValuationPollTimer=null;
+function tcStartValuationPolling(){if(tcValuationPollTimer||!tcCurrentValuationToken)return;tcValuationPollTimer=setInterval(()=>{if(!tcCurrentValuationToken)return;if(document.visibilityState!=='visible')return;if(['quoted','later','sold','rejected'].includes(tcLastValuationStatus)){clearInterval(tcValuationPollTimer);tcValuationPollTimer=null;return}tcLoadValuation(tcCurrentValuationToken)},20000)}
 $('tcHomeOpenTrade')?.addEventListener('click',()=>tcGrowthOpen('tcTradeModal'));
-if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);setInterval(()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)},20000)}
+if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);tcStartValuationPolling()}
 $('tcOpenTrade')?.addEventListener('click',()=>{if(tcCurrentValuationToken)tcLoadValuation(tcCurrentValuationToken)});
 tcTradeForm?.addEventListener('submit',async e=>{
  e.preventDefault();const d=new FormData(tcTradeForm),chosen=[...(tcTradePhotos?.files||[])];
@@ -1643,7 +1646,7 @@ tcTradeForm?.addEventListener('submit',async e=>{
   const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/customer-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},body:JSON.stringify({action:'trade-valuation',model:d.get('model'),storage:d.get('storage'),battery:d.get('battery'),box_status:d.get('box_status'),color:d.get('color'),sim_count:d.get('sim_count'),credit_status:d.get('credit_status'),condition:d.get('condition'),repair_required:d.get('repair_required'),repair_note:d.get('repair_note'),contact:d.get('contact'),note:d.get('note'),photos})});
   const responseText=await response.text();let result={};try{result=responseText?JSON.parse(responseText):{}}catch{result={error:responseText.slice(0,500)||'Server javobi o‘qilmadi.'}}if(!response.ok||!result.ok)throw new Error('Server ('+response.status+'): '+(result.error||result.message||'Noma’lum xatolik'));
   if(!result.request_token)throw new Error('Ariza kaliti serverdan kelmadi.');
-  localStorage.setItem('tc-valuation-token',result.request_token);tcCurrentValuationToken=result.request_token;tcTradeStatus.textContent='So‘rovingiz qabul qilindi! Telegram ochiladi. Bot ichidagi START tugmasini bosing — narx tayyor bo‘lganda Telegramdan xabar keladi.';
+  localStorage.setItem('tc-valuation-token',result.request_token);tcCurrentValuationToken=result.request_token;tcLastValuationStatus='pending';tcStartValuationPolling();tcTradeStatus.textContent='So‘rovingiz qabul qilindi! Telegram ochiladi. Bot ichidagi START tugmasini bosing — narx tayyor bo‘lganda Telegramdan xabar keladi.';
   tcTradeForm.reset();tcTradePreview.innerHTML='';await tcLoadValuation(result.request_token);
   const botLink='https://t.me/telcomfort_aibot?start='+encodeURIComponent(result.request_token);
   setTimeout(()=>{window.location.href=botLink},900);
