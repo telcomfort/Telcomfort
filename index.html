@@ -569,7 +569,7 @@ window.addEventListener('offline',()=>tcShowNetworkNotice('Internet uzildi. Aloq
 window.addEventListener('online',()=>{tcShowNetworkNotice('Internet tiklandi.',3500);if(!tcCatalogLoaded)loadProducts();if(window.__tcServiceActive==='archive'&&!tcSoldProductsLoaded)loadSoldProducts(true);if(tcCurrentValuationToken){tcLoadValuation(tcCurrentValuationToken);tcStartValuationPolling()}});
 
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)e.target.closest('.photo.is-loading')?.classList.remove('is-loading')},true);
-document.addEventListener('error',e=>{if(!(e.target instanceof HTMLImageElement))return;const img=e.target,photo=img.closest('.photo');photo?.classList.remove('is-loading');if(photo){img.hidden=true;const remaining=[...photo.querySelectorAll('img')].some(item=>!item.hidden&&item.complete&&item.naturalWidth>0);if(!remaining){photo.textContent='📱';photo.setAttribute('aria-label','Telefon rasmi yuklanmadi')}}},true);
+document.addEventListener('error',e=>{if(!(e.target instanceof HTMLImageElement))return;const img=e.target,photo=img.closest('.photo');photo?.classList.remove('is-loading');if(photo){img.hidden=true;const remaining=[...photo.querySelectorAll('img')].some(item=>!item.hidden);if(!remaining){photo.textContent='📱';photo.setAttribute('aria-label','Telefon rasmi yuklanmadi')}}},true);
 
 /* TELCOMFORT tashrif va mahsulot ko‘rish hisoblagichi */
 let tcVisitorId=localStorage.getItem('tc-visitor-id');
