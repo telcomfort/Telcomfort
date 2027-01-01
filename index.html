@@ -1245,6 +1245,16 @@ tcAdvisorLaunch.addEventListener('pointerup',tcAdvisorEndDrag);tcAdvisorLaunch.a
 tcAdvisorLaunch.addEventListener('click',()=>{if(tcAdvisorDragged||tcAdvisorHold){tcAdvisorDragged=false;tcAdvisorHold=false;return}tcAdvisor.hidden=false;tcAdvisorLaunch.classList.add('tc-ai-hidden');tcAdvisorInput.focus()});
 $('tcAdvisorClose').addEventListener('click',()=>{const fromCompare=tcAdvisor.classList.contains('tc-from-compare');tcAdvisor.hidden=true;tcAdvisor.classList.remove('has-chat','tc-from-compare');tcAdvisor.style.height='';tcAdvisor.style.top='';tcAdvisor.style.bottom='';if(fromCompare){$('tcCompareModal').hidden=false;if(tcAdvisor.parentElement!==document.body)document.body.appendChild(tcAdvisor);}else{document.body.style.overflow='';tcShowAdvisorButton();}});
 function tcAdvisorSay(message){const el=document.createElement('div');el.className='tc-advisor-msg';el.textContent=message;tcAdvisorResults.before(el);tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight}
+function tcAdvisorShowSources(sources,queries){
+ const safeSources=Array.isArray(sources)?sources.filter(s=>s&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)).slice(0,8):[];
+ const safeQueries=Array.isArray(queries)?queries.filter(q=>typeof q==='string'&&q.trim()).slice(0,4):[];
+ if(!safeSources.length&&!safeQueries.length)return;
+ const wrap=document.createElement('div');wrap.className='tc-advisor-msg tc-advisor-sources';
+ const heading=document.createElement('div');heading.textContent='🌐 Internet manbalari';heading.style.cssText='font-weight:700;margin-bottom:7px';wrap.append(heading);
+ safeSources.forEach((source,index)=>{const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=(index+1)+'. '+String(source.title||source.url).slice(0,140);link.style.cssText='display:block;color:#2474c7;text-decoration:underline;margin:5px 0;overflow-wrap:anywhere';wrap.append(link)});
+ if(safeQueries.length){const note=document.createElement('small');note.textContent='Qidiruv: '+safeQueries.join(' · ');note.style.cssText='display:block;color:#738397;margin-top:7px';wrap.append(note)}
+ tcAdvisorResults.before(wrap);tcAdvisorBody.scrollTop=tcAdvisorBody.scrollHeight;
+}
 function tcAdvisorPrice(p){return Number(String(p.price||'').replace(/[^0-9]/g,''))||0}
 function tcAdvisorText(p){return [p.name,p.storage,p.battery,p.condition,p.region,p.sim,p.box,p.color,p.description,p.ram,p.camera].filter(Boolean).join(' ').toLocaleLowerCase('uz')}
 function tcAdvisorAnswer(raw){
@@ -1369,7 +1379,7 @@ async function tcAdvisorSubmit(value){
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.answer)throw new Error(data.error||'Gemini bilan aloqa o‘rnatilmadi.');
-  typing.remove();tcAdvisorSay(data.answer);
+  typing.remove();tcAdvisorSay(data.answer);tcAdvisorShowSources(data.sources,data.searchQueries);
   tcAdvisorHistory.push({role:'model',text:data.answer});
   if(tcAdvisorHistory.length>12)tcAdvisorHistory.splice(0,tcAdvisorHistory.length-12);
  }catch(error){
