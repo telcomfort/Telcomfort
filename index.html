@@ -1393,31 +1393,31 @@ async function tcRenderGrowthFeatures(){
   }));
   tcCompareCatalogItems.sort((a,b)=>{
    const phoneRank=model=>{
-    const n=String(model||'').toLowerCase().replace(/\\s+/g,' ').trim();
+    const n=String(model||'').toLowerCase().replace(/\s+/g,' ').trim();
     if(n==='samsung galaxy s26 ultra')return 999999;
     if(n==='samsung galaxy a12')return -999999;
     let year=2017,level=1;
     let m;
-    if((m=n.match(/(?:apple )?iphone (x|\\d+)/))){
+    if((m=n.match(/(?:apple )?iphone (x|\d+)/))){
      const g=m[1]==='x'?10:Number(m[1]);
      year=g<=10?2017:g===11?2019:g===12?2020:g===13?2021:g===14?2022:g===15?2023:g===16?2024:g===17?2025:2026;
      level=/pro max/.test(n)?9:/pro/.test(n)?8:/air/.test(n)?7:/plus/.test(n)?6:/mini/.test(n)?4:/e$/.test(n)?3:5;
     }else if(n.includes('galaxy s')){
-     m=n.match(/galaxy s(\\d+)/);const g=Number(m?.[1]||10);
+     m=n.match(/galaxy s(\d+)/);const g=Number(m?.[1]||10);
      year=g<=10?2019:g===20?2020:g===21?2021:g===22?2022:g===23?2023:g===24?2024:g===25?2025:2026;
      level=/ultra/.test(n)?10:/plus/.test(n)?8:/edge/.test(n)?7:/fe/.test(n)?6:/lite/.test(n)?5:7;
     }else if(n.includes('galaxy a')){
-     m=n.match(/galaxy a(\\d+)/);const g=Number(m?.[1]||12);
+     m=n.match(/galaxy a(\d+)/);const g=Number(m?.[1]||12);
      year=g>=50?(g>=57?2026:g>=56?2025:g>=55?2024:g>=54?2023:2022):g>=30?(g>=37?2026:g>=35?2025:g>=34?2024:g>=33?2023:2022):g>=20?(g>=27?2026:g>=25?2025:g>=23?2023:g>=22?2022:2021):g>=17?2025:g>=16?2024:g>=15?2023:g>=14?2022:2021;
      level=g>=70?6:g>=50?5:g>=30?4:g>=20?3:2;
     }else if(n.includes('redmi note')){
-     m=n.match(/redmi note (\\d+)/);const g=Number(m?.[1]||11);
+     m=n.match(/redmi note (\d+)/);const g=Number(m?.[1]||11);
      year=g<=11?2022:g===12?2023:g===13?2024:g===14?2025:2026;
-     level=/pro\\+/.test(n)?7:/pro/.test(n)?6:/s/.test(n)?4:3;
+     level=/pro\+/.test(n)?7:/pro/.test(n)?6:/s/.test(n)?4:3;
     }else if(n.includes('note')){
-     m=n.match(/note(\\d+)/);const g=Number(m?.[1]||8);
+     m=n.match(/note(\d+)/);const g=Number(m?.[1]||8);
      year=g<=9?2017+g-8:g===10?2019:2020;
-     level=/ultra/.test(n)?8:/\\+/.test(n)?7:/lite/.test(n)?4:6;
+     level=/ultra/.test(n)?8:/\+/.test(n)?7:/lite/.test(n)?4:6;
     }else if(n.includes('honor 400')){year=2025;level=4;}
     return year*100+level;
    };
