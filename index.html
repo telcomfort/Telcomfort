@@ -1386,7 +1386,7 @@ async function tcAdvisorSubmit(value){
     const exact=tokens.length>=2&&tokens.every(t=>nameTokens.has(t));
     return {p,score:overlap+(exact?100:0),coverage,numericMatched,brandMatched};
    }).filter(x=>x.score>0&&x.numericMatched&&x.brandMatched&&x.coverage>=0.66)
-     .sort((a,b)=>b.score-a.score).slice(0,6);
+     .sort((a,b)=>b.score-a.score);
   };
   const requestedSegments=splitRequestedModels(catalogSearchText);
   const modelMatches=requestedSegments.flatMap(rankModelSegment);
@@ -1394,7 +1394,7 @@ async function tcAdvisorSubmit(value){
    .sort((a,b)=>b.score-a.score);
   const asksSpecificModel=hasSpecificPhoneModel(catalogSearchText);
   const selectedCatalog=uniqueMatches.length
-   ?uniqueMatches.slice(0,20).map(x=>x.p)
+   ?uniqueMatches.slice(0,40).map(x=>x.p)
    :asksSpecificModel?[]:liveCatalog.slice(0,20);
   const products=needsCatalog?selectedCatalog.map(p=>({
    model:p.name,storage:p.storage,price:p.price,battery:p.battery,
