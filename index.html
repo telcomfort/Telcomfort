@@ -565,16 +565,28 @@ async function tcTrack(type,productId=null){
 function tcCooldown(key,minutes){const now=Date.now(),last=Number(localStorage.getItem(key)||0);if(now-last<minutes*60000)return false;localStorage.setItem(key,String(now));return true}
 if(tcCooldown('tc-site-visit-time',30))tcTrack('site_visit');
 
-async function loadProductSocialStats(){
- const ids=allProducts.map(p=>String(p.id));if(!ids.length)return;
- const {data,error}=await db.rpc('get_product_social_stats',{p_product_ids:ids,p_visitor_id:tcVisitorId});
- if(error){console.warn('Mahsulot statistikasi yuklanmadi',error.message);return}
- (data||[]).forEach(row=>{
-  const card=Array.from(document.querySelectorAll('[data-track-product]')).find(el=>el.dataset.trackProduct===String(row.product_id));if(!card)return;
+let tcSocialStatsCache=new Map(),tcSocialStatsLoading=false,tcSocialStatsLoadedAt=0;
+function applyProductSocialStats(){
+ document.querySelectorAll('[data-track-product]').forEach(card=>{
+  const row=tcSocialStatsCache.get(String(card.dataset.trackProduct));if(!row)return;
   const like=card.querySelector('[data-like]'),views=card.querySelector('[data-views]');
   if(like){like.innerHTML=(row.viewer_liked?'♥ ':'♡ ')+'<span class="count">'+Number(row.like_count||0).toLocaleString('uz-UZ')+'</span>';like.classList.toggle('liked',!!row.viewer_liked);like.setAttribute('aria-label',row.viewer_liked?'Yoqtirishni bekor qilish':'Yoqtirish')}
   if(views)views.textContent='👥 '+Number(row.viewer_count||0).toLocaleString('uz-UZ');
  });
+}
+async function loadProductSocialStats(){
+ const ids=allProducts.map(p=>String(p.id));if(!ids.length)return;
+ if(tcSocialStatsLoadedAt&&Date.now()-tcSocialStatsLoadedAt<60000){applyProductSocialStats();return}
+ if(tcSocialStatsLoading)return;
+ tcSocialStatsLoading=true;
+ try{
+  const {data,error}=await db.rpc('get_product_social_stats',{p_product_ids:ids,p_visitor_id:tcVisitorId});
+  if(error){console.warn('Mahsulot statistikasi yuklanmadi',error.message);return}
+  tcSocialStatsCache=new Map((data||[]).map(row=>[String(row.product_id),row]));
+  tcSocialStatsLoadedAt=Date.now();
+  applyProductSocialStats();
+ }catch(error){console.warn('Mahsulot statistikasi vaqtincha olinmadi',error)}
+ finally{tcSocialStatsLoading=false}
 }
 document.addEventListener('click',async e=>{
  const like=e.target.closest('[data-like]');
