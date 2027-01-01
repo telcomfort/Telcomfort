@@ -1,5 +1,5 @@
 /* TELCOMFORT PWA — faqat ilova qobig‘i keshlanadi; Supabase ma’lumotlari keshga olinmaydi. */
-const CACHE_NAME = 'telcomfort-pwa-v11';
+const CACHE_NAME = 'telcomfort-pwa-v12';
 const APP_ROOT = new URL('./', self.registration.scope);
 const APP_SHELL = [
   APP_ROOT.href,
@@ -11,7 +11,8 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    // Bitta yordamchi fayl vaqtincha yuklanmasa ham Service Worker o‘rnatilishi to‘xtab qolmasin.
+    await Promise.allSettled(APP_SHELL.map(url => cache.add(url)));
     await self.skipWaiting();
   })());
 });
