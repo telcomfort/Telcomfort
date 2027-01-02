@@ -115,7 +115,7 @@ Deno.serve(async (request: Request) => {
   try {
     const rawBody = await request.text();
 
-    if (rawBody.length > 9000) {
+    if (rawBody.length > 24000) {
       return sendJson({ error: "So‘rov hajmi juda katta." }, 413);
     }
 
