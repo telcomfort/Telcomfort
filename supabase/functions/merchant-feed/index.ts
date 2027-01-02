@@ -156,7 +156,13 @@ Deno.serve(async (request: Request) => {
     .limit(1000);
 
   if (error) {
-    console.error("Merchant feed database error:", error);
+    // Log structured PostgREST details so the exact production failure is diagnosable.
+    console.error("MERCHANT_FEED_DB_ERROR", JSON.stringify({
+      message: error.message,
+      code: error.code,
+      details: error.details,
+      hint: error.hint,
+    }));
     return new Response("Could not load product catalog", { status: 500 });
   }
 
