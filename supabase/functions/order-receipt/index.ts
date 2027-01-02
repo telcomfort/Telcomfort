@@ -30,8 +30,16 @@ Deno.serve(async (req: Request) => {
     if (!(file instanceof File)) return json({ error: "Chek fayli tanlanmagan." }, 400, origin);
     if (file.size < 1 || file.size > 10 * 1024 * 1024) return json({ error: "Chek fayli 10 MB dan kichik bo‘lishi kerak." }, 413, origin);
 
+    const extension = (file.name.split(".").pop() || "").toLowerCase();
+    const extensionTypes: Record<string, string> = {
+      jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
+      webp: "image/webp", pdf: "application/pdf",
+    };
     const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
-    if (!allowedTypes.has(file.type)) return json({ error: "Chek JPG, PNG, WEBP yoki PDF formatida bo‘lishi kerak." }, 415, origin);
+    const detectedType = file.type || extensionTypes[extension] || "";
+    if (!allowedTypes.has(detectedType) || (file.type && extensionTypes[extension] !== file.type)) {
+      return json({ error: "Chek JPG, PNG, WEBP yoki PDF formatida bo‘lishi kerak." }, 415, origin);
+    }
 
     const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: order, error: readError } = await db.from("telcomfort_orders")
@@ -59,7 +67,7 @@ Deno.serve(async (req: Request) => {
     telegramForm.set("chat_id", "1227764924");
     telegramForm.set("caption", caption);
     telegramForm.set("parse_mode", "HTML");
-    const photo = file.type === "image/jpeg" || file.type === "image/png";
+    const photo = detectedType === "image/jpeg" || detectedType === "image/png";
     telegramForm.set(photo ? "photo" : "document", file, file.name || "telcomfort-chek");
 
     const method = photo ? "sendPhoto" : "sendDocument";
@@ -72,7 +80,7 @@ Deno.serve(async (req: Request) => {
 
     const { error: updateError } = await db.from("telcomfort_orders").update({
       receipt_submitted_at: new Date().toISOString(),
-      receipt_file_type: file.type,
+      receipt_file_type: detectedType,
     }).eq("id", order.id);
     if (updateError) throw updateError;
 
