@@ -1409,7 +1409,7 @@ async function tcAdvisorSubmit(value){
    .replace(/plus/gi,' plus ').replace(/плюс/gi,' plus ').replace(/\+/g,' plus ')
    .replace(/promax/gi,' pro max ').replace(/pro-max/gi,' pro max ')
    .replace(/[^a-z0-9а-яё]+/gi,' ').replace(/\s+/g,' ').trim();
-  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','ham','yoq','yo‘q','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','mavjud','olmoqchiman','olaman','xohlayman','chi','ekan']);
+  const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','ham','yoq','yo‘q','kerak','qidir','top','topib','ber','bering','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','mavjud','olmoqchiman','olaman','xohlayman','chi','ekan','eng','arzon','arzonini','yaxshi','yaxshiroq','batareya','batareyasi','ko','rsat','uchun','pubg','tavsiya','maslahat','kuchli']);
   const splitRequestedModels=value=>String(value||'').split(/\s+(?:va|and)\s+|[,;]+/i).map(x=>normalizePhoneQuery(x)).filter(Boolean);
   const hasSpecificPhoneModel=value=>{
    const text=normalizePhoneQuery(value);
