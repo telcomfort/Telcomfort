@@ -275,6 +275,7 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 <div class="bts-list" id="btsList" hidden>
 <p class="muted" style="margin:2px 0 4px">Rasmiy BTS filiallari. Hududingizga mos punktni tanlang.</p>
 <div id="btsPoints"></div>
+<div id="btsOtherRegion" hidden style="padding:10px;border:1px solid #315783;border-radius:11px;margin-top:7px"><small style="display:block;color:#a9bddb;line-height:1.45;margin-bottom:8px">Boshqa viloyat uchun rasmiy BTS ro‘yxatidan punktni toping va nomini kiriting.</small><input id="btsManualName" type="text" placeholder="Masalan: BTS Andijon markaziy filiali" style="width:100%;margin-bottom:8px"><button type="button" id="btsManualSave" class="bts-pick-btn" style="justify-content:center">Punktni tanlash</button></div>
 <a href="https://bts.uz/uz/nashi-ofisi" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;color:#55bdff;font-size:11px;font-weight:800">Barcha BTS filiallari ↗</a>
 </div>
 <div class="bts-selected" id="btsSelected" hidden></div>
@@ -413,6 +414,9 @@ const btsBranches=[
 let selectedBts=null;
 function renderBtsPoints(){
  const holder=$('btsPoints');holder.innerHTML='';
+ const isNamangan=regionSelect.value==='Namangan viloyati';
+ $('btsOtherRegion').hidden=isNamangan;
+ if(!isNamangan){holder.innerHTML='<p class="muted">Bu hududdagi barcha amaldagi punktlar BTS rasmiy ro‘yxatida.</p>';return;}
  const chosenDistrict=districtSelect.value||'';
  const ordered=[...btsBranches].sort((a,b)=>{
   const aMatch=chosenDistrict&&a.district.toLowerCase().includes(chosenDistrict.toLowerCase())?0:1;
@@ -428,8 +432,9 @@ function renderBtsPoints(){
   row.append(radio,info,map);holder.appendChild(row);
  });
 }
+$('btsManualSave').addEventListener('click',()=>{const name=$('btsManualName').value.trim();if(!name){alert('BTS punktining nomini kiriting.');return;}selectedBts={code:'',name,address:'',district:regionSelect.value};$('btsChosenLabel').textContent=name;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+name;});
 $('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden)renderBtsPoints();});
-regionSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints()});
+regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;if(!$('btsList').hidden)renderBtsPoints()});
 districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints()});
 
 $('copyCard').onclick=async()=>{const number='9860170113100086';try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(number)}else{const field=document.createElement('textarea');field.value=number;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy failed')}$('copyCard').textContent='Nusxalandi ✓';$('copyCard').setAttribute('aria-label','Karta raqami nusxalandi')}catch(e){$('copyCard').textContent='9860 1701 1310 0086';alert('Karta raqamini qo‘lda nusxalang: 9860 1701 1310 0086')}};
@@ -452,7 +457,7 @@ try{
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  try{localStorage.setItem('tc-last-order-token',token)}catch(e){}
  const orderId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:Number.isFinite(USD_RATE)?USD_RATE:null,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+'+phoneDigits,region,district,street,delivery:delivery==='BTS bo‘limidan olish'&&selectedBts?delivery+' — '+selectedBts.name+' ('+selectedBts.code+'), '+selectedBts.address:delivery,payment_confirmed:false,stage:1};
+ const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:Number.isFinite(USD_RATE)?USD_RATE:null,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+'+phoneDigits,region,district,street,delivery:delivery==='BTS bo‘limidan olish'&&selectedBts?delivery+' — '+selectedBts.name+(selectedBts.code?' ('+selectedBts.code+'), '+selectedBts.address:''):delivery,payment_confirmed:false,stage:1};
  const {error}=await db.from('telcomfort_orders').insert(order);
  if(error)throw error;
  const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
