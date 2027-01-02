@@ -345,7 +345,7 @@ loadUzbekistanLocations();
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
 const cashOption=$('cashOption'),cashDetails=$('cashDetails');
-const transferOnly=['.premium-card-wrap','.card-owner-note','.payment-safety','#transferHelp','.bank-apps','.payment-note','#paymentSubmit','.bot-note'];
+const transferOnly=['.premium-card-wrap','.card-owner-note','.payment-safety','#transferHelp','a.bank-app','.payment-note','#paymentSubmit','.bot-note'];
 cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));transferOnly.forEach(selector=>document.querySelectorAll(selector).forEach(el=>el.hidden=open));if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
 const root=document.documentElement;let catalogTheme='0';try{catalogTheme=localStorage.getItem('tc-dark')||'0'}catch(e){}
 root.setAttribute('data-theme',catalogTheme==='1'?'dark':'light');
@@ -361,7 +361,7 @@ try{
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  try{localStorage.setItem('tc-last-order-token',token)}catch(e){}
  const orderId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+ '+phoneDigits,region,district,street,delivery,payment_confirmed:false,stage:1};
+ const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+'+phoneDigits,region,district,street,delivery,payment_confirmed:false,stage:1};
  const {error}=await db.from('telcomfort_orders').insert(order);
  if(error)throw error;
  const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
