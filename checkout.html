@@ -403,8 +403,8 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
     <small class="field-hint">Buyurtma bo‘yicha siz bilan shu raqamda bog‘lanamiz.</small>
   </div>
   <div id="afterPhone" hidden>
-    <div class="field"><label for="region">Viloyat</label><select id="region" autocomplete="address-level1" required><option value="">Viloyatni tanlang</option><option>Qoraqalpog‘iston Respublikasi</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Andijon viloyati</option><option>Namangan viloyati</option><option>Farg‘ona viloyati</option><option>Sirdaryo viloyati</option><option>Jizzax viloyati</option><option>Samarqand viloyati</option><option>Buxoro viloyati</option><option>Navoiy viloyati</option><option>Qashqadaryo viloyati</option><option>Surxondaryo viloyati</option><option>Xorazm viloyati</option></select></div>
-    <div class="field"><label for="district">Shahar yoki tuman</label><select id="district" autocomplete="address-level2" required disabled><option value="">Avval viloyatni tanlang</option></select></div>
+    <div class="field"><label for="region">Viloyat</label><select id="region" autocomplete="address-level1"><option value="">Viloyatni tanlang</option><option>Qoraqalpog‘iston Respublikasi</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Andijon viloyati</option><option>Namangan viloyati</option><option>Farg‘ona viloyati</option><option>Sirdaryo viloyati</option><option>Jizzax viloyati</option><option>Samarqand viloyati</option><option>Buxoro viloyati</option><option>Navoiy viloyati</option><option>Qashqadaryo viloyati</option><option>Surxondaryo viloyati</option><option>Xorazm viloyati</option></select></div>
+    <div class="field"><label for="district">Shahar yoki tuman</label><select id="district" autocomplete="address-level2" disabled><option value="">Avval viloyatni tanlang</option></select></div>
   </div>
   <div id="deliveryStep" hidden>
     <div class="delivery-heading"><strong>Yetkazib berish</strong><small>Hududingiz tanlandi — sizga qulay usulni belgilang.</small></div>
@@ -428,7 +428,7 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
   </div>
 </section>
 </form>
-<section class="card payment-card"><h3 class="section-title">To‘lov usuli</h3><div class="muted">To‘lov summasi</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="premium-card-wrap"><div class="premium-card" aria-label="TELCOMFORT to‘lov kartasi">
+<section class="card payment-card" id="paymentStep" hidden><h3 class="section-title">To‘lov usuli</h3><div class="muted">To‘lov summasi</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="premium-card-wrap"><div class="premium-card" aria-label="TELCOMFORT to‘lov kartasi">
 <div class="pc-top"><span class="pc-brand">TELCOMFORT</span><span class="pc-network"><span class="pc-contactless" aria-hidden="true">)))</span> HUMO</span></div>
 <div class="pc-chip" aria-hidden="true"></div><div class="pc-number" id="cardNumber">9860&nbsp; 1701&nbsp; 1310&nbsp; 0086</div>
 <div class="pc-bottom"><div><small>KARTA EGASI</small><strong>NURMATOV ZOKIRXON</strong></div><button class="pc-copy" type="button" id="copyCard">▣ Nusxa olish</button></div>
@@ -473,11 +473,11 @@ const updatePrice=()=>{
  if(Number.isFinite(usd)&&usd>0&&Number.isFinite(USD_RATE)){
   ORIGINAL_UZS=Math.round(usd*USD_RATE);FINAL_UZS=calculateFinalPrice(ORIGINAL_UZS);DISCOUNT_UZS=ORIGINAL_UZS-FINAL_UZS;
   $('productUzs').textContent=formatUZS(FINAL_UZS);$('paymentAmount').textContent=formatUZS(FINAL_UZS);
-  $('originalTotal').textContent=formatUZS(ORIGINAL_UZS);$('discountTotal').textContent='− '+formatUZS(DISCOUNT_UZS);$('finalTotal').textContent=formatUZS(FINAL_UZS);
+  $('originalTotal').textContent=formatUZS(ORIGINAL_UZS);$('discountTotal').textContent='− '+formatUZS(DISCOUNT_UZS);$('finalTotal').textContent=formatUZS(FINAL_UZS);document.querySelector('.bonus-line').hidden=DISCOUNT_UZS<=0;
  }else{
   ORIGINAL_UZS=FINAL_UZS=null;DISCOUNT_UZS=0;
   $('productUzs').textContent='So‘mdagi narx hozircha mavjud emas';$('paymentAmount').textContent='Hozircha hisoblab bo‘lmadi';
-  $('originalTotal').textContent='—';$('discountTotal').textContent='—';$('finalTotal').textContent='—';
+  $('originalTotal').textContent='—';$('discountTotal').textContent='—';$('finalTotal').textContent='—';document.querySelector('.bonus-line').hidden=true;
  }
 };
 const loadRate=async()=>{
@@ -522,7 +522,7 @@ function updateDistrictOptions(){
  choices.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;districtSelect.appendChild(option)});
  districtSelect.disabled=!choices.length;
 }
-regionSelect.addEventListener('change',()=>{updateDistrictOptions();$('deliveryStep').hidden=true;});
+regionSelect.addEventListener('change',()=>{updateDistrictOptions();$('deliveryStep').hidden=true;$('paymentStep').hidden=true;});
 loadUzbekistanLocations();
 const btsBranches=[
 {code:'5009',name:'NAMANGAN',address:"Namangan sh., 6-MKR, G‘alaba ko‘chasi, 2-uy",landmark:"Olmos to‘yxonasi",district:"Namangan shahri",hours:"Du–Sh 09:00–22:00; Yak 09:00–20:00",lat:40.993987,lng:71.620862},
@@ -583,7 +583,7 @@ function requestCustomerLocation(){
 }
 $('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden){requestCustomerLocation();renderBtsPoints();}});
 regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;if(!$('btsList').hidden)renderBtsPoints()});
-districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints();$('deliveryStep').hidden=!districtSelect.value;});
+districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints();$('deliveryStep').hidden=!districtSelect.value;$('paymentStep').hidden=!districtSelect.value;});
 $('phone').addEventListener('input',()=>{const digits=$('phone').value.replace(/\\D/g,'');$('afterPhone').hidden=!/^(?:998)?\\d{9}$/.test(digits);if($('afterPhone').hidden){$('deliveryStep').hidden=true;}});
 document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{const home=deliveryNeedsHome();$('homeAddressWrap').hidden=!home;$('btsPicker').hidden=home;if(home){$('btsList').hidden=true;}else if(selectedBts===null){$('btsPicker').hidden=false;}}));
 
@@ -605,7 +605,7 @@ $('checkoutHelp').addEventListener('click',()=>{try{if(window.parent&&window.par
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
- if(delivery==='BTS bo‘limidan olish'&&!selectedBts){$('btsList').hidden=false;$('btsPicker').scrollIntoView({behavior:'smooth',block:'center'});alert('Iltimos, BTS topshirish punktini tanlang.');submit.disabled=false;submit.textContent='Buyurtmani yuborish';return;}
+ if(delivery==='BTS bo‘limidan olish'&&!selectedBts){$('btsList').hidden=false;$('btsPicker').scrollIntoView({behavior:'smooth',block:'center'});alert('Iltimos, BTS topshirish punktini tanlang.');submit.disabled=false;submit.textContent='✓ Chek tanlandi — buyurtmani yuborish';return;}
  const priceUzs=FINAL_UZS;
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  try{localStorage.setItem('tc-last-order-token',token)}catch(e){}
