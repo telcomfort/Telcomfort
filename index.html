@@ -3099,6 +3099,7 @@ body.dark #tcCompareModal .tc-compare-gemini-search{background:#142b45;color:#ed
   document.body.append(overlay);document.body.style.overflow='hidden';
   document.addEventListener('keydown',onCheckoutKey);
  }
+ window.tcCloseCheckout=closeCheckout;
  window.tcOpenCheckout=openCheckout;
  document.addEventListener('click',e=>{
   const link=e.target&&e.target.closest?e.target.closest('a[href*="checkout.html"],#viewerOrder'):null;
