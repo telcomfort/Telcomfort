@@ -579,7 +579,7 @@ Deno.serve(async (req) => {
       return reply({ok:true});
     }
 
-    const orderStart = rawText.match(/^\/start(?:@\w+)?\s+order_([A-Za-z0-9_-]{32,60})$/i);
+    const orderStart = rawText.match(/^\/start(?:@\w+)?\s+order_([A-Za-z0-9_-]{32,80})$/i);
     if (orderStart) {
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (!serviceKey) throw new Error("Server sozlamasi topilmadi: service role kaliti mavjud emas.");
