@@ -144,7 +144,8 @@ Deno.serve(async (request: Request) => {
     return sendJson({ error: "So‘rov ma’lumotlarini o‘qib bo‘lmadi." }, 400);
   }
 
-  const clientIp = request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || "unknown";
+  const forwardedFor = request.headers.get("x-forwarded-for") || "";
+  const clientIp = (request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || forwardedFor.split(",")[0] || "").trim() || "unknown";
   if (body?.action === "lead-submit" && isRateLimited("lead:" + clientIp, 3, 60_000)) {
     return sendJson({ error: "Juda ko‘p murojaat yuborildi. Bir daqiqadan keyin qayta urinib ko‘ring." }, 429);
   }
