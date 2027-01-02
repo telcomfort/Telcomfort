@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
     };
     const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
     const detectedType = file.type || extensionTypes[extension] || "";
-    if (!allowedTypes.has(detectedType) || (file.type && extensionTypes[extension] !== file.type)) {
+    if (!allowedTypes.has(detectedType) || (file.type && file.type !== "application/octet-stream" && extensionTypes[extension] !== file.type)) {
       return json({ error: "Chek JPG, PNG, WEBP yoki PDF formatida bo‘lishi kerak." }, 415, origin);
     }
 
