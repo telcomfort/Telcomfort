@@ -1416,7 +1416,7 @@ async function tcAdvisorSubmit(value){
    const hasBrand=/\b(iphone|samsung|galaxy|xiaomi|redmi|poco)\b/.test(text);
    const hasModelNumber=/\b(?:[1-9]|1[0-9])\b/.test(text);
    const hasSamsungSeries=/\b(?:a|s|z)\s?\d{2,3}\b/.test(text);
-   const hasVariant=/\b(?:[1-9]|1[0-9])\s+(?:(?:pro\s+)?(?:max|plus|ultra|mini))\b/.test(text);
+   const hasVariant=/\b(?:[1-9]|1[0-9])\s+(?:(?:pro(?:\s+(?:max|plus))?)|max|plus|ultra|mini)\b/.test(text);
    const shortModel=/^\s*(?:[1-9]|1[0-9])\s*(?:kerak|bormi|bor|qidir|top|ber)?\s*$/.test(text);
    return hasSamsungSeries||hasVariant||shortModel||(hasBrand&&hasModelNumber);
   };
@@ -1436,8 +1436,13 @@ async function tcAdvisorSubmit(value){
     const brandMatched=!brandTokens.length||brandTokens.some(t=>nameTokens.has(t));
     const exact=tokens.length>=2&&tokens.every(t=>nameTokens.has(t));
     return {p,score:overlap+(exact?100:0),coverage,numericMatched,brandMatched};
-   }).filter(x=>x.score>0&&x.numericMatched&&x.brandMatched&&x.coverage>=0.66)
-     .sort((a,b)=>b.score-a.score);
+   }).filter(x=>{
+     const tokens=segment.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
+     const name=normalizePhoneQuery(x.p.name+' '+(x.p.category||'')+' '+(x.p.storage||'')).split(' ');
+     const has=t=>name.includes(t), wants=t=>tokens.includes(t);
+     const variantMatched=wants('max')?has('max'):wants('pro')?(has('pro')&&!has('max')):wants('plus')?has('plus'):wants('ultra')?has('ultra'):wants('mini')?has('mini'):true;
+     return x.score>0&&x.numericMatched&&x.brandMatched&&x.coverage>=0.66&&variantMatched;
+   }).sort((a,b)=>b.score-a.score);
   };
   const requestedSegments=splitRequestedModels(catalogSearchText);
   const modelMatches=requestedSegments.flatMap(rankModelSegment);
