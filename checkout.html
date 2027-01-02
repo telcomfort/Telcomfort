@@ -353,7 +353,7 @@ const warrantyToggle=$('warrantyToggle'),warrantyContent=$('warrantyContent');
 warrantyToggle.addEventListener('click',()=>{const open=warrantyContent.hidden;warrantyContent.hidden=!open;warrantyToggle.setAttribute('aria-expanded',String(open));warrantyToggle.textContent=(open?'−':'＋')+' 30 kunlik kafolat haqida';});
 const warrantyLink=document.querySelector('.warranty-link');if(warrantyLink)warrantyLink.addEventListener('click',()=>{try{sessionStorage.setItem('tc-checkout-return',location.href)}catch(e){}});
 
-const paymentSubmit=$('paymentSubmit');paymentSubmit.addEventListener('click',()=>{const details=document.querySelector('.customer-details');if(details&&!details.open){details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});}});const paymentLockKey='tc-payment-submitted:'+String(item.id||item.name||'phone');try{if(sessionStorage.getItem(paymentLockKey)){paymentSubmit.disabled=true;paymentSubmit.textContent='Xabar yuborildi ✓';paymentSubmit.style.opacity='.65';paymentSubmit.style.cursor='not-allowed'}}catch(e){}$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const phone=$('phone').value.trim(),phoneDigits=phone.replace(/\D/g,''),region=$('region').value,district=$('district').value,street=$('street').value.trim();const validPhone=/^(?:998)?\d{9}$/.test(phoneDigits);if(!validPhone||!region||!district||!street||!(locationMap[region]||[]).includes(district)){$('formError').textContent='Telefon raqamini +998 bilan to‘g‘ri kiriting va barcha manzil maydonlarini tekshiring.';$('formError').style.display='block';$('phone').setAttribute('aria-invalid',String(!validPhone));return}$('phone').removeAttribute('aria-invalid');$('formError').style.display='none';if(Number.isFinite(usd)&&usd>0&&!Number.isFinite(USD_RATE)){alert('Telefon narxini so‘mga hisoblash uchun yangilangan kurs olinmadi. Birozdan keyin qayta urinib ko‘ring.');return}const telegramTab=window.open('about:blank','_blank');if(!telegramTab){alert('Telegram oynasini ochishga ruxsat bering va qayta urinib ko‘ring.');return}
+const paymentSubmit=$('paymentSubmit');paymentSubmit.addEventListener('click',()=>{const details=document.querySelector('.customer-details');if(details&&!details.open){details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});}});$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const phone=$('phone').value.trim(),phoneDigits=phone.replace(/\D/g,''),region=$('region').value,district=$('district').value,street=$('street').value.trim();const validPhone=/^(?:998)?\d{9}$/.test(phoneDigits);if(!validPhone||!region||!district||!street||!(locationMap[region]||[]).includes(district)){$('formError').textContent='Telefon raqamini +998 bilan to‘g‘ri kiriting va barcha manzil maydonlarini tekshiring.';$('formError').style.display='block';$('phone').setAttribute('aria-invalid',String(!validPhone));return}$('phone').removeAttribute('aria-invalid');$('formError').style.display='none';if(Number.isFinite(usd)&&usd>0&&!Number.isFinite(USD_RATE)){alert('Telefon narxini so‘mga hisoblash uchun yangilangan kurs olinmadi. Birozdan keyin qayta urinib ko‘ring.');return}const telegramTab=window.open('about:blank','_blank');if(!telegramTab){alert('Telegram oynasini ochishga ruxsat bering va qayta urinib ko‘ring.');return}
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
@@ -367,7 +367,7 @@ try{
  const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
  const botUrl='https://t.me/telcomfort_aibot?start=order_'+encodeURIComponent(token);
  telegramTab.location.href=botUrl;
- $('trackingResult').hidden=false;try{sessionStorage.setItem(paymentLockKey,'1')}catch(e){}submit.disabled=true;submit.textContent='Xabar yuborildi ✓';submit.style.opacity='.65';submit.style.cursor='not-allowed';
+ $('trackingResult').hidden=false;submit.disabled=true;submit.textContent='Xabar yuborildi ✓';submit.style.opacity='.65';submit.style.cursor='not-allowed';
 
  const pageUrl=new URL(location.href);pageUrl.searchParams.set('order_token',token);history.replaceState({},'',pageUrl);
  await refreshCustomerOrder(token);
@@ -393,7 +393,7 @@ async function refreshCustomerOrder(token){
  }catch(err){$('customerStatus').textContent='Buyurtma holatini yangilashda xatolik: '+err.message}
 }
 const savedOrderToken=params.get('order_token');
-if(savedOrderToken){$('trackingResult').hidden=false;refreshCustomerOrder(savedOrderToken);window.customerOrderTimer=setInterval(()=>refreshCustomerOrder(savedOrderToken),30000);}
+if(savedOrderToken){$('trackingResult').hidden=false;paymentSubmit.disabled=true;paymentSubmit.textContent='Buyurtma yuborilgan ✓';refreshCustomerOrder(savedOrderToken);window.customerOrderTimer=setInterval(()=>refreshCustomerOrder(savedOrderToken),30000);}
 
 })();
 </script></body></html>
