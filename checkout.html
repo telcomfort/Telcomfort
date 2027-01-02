@@ -583,7 +583,6 @@ function requestCustomerLocation(){
  navigator.geolocation.getCurrentPosition(pos=>{userGps={lat:pos.coords.latitude,lng:pos.coords.longitude};$('btsGeoNote').textContent='GPS bo‘yicha taxminiy yaqinlik tartiblandi (to‘g‘ri chiziq masofasi).';renderBtsPoints();},()=>{$('btsGeoNote').textContent='Joylashuvga ruxsat berilmadi. Shahar/tuman bo‘yicha tartiblanadi.';renderBtsPoints();},{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
 }
 $('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden){requestCustomerLocation();renderBtsPoints();}});
-regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;if(!$('btsList').hidden)renderBtsPoints()});
 function updatePaymentStep(){const hasArea=!!districtSelect.value;const home=deliveryNeedsHome();$('paymentStep').hidden=!(hasArea&&(home||!!selectedBts));}
 districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints();$('deliveryStep').hidden=!districtSelect.value;$('paymentStep').hidden=true;});
 regionSelect.addEventListener('change',()=>{updateDistrictOptions();selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;$('btsList').hidden=true;$('deliveryStep').hidden=true;$('paymentStep').hidden=true;});
