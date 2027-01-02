@@ -216,6 +216,15 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 :root[data-theme="dark"] .customer-fields{border-color:#29415f}
 :root[data-theme="dark"] .delivery-card{background:linear-gradient(145deg,#12294b,#0d1e3b);border-color:#25446f}
 :root[data-theme="light"] .delivery-card{background:#fff;border-color:#eeeaf5}
+
+/* Final checkout usability and accessibility refinements */
+.payment-note{padding:10px 12px;border-radius:10px;background:#f5f7fb;line-height:1.5}
+:root[data-theme="dark"] .payment-note{background:#142944;color:#c6d8ef}
+:root[data-theme="light"] .payment-note{background:#f7f5fb;color:#625d70}
+.btn:disabled{opacity:.65;cursor:wait;box-shadow:none}
+.bank-app:focus-visible,.btn:focus-visible,.pc-copy:focus-visible,.customer-summary:focus-visible,.delivery-options .choice:focus-within{outline:3px solid #65baff;outline-offset:2px}
+.delivery-options .choice:has(input:checked){border-width:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head><body><main class="wrap">
 <div class="top"><div class="logo">TEL<span>COMFORT</span></div><a class="back" href="./">← Katalogga qaytish</a></div>
 <h2 style="font-size:22px;margin:8px 0">Buyurtmani rasmiylashtirish</h2><p class="muted">Ma’lumotlarni kiriting. To‘lovdan oldin savolingiz bo‘lsa, TELCOMFORT bilan bevosita bog‘laning.</p>
@@ -259,7 +268,7 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 <div class="payment-safety"><b>⚠️ Ism mos kelmasa — pul yubormang.</b> To‘lovdan so‘ng «To‘lov qildim»ni bosing. Tekshiruvdan keyin tasdiqlanadi.</div>
 <p class="payment-help compact-help">Bank ilovasini tanlang yoki karta raqamini nusxalab, o‘zingiz ishlatadigan ilovadan o‘tkazing.</p>
 <div class="bank-apps" aria-label="To‘lov usullari">
-<a class="bank-app alliance-app" href="https://play.google.com/store/apps/details?id=uz.tune.juicer" data-ios="https://apps.apple.com/uz/app/alliance-pay/id6469618319" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark alliance-mark">A</span><span><strong>Alliance Pay</strong><small class="limit">Oyiga 100 mln so‘mgacha 0% · HUMO–HUMO</small></span></span><span class="open">›</span></a>
+<a class="bank-app alliance-app" href="https://play.google.com/store/apps/details?id=uz.tune.juicer" data-ios="https://apps.apple.com/uz/app/alliance-pay/id6469618319" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark alliance-mark">A</span><span><strong>Alliance Pay</strong><small>Alliance Pay ilovasida pul o‘tkazish</small></span></span><span class="open">›</span></a>
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=uz.kapitalbank.android" data-ios="https://apps.apple.com/uz/app/uzum-bank-onlayn-ozbekiston/id1492307726" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark uzum-mark">U</span><span><strong>Uzum Bank</strong><small>Bank ilovasi</small></span></span><span class="open">›</span></a>
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=uz.dida.payme" data-ios="https://apps.apple.com/uz/app/payme-%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D1%8B-%D0%B8-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%D0%B8/id1093525667" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark payme-mark">▲</span><span><strong>Payme</strong><small>To‘lov va o‘tkazmalar</small></span></span><span class="open">›</span></a>
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=air.com.ssdsoftwaresolutions.clickuz" data-ios="https://apps.apple.com/uz/app/click-superapp-wallet-payments/id768132591" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark click-mark">C</span><span><strong>Click</strong><small>To‘lov va o‘tkazmalar</small></span></span><span class="open">›</span></a>
@@ -267,7 +276,7 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 <button class="bank-app cash-option" id="cashOption" type="button" aria-expanded="false"><span class="app-left"><span class="app-mark cash-mark">₮</span><span><strong>Naqd to‘lov</strong><small>Do‘kondan olish yoki adminga yozib bron qilish</small></span></span><span class="open">›</span></button>
 </div>
 <div class="cash-details" id="cashDetails" hidden><strong>Naqd to‘lovni tanladingiz</strong><p>Do‘kondan naqd to‘lov qilib olishingiz yoki adminga yozib, telefonni bron qilishingiz mumkin.</p><div class="cash-actions"><a class="cash-chat" href="https://t.me/zokirjon2255" target="_blank" rel="noopener">✈ Mening chatimga yozing</a><a class="cash-bot" href="https://t.me/telcomfort_aibot" target="_blank" rel="noopener">🤖 Bot orqali murojaat qiling</a></div></div>
-<p class="muted payment-note">To‘lov admin tomonidan tekshiriladi. Tugmani bosish pul tushganini avtomatik tasdiqlamaydi.</p><button class="btn" id="paymentSubmit" type="submit" form="orderForm">To‘lov qildim</button><p class="muted bot-note">Buyurtma yuborilgach, Telegram bot ochiladi. «Start» tugmasini bosing.</p></section>
+<p class="muted payment-note">Bu tugma buyurtmangizni TELCOMFORT’ga yuboradi. Pul tushgani admin tomonidan alohida tekshiriladi.</p><button class="btn" id="paymentSubmit" type="submit" form="orderForm">Buyurtmani yuborish</button><p class="muted bot-note">Buyurtma yuborilgach, Telegram bot ochiladi. «Start» tugmasini bosing.</p></section>
 <section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtma holati</h3><p class="notice" id="customerStatus">To‘lov tasdiqlanishi kutilmoqda. Buyurtmangiz TELCOMFORT tomonidan tekshiriladi.</p><div style="font-weight:800;margin:14px 0 6px" id="customerStage">1. Buyurtma qabul qilindi</div><div class="muted" id="customerPayment">To‘lov: tasdiqlash kutilmoqda</div><ol id="customerSteps" style="padding-left:22px;line-height:1.9;margin:14px 0"></ol><div class="muted" id="customerUpdated"></div><a id="telegramOrderLink" class="telegram-order-link" href="#" target="_blank" rel="noopener" hidden>✈️ Telegramda buyurtma xabarlarini olish</a></section>
 <div class="footer">TELCOMFORT · Namangan Chorsu<br>Telegram boti ochilgach, buyurtmani ulash uchun “Start” tugmasini bosing.</div>
 </main>
@@ -336,7 +345,7 @@ loadUzbekistanLocations();
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
 const cashOption=$('cashOption'),cashDetails=$('cashDetails');
-cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));paymentSubmit.textContent=open?'Naqd buyurtmani rasmiylashtirish':'To‘lov qildim (Telegramda tasdiqlash)';if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
+cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));paymentSubmit.textContent=open?'Naqd buyurtmani yuborish':'Buyurtmani yuborish';if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
 const root=document.documentElement;let catalogTheme='0';try{catalogTheme=localStorage.getItem('tc-dark')||'0'}catch(e){}
 root.setAttribute('data-theme',catalogTheme==='1'?'dark':'light');
 const warrantyToggle=$('warrantyToggle'),warrantyContent=$('warrantyContent');
@@ -365,7 +374,7 @@ try{
  window.customerOrderTimer=setInterval(()=>refreshCustomerOrder(token),30000);
  $('trackingResult').scrollIntoView({behavior:'smooth',block:'center'});
  submit.textContent='Buyurtma yaratildi ✓';
-}catch(err){if(telegramTab&&!telegramTab.closed)telegramTab.close();alert('Buyurtmani yaratishda xatolik: '+(err.message||err)+'\nIltimos, qayta urinib ko‘ring.');submit.disabled=false;submit.textContent='To‘lov qildim (Telegramda tasdiqlash)'}
+}catch(err){if(telegramTab&&!telegramTab.closed)telegramTab.close();alert('Buyurtmani yaratishda xatolik: '+(err.message||err)+'\nIltimos, qayta urinib ko‘ring.');submit.disabled=false;submit.textContent='Buyurtmani yuborish'}
 };
 async function refreshCustomerOrder(token){
  try{
