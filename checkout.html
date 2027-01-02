@@ -473,7 +473,7 @@ function calculateFinalPrice(amount){const step=amount<=8000000?50000:100000;ret
 const updatePrice=()=>{
  if(Number.isFinite(usd)&&usd>0&&Number.isFinite(USD_RATE)){
   ORIGINAL_UZS=Math.round(usd*USD_RATE);FINAL_UZS=calculateFinalPrice(ORIGINAL_UZS);DISCOUNT_UZS=ORIGINAL_UZS-FINAL_UZS;
-  $('productUzs').textContent=formatUZS(FINAL_UZS);$('paymentAmount').textContent=formatUZS(FINAL_UZS);
+  $('productUzs').textContent=formatUZS(ORIGINAL_UZS);$('paymentAmount').textContent=formatUZS(FINAL_UZS);
   $('originalTotal').textContent=formatUZS(ORIGINAL_UZS);$('discountTotal').textContent='− '+formatUZS(DISCOUNT_UZS);$('finalTotal').textContent=formatUZS(FINAL_UZS);document.querySelector('.bonus-line').hidden=DISCOUNT_UZS<=0;
  }else{
   ORIGINAL_UZS=FINAL_UZS=null;DISCOUNT_UZS=0;
