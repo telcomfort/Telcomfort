@@ -1257,8 +1257,8 @@ const tcAdvisorLaunch=$('tcAdvisorLaunch'),tcModelSearch=$('search');
  function tcCloseAdvisor(){
   if(tcAdvisor.hidden)return;
   tcAdvisor.classList.remove('tc-opening');tcAdvisor.classList.add('tc-closing');
-  const finish=()=>{tcAdvisor.hidden=true;tcAdvisor.classList.remove('tc-closing');tcAdvisor.removeEventListener('animationend',finish)};
-  tcAdvisor.addEventListener('animationend',finish,{once:true});setTimeout(finish,230);
+  const finish=e=>{if(e&&e.target!==tcAdvisor)return;tcAdvisor.hidden=true;tcAdvisor.classList.remove('tc-closing');tcAdvisor.removeEventListener('animationend',finish)};
+  tcAdvisor.addEventListener('animationend',finish);setTimeout(()=>finish(),230);
  }
  // Mobil klaviatura ochilganda Gemini oynasini ko‘rinib turgan ekran balandligiga moslash.
  function tcSyncAdvisorViewport(){
