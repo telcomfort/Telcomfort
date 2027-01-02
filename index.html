@@ -1397,8 +1397,13 @@ async function tcAdvisorSubmit(value){
    tcAdvisorHistory.push({role:'model',text:'Murojaat saqlandi.'});
    return;
   }
-  const conversationText=tcAdvisorHistory.map(m=>m.text).join(' ').toLocaleLowerCase('uz');
-  const needsCatalog=/telefon|iphone|\bip\b|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model|buyurtma|buyurmoq|zakaz|sotib ol|olmoqchiman|olaman|xarid|kerak bo‘ladi/.test(conversationText);
+  const currentQuestion=String(q||'').toLocaleLowerCase('uz').trim();
+  const previousUserQuestions=tcAdvisorHistory.slice(0,-1).filter(m=>m.role==='user').map(m=>String(m.text||''));
+  const previousUserQuestion=previousUserQuestions[previousUserQuestions.length-1]||'';
+  const phoneTopicPattern=/telefon|iphone|\\bip\\b|айфон|samsung|самсунг|galaxy|xiaomi|redmi|poco|smartfon|smartphone/i;
+  const shortPhoneFollowup=/^(narxi|narxichi|qancha|batareyasi|xotirasi|rangi|holati|bormi|bor ekanmi|qaysi biri|yana variant|arzonrog‘i|qimmatroq|shu telefon|o‘sha telefon|buyurtma beraman|olaman)[?.! ]*$/i.test(currentQuestion);
+  const continuesPhoneTopic=shortPhoneFollowup&&phoneTopicPattern.test(previousUserQuestion);
+  const needsCatalog=phoneTopicPattern.test(currentQuestion)||continuesPhoneTopic;
   let liveCatalog=allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at);
   if(needsCatalog){
    // Har bir telefon savolidan oldin katalogni Supabase'dan yangilaymiz.
