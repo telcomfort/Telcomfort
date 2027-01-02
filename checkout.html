@@ -253,14 +253,65 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 @media(max-width:480px){.total-breakdown{font-size:12px}.bts-point{padding:9px}}
 :root[data-theme="light"] .total-breakdown,:root[data-theme="light"] .bts-list .bts-point{background:#f5f9ff;border-color:#d8e5f5;color:#17365f}
 :root[data-theme="light"] .total-line{color:#60728f}:root[data-theme="light"] .total-line.final{color:#17365f;border-color:#d8e5f5}:root[data-theme="light"] .bts-pick-btn{background:#f4f8ff;border-color:#d5e3f5;color:#17365f}:root[data-theme="light"] .bts-pick-btn small,:root[data-theme="light"] .bts-point small{color:#71829a}:root[data-theme="light"] .bts-point a{color:#1768c8}
+
+/* TELCOMFORT checkout — clean compact layout */
+:root{--bg:#f4f7fb;--panel:#fff;--line:#e2e8f0;--ink:#172b45;--muted:#718096;--blue:#1769c2;--shadow:0 2px 10px rgba(20,48,80,.045)}
+body{background:#f4f7fb;color:var(--ink)}
+.wrap{width:min(680px,calc(100% - 24px));margin:12px auto 28px}
+.top{padding:12px 15px;margin-bottom:14px;border:0;border-radius:13px;background:#fff;color:#17365f;box-shadow:0 1px 5px rgba(20,48,80,.06)}
+.logo{font-size:19px;color:#17365f}.logo span{color:#1769c2}.back{color:#1769c2}
+h2{font-size:20px!important;margin:8px 2px 3px!important}.wrap>p.muted{margin:0 2px 10px}
+.card{background:#fff;border:1px solid #e4eaf2;border-radius:13px;padding:14px;margin:9px 0;box-shadow:0 2px 9px rgba(20,48,80,.035)}
+.product{gap:11px;padding:12px}.product img{width:76px;height:76px;border-radius:9px}.product h1{font-size:16px;margin-bottom:5px}.price{font-size:17px}.uzs{font-size:18px;margin-top:3px}.rate{font-size:10px;line-height:1.4}
+.total-breakdown{margin-top:8px;padding:8px 10px;gap:5px;border-radius:9px;background:#f7f9fc;border:1px solid #e7edf5}
+.total-line{font-size:12px;color:#6c7b90}.total-line.discount{color:#16834e}.total-line.final{font-size:14px;color:#17365f;border-color:#e2e8f0;padding-top:6px}
+.warranty-card{padding:0 12px!important;border-radius:10px;box-shadow:none}
+.warranty{padding:10px 2px;border:0;background:transparent;color:#315b89;font-size:12px}
+.warranty-content{padding:0 2px 10px;font-size:12px}
+.delivery-card{padding:13px!important}.delivery-main-heading{margin-bottom:9px}.section-title{font-size:15px;margin-bottom:8px}
+.choice{padding:10px;border-radius:9px;margin:6px 0;background:#fff;border-color:#e4eaf2}
+.choice small{font-size:11px}.delivery-copy i{font-size:10px}
+.bts-picker{margin-top:8px}.bts-pick-btn{padding:10px 11px;border-radius:9px;background:#f7faff;border-color:#dce6f2;color:#17365f}
+.bts-pick-btn small{color:#718096}.bts-point{padding:9px;border-radius:9px;background:#fff;border-color:#e4eaf2;color:#17365f}
+.bts-point b{font-size:12px}.bts-point small{font-size:10px;color:#718096}
+.notice{padding:9px 10px;border-radius:9px;font-size:11px}
+.customer-details{border-radius:13px!important}.customer-summary{padding:13px 14px;background:#fff}
+.customer-fields{padding:0 14px 14px;border-color:#e8edf4}
+.payment-card{padding:14px!important}.payment-card #paymentAmount{font-size:20px!important;margin:2px 0 9px!important;color:#1769c2!important}
+.premium-card-wrap{padding:0;margin:8px 0 10px;background:transparent;box-shadow:none;border-radius:10px}
+.premium-card{min-height:0;padding:12px 13px;border-radius:10px;background:#f5f8fd;color:#17365f;border:1px solid #dce6f2;box-shadow:none}
+.premium-card:before,.premium-card:after,.pc-card-glint,.pc-chip{display:none!important}
+.pc-top,.pc-bottom{color:#17365f}.pc-network{color:#1769c2}.pc-number{font-size:clamp(16px,4vw,19px);letter-spacing:1px;color:#17365f;text-shadow:none;margin:12px 0}
+.pc-bottom{margin-top:8px}.pc-bottom small{color:#748399}.pc-bottom strong{text-shadow:none;color:#17365f}
+.pc-copy{padding:8px 10px;border:0;border-radius:8px;background:#1769c2;color:#fff;font-size:11px}
+.bank-apps{grid-template-columns:1fr;gap:6px;margin:9px 0}
+.bank-app{min-height:55px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid #e4eaf2;box-shadow:none}
+.app-logo{width:32px;height:32px;border-radius:8px}.bank-app strong{font-size:12px}.bank-app small{font-size:9px}.bank-app .open{font-size:18px}
+.payment-safety{padding:9px 10px;border-radius:9px;font-size:11px;line-height:1.4}
+.btn{border-radius:10px;padding:13px;background:#1769c2;box-shadow:none}
+.footer{margin:14px 0;color:#8794a5}
+:root[data-theme="dark"] body{background:#0b1422;color:#e8f0fa}
+:root[data-theme="dark"] .top{background:#111f33;color:#e8f0fa}
+:root[data-theme="dark"] .logo{color:#e8f0fa}:root[data-theme="dark"] .logo span{color:#55b7ff}:root[data-theme="dark"] .back{color:#8ccaff}
+:root[data-theme="dark"] .card{background:#111f33;border-color:#263a55;box-shadow:none}
+:root[data-theme="dark"] .product h1,:root[data-theme="dark"] .section-title,:root[data-theme="dark"] label{color:#e8f0fa}
+:root[data-theme="dark"] .total-breakdown,:root[data-theme="dark"] .bts-pick-btn{background:#0c1a2d;border-color:#2b4361}
+:root[data-theme="dark"] .total-line.final{color:#e8f0fa;border-color:#2b4361}
+:root[data-theme="dark"] .choice,:root[data-theme="dark"] .bts-point{background:#0c1a2d;border-color:#2b4361;color:#e8f0fa}
+:root[data-theme="dark"] .premium-card{background:#0c1a2d;border-color:#2b4361;color:#e8f0fa}
+:root[data-theme="dark"] .pc-top,:root[data-theme="dark"] .pc-bottom,:root[data-theme="dark"] .pc-number,:root[data-theme="dark"] .pc-bottom strong{color:#e8f0fa}
+:root[data-theme="dark"] .pc-bottom small{color:#a6b7cf}
+:root[data-theme="dark"] .bank-app{background:#0c1a2d;border-color:#2b4361}
+:root[data-theme="dark"] .bank-app strong{color:#e8f0fa}:root[data-theme="dark"] .bank-app small{color:#a6b7cf}
+:root[data-theme="dark"] .customer-summary{background:#111f33}
+:root[data-theme="dark"] .customer-fields{border-color:#263a55}
+:root[data-theme="dark"] .warranty{color:#8ccaff}
+:root[data-theme="dark"] .notice{background:#302817;border-color:#665126;color:#f3d99b}
+@media(max-width:390px){.wrap{width:calc(100% - 18px)}.card{padding:11px}.product img{width:68px;height:68px}.bank-app{min-height:51px}}
 </style></head><body><main class="wrap">
 <div class="top"><div class="logo">TEL<span>COMFORT</span></div><a class="back" href="./">← Katalogga qaytish</a></div>
 <h2 style="font-size:22px;margin:8px 0">Buyurtmani rasmiylashtirish</h2><p class="muted">Ma’lumotlarni kiriting. To‘lovdan oldin savolingiz bo‘lsa, TELCOMFORT bilan bevosita bog‘laning.</p>
 <section class="card product"><img id="productImage" alt="Telefon rasmi" hidden><div><h1 id="productName">Telefon</h1><div class="price" id="productUsd">—</div><div class="uzs" id="productUzs">So‘mda hisoblanmoqda…</div><div class="total-breakdown" aria-live="polite"><div class="total-line"><span>Tovar narxi</span><b id="originalTotal">—</b></div><div class="total-line discount"><span>Chegirma</span><b id="discountTotal">—</b></div><div class="total-line final"><span>Yakuniy narx</span><b id="finalTotal">—</b></div></div><div class="rate" id="rateText">Ipak Yo‘li Banki kursi</div></div></section>
-<section class="trust-panel compact-trust" aria-label="TELCOMFORT do‘koni va aloqa">
-<div class="trust-head"><span class="trust-icon">✓</span><span><strong>TELCOMFORT — real do‘kon</strong><small>Namangan Chorsu · 30 kun kafolat · BTS yetkazib berish</small></span></div>
-<div class="trust-links"><a href="tel:+998336902255">☎ Qo‘ng‘iroq</a><a href="https://maps.app.goo.gl/sc6cs11AmNdp8jqr6" target="_blank" rel="noopener">📍 Manzil</a><a href="https://t.me/zokirjon2255" target="_blank" rel="noopener">✈ Telegram</a></div>
-</section>
 <section class="card warranty-card"><button class="warranty" id="warrantyToggle" type="button" aria-expanded="false">＋ 30 kunlik kafolat haqida</button><div class="warranty-content" id="warrantyContent" hidden>Har bir xarid qilingan telefonga <b>30 kunlik TELCOMFORT do‘kon kafolati</b> beriladi. Nosozlik yuzaga kelsa, telefon tekshirilib, kafolat shartlari va amaldagi qonunchilik asosida yechim taklif qilinadi. <a href="./return-policy/" class="warranty-link">Kafolat shartlari bilan tanishish</a>.</div></section>
 
 <form id="orderForm">
@@ -297,12 +348,12 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 </div>
 </details>
 </form>
-<section class="card payment-card"><h3 class="section-title">To‘lov usuli</h3><div class="muted">To‘lanadigan aniq summa</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="premium-card-wrap"><div class="premium-card" aria-label="TELCOMFORT to‘lov kartasi">
+<section class="card payment-card"><h3 class="section-title">To‘lov usuli</h3><div class="muted">To‘lov summasi</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="premium-card-wrap"><div class="premium-card" aria-label="TELCOMFORT to‘lov kartasi">
 <div class="pc-top"><span class="pc-brand">TELCOMFORT</span><span class="pc-network"><span class="pc-contactless" aria-hidden="true">)))</span> HUMO</span></div>
 <div class="pc-chip" aria-hidden="true"></div><div class="pc-number" id="cardNumber">9860&nbsp; 1701&nbsp; 1310&nbsp; 0086</div>
 <div class="pc-bottom"><div><small>KARTA EGASI</small><strong>NURMATOV ZOKIRXON</strong></div><button class="pc-copy" type="button" id="copyCard">▣ Nusxa olish</button></div>
 <div class="pc-card-glint" aria-hidden="true"></div></div></div>
-<p class="card-owner-note">Karta egasi: <b>NURMATOV ZOKIRXON</b> — ismni tekshiring.</p>
+
 <div class="payment-safety"><b>⚠️ Ism mos kelmasa — pul yubormang.</b> Pul o‘tkazganingizdan keyin buyurtmani yuboring. To‘lovni TELCOMFORT alohida tekshiradi.</div>
 <p class="payment-help compact-help" id="transferHelp">Bank ilovasini tanlang yoki karta raqamini nusxalab, o‘zingiz ishlatadigan ilovadan o‘tkazing.</p>
 <div class="bank-apps" aria-label="To‘lov usullari">
