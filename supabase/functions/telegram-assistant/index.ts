@@ -162,7 +162,7 @@ Deno.serve(async (req) => {
       return reply({ok:true,contact_forwarded:true});
     }
     if((Array.isArray(message?.photo)&&message.photo.length)||message?.document){
-      const {order}=await getLatestCustomerOrder();
+      const {db:orderDb,order}=await getLatestCustomerOrder();
       if(!order){await sendMessage("Chekni qabul qilishdan oldin buyurtmangizni Telegram botga ulang. Saytdagi buyurtma sahifasidan Telegram tugmasini bosing.",homeKeyboard);return reply({ok:true,order_found:false});}
       if(order.cancelled){await sendMessage("Bu buyurtma bekor qilingan. Yangi buyurtma yarating.");return reply({ok:true,order_cancelled:true});}
       if(order.payment_confirmed){await sendMessage("Bu buyurtma to‘lovi allaqachon admin tomonidan tasdiqlangan. Rahmat!",homeKeyboard);return reply({ok:true,payment_already_confirmed:true});}
@@ -171,6 +171,8 @@ Deno.serve(async (req) => {
       const username=message.from?.username?"@"+message.from.username:"Ko‘rsatilmagan";
       const caption="🧾 <b>TELCOMFORT — TO‘LOV CHEKI KELDI</b>\n\n📱 "+esc(order.product_name||"Telefon buyurtmasi")+"\n💵 Summa: "+esc(order.product_price||"—")+(order.price_uzs?" · "+Number(order.price_uzs).toLocaleString("uz-UZ")+" so‘m":"")+"\n☎️ Telefon: "+esc(order.customer_phone||"—")+"\n👤 Mijoz: "+esc(customerName)+"\n🔗 Telegram: "+esc(username)+"\n📍 Manzil: "+esc([order.region,order.district,order.street].filter(Boolean).join(", ")||"—")+"\n\n⚠️ <b>To‘lovni tekshiring. Hali tasdiqlanmagan.</b>\n<a href=\"https://telcomfort.uz/admin/\">Admin panelni ochish</a>";
       await telegram(message.document?"sendDocument":"sendPhoto",{chat_id:"1227764924",[message.document?"document":"photo"]:receiptFile.file_id,caption,parse_mode:"HTML"});
+      const {error:receiptUpdateError}=await orderDb.from("telcomfort_orders").update({receipt_submitted_at:new Date().toISOString(),receipt_file_type:message.document?.mime_type||"image/telegram-photo"}).eq("id",order.id);
+      if(receiptUpdateError)console.error("TELCOMFORT manual receipt tracking failed:",receiptUpdateError);
       await sendMessage("✅ Chekingiz TELCOMFORT adminiga yuborildi. To‘lov tekshirilmoqda. Tasdiqlash faqat admin tomonidan amalga oshiriladi.",homeKeyboard);
       return reply({ok:true,receipt_forwarded:true});
     }
