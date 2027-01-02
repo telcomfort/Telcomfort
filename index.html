@@ -1395,7 +1395,7 @@ async function tcAdvisorSubmit(value){
   }
   // Katalog soni haqida savolga Gemini'ga uzatiladigan 20 talik tanlovdan emas,
   // Supabase'dan yangilangan to'liq faol katalog ro'yxatidan javob beramiz.
-  const asksCatalogCount=/\\b(jami|umumiy|hammasi|nechta|soni|miqdori)\\b/.test(q.toLocaleLowerCase('uz')) &&
+  const asksCatalogCount=/\b(jami|umumiy|hammasi|nechta|soni|miqdori)\b/.test(q.toLocaleLowerCase('uz')) &&
    /(katalog|telefon|mahsulot|model)/.test(q.toLocaleLowerCase('uz'));
   if(asksCatalogCount){
    const countAnswer='Hozir katalogimizda jami '+liveCatalog.length+' ta faol, sotuvdagi telefon mavjud. 📱';
@@ -1455,7 +1455,7 @@ async function tcAdvisorSubmit(value){
   const response=await fetch('https://ekkvjkuzhkrqtodpywmi.supabase.co/functions/v1/phone-compare',{
    method:'POST',
    headers:{'Content-Type':'application/json','apikey':'sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1','Authorization':'Bearer sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1'},
-   body:JSON.stringify({action:'chat',messages:tcAdvisorHistory.slice(-12),products})
+   body:JSON.stringify({action:'chat',messages:tcAdvisorHistory.slice(-8),products})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.answer)throw new Error(data.error||'Gemini bilan aloqa o‘rnatilmadi.');
