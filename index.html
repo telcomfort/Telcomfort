@@ -1411,7 +1411,15 @@ async function tcAdvisorSubmit(value){
    .replace(/[^a-z0-9а-яё]+/gi,' ').replace(/\s+/g,' ').trim();
   const stopPhoneWords=new Set(['telefon','tel','model','bor','bormi','ham','yoq','yo‘q','kerak','qidir','top','ber','iltimos','shu','qaysi','menga','sotuvda','narx','narxi','qancha','mavjud','olmoqchiman','olaman','xohlayman','chi','ekan']);
   const splitRequestedModels=value=>String(value||'').split(/\s+(?:va|and)\s+|[,;]+/i).map(x=>normalizePhoneQuery(x)).filter(Boolean);
-  const hasSpecificPhoneModel=value=>/\d{1,2}/.test(value)&&/(iphone|\bip\b|айфон|samsung|galaxy|xiaomi|redmi|poco|\d{1,2})/i.test(value);
+  const hasSpecificPhoneModel=value=>{
+   const text=normalizePhoneQuery(value);
+   const hasBrand=/\b(iphone|samsung|galaxy|xiaomi|redmi|poco)\b/.test(text);
+   const hasModelNumber=/\b(?:[1-9]|1[0-9])\b/.test(text);
+   const hasSamsungSeries=/\b(?:a|s|z)\s?\d{2,3}\b/.test(text);
+   const hasVariant=/\b(?:[1-9]|1[0-9])\s+(?:(?:pro\s+)?(?:max|plus|ultra|mini))\b/.test(text);
+   const shortModel=/^\s*(?:[1-9]|1[0-9])\s*(?:kerak|bormi|bor|qidir|top|ber)?\s*$/.test(text);
+   return hasSamsungSeries||hasVariant||shortModel||(hasBrand&&hasModelNumber);
+  };
   const previousModelQuestion=[...tcAdvisorHistory.slice(0,-1)].reverse().filter(m=>m.role==='user').map(m=>m.text).find(hasSpecificPhoneModel)||'';
   const catalogSearchText=hasSpecificPhoneModel(q)?q:(previousModelQuestion?(previousModelQuestion+' '+q):q);
   const rankModelSegment=segment=>{
@@ -1436,9 +1444,32 @@ async function tcAdvisorSubmit(value){
   const uniqueMatches=[...new Map(modelMatches.map(x=>[String(x.p.id),x])).values()]
    .sort((a,b)=>b.score-a.score);
   const asksSpecificModel=hasSpecificPhoneModel(catalogSearchText);
+  const catalogQuery=String(catalogSearchText||'').toLocaleLowerCase('uz');
+  const wantsIphone=/iphone|\bip\b|айфон/.test(catalogQuery);
+  const wantsSamsung=/samsung|galaxy|самсунг/.test(catalogQuery);
+  const wantsXiaomi=/xiaomi|redmi|poco/.test(catalogQuery);
+  const budgetMatch=catalogQuery.match(/(?:\$|usd\s*)(\d{2,5})|(\d{2,5})\s*(?:\$|usd|dollar|dollargacha)/i);
+  const maxBudget=budgetMatch?Number(budgetMatch[1]||budgetMatch[2]):0;
+  const storageMatch=catalogQuery.match(/(64|128|256|512|1024)\s*(?:gb|гб)/i);
+  const wantedStorage=storageMatch?Number(storageMatch[1]):0;
+  const wantsCheap=/arzon|eng arzon|byudjet|budjet|cheap/.test(catalogQuery)||!!maxBudget;
+  const wantsBattery=/batare|akkum|quvvat|заряд/.test(catalogQuery);
+  const priceValue=p=>Number(String(p.price||'').replace(/[^0-9.]/g,''))||0;
+  const batteryValue=p=>Number(String(p.battery||'').replace(/[^0-9.]/g,''))||0;
+  const generalCandidates=liveCatalog.filter(p=>{
+   const name=normalizePhoneQuery(p.name+' '+(p.category||''));
+   if(wantsIphone&&!/iphone/.test(name))return false;
+   if(wantsSamsung&&!/(samsung|galaxy)/.test(name))return false;
+   if(wantsXiaomi&&!/(xiaomi|redmi|poco)/.test(name))return false;
+   if(maxBudget&&(!priceValue(p)||priceValue(p)>maxBudget))return false;
+   if(wantedStorage&&!new RegExp('(?:^|\\D)'+wantedStorage+'\\s*(?:gb|гб)?','i').test(String(p.storage||'')+' '+p.name))return false;
+   return true;
+  });
+  if(wantsCheap||maxBudget)generalCandidates.sort((a,b)=>(priceValue(a)||Infinity)-(priceValue(b)||Infinity));
+  else if(wantsBattery)generalCandidates.sort((a,b)=>batteryValue(b)-batteryValue(a));
   const selectedCatalog=uniqueMatches.length
    ?uniqueMatches.slice(0,40).map(x=>x.p)
-   :asksSpecificModel?[]:liveCatalog.slice(0,20);
+   :asksSpecificModel?[]:generalCandidates.slice(0,40);
   // Rasmlarni butun katalog uchun emas, faqat mijozga ko‘rsatiladigan mos telefonlar uchun olamiz.
   if(needsCatalog&&selectedCatalog.length){
    const imageResult=await db.from('products').select('id,image_url,image_urls').in('id',selectedCatalog.map(p=>p.id));
