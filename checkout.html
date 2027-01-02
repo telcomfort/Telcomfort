@@ -415,7 +415,7 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
     <div class="bts-picker" id="btsPicker">
       <button class="bts-pick-btn" type="button" id="btsPickToggle"><span>📍 Eng yaqin BTS punktini tanlang<small id="btsChosenLabel">Hozircha tanlanmagan</small></span><span>⌄</span></button>
       <div class="bts-list" id="btsList" hidden>
-        <p class="muted" id="btsGeoNote" style="margin:2px 0 4px">GPS bo‘yicha taxminiy eng yaqin punktlar birinchi ko‘rsatiladi.</p>
+        <p class="muted" id="btsGeoNote" style="margin:2px 0 4px">GPS bo‘yicha taxminiy yaqinlik tartibi ko‘rsatiladi. Bu yo‘l masofasi emas.</p>
         <div id="btsPoints"></div>
         <div id="btsOtherRegion" hidden style="padding:10px;border:1px solid #315783;border-radius:11px;margin-top:7px"><small style="display:block;line-height:1.45;margin-bottom:8px">Boshqa viloyatda rasmiy BTS ro‘yxatidan filial nomi va manzilini kiriting. Xodim buyurtmani tasdiqlashda tekshiradi.</small><input id="btsManualName" type="text" placeholder="BTS filiali nomi" style="width:100%;margin-bottom:7px"><input id="btsManualAddress" type="text" placeholder="Filialning to‘liq manzili" style="width:100%;margin-bottom:8px"><button type="button" id="btsManualSave" class="bts-pick-btn" style="justify-content:center">Punktni tanlash</button></div>
         <a href="https://bts.uz/uz/nashi-ofisi" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;font-size:11px;font-weight:800">Barcha BTS filiallari ↗</a>
@@ -578,9 +578,9 @@ let userGps=null;
 function distanceKm(a,b){const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lng-a.lng);const q=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));}
 function formatDistance(km){return km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km';}
 function requestCustomerLocation(){
- if(!navigator.geolocation){$('btsGeoNote').textContent='Joylashuv aniqlanmadi. Hudud bo‘yicha filiallar ko‘rsatiladi.';renderBtsPoints();return;}
+ if(!navigator.geolocation){$('btsGeoNote').textContent='Joylashuv aniqlanmadi. Shahar/tuman bo‘yicha tartiblanadi.';renderBtsPoints();return;}
  $('btsGeoNote').textContent='Joylashuv aniqlanmoqda…';
- navigator.geolocation.getCurrentPosition(pos=>{userGps={lat:pos.coords.latitude,lng:pos.coords.longitude};$('btsGeoNote').textContent='Eng yaqin punktlar birinchi ko‘rsatilmoqda.';renderBtsPoints();},()=>{$('btsGeoNote').textContent='Joylashuvga ruxsat berilmadi. Hudud bo‘yicha filiallar ko‘rsatiladi.';renderBtsPoints();},{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
+ navigator.geolocation.getCurrentPosition(pos=>{userGps={lat:pos.coords.latitude,lng:pos.coords.longitude};$('btsGeoNote').textContent='GPS bo‘yicha taxminiy yaqinlik tartiblandi (to‘g‘ri chiziq masofasi).';renderBtsPoints();},()=>{$('btsGeoNote').textContent='Joylashuvga ruxsat berilmadi. Shahar/tuman bo‘yicha tartiblanadi.';renderBtsPoints();},{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
 }
 $('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden){requestCustomerLocation();renderBtsPoints();}});
 regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;if(!$('btsList').hidden)renderBtsPoints()});
