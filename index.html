@@ -1443,7 +1443,8 @@ async function tcAdvisorSubmit(value){
    return hasSamsungSeries||hasVariant||shortModel||(hasBrand&&hasModelNumber);
   };
   const startsNewBrandSearch=/\b(iphone|ip|айфон|samsung|самсунг|galaxy|xiaomi|redmi|poco)\b/i.test(q)&&!hasSpecificPhoneModel(q);
-  const previousModelQuestion=startsNewBrandSearch?'':([...tcAdvisorHistory.slice(0,-1)].reverse().filter(m=>m.role==='user').map(m=>m.text).find(hasSpecificPhoneModel)||'');
+  // Faqat darhol oldingi savolga tayanamiz: eski suhbatdagi model yangi mavzuga aralashmasin.
+  const previousModelQuestion=(!startsNewBrandSearch&&shortPhoneFollowup&&hasSpecificPhoneModel(previousUserQuestion))?previousUserQuestion:'';
   const catalogSearchText=hasSpecificPhoneModel(q)?q:(previousModelQuestion||q);
   const rankModelSegment=segment=>{
    const tokens=segment.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
