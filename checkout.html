@@ -308,6 +308,47 @@ h2{font-size:20px!important;margin:8px 2px 3px!important}.wrap>p.muted{margin:0 
 :root[data-theme="dark"] .warranty{color:#8ccaff}
 :root[data-theme="dark"] .notice{background:#302817;border-color:#665126;color:#f3d99b}
 @media(max-width:390px){.wrap{width:calc(100% - 18px)}.card{padding:11px}.product img{width:68px;height:68px}.bank-app{min-height:51px}}
+
+/* TELCOMFORT checkout flow v2 */
+[hidden]{display:none!important}
+.product{align-items:flex-start}.product img{width:82px;height:82px;flex:none}
+.product .price{font-size:19px}.product .uzs{font-size:21px;font-weight:900}
+.bonus-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:9px 11px;border:1px solid #c6efd9;border-radius:11px;background:#edfff5;color:#126b43;font-size:12px;font-weight:800}
+.bonus-line b{font-size:14px;color:#087a49}
+.checkout-flow{padding:15px!important}.checkout-flow .form-intro{margin-bottom:12px}
+.checkout-flow .field{margin-bottom:12px}.checkout-flow .field input,.checkout-flow .field select,.checkout-flow .field textarea{width:100%;min-height:48px;border-radius:12px;padding:12px}
+.checkout-flow .field textarea{resize:vertical;min-height:82px}
+.delivery-heading{margin:13px 0 9px}.delivery-heading strong{font-size:15px}
+.delivery-options{display:grid;gap:8px}.delivery-options .choice{margin:0;border-radius:13px}
+.delivery-copy i{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:20px;background:#dff9eb;color:#087a49;font-size:10px;font-style:normal;font-weight:900}
+.bts-picker{margin-top:10px}.bts-pick-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #b9d6f6;border-radius:12px;background:#eef6ff;color:#14549a;font-weight:800;text-align:left;cursor:pointer}
+.bts-pick-btn small{display:block;margin-top:4px;font-size:11px;font-weight:500;color:#607b9c}
+.bts-list{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;max-height:290px;overflow:auto}
+#btsPoints{display:grid;gap:7px}.bts-point{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:10px;font-size:12px}
+.bts-point small{display:block;margin-top:3px;color:var(--muted);line-height:1.4}.bts-point a{margin-left:auto;font-size:11px;white-space:nowrap}
+.checkout-bottom{position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px -4px 0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border:1px solid #cfe0f3;border-radius:15px;background:rgba(255,255,255,.96);box-shadow:0 -5px 22px #18385b18;backdrop-filter:blur(16px)}
+.checkout-bottom a,.checkout-bottom button{display:grid;gap:3px;justify-items:center;padding:7px 3px;border:0;background:transparent;color:#174b83;text-decoration:none;font:inherit;cursor:pointer}
+.checkout-bottom b{font-size:12px}.checkout-bottom small{font-size:9px;color:#71849d}
+.payment-card{margin-bottom:10px}.bank-apps{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important;overflow:visible}
+.bank-app{min-width:0;min-height:68px!important;display:flex!important;flex-direction:column;justify-content:center!important;align-items:center!important;gap:4px!important;padding:6px 2px!important;border-radius:11px!important;text-align:center}
+.bank-app .app-left{display:flex!important;flex-direction:column;align-items:center!important;gap:3px!important}
+.bank-app .app-left>span:last-child{display:contents}
+.bank-app .app-logo,.bank-app .app-mark{width:30px!important;height:30px!important;object-fit:contain;border-radius:9px;font-size:17px}
+.bank-app strong{font-size:8px!important;line-height:1.15;white-space:normal}
+.bank-app small,.bank-app .open{display:none!important}
+.cash-option{grid-column:1/-1;min-height:40px!important;flex-direction:row!important}
+.cash-option .app-left{flex-direction:row!important}.cash-option .app-left>span:last-child{display:block!important}
+.cash-option strong{font-size:12px!important}.cash-option small{display:block!important;font-size:9px!important}
+#receiptStatus{margin:10px 0;padding:9px 10px;border-radius:10px;background:#eef6ff;color:#315b88}
+#paymentSubmit{margin-top:3px}
+@media(max-width:390px){.bank-apps{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px!important}.bank-app{padding:5px 1px!important}.bank-app .app-logo,.bank-app .app-mark{width:27px!important;height:27px!important}.bank-app strong{font-size:7px!important}.checkout-bottom{margin-left:-2px;margin-right:-2px}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bonus-line{background:#103526;border-color:#236b4b;color:#a5f0c7}:root:not([data-theme="light"]) .checkout-bottom{background:rgba(12,29,51,.96);border-color:#294765}:root:not([data-theme="light"]) .checkout-bottom a,:root:not([data-theme="light"]) .checkout-bottom button{color:#dcecff}:root:not([data-theme="light"]) .checkout-bottom small{color:#a6b7cf}:root:not([data-theme="light"]) .bts-pick-btn{background:#142944;border-color:#31547f;color:#d8eaff}:root:not([data-theme="light"]) #receiptStatus{background:#142944;color:#c8def8}}
+:root[data-theme="dark"] .bonus-line{background:#103526;border-color:#236b4b;color:#a5f0c7}
+:root[data-theme="dark"] .checkout-bottom{background:rgba(12,29,51,.96);border-color:#294765}
+:root[data-theme="dark"] .checkout-bottom a,:root[data-theme="dark"] .checkout-bottom button{color:#dcecff}
+:root[data-theme="dark"] .checkout-bottom small{color:#a6b7cf}
+:root[data-theme="dark"] .bts-pick-btn{background:#142944;border-color:#31547f;color:#d8eaff}
+:root[data-theme="dark"] #receiptStatus{background:#142944;color:#c8def8}
 </style><style>
 /* New TELCOMFORT checkout visual system */
 :root{color-scheme:light;--bg:#f3f6fa;--surface:#fff;--line:#e5eaf1;--ink:#172b45;--muted:#77869a;--blue:#1769c2;--green:#13865b;--shadow:0 5px 20px rgba(20,48,80,.045)}
@@ -350,42 +391,42 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
 </style></head><body><main class="wrap">
 <div class="top"><div class="logo">TEL<span>COMFORT</span></div><a class="back" href="./">← Katalogga qaytish</a></div>
 <h2 style="font-size:22px;margin:8px 0">Buyurtmani rasmiylashtirish</h2><p class="muted">Ma’lumotlarni kiriting. To‘lovdan oldin savolingiz bo‘lsa, TELCOMFORT bilan bevosita bog‘laning.</p>
-<section class="card product"><img id="productImage" alt="Telefon rasmi" hidden><div><h1 id="productName">Telefon</h1><div class="price" id="productUsd">—</div><div class="uzs" id="productUzs">So‘mda hisoblanmoqda…</div><div class="total-breakdown" aria-live="polite"><div class="total-line"><span>Tovar narxi</span><b id="originalTotal">—</b></div><div class="total-line discount"><span>Chegirma</span><b id="discountTotal">—</b></div><div class="total-line final"><span>Yakuniy narx</span><b id="finalTotal">—</b></div></div><div class="rate" id="rateText">Ipak Yo‘li Banki kursi</div></div></section>
+<section class="card product"><img id="productImage" alt="Telefon rasmi" hidden><div><h1 id="productName">Telefon</h1><div class="price" id="productUsd">—</div><div class="uzs" id="productUzs">So‘mda hisoblanmoqda…</div><div class="bonus-line" aria-live="polite"><span>🎁 Sizning bonusingiz</span><b id="discountTotal">—</b></div><span id="originalTotal" hidden>—</span><span id="finalTotal" hidden>—</span><div class="rate" id="rateText">Ipak Yo‘li Banki kursi</div></div></section>
 <section class="card warranty-card"><button class="warranty" id="warrantyToggle" type="button" aria-expanded="false">＋ 30 kunlik kafolat haqida</button><div class="warranty-content" id="warrantyContent" hidden>Har bir xarid qilingan telefonga <b>30 kunlik TELCOMFORT do‘kon kafolati</b> beriladi. Nosozlik yuzaga kelsa, telefon tekshirilib, kafolat shartlari va amaldagi qonunchilik asosida yechim taklif qilinadi. <a href="./return-policy/" class="warranty-link">Kafolat shartlari bilan tanishish</a>.</div></section>
 
 <form id="orderForm">
-<section class="card delivery-card">
-<div class="delivery-heading delivery-main-heading"><span class="step-mark">1</span><div><strong>Yetkazib berish usuli</strong><small>O‘zingizga qulay variantni tanlang</small></div></div>
-<div class="delivery-options">
-<label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS bo‘limidan olish</b><small>BTS topshirish punktigacha bepul.</small><i>Punktgacha bepul</i></span></label>
-<label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>BTS kuryeri manzilingizga olib boradi. Qo‘shimcha narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
-</div>
-<div class="bts-picker" id="btsPicker">
-<button class="bts-pick-btn" type="button" id="btsPickToggle"><span>📍 BTS topshirish punktini tanlang<small id="btsChosenLabel">Hozircha tanlanmagan</small></span><span>⌄</span></button>
-<div class="bts-list" id="btsList" hidden>
-<p class="muted" id="btsGeoNote" style="margin:2px 0 4px">Joylashuv ruxsati bilan eng yaqin punktlar birinchi ko‘rsatiladi.</p>
-<div id="btsPoints"></div>
-<div id="btsOtherRegion" hidden style="padding:10px;border:1px solid #315783;border-radius:11px;margin-top:7px"><small style="display:block;color:#a9bddb;line-height:1.45;margin-bottom:8px">Boshqa viloyat uchun rasmiy BTS ro‘yxatidan punktni toping va nomini kiriting.</small><input id="btsManualName" type="text" placeholder="Masalan: BTS Andijon markaziy filiali" style="width:100%;margin-bottom:8px"><button type="button" id="btsManualSave" class="bts-pick-btn" style="justify-content:center">Punktni tanlash</button></div>
-<a href="https://bts.uz/uz/nashi-ofisi" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;color:#55bdff;font-size:11px;font-weight:800">Barcha BTS filiallari ↗</a>
-</div>
-<div class="bts-selected" id="btsSelected" hidden></div>
-</div>
-<div class="notice delivery-notice"><b>Yetkazib berish haqida</b><br>BTS narxi va muddati manzilga qarab aniqlanadi. Tasdiqlanmagan narx ko‘rsatilmaydi.</div>
+<section class="card customer-details checkout-flow" open>
+  <div class="form-intro"><strong>Buyurtma ma’lumotlari</strong><small>1 / 3</small></div>
+  <div class="field field-wide">
+    <label for="phone">Telefon raqamingiz</label>
+    <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required>
+    <small class="field-hint">Buyurtma bo‘yicha siz bilan shu raqamda bog‘lanamiz.</small>
+  </div>
+  <div id="afterPhone" hidden>
+    <div class="field"><label for="region">Viloyat</label><select id="region" autocomplete="address-level1" required><option value="">Viloyatni tanlang</option><option>Qoraqalpog‘iston Respublikasi</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Andijon viloyati</option><option>Namangan viloyati</option><option>Farg‘ona viloyati</option><option>Sirdaryo viloyati</option><option>Jizzax viloyati</option><option>Samarqand viloyati</option><option>Buxoro viloyati</option><option>Navoiy viloyati</option><option>Qashqadaryo viloyati</option><option>Surxondaryo viloyati</option><option>Xorazm viloyati</option></select></div>
+    <div class="field"><label for="district">Shahar yoki tuman</label><select id="district" autocomplete="address-level2" required disabled><option value="">Avval viloyatni tanlang</option></select></div>
+  </div>
+  <div id="deliveryStep" hidden>
+    <div class="delivery-heading"><strong>Yetkazib berish</strong><small>Hududingiz tanlandi — sizga qulay usulni belgilang.</small></div>
+    <div class="delivery-options">
+      <label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS punktigacha bepul</b><small>TELCOMFORT sizga eng yaqin topshirish punktigacha bepul yetkazadi.</small><i>Bepul</i></span></label>
+      <label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>Uy manzilingizga kuryer orqali. Narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
+    </div>
+    <div class="bts-picker" id="btsPicker">
+      <button class="bts-pick-btn" type="button" id="btsPickToggle"><span>📍 Eng yaqin BTS punktini tanlang<small id="btsChosenLabel">Hozircha tanlanmagan</small></span><span>⌄</span></button>
+      <div class="bts-list" id="btsList" hidden>
+        <p class="muted" id="btsGeoNote" style="margin:2px 0 4px">Joylashuv ruxsati bilan eng yaqin punktlar birinchi ko‘rsatiladi.</p>
+        <div id="btsPoints"></div>
+        <div id="btsOtherRegion" hidden style="padding:10px;border:1px solid #315783;border-radius:11px;margin-top:7px"><small style="display:block;line-height:1.45;margin-bottom:8px">Boshqa viloyat uchun rasmiy BTS ro‘yxatidan punktni topib, nomini kiriting.</small><input id="btsManualName" type="text" placeholder="BTS punktining nomi" style="width:100%;margin-bottom:8px"><button type="button" id="btsManualSave" class="bts-pick-btn" style="justify-content:center">Punktni tanlash</button></div>
+        <a href="https://bts.uz/uz/nashi-ofisi" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;font-size:11px;font-weight:800">Barcha BTS filiallari ↗</a>
+      </div>
+      <div class="bts-selected" id="btsSelected" hidden></div>
+    </div>
+    <div class="field field-wide" id="homeAddressWrap" hidden><label for="street">Uy manzilingizni aniq kiriting</label><textarea id="street" autocomplete="street-address" rows="3" placeholder="Mahalla, ko‘cha, uy raqami, mo‘ljal (masalan: maktab yoki do‘kon nomi)"></textarea><small class="field-hint">Kuryer adashmasligi uchun mo‘ljalni ham yozing.</small></div>
+    <div class="privacy-note">🔒 Ma’lumotlaringiz faqat buyurtma va yetkazib berish uchun ishlatiladi.</div>
+    <div class="error" id="formError" role="alert">Telefon va manzil ma’lumotlarini tekshiring.</div>
+  </div>
 </section>
-<details class="card customer-details" open>
-<summary class="customer-summary"><span class="step-mark">2</span><span class="summary-copy"><strong>Xaridor ma’lumotlari</strong><small>Buyurtmani rasmiylashtirish uchun</small></span><span class="summary-state">Tahrirlash <b>⌄</b></span></summary>
-<div class="customer-fields">
-<div class="form-intro"><strong>Qabul qiluvchi ma’lumotlari</strong><small>* majburiy</small></div>
-<div class="field field-wide"><label for="phone">Telefon raqamingiz <em>*</em></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required><small class="field-hint">Buyurtma holati bo‘yicha siz bilan shu raqam orqali bog‘lanamiz.</small></div>
-<div class="field-grid">
-<div class="field"><label for="region">Viloyat <em>*</em></label><select id="region" autocomplete="address-level1" required><option value="">Viloyatni tanlang</option><option>Qoraqalpog‘iston Respublikasi</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Andijon viloyati</option><option>Namangan viloyati</option><option>Farg‘ona viloyati</option><option>Sirdaryo viloyati</option><option>Jizzax viloyati</option><option>Samarqand viloyati</option><option>Buxoro viloyati</option><option>Navoiy viloyati</option><option>Qashqadaryo viloyati</option><option>Surxondaryo viloyati</option><option>Xorazm viloyati</option></select></div>
-<div class="field"><label for="district">Shahar yoki tuman <em>*</em></label><select id="district" autocomplete="address-level2" required disabled><option value="">Avval viloyatni tanlang</option></select></div>
-</div>
-<div class="field field-wide"><label for="street">Ko‘cha va uy manzili <em>*</em></label><input id="street" autocomplete="street-address" required placeholder="Masalan: Amir Temur ko‘chasi, 12-uy"></div>
-<div class="privacy-note">🔒 Ma’lumotlaringiz faqat buyurtmani rasmiylashtirish va siz bilan bog‘lanish uchun ishlatiladi.</div>
-<div class="error" id="formError" role="alert">Iltimos, barcha majburiy maydonlarni to‘ldiring va manzilni tekshiring.</div>
-</div>
-</details>
 </form>
 <section class="card payment-card"><h3 class="section-title">To‘lov usuli</h3><div class="muted">To‘lov summasi</div><div class="uzs" id="paymentAmount" style="font-size:23px;color:#2673ca;margin:5px 0 14px">Hisoblanmoqda…</div><div class="premium-card-wrap"><div class="premium-card" aria-label="TELCOMFORT to‘lov kartasi">
 <div class="pc-top"><span class="pc-brand">TELCOMFORT</span><span class="pc-network"><span class="pc-contactless" aria-hidden="true">)))</span> HUMO</span></div>
@@ -401,12 +442,17 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=uz.dida.payme" data-ios="https://apps.apple.com/uz/app/payme-%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D1%8B-%D0%B8-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%D0%B8/id1093525667" target="_blank" rel="noopener"><span class="app-left"><img class="app-logo" src="https://play-lh.googleusercontent.com/034aljpgwQaMpJ7-n_4H6_6TsXqC2SBhL3HC5dGDq5rDQlEDMDvYG7Z93xS9Vse9zjyZ1RBXck4NYS2nzgPjtw=w240-h480" alt="Payme logosi" loading="lazy"><span><strong>Payme</strong><small>To‘lov va o‘tkazmalar</small></span></span><span class="open">›</span></a>
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=air.com.ssdsoftwaresolutions.clickuz" data-ios="https://apps.apple.com/uz/app/click-superapp-wallet-payments/id768132591" target="_blank" rel="noopener"><span class="app-left"><img class="app-logo" src="https://play-lh.googleusercontent.com/iad04DOqJxjnJl60h2zDkXXerl7EHfuav4VBpE1VjNi6VTLOcHpw5nobRceP2l3aqdjtmYw2eSiMPJzVSSHD=w240-h480" alt="Click logosi" loading="lazy"><span><strong>Click</strong><small>To‘lov va o‘tkazmalar</small></span></span><span class="open">›</span></a>
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=ge.space.app.uzbekistan" data-ios="https://apps.apple.com/uz/app/tbc-bank-uzbekistan/id1450503714" target="_blank" rel="noopener"><span class="app-left"><img class="app-logo" src="https://play-lh.googleusercontent.com/KyzClf9-YkezPp5snt9LWCnh_aT7KTV4q6aQCgi1PCL2gXybBgn4WgescKoE08HM6rfTfikbOFUfwjLCBcDfH5A=w240-h480" alt="TBC Bank logosi" loading="lazy"><span><strong>TBC Bank</strong><small>Bank ilovasi</small></span></span><span class="open">›</span></a>
+<a class="bank-app" href="https://play.google.com/store/apps/details?id=com.ipakyulibank.mobile" data-ios="https://apps.apple.com/uz/app/ipak-yoli-mobile/id1436677359" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark" style="background:linear-gradient(135deg,#087c59,#16b78b)">I</span><span><strong>Ipak Yo‘li</strong><small>Mobil bank</small></span></span><span class="open">›</span></a>
 <button class="bank-app cash-option" id="cashOption" type="button" aria-expanded="false"><span class="app-left"><span class="app-mark cash-mark">₮</span><span><strong>Naqd to‘lov</strong><small>Do‘kondan olish yoki adminga yozib bron qilish</small></span></span><span class="open">›</span></button>
 </div>
 <div class="cash-details" id="cashDetails" hidden><strong>Naqd to‘lovni tanladingiz</strong><p>Do‘kondan naqd to‘lov qilib olishingiz yoki adminga yozib, telefonni bron qilishingiz mumkin.</p><div class="cash-actions"><a class="cash-chat" href="https://t.me/zokirjon2255" target="_blank" rel="noopener">✈ Mening chatimga yozing</a><a class="cash-bot" href="https://t.me/telcomfort_aibot" target="_blank" rel="noopener">🤖 Bot orqali murojaat qiling</a></div></div>
-<p class="muted payment-note">Buyurtma so‘rovi TELCOMFORT’ga yuboriladi. Telefon mavjudligi va to‘lov admin tomonidan tasdiqlangach, buyurtma tasdiqlanadi.</p><button class="btn" id="paymentSubmit" type="submit" form="orderForm">Buyurtmani yuborish</button><p class="muted bot-note">Buyurtma yuborilgach, Telegram bot ochiladi. «Start» tugmasini bosing.</p></section>
+<p class="muted payment-note">Buyurtma so‘rovi TELCOMFORT’ga yuboriladi. Telefon mavjudligi va to‘lov admin tomonidan tasdiqlangach, buyurtma tasdiqlanadi.</p><input id="receiptInput" type="file" accept="image/*,.pdf" hidden>
+<div id="receiptStatus" class="payment-help" aria-live="polite">To‘lovdan so‘ng chek rasmini yoki PDF faylini tanlang.</div>
+<button class="btn" id="paymentSubmit" type="button">📎 To‘lov qildim — chekni tanlash</button>
+<p class="muted bot-note">Chek tanlangach Telegram ochiladi. Botda «Start»ni bosing, so‘ng chekni xodimga yuboring.</p></section>
 <section class="card" id="trackingResult" hidden><h3 class="section-title">Buyurtma holati</h3><p class="notice" id="customerStatus">To‘lov tasdiqlanishi kutilmoqda. Buyurtmangiz TELCOMFORT tomonidan tekshiriladi.</p><div style="font-weight:800;margin:14px 0 6px" id="customerStage">1. Buyurtma qabul qilindi</div><div class="muted" id="customerPayment">To‘lov: tasdiqlash kutilmoqda</div><ol id="customerSteps" style="padding-left:22px;line-height:1.9;margin:14px 0"></ol><div class="muted" id="customerUpdated"></div><a id="telegramOrderLink" class="telegram-order-link" href="#" target="_blank" rel="noopener" hidden>✈️ Telegramda buyurtma xabarlarini olish</a></section>
-<div class="footer">TELCOMFORT · Namangan Chorsu<br>Telegram boti ochilgach, buyurtmani ulash uchun “Start” tugmasini bosing.</div>
+<div class="footer">TELCOMFORT · Namangan Chorsu</div>
+<nav class="checkout-bottom" aria-label="Aloqa"><a href="https://maps.app.goo.gl/sc6cs11AmNdp8jqr6" target="_blank" rel="noopener"><b>⌖ Do‘kon</b><small>Manzil</small></a><a href="tel:+998336902255"><b>☎ Xodim</b><small>+998 33 690 22 55</small></a><button type="button" id="checkoutHelp"><b>✦ Yordam</b><small>Gemini AI</small></button></nav>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{
@@ -456,6 +502,7 @@ const loadRate=async()=>{
 };
 loadRate();
 const regionSelect=$('region'),districtSelect=$('district');
+function deliveryNeedsHome(){return document.querySelector('input[name="delivery"]:checked')?.value==='Uyga yetkazish';}
 let locationMap={};
 async function loadUzbekistanLocations(){
  try{
@@ -475,7 +522,7 @@ function updateDistrictOptions(){
  choices.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;districtSelect.appendChild(option)});
  districtSelect.disabled=!choices.length;
 }
-regionSelect.addEventListener('change',updateDistrictOptions);
+regionSelect.addEventListener('change',()=>{updateDistrictOptions();$('deliveryStep').hidden=true;});
 loadUzbekistanLocations();
 const btsBranches=[
 {code:'5009',name:'NAMANGAN',address:"Namangan sh., 6-MKR, G‘alaba ko‘chasi, 2-uy",landmark:"Olmos to‘yxonasi",district:"Namangan shahri",hours:"Du–Sh 09:00–22:00; Yak 09:00–20:00",lat:40.993987,lng:71.620862},
@@ -536,7 +583,9 @@ function requestCustomerLocation(){
 }
 $('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden){requestCustomerLocation();renderBtsPoints();}});
 regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;if(!$('btsList').hidden)renderBtsPoints()});
-districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints()});
+districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints();$('deliveryStep').hidden=!districtSelect.value;});
+$('phone').addEventListener('input',()=>{const digits=$('phone').value.replace(/\\D/g,'');$('afterPhone').hidden=!/^(?:998)?\\d{9}$/.test(digits);if($('afterPhone').hidden){$('deliveryStep').hidden=true;}});
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{const home=deliveryNeedsHome();$('homeAddressWrap').hidden=!home;$('btsPicker').hidden=home;if(home){$('btsList').hidden=true;}else if(selectedBts===null){$('btsPicker').hidden=false;}}));
 
 $('copyCard').onclick=async()=>{const number='9860170113100086';try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(number)}else{const field=document.createElement('textarea');field.value=number;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy failed')}$('copyCard').textContent='Nusxalandi ✓';$('copyCard').setAttribute('aria-label','Karta raqami nusxalandi')}catch(e){$('copyCard').textContent='9860 1701 1310 0086';alert('Karta raqamini qo‘lda nusxalang: 9860 1701 1310 0086')}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
@@ -549,7 +598,10 @@ const warrantyToggle=$('warrantyToggle'),warrantyContent=$('warrantyContent');
 warrantyToggle.addEventListener('click',()=>{const open=warrantyContent.hidden;warrantyContent.hidden=!open;warrantyToggle.setAttribute('aria-expanded',String(open));warrantyToggle.textContent=(open?'−':'＋')+' 30 kunlik kafolat haqida';});
 const warrantyLink=document.querySelector('.warranty-link');if(warrantyLink)warrantyLink.addEventListener('click',()=>{try{sessionStorage.setItem('tc-checkout-return',location.href)}catch(e){}});
 
-const paymentSubmit=$('paymentSubmit');paymentSubmit.addEventListener('click',()=>{const details=document.querySelector('.customer-details');if(details&&!details.open){details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});}});$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;if(cashMode){cashDetails.scrollIntoView({behavior:'smooth',block:'center'});alert('Naqd to‘lov uchun yuqoridagi Telegram tugmalaridan adminga yozing. Bank kartasiga pul o‘tkazish buyurtmasi yuborilmadi.');return;}const phone=$('phone').value.trim(),phoneDigits=phone.replace(/\D/g,''),region=$('region').value,district=$('district').value,street=$('street').value.trim();const validPhone=/^(?:998)?\d{9}$/.test(phoneDigits);if(!validPhone||!region||!district||!street||!(locationMap[region]||[]).includes(district)){$('formError').textContent='Telefon raqamini +998 bilan to‘g‘ri kiriting va barcha manzil maydonlarini tekshiring.';$('formError').style.display='block';$('phone').setAttribute('aria-invalid',String(!validPhone));return}$('phone').removeAttribute('aria-invalid');$('formError').style.display='none';if(Number.isFinite(usd)&&usd>0&&!Number.isFinite(USD_RATE)){alert('Telefon narxini so‘mga hisoblash uchun yangilangan kurs olinmadi. Birozdan keyin qayta urinib ko‘ring.');return}const telegramTab=window.open('about:blank','_blank');if(!telegramTab){alert('Telegram oynasini ochishga ruxsat bering va qayta urinib ko‘ring.');return}
+const paymentSubmit=$('paymentSubmit'),receiptInput=$('receiptInput');
+paymentSubmit.addEventListener('click',()=>{if(!FINAL_UZS){alert('Narx hisoblanishini kuting.');return;}receiptInput.click();});
+receiptInput.addEventListener('change',()=>{const file=receiptInput.files&&receiptInput.files[0];if(!file)return;if(file.size>10*1024*1024){receiptInput.value='';$('receiptStatus').textContent='Fayl 10 MB dan kichik bo‘lishi kerak.';return;}$('receiptStatus').textContent='✓ Chek tanlandi: '+file.name+' · Telegram ochilgach, chekni xodimga chatda biriktiring.';paymentSubmit.textContent='✓ Chek tanlandi — buyurtmani yuborish';document.getElementById('orderForm').requestSubmit();});
+$('checkoutHelp').addEventListener('click',()=>{try{if(window.parent&&window.parent!==window){const launch=window.parent.document.getElementById('tcAdvisorLaunch');if(launch){launch.click();return;}const advisor=window.parent.document.getElementById('tcAdvisor');if(advisor){advisor.hidden=false;return;}}}catch(e){}window.location.href='./#gemini';});$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;if(cashMode){cashDetails.scrollIntoView({behavior:'smooth',block:'center'});alert('Naqd to‘lov uchun yuqoridagi Telegram tugmalaridan adminga yozing. Bank kartasiga pul o‘tkazish buyurtmasi yuborilmadi.');return;}const phone=$('phone').value.trim(),phoneDigits=phone.replace(/\D/g,''),region=$('region').value,district=$('district').value,street=$('street').value.trim();const validPhone=/^(?:998)?\d{9}$/.test(phoneDigits);if(!validPhone||!region||!district||(deliveryNeedsHome()&&!street)||!(locationMap[region]||[]).includes(district)){$('formError').textContent='Telefon, viloyat va shahar/tumanni tekshiring. Uyga yetkazish tanlangan bo‘lsa, uy manzilini ham kiriting.';$('formError').style.display='block';$('phone').setAttribute('aria-invalid',String(!validPhone));return}$('phone').removeAttribute('aria-invalid');$('formError').style.display='none';if(Number.isFinite(usd)&&usd>0&&!Number.isFinite(USD_RATE)){alert('Telefon narxini so‘mga hisoblash uchun yangilangan kurs olinmadi. Birozdan keyin qayta urinib ko‘ring.');return}const telegramTab=window.open('about:blank','_blank');if(!telegramTab){alert('Telegram oynasini ochishga ruxsat bering va qayta urinib ko‘ring.');return}
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
