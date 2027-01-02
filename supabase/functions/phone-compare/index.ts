@@ -210,9 +210,10 @@ Deno.serve(async (request: Request) => {
     const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 40) : [];
     const latestUserText = messages[messages.length - 1]?.parts?.[0]?.text || "";
     const asksPhoneCompare = /(taqqosla|solishtir|farqini|qaysi biri yaxshi|qaysi biri kuchli|compare)/i.test(latestUserText);
-    const asksCurrentInfo = /(bugun|so‘nggi|oxirgi|yangilik|2027|kursi|valyuta|ob-havo|qachon chiq|latest|today|current)/i.test(latestUserText);
+    const asksCurrentInfo = /(bugun|hozir|ayni paytda|so‘nggi|oxirgi|yangilik|202[6-9]|2030|kursi|valyuta|ob.?havo|qachon chiq|qachon bo‘ladi|kim prezident|amaldagi|joriy|latest|today|now|current|this week|this month)/i.test(latestUserText);
     const isCheckoutHelp = /buyurtma sahifasidaman|buyurtma jarayonida/i.test(latestUserText);
-    const shouldUseGoogleSearch = !isCheckoutHelp && (asksPhoneCompare || (/(telefon|iphone|айфон|samsung|galaxy|xiaomi|redmi|poco|model)/i.test(latestUserText) && rawProducts.length === 0) || asksCurrentInfo);
+    const asksExternalPhoneInfo = /(telefon|iphone|айфон|samsung|galaxy|xiaomi|redmi|poco|model)/i.test(latestUserText) && rawProducts.length === 0;
+    const shouldUseGoogleSearch = !isCheckoutHelp && (asksPhoneCompare || asksExternalPhoneInfo || asksCurrentInfo);
     const products = rawProducts.map((p: any) => ({
       model: safeText(p?.model, 90),
       storage: safeText(p?.storage, 30),
@@ -228,6 +229,12 @@ Deno.serve(async (request: Request) => {
     const systemPrompt = [
       "Siz umumiy maqsadli, Gemini uslubida ishlaydigan TELCOMFORT AI yordamchisisiz. Faqat telefonlar bilan cheklanib qolmang.",
       "Fan, texnologiya, tarix, ta’lim, tarjima, kundalik savollar, yozish va boshqa umumiy mavzularga ham mazmunli javob bering.",
+      "Mijoz qanday mavzuda savol bersa ham, imkon qadar foydali javob bering: fan, matematika, tarix, geografiya, til, tarjima, texnologiya, internet, ilovalar, kundalik masalalar, sayohat, ta’lim, ish va ijodiy vazifalar. Savol TELCOMFORTga aloqador bo‘lmasa ham javobsiz qoldirmang.",
+      "Agar savol bir necha bosqichli bo‘lsa, qisqa va tartibli qadamlar bilan tushuntiring. Hisob-kitoblarda hisobni tekshiring; taxmin, fikr va tasdiqlangan faktni farqlang.",
+      "Tibbiy, huquqiy yoki moliyaviy muhim masalalarda umumiy ma’lumot bering, tashxis yoki kafolatlangan natija bermang; xavfli vaziyatda tegishli mutaxassis yoki shoshilinch yordamga murojaat qilishni ayting.",
+      "Zarar yetkazish, noqonuniy ish, firibgarlik, maxfiy ma’lumotni o‘g‘irlash yoki xavfli amallar bo‘yicha ko‘rsatma bermang; xavfsiz muqobil yo‘lni taklif qiling.",
+      "Agar savolning javobi sizda bo‘lmasa yoki ishonch past bo‘lsa, buni ochiq ayting. Hech qachon fakt, narx, sana, manba yoki TELCOMFORT xizmatini to‘qimang.",
+      "Foydalanuvchi o‘zbek tilidan boshqa tilda yozsa, avval uning tilida javob bering; foydalanuvchi o‘zbekcha yozsa, sodda o‘zbekcha javob bering.",
       "Foydalanuvchi savoli TELCOMFORT yoki telefonlar haqida bo‘lmasa, katalogni majburan tilga olmang va umumiy savolga bevosita javob bering.",
       "Joriy yoki tez o‘zgaradigan ma’lumot so‘ralsa, mavjud Google Search vositasidan foydalaning; tekshira olmasangiz, buni ochiq ayting.",
       "Har doim o‘zbek tilida, sodda, aniq va xushmuomala javob bering.",
@@ -283,7 +290,7 @@ Deno.serve(async (request: Request) => {
           ...(shouldUseGoogleSearch ? { tools: [{ googleSearch: {} }] } : {}),
           generationConfig: {
             temperature: 0.45,
-            maxOutputTokens: 380,
+            maxOutputTokens: 700,
           },
         }),
       });
