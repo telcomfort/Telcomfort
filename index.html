@@ -3079,5 +3079,45 @@ body.dark #tcCompareModal .tc-compare-gemini-search{background:#142b45;color:#ed
  #tcCompareModal .tc-compare-bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
 }
 </style>
+
+<script>
+/* TELCOMFORT catalog checkout overlay */
+(()=>{
+ let overlay=null,oldOverflow='';
+ function closeCheckout(){
+  if(!overlay)return;
+  overlay.remove();overlay=null;document.body.style.overflow=oldOverflow;
+  document.removeEventListener('keydown',onCheckoutKey);
+ }
+ function onCheckoutKey(e){if(e.key==='Escape')closeCheckout();}
+ function openCheckout(url,label){
+  closeCheckout();
+  oldOverflow=document.body.style.overflow;
+  overlay=document.createElement('div');overlay.id='tcCheckoutOverlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Buyurtmani rasmiylashtirish');
+  overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(3,13,29,.76);display:flex;align-items:stretch;justify-content:center;padding:0;backdrop-filter:blur(8px)';
+  const panel=document.createElement('section');panel.style.cssText='width:100%;height:100%;max-width:760px;background:#f4f8fd;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 45px #0005';
+  const head=document.createElement('header');head.style.cssText='flex:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;background:linear-gradient(110deg,#0878d9,#063b91);color:white;font:700 13px Arial,sans-serif';
+  const title=document.createElement('span');title.textContent=label||'TELCOMFORT · Buyurtma';
+  const close=document.createElement('button');close.type='button';close.textContent='✕ Yopish';close.setAttribute('aria-label','Buyurtma oynasini yopish');close.style.cssText='border:1px solid #ffffff66;border-radius:9px;padding:8px 11px;background:#ffffff20;color:white;font-weight:800;cursor:pointer';
+  close.addEventListener('click',closeCheckout);head.append(title,close);
+  const frame=document.createElement('iframe');frame.title='TELCOMFORT buyurtma rasmiylashtirish';frame.src=url;frame.style.cssText='width:100%;height:100%;flex:1;border:0;background:#f4f8fd';frame.setAttribute('allow','geolocation; clipboard-write');
+  panel.append(head,frame);overlay.append(panel);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeCheckout();});
+  document.body.append(overlay);document.body.style.overflow='hidden';
+  document.addEventListener('keydown',onCheckoutKey);
+ }
+ document.addEventListener('click',e=>{
+  const link=e.target&&e.target.closest?e.target.closest('a[href*="checkout.html"],#viewerOrder'):null;
+  if(!link)return;
+  const href=link.getAttribute('href')||'';
+  if(!href||href==='#')return;
+  e.preventDefault();e.stopPropagation();
+  let label='TELCOMFORT · Buyurtma';
+  const article=link.closest('.product');
+  if(article){const name=article.querySelector('h3')?.textContent?.trim();if(name)label='Buyurtma — '+name;}
+  openCheckout(new URL(href,location.href).href,label);
+ },true);
+})();
+</script>
 </body>
 </html>
