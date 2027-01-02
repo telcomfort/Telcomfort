@@ -12,6 +12,7 @@ on:
       - "supabase/functions/order-notify/**"
       - "supabase/functions/order-receipt/**"
       - "supabase/migrations/20270102_order_receipts.sql"
+      - "supabase/migrations/20270102_order_progress_telegram.sql"
       - "supabase/migrations/20261229_telcomfort_order_telegram.sql"
       - "supabase/config.toml"
       - "supabase/migrations/20261226_valuation_phone_details.sql"
@@ -183,6 +184,13 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           SQL="$(cat supabase/migrations/20270102_order_receipts.sql)"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+          curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
+      - name: Expose Telegram link state in order tracking
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          SQL="$(cat supabase/migrations/20270102_order_progress_telegram.sql)"
           BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
           curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
       - name: Deploy TELCOMFORT receipt forwarder
