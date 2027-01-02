@@ -1,4 +1,5 @@
 name: Deploy TELCOMFORT Google Merchant product feed
+# Trigger deployment verification after Merchant feed code updates.
 
 on:
   push:
