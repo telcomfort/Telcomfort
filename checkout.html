@@ -266,7 +266,7 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 </div></div>
 <p class="card-owner-note">Karta egasi: <b>NURMATOV ZOKIRXON</b> — ismni tekshiring.</p>
 <div class="payment-safety"><b>⚠️ Ism mos kelmasa — pul yubormang.</b> To‘lovdan so‘ng «To‘lov qildim»ni bosing. Tekshiruvdan keyin tasdiqlanadi.</div>
-<p class="payment-help compact-help">Bank ilovasini tanlang yoki karta raqamini nusxalab, o‘zingiz ishlatadigan ilovadan o‘tkazing.</p>
+<p class="payment-help compact-help" id="transferHelp">Bank ilovasini tanlang yoki karta raqamini nusxalab, o‘zingiz ishlatadigan ilovadan o‘tkazing.</p>
 <div class="bank-apps" aria-label="To‘lov usullari">
 <a class="bank-app alliance-app" href="https://play.google.com/store/apps/details?id=uz.tune.juicer" data-ios="https://apps.apple.com/uz/app/alliance-pay/id6469618319" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark alliance-mark">A</span><span><strong>Alliance Pay</strong><small>Alliance Pay ilovasida pul o‘tkazish</small></span></span><span class="open">›</span></a>
 <a class="bank-app" href="https://play.google.com/store/apps/details?id=uz.kapitalbank.android" data-ios="https://apps.apple.com/uz/app/uzum-bank-onlayn-ozbekiston/id1492307726" target="_blank" rel="noopener"><span class="app-left"><span class="app-mark uzum-mark">U</span><span><strong>Uzum Bank</strong><small>Bank ilovasi</small></span></span><span class="open">›</span></a>
@@ -345,14 +345,15 @@ loadUzbekistanLocations();
 $('copyCard').onclick=async()=>{try{await navigator.clipboard.writeText('9860170113100086');$('copyCard').textContent='Nusxalandi ✓'}catch(e){$('copyCard').textContent='9860 1701 1310 0086'}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
 const cashOption=$('cashOption'),cashDetails=$('cashDetails');
-cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));paymentSubmit.textContent=open?'Naqd buyurtmani yuborish':'Buyurtmani yuborish';if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
+const transferOnly=['.premium-card-wrap','.card-owner-note','.payment-safety','#transferHelp','.bank-apps','.payment-note','#paymentSubmit','.bot-note'];
+cashOption.addEventListener('click',()=>{const open=cashDetails.hidden;cashDetails.hidden=!open;cashOption.setAttribute('aria-expanded',String(open));transferOnly.forEach(selector=>document.querySelectorAll(selector).forEach(el=>el.hidden=open));if(open)cashDetails.scrollIntoView({behavior:'smooth',block:'nearest'});});
 const root=document.documentElement;let catalogTheme='0';try{catalogTheme=localStorage.getItem('tc-dark')||'0'}catch(e){}
 root.setAttribute('data-theme',catalogTheme==='1'?'dark':'light');
 const warrantyToggle=$('warrantyToggle'),warrantyContent=$('warrantyContent');
 warrantyToggle.addEventListener('click',()=>{const open=warrantyContent.hidden;warrantyContent.hidden=!open;warrantyToggle.setAttribute('aria-expanded',String(open));warrantyToggle.textContent=(open?'−':'＋')+' 30 kunlik kafolat haqida';});
 const warrantyLink=document.querySelector('.warranty-link');if(warrantyLink)warrantyLink.addEventListener('click',()=>{try{sessionStorage.setItem('tc-checkout-return',location.href)}catch(e){}});
 
-const paymentSubmit=$('paymentSubmit');paymentSubmit.addEventListener('click',()=>{const details=document.querySelector('.customer-details');if(details&&!details.open){details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});}});const paymentLockKey='tc-payment-submitted:'+String(item.id||item.name||'phone');try{if(sessionStorage.getItem(paymentLockKey)){paymentSubmit.disabled=true;paymentSubmit.textContent='Xabar yuborildi ✓';paymentSubmit.style.opacity='.65';paymentSubmit.style.cursor='not-allowed'}}catch(e){}$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const telegramTab=window.open('about:blank','_blank');const phone=$('phone').value.trim(),region=$('region').value,district=$('district').value,street=$('street').value.trim();if(!phone||!region||!district||!street||!(locationMap[region]||[]).includes(district)){$('formError').style.display='block';return}if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}
+const paymentSubmit=$('paymentSubmit');paymentSubmit.addEventListener('click',()=>{const details=document.querySelector('.customer-details');if(details&&!details.open){details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});}});const paymentLockKey='tc-payment-submitted:'+String(item.id||item.name||'phone');try{if(sessionStorage.getItem(paymentLockKey)){paymentSubmit.disabled=true;paymentSubmit.textContent='Xabar yuborildi ✓';paymentSubmit.style.opacity='.65';paymentSubmit.style.cursor='not-allowed'}}catch(e){}$('orderForm').onsubmit=async e=>{e.preventDefault();const submit=paymentSubmit;if(submit.disabled)return;const phone=$('phone').value.trim(),phoneDigits=phone.replace(/\D/g,''),region=$('region').value,district=$('district').value,street=$('street').value.trim();const validPhone=/^(?:998)?\d{9}$/.test(phoneDigits);if(!validPhone||!region||!district||!street||!(locationMap[region]||[]).includes(district)){$('formError').textContent='Telefon raqamini +998 bilan to‘g‘ri kiriting va barcha manzil maydonlarini tekshiring.';$('formError').style.display='block';$('phone').setAttribute('aria-invalid',String(!validPhone));return}$('phone').removeAttribute('aria-invalid');$('formError').style.display='none';if(!Number.isFinite(USD_RATE)){alert('Ipak Yo‘li Bankining yangilangan kursi olinmadi. Iltimos, birozdan keyin qayta urinib ko‘ring.');return}const telegramTab=window.open('about:blank','_blank');if(!telegramTab){alert('Telegram oynasini ochishga ruxsat bering va qayta urinib ko‘ring.');return}
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
@@ -360,12 +361,12 @@ try{
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  try{localStorage.setItem('tc-last-order-token',token)}catch(e){}
  const orderId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phone,region,district,street,delivery,payment_confirmed:false,stage:1};
+ const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:USD_RATE,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+ '+phoneDigits,region,district,street,delivery,payment_confirmed:false,stage:1};
  const {error}=await db.from('telcomfort_orders').insert(order);
  if(error)throw error;
  const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
  const botUrl='https://t.me/telcomfort_aibot?start=order_'+encodeURIComponent(token);
- if(telegramTab){telegramTab.location.href=botUrl;}else{throw new Error('Telegram ochilmadi. Brauzerda yangi oyna ochishga ruxsat bering va qayta urinib ko‘ring.');}
+ telegramTab.location.href=botUrl;
  $('trackingResult').hidden=false;try{sessionStorage.setItem(paymentLockKey,'1')}catch(e){}submit.disabled=true;submit.textContent='Xabar yuborildi ✓';submit.style.opacity='.65';submit.style.cursor='not-allowed';
 
  const pageUrl=new URL(location.href);pageUrl.searchParams.set('order_token',token);history.replaceState({},'',pageUrl);
