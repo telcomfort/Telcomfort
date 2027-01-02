@@ -409,7 +409,7 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
   <div id="deliveryStep" hidden>
     <div class="delivery-heading"><strong>Yetkazib berish</strong><small>Hududingiz tanlandi — sizga qulay usulni belgilang.</small></div>
     <div class="delivery-options">
-      <label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS punktigacha bepul</b><small>TELCOMFORT siz tanlagan BTS topshirish punktigacha bepul yetkazadi.</small><i>Bepul</i></span></label>
+      <label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish"><span class="delivery-copy"><b>📦 BTS punktigacha bepul</b><small>TELCOMFORT siz tanlagan BTS topshirish punktigacha bepul yetkazadi.</small><i>Bepul</i></span></label>
       <label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>Uy manzilingizga kuryer orqali. Narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
     </div>
 
@@ -516,64 +516,7 @@ function updateDistrictOptions(){
 }
 
 loadUzbekistanLocations();
-const btsBranches=[
-{code:'5009',name:'NAMANGAN',address:"Namangan sh., 6-MKR, G‘alaba ko‘chasi, 2-uy",landmark:"Olmos to‘yxonasi",district:"Namangan shahri",hours:"Du–Sh 09:00–22:00; Yak 09:00–20:00",lat:40.993987,lng:71.620862},
-{code:'5014',name:'NAMANGAN LOLA',address:"Lola MFY, Boburshoh ko‘chasi, 6V-uy",landmark:"Xo‘jalik mollari bozori",district:"Namangan shahri",hours:"Du–Ju 09:00–20:00; Shan 09:00–18:00; Yak 09:00–16:00",lat:40.976566,lng:71.715187},
-{code:'5017',name:'SARDOBA',address:"A. Navoiy ko‘chasi, 10-uy",landmark:"Olympus foto markazi yonida",district:"Namangan shahri",hours:"Du–Ju 09:00–20:00; Shan 09:00–18:00; Yak 09:00–16:00",lat:40.992745,lng:71.663402},
-{code:'5021',name:'CHORSU',address:"Uychi ko‘chasi, 2-uy",landmark:"Chorsu mehmonxonasi",district:"Namangan shahri",hours:"Du–Ju 09:00–18:00; Shan 09:00–16:00",lat:41.003872,lng:71.68179},
-{code:'5028',name:'GO‘ZAL',address:"Shimoliy aylanma yo‘li, 2B-uy",landmark:"Lagman House, 9 qavatli bino yonida",district:"Namangan shahri",hours:"Du–Sh 09:00–18:00; Yak dam olish",lat:41.022331,lng:71.654858},
-{code:'5020',name:'NAMANGAN TUMAN',address:"Nurafshon ko‘chasi, 50-uy",landmark:"22-maktab qarshisida",district:"Namangan tumani",hours:"Du–Sh 09:00–18:00",lat:40.928506,lng:71.586291},
-{code:'5025',name:'YUKSALISH',address:"Yoshlar ko‘chasi, 34/1-uy",landmark:"Ishonch yonida",district:"Davlatobod tumani",hours:"Du–Sh 09:00–18:00",lat:41.039334,lng:71.547181},
-{code:'5007',name:'TO‘RAQO‘RG‘ON',address:"Al-Farg‘oniy ko‘chasi, 56A-uy",landmark:"Tuman prokuraturasi",district:"To‘raqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00",lat:41.003885,lng:71.511211},
-{code:'5023',name:'TO‘RAQO‘RG‘ON 2',address:"Kosonsoy ko‘chasi",landmark:"Markaziy bozor",district:"To‘raqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00",lat:41.002971,lng:71.503429},
-{code:'5008',name:'KOSONSOY',address:"Gulobod ko‘chasi",landmark:"Vatanparvar binosi",district:"Kosonsoy tumani",hours:"Du–Sh 09:00–18:00",lat:41.238623,lng:71.548443},
-{code:'5026',name:'CHINDOVUL',address:"Uzunqishloq MFY, Qilich ko‘chasi, 24-uy",landmark:"4-poliklinika",district:"Kosonsoy tumani",hours:"Har kuni 09:00–18:00",lat:41.185374,lng:71.515649},
-{code:'5010',name:'CHUST',address:"Ipak yo‘li ko‘chasi",landmark:"Oila Market qarshisida",district:"Chust tumani",hours:"Du–Sh 09:00–18:00",lat:40.993866,lng:71.231984},
-{code:'5027',name:'OLMOS',address:"Bozorboshi MFY, Mustaqillik ko‘chasi",landmark:"17-maktab ro‘parasi",district:"Chust tumani",hours:"Du–Sh 09:00–18:00",lat:41.009095,lng:71.093755},
-{code:'5011',name:'UCHQO‘RG‘ON',address:"Do‘stlik ko‘chasi, 34-uy",landmark:"Markaziy dorixona",district:"Uchqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00",lat:41.115416,lng:72.074843},
-{code:'5024',name:'QO‘G‘AY',address:"Madaniyat ko‘chasi, 27A-uy",landmark:"Bozor oldida",district:"Uchqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00",lat:41.021929,lng:72.094265},
-{code:'5012',name:'UYCHI',address:"Beruniy ko‘chasi, 213-uy",landmark:"Tuman moliya bo‘limi ro‘parasi",district:"Uychi tumani",hours:"Du–Sh 09:00–18:00",lat:41.034148,lng:71.847944},
-{code:'5013',name:'MINGBULOQ',address:"Oybek MFY, Ozodlik ko‘chasi",landmark:"Mingbuloq IIB",district:"Mingbuloq tumani",hours:"Du–Sh 09:00–18:00",lat:40.859921,lng:71.462788},
-{code:'5015',name:'YANGIQO‘RG‘ON',address:"Chortoq ko‘chasi, 11-uy",landmark:"Mudofaa bo‘limi qarshisi",district:"Yangiqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00",lat:41.187977,lng:71.726663},
-{code:'5016',name:'CHORTOQ',address:"Namangan ko‘chasi, 4-uy",landmark:"Globus dorixonasi ro‘parasi",district:"Chortoq tumani",hours:"Du–Sh 09:00–18:00",lat:41.074944,lng:71.806837},
-{code:'5018',name:'POP',address:"Shabboda ko‘chasi, 27-uy",landmark:"Milliy gvardiya qarshisida",district:"Pop tumani",hours:"Du–Sh 09:00–18:00",lat:40.874594,lng:71.108487},
-{code:'5019',name:'NORIN',address:"Xaqqulobod, Beruniy ko‘chasi, 20-uy",landmark:"Tez yordam yonida",district:"Norin tumani",hours:"Du–Sh 09:00–18:00",lat:40.92802,lng:71.907851},
-{code:'5022',name:'NORINKAPA',address:"Soybo‘yi MFY, Mustaqillik ko‘chasi",landmark:"40-maktab qatori",district:"Norin tumani",hours:"Du–Sh 09:00–18:00",lat:40.927514,lng:71.902718}
-];
 let selectedBts=null;
-function renderBtsPoints(){
- const holder=$('btsPoints');holder.innerHTML='';
- const isNamangan=regionSelect.value==='Namangan viloyati';
- $('btsOtherRegion').hidden=isNamangan;
- if(!isNamangan){holder.innerHTML='<p class="muted">Bu hududdagi barcha amaldagi punktlar BTS rasmiy ro‘yxatida.</p>';return;}
- const chosenDistrict=districtSelect.value||'';
- const ordered=[...btsBranches].sort((a,b)=>{
-  if(userGps&&Number.isFinite(a.lat)&&Number.isFinite(b.lat))return distanceKm(userGps,a)-distanceKm(userGps,b);
-  if(userGps&&Number.isFinite(a.lat))return -1;
-  if(userGps&&Number.isFinite(b.lat))return 1;
-  const aMatch=chosenDistrict&&a.district.toLowerCase().includes(chosenDistrict.toLowerCase())?0:1;
-  const bMatch=chosenDistrict&&b.district.toLowerCase().includes(chosenDistrict.toLowerCase())?0:1;
-  return aMatch-bMatch;
- });
- ordered.forEach(branch=>{
-  const row=document.createElement('label');row.className='bts-point';
-  const radio=document.createElement('input');radio.type='radio';radio.name='btsBranch';radio.value=branch.code;radio.checked=selectedBts?.code===branch.code;
-  const info=document.createElement('span');const title=document.createElement('b');title.textContent=branch.name+' · '+branch.code;const desc=document.createElement('small');const km=userGps&&Number.isFinite(branch.lat)?' · '+formatDistance(distanceKm(userGps,branch))+' taxminiy masofa':'';desc.textContent=branch.address+' · '+branch.landmark+km+' · '+branch.hours;info.append(title,desc);
-  const map=document.createElement('a');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('BTS Express '+branch.code+' '+branch.name+' '+branch.address+' Uzbekistan');map.target='_blank';map.rel='noopener';map.textContent='Xarita';
-  radio.addEventListener('change',()=>{selectedBts=branch;$('btsChosenLabel').textContent=branch.name+' — '+branch.address;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+branch.name+' · '+branch.address;updatePaymentStep();$('btsList').hidden=true;$('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});});
-  row.append(radio,info,map);holder.appendChild(row);
- });
-}
-$('btsManualSave').addEventListener('click',()=>{const name=$('btsManualName').value.trim(),address=$('btsManualAddress').value.trim();if(!name||!address){alert('BTS filiali nomi va manzilini kiriting.');return;}selectedBts={code:'',name,address,district:regionSelect.value};$('btsChosenLabel').textContent=name+' — '+address;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+name+' · '+address+' · xodim tasdiqlaydi';updatePaymentStep();$('btsList').hidden=true;$('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});});
-let userGps=null;
-function distanceKm(a,b){const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lng-a.lng);const q=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));}
-function formatDistance(km){return km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km';}
-function requestCustomerLocation(){
- if(!navigator.geolocation){$('btsGeoNote').textContent='Joylashuv aniqlanmadi. Shahar/tuman bo‘yicha tartiblanadi.';renderBtsPoints();return;}
- $('btsGeoNote').textContent='Joylashuv aniqlanmoqda…';
- navigator.geolocation.getCurrentPosition(pos=>{userGps={lat:pos.coords.latitude,lng:pos.coords.longitude};$('btsGeoNote').textContent='GPS bo‘yicha taxminiy yaqinlik tartiblandi (to‘g‘ri chiziq masofasi).';renderBtsPoints();},()=>{$('btsGeoNote').textContent='Joylashuvga ruxsat berilmadi. Shahar/tuman bo‘yicha tartiblanadi.';renderBtsPoints();},{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
-}
-$('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden){requestCustomerLocation();renderBtsPoints();}});
 const scrollToStep=el=>{if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth',block:'start'});};
 function updatePaymentStep(){const hasArea=!!districtSelect.value;const home=deliveryNeedsHome();const addressOk=!home||$('street').value.trim().length>=8;$('paymentStep').hidden=!(hasArea&&(!home||addressOk)&&(!home||!!$('street').value.trim()));}
 districtSelect.addEventListener('change',()=>{ $('paymentStep').hidden=true; if(districtSelect.value){scrollToStep($('deliveryStep'));} });
