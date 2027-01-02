@@ -143,11 +143,9 @@ Deno.serve(async (request: Request) => {
     return new Response("Feed service is not configured", { status: 500 });
   }
 
-  const db = createClient(supabaseUrl, serviceRoleKey, {
+  const queryProducts = (key: string) => createClient(supabaseUrl, key, {
     auth: { persistSession: false, autoRefreshToken: false },
-  });
-
-  const { data, error } = await db
+  })
     .from("products")
     .select("id,name,category,storage,ram,battery,color,price,condition,image_url,image_urls")
     .eq("is_active", true)
@@ -155,8 +153,25 @@ Deno.serve(async (request: Request) => {
     .order("created_at", { ascending: false })
     .limit(1000);
 
+  // First use the service-role key. If it is rejected or misconfigured,
+  // retry with the project's public anon key; RLS still controls access.
+  let { data, error } = await queryProducts(serviceRoleKey);
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+
+  if (error && anonKey && anonKey !== serviceRoleKey) {
+    const serviceRoleError = error;
+    const fallback = await queryProducts(anonKey);
+    data = fallback.data;
+    error = fallback.error;
+    if (!error) {
+      console.warn("MERCHANT_FEED_USING_ANON_FALLBACK", JSON.stringify({
+        serviceRoleCode: serviceRoleError.code,
+        serviceRoleMessage: serviceRoleError.message,
+      }));
+    }
+  }
+
   if (error) {
-    // Log structured PostgREST details so the exact production failure is diagnosable.
     console.error("MERCHANT_FEED_DB_ERROR", JSON.stringify({
       message: error.message,
       code: error.code,
