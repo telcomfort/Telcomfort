@@ -409,7 +409,7 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
   <div id="deliveryStep" hidden>
     <div class="delivery-heading"><strong>Yetkazib berish</strong><small>Hududingiz tanlandi — sizga qulay usulni belgilang.</small></div>
     <div class="delivery-options">
-      <label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish"><span class="delivery-copy"><b>📦 BTS punktigacha bepul</b><small>TELCOMFORT siz tanlagan BTS topshirish punktigacha bepul yetkazadi.</small><i>Bepul</i></span></label>
+      <label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish"><span class="delivery-copy"><b>📦 BTS punktigacha bepul</b><small>BTS punkti xodim bilan kelishiladi. Yetkazib berish bepul.</small><i>Bepul</i></span></label>
       <label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>Uy manzilingizga kuryer orqali. Narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
     </div>
 
@@ -437,7 +437,7 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
 <button class="bank-app cash-option" id="cashOption" type="button" aria-expanded="false"><span class="app-left"><span class="app-mark cash-mark">₮</span><span><strong>Naqd to‘lov</strong><small>Do‘kondan olish yoki adminga yozib bron qilish</small></span></span><span class="open">›</span></button>
 </div>
 <div class="cash-details" id="cashDetails" hidden><strong>Naqd to‘lovni tanladingiz</strong><p>Do‘kondan naqd to‘lov qilib olishingiz yoki adminga yozib, telefonni bron qilishingiz mumkin.</p><div class="cash-actions"><a class="cash-chat" href="https://t.me/zokirjon2255" target="_blank" rel="noopener">✈ Mening chatimga yozing</a><a class="cash-bot" href="https://t.me/telcomfort_aibot" target="_blank" rel="noopener">🤖 Bot orqali murojaat qiling</a></div></div>
-<p class="muted payment-note">Buyurtma so‘rovi TELCOMFORT’ga yuboriladi. Telefon mavjudligi va to‘lov admin tomonidan tasdiqlangach, buyurtma tasdiqlanadi.</p><input id="receiptInput" type="file" accept="image/*,.pdf" hidden>
+<p class="muted payment-note">Buyurtma so‘rovi TELCOMFORT’ga yuboriladi. Telefon mavjudligi va to‘lov admin tomonidan tasdiqlangach, buyurtma tasdiqlanadi.</p><input id="receiptInput" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" hidden>
 <div id="receiptStatus" class="payment-help" aria-live="polite">To‘lovdan so‘ng chek rasmini yoki PDF faylini tanlang.</div>
 <button class="btn" id="paymentSubmit" type="button">📎 To‘lov qildim — chekni tanlash</button>
 <p class="muted bot-note">Chek tanlangach xodimga avtomatik yuboriladi. Telegramda «Start»ni bosib, buyurtmangizni ulang.</p></section>
@@ -520,7 +520,7 @@ let selectedBts=null;
 const scrollToStep=el=>{if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth',block:'start'});};
 function resetDeliverySelection(){document.querySelectorAll('input[name="delivery"]').forEach(r=>{r.checked=false;});selectedBts=null;$('street').value='';$('homeAddressWrap').hidden=true;$('paymentStep').hidden=true;}
 function updatePaymentStep(){const hasArea=!!districtSelect.value;const home=deliveryNeedsHome();const addressOk=!home||$('street').value.trim().length>=8;$('paymentStep').hidden=!(hasArea&&!!document.querySelector('input[name="delivery"]:checked')&&addressOk);}
-districtSelect.addEventListener('change',()=>{resetDeliverySelection();if(districtSelect.value){scrollToStep($('deliveryStep'));}else{$('deliveryStep').hidden=true;}});
+districtSelect.addEventListener('change',()=>{resetDeliverySelection();$('deliveryStep').hidden=!districtSelect.value;if(districtSelect.value){scrollToStep($('deliveryStep'));}});
 regionSelect.addEventListener('change',()=>{updateDistrictOptions();resetDeliverySelection();$('deliveryStep').hidden=true;if(regionSelect.value)scrollToStep($('district').closest('.field'));});
 const phoneInput=$('phone');
 function formatUzPhone(value){let d=String(value||'').replace(/\D/g,'');if(d.startsWith('998'))d=d.slice(3);d=d.slice(0,9);let out='+998';if(d.length)out+=' '+d.slice(0,2);if(d.length>2)out+=' '+d.slice(2,5);if(d.length>5)out+=' '+d.slice(5,7);if(d.length>7)out+=' '+d.slice(7,9);return out;}
