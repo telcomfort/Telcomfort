@@ -464,7 +464,7 @@ const $=id=>document.getElementById(id);
 $('productName').textContent=item.name||'Telefon';
 const img=$('productImage');if(item.image){img.src=item.image;img.hidden=false}
 const priceText=String(item.price||'').trim();$('productUsd').textContent=priceText||'Narx aniqlashtiriladi';
-const match=priceText.match(/(?:\$\s*)?(\d+(?:[.,]\d+)?)/);const usd=match?Number(match[1].replace(',','.')):NaN;
+const priceMatch=priceText.match(/(\d[\d\s.,]*)/);const rawPrice=priceMatch?priceMatch[1].replace(/\s/g,''):'';const commaAt=rawPrice.lastIndexOf(','),dotAt=rawPrice.lastIndexOf('.');let normalizedPrice=rawPrice;if(commaAt>=0&&dotAt>=0)normalizedPrice=commaAt>dotAt?rawPrice.replace(/\./g,'').replace(',','.'):rawPrice.replace(/,/g,'');else if(commaAt>=0)normalizedPrice=/,\d{3}$/.test(rawPrice)?rawPrice.replace(/,/g,''):rawPrice.replace(',','.');else if(dotAt>=0&&/\.\d{3}$/.test(rawPrice))normalizedPrice=rawPrice.replace(/\./g,'');const usd=normalizedPrice?Number(normalizedPrice):NaN;
 let USD_RATE=null;
 let ORIGINAL_UZS=null,FINAL_UZS=null,DISCOUNT_UZS=0;
 const formatUZS=n=>Math.round(n).toLocaleString('uz-UZ')+' so‘m';
@@ -522,7 +522,7 @@ function updateDistrictOptions(){
  choices.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;districtSelect.appendChild(option)});
  districtSelect.disabled=!choices.length;
 }
-regionSelect.addEventListener('change',()=>{updateDistrictOptions();$('deliveryStep').hidden=true;$('paymentStep').hidden=true;});
+
 loadUzbekistanLocations();
 const btsBranches=[
 {code:'5009',name:'NAMANGAN',address:"Namangan sh., 6-MKR, G‘alaba ko‘chasi, 2-uy",landmark:"Olmos to‘yxonasi",district:"Namangan shahri",hours:"Du–Sh 09:00–22:00; Yak 09:00–20:00",lat:40.993987,lng:71.620862},
@@ -566,7 +566,7 @@ function renderBtsPoints(){
  ordered.forEach(branch=>{
   const row=document.createElement('label');row.className='bts-point';
   const radio=document.createElement('input');radio.type='radio';radio.name='btsBranch';radio.value=branch.code;radio.checked=selectedBts?.code===branch.code;
-  const info=document.createElement('span');const title=document.createElement('b');title.textContent=branch.name+' · '+branch.code;const desc=document.createElement('small');const km=userGps&&Number.isFinite(branch.lat)?' · '+formatDistance(distanceKm(userGps,branch))+' masofa':'';desc.textContent=branch.address+' · '+branch.landmark+km+' · '+branch.hours;info.append(title,desc);
+  const info=document.createElement('span');const title=document.createElement('b');title.textContent=branch.name+' · '+branch.code;const desc=document.createElement('small');const km=userGps&&Number.isFinite(branch.lat)?' · '+formatDistance(distanceKm(userGps,branch))+' taxminiy masofa':'';desc.textContent=branch.address+' · '+branch.landmark+km+' · '+branch.hours;info.append(title,desc);
   const map=document.createElement('a');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('BTS Express '+branch.code+' '+branch.name+' '+branch.address+' Uzbekistan');map.target='_blank';map.rel='noopener';map.textContent='Xarita';
   radio.addEventListener('change',()=>{selectedBts=branch;$('btsChosenLabel').textContent=branch.name+' — '+branch.address;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+branch.name+' · '+branch.address;updatePaymentStep();});
   row.append(radio,info,map);holder.appendChild(row);
@@ -585,10 +585,10 @@ $('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hi
 regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;if(!$('btsList').hidden)renderBtsPoints()});
 function updatePaymentStep(){const hasArea=!!districtSelect.value;const home=deliveryNeedsHome();$('paymentStep').hidden=!(hasArea&&(home||!!selectedBts));}
 districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints();$('deliveryStep').hidden=!districtSelect.value;$('paymentStep').hidden=true;});
-regionSelect.addEventListener('change',()=>{selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;$('btsList').hidden=true;$('deliveryStep').hidden=true;$('paymentStep').hidden=true;});
+regionSelect.addEventListener('change',()=>{updateDistrictOptions();selectedBts=null;$('btsChosenLabel').textContent='Hozircha tanlanmagan';$('btsSelected').hidden=true;$('btsList').hidden=true;$('deliveryStep').hidden=true;$('paymentStep').hidden=true;});
 
 $('phone').addEventListener('input',()=>{const digits=$('phone').value.replace(/\D/g,'');const valid=/^(?:998)?\d{9}$/.test(digits);$('afterPhone').hidden=!valid;$('deliveryStep').hidden=!valid||!districtSelect.value;$('paymentStep').hidden=true;});
-document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{const home=deliveryNeedsHome();$('homeAddressWrap').hidden=!home;$('btsPicker').hidden=home;if(home){$('btsList').hidden=true;}else if(selectedBts===null){$('btsPicker').hidden=false;}updatePaymentStep();}));
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener('change',()=>{const home=deliveryNeedsHome();$('homeAddressWrap').hidden=!home;$('btsPicker').hidden=home;if(home){$('btsList').hidden=true;}else if(selectedBts===null){$('btsPicker').hidden=false;}updatePaymentStep();if($('paymentStep').hidden===false)$('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});}));
 
 $('copyCard').onclick=async()=>{const number='9860170113100086';try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(number)}else{const field=document.createElement('textarea');field.value=number;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy failed')}$('copyCard').textContent='Nusxalandi ✓';$('copyCard').setAttribute('aria-label','Karta raqami nusxalandi')}catch(e){$('copyCard').textContent='9860 1701 1310 0086';alert('Karta raqamini qo‘lda nusxalang: 9860 1701 1310 0086')}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
