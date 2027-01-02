@@ -78,6 +78,26 @@ async function fetchGeminiChatWithRetry(url: string, init: RequestInit) {
   throw lastError instanceof Error ? lastError : new Error("Gemini xizmatiga ulanib bo‘lmadi.");
 }
 
+// Edge Function bir nechta izolyatorda ishlashi mumkin; bu xotira limiti qo‘shimcha himoya,
+// to‘liq taqsimlangan rate-limit o‘rnini bosmaydi.
+const requestWindows = new Map<string, number[]>();
+function isRateLimited(key: string, limit: number, windowMs: number) {
+  const now = Date.now();
+  const recent = (requestWindows.get(key) || []).filter((time) => now - time < windowMs);
+  if (recent.length >= limit) {
+    requestWindows.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  requestWindows.set(key, recent);
+  if (requestWindows.size > 2000) {
+    for (const [entry, times] of requestWindows) {
+      if (!times.length || now - times[times.length - 1] >= windowMs) requestWindows.delete(entry);
+    }
+  }
+  return false;
+}
+
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin") || "";
 
@@ -122,6 +142,17 @@ Deno.serve(async (request: Request) => {
     body = JSON.parse(rawBody);
   } catch (_error) {
     return sendJson({ error: "So‘rov ma’lumotlarini o‘qib bo‘lmadi." }, 400);
+  }
+
+  const clientIp = request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || "unknown";
+  if (body?.action === "lead-submit" && isRateLimited("lead:" + clientIp, 3, 60_000)) {
+    return sendJson({ error: "Juda ko‘p murojaat yuborildi. Bir daqiqadan keyin qayta urinib ko‘ring." }, 429);
+  }
+  if (body?.action === "chat" && isRateLimited("chat:" + clientIp, 12, 60_000)) {
+    return sendJson({ error: "Savollar juda tez yuborildi. Biroz kutib, qayta urinib ko‘ring." }, 429);
+  }
+  if (!body?.action && isRateLimited("compare:" + clientIp, 6, 60_000)) {
+    return sendJson({ error: "Taqqoslash so‘rovlari limiti tugadi. Bir daqiqadan keyin qayta urinib ko‘ring." }, 429);
   }
 
   if (body?.action === "lead-submit") {
