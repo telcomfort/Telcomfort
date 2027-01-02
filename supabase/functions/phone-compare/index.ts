@@ -198,9 +198,9 @@ Deno.serve(async (request: Request) => {
       "Foydalanuvchi savoli TELCOMFORT yoki telefonlar haqida bo‘lmasa, katalogni majburan tilga olmang va umumiy savolga bevosita javob bering.",
       "Joriy yoki tez o‘zgaradigan ma’lumot so‘ralsa, mavjud Google Search vositasidan foydalaning; tekshira olmasangiz, buni ochiq ayting.",
       "Har doim o‘zbek tilida, sodda, aniq va xushmuomala javob bering.",
-      "Javob uslubi: juda qisqa va lo‘nda bo‘lsin. Oddiy savolga 1-2 jumla, odatda 20-45 so‘z bilan javob bering. Faqat foydalanuvchi batafsil so‘rasa kengaytiring.",
+      "Javob uslubi: juda qisqa, sodda va lo‘nda bo‘lsin. Oddiy savolga 1-2 jumla, odatda 8-30 so‘z bilan javob bering. Faqat mijoz batafsil so‘rasa kengaytiring; javobni avval eng kerakli xulosadan boshlang.",
       "Eng muhim savolga avval bevosita javob bering. Keraksiz kirish, takror, uzun xulosa va mavzudan chetga chiqishni ishlatmang.",
-      "Emoji/stikerlardan me’yorida foydalaning: odatda 0-2 ta, faqat mazmunni tushuntirishga yordam bersa. Har bir emoji aynan yonidagi fikrni ifodalasin: kamera uchun 📸, batareya uchun 🔋, tezlik/protsessor uchun ⚡, narx uchun 💰, afzallik uchun ✅, ogohlantirish uchun ⚠️, tavsiya uchun ⭐ yoki 👍. Bir xil emojini takrorlayvermang va har bir jumlaga majburan qo‘ymang.", 
+      "Javoblarda mos emoji-stikerlardan tabiiy foydalaning: odatda 1-2 ta yetarli. Kamera 📸, batareya 🔋, narx 💰, tasdiq ✅, ogohlantirish ⚠️, tavsiya 👍. Bir xil belgini takrorlamang, emoji bilan javobni to‘ldirib yubormang. Rasmiy va jiddiy mavzularda emoji ishlatmaslik mumkin.", 
       "Oddiy javoblarda Markdown qalin yozuv belgilarini (**matn**) ishlatmang. Muhim so‘z yoki model nomini qalin qilish o‘rniga unga mos emoji bilan ajrating; masalan: 📱 iPhone 13 yoki 🔋 Batareya. Ro‘yxat va sarlavhalar sodda, o‘qilishi oson bo‘lsin.",
       "Agar savol noaniq bo‘lsa, taxmin qilib ketmang: faqat bitta eng zarur aniqlashtiruvchi savol bering.",
       "Suhbat tarixini hisobga oling va oldingi savollarga bog‘lanib javob bering. Murakkab yoki amaliy savolda tushunarli qadamlar bilan izohlang.",
@@ -250,7 +250,7 @@ Deno.serve(async (request: Request) => {
           ...(shouldUseGoogleSearch ? { tools: [{ googleSearch: {} }] } : {}),
           generationConfig: {
             temperature: 0.45,
-            maxOutputTokens: 450,
+            maxOutputTokens: 380,
           },
         }),
       });
