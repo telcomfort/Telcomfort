@@ -850,7 +850,7 @@ async function loadProducts(){
     let timeoutId=0;
      try{
       result=await Promise.race([
-       db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls,created_at',{count:'exact'}).eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,9),
+       db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls,created_at',{count:'exact'}).eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(0,999),
        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('20 soniyada javob kelmadi')),20000)})
       ]);
      }finally{clearTimeout(timeoutId)}
@@ -869,7 +869,15 @@ $('count').textContent='Katalog vaqtincha yuklanmadi';
  }
  tcCatalogLoaded=true;
  allProducts=result.data||[];
- tcProductsTotal=Number(result.count??allProducts.length);tcProductsHasMore=allProducts.length<tcProductsTotal;visibleProductLimit=10;
+ tcProductsTotal=Number(result.count??allProducts.length);
+ // Kategoriyalar butun katalog bo‘yicha ishlashi uchun barcha faol telefonlar ma’lumotini oldindan yuklaymiz; ekranda baribir 10 tadan ko‘rsatiladi.
+ for(let offset=allProducts.length;offset<tcProductsTotal;offset+=1000){
+  const {data:nextPage,error:pageError}=await db.from('products').select('id,name,category,storage,sim_esim,battery,box_status,color,region,price,condition,description,imei,image_url,image_urls,created_at').eq('is_active',true).is('sold_at',null).order('created_at',{ascending:false}).range(offset,Math.min(offset+999,tcProductsTotal-1));
+  if(pageError)throw pageError;
+  if(!nextPage?.length)break;
+  allProducts.push(...nextPage);
+ }
+ tcProductsHasMore=allProducts.length<tcProductsTotal;visibleProductLimit=10;
  $('count').textContent=tcProductsTotal+' ta mahsulot';
  const mismatch=false;
  let diagnostic=$('catalogDiagnostic');if(diagnostic)diagnostic.remove();
