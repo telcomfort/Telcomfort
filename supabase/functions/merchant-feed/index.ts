@@ -59,14 +59,28 @@ function parsePrice(value: unknown): { amount: string; currency: string } | null
   const raw = clean(value, 80);
   const match = raw.match(/[0-9][0-9\s,.]*/);
   if (!match) return null;
-  const digits = match[0].replace(/[^0-9]/g, "");
-  if (!digits) return null;
-  const amount = Number(digits);
-  if (!Number.isSafeInteger(amount) || amount <= 0) return null;
+
+  // Kasr qiymatlarni saqlaymiz; 3 xonali oxirgi guruh minglik hisoblanadi.
+  const token = match[0].trim().replace(/\s+/g, "");
+  const lastDot = token.lastIndexOf(".");
+  const lastComma = token.lastIndexOf(",");
+  const separator = Math.max(lastDot, lastComma);
+  let normalized = token;
+
+  if (separator >= 0) {
+    const fractionLength = token.length - separator - 1;
+    if (fractionLength > 0 && fractionLength <= 2) {
+      normalized = token.slice(0, separator).replace(/[.,]/g, "") + "." + token.slice(separator + 1);
+    } else {
+      normalized = token.replace(/[.,]/g, "");
+    }
+  }
+
+  const amount = Number(normalized);
+  if (!Number.isFinite(amount) || amount <= 0 || !Number.isSafeInteger(Math.round(amount * 100))) return null;
   const currency = /\b(uzs|so['’ʻ]?m|sum|сум)\b/i.test(raw) ? "UZS" : "USD";
   return { amount: amount.toFixed(2), currency };
 }
-
 function productXml(product: any): string | null {
   const condition = googleCondition(product.condition);
   const price = parsePrice(product.price);
