@@ -1420,7 +1420,8 @@ async function tcAdvisorSubmit(value){
    const shortModel=/^\s*(?:[1-9]|1[0-9])\s*(?:kerak|bormi|bor|qidir|top|ber)?\s*$/.test(text);
    return hasSamsungSeries||hasVariant||shortModel||(hasBrand&&hasModelNumber);
   };
-  const previousModelQuestion=[...tcAdvisorHistory.slice(0,-1)].reverse().filter(m=>m.role==='user').map(m=>m.text).find(hasSpecificPhoneModel)||'';
+  const startsNewBrandSearch=/\b(iphone|ip|айфон|samsung|самсунг|galaxy|xiaomi|redmi|poco)\b/i.test(q)&&!hasSpecificPhoneModel(q);
+  const previousModelQuestion=startsNewBrandSearch?'':([...tcAdvisorHistory.slice(0,-1)].reverse().filter(m=>m.role==='user').map(m=>m.text).find(hasSpecificPhoneModel)||'');
   const catalogSearchText=hasSpecificPhoneModel(q)?q:(previousModelQuestion||q);
   const rankModelSegment=segment=>{
    const tokens=segment.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
