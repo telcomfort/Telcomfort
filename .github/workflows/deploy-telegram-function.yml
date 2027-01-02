@@ -10,6 +10,8 @@ on:
       - "supabase/functions/valuation-portal/**"
       - "supabase/functions/phone-compare/**"
       - "supabase/functions/order-notify/**"
+      - "supabase/functions/order-receipt/**"
+      - "supabase/migrations/20270102_order_receipts.sql"
       - "supabase/migrations/20261229_telcomfort_order_telegram.sql"
       - "supabase/config.toml"
       - "supabase/migrations/20261226_valuation_phone_details.sql"
@@ -174,6 +176,17 @@ jobs:
           curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
       - name: Deploy TELCOMFORT order notifier
         run: supabase functions deploy order-notify --project-ref ekkvjkuzhkrqtodpywmi --yes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - name: Apply payment receipt tracking migration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          SQL="$(cat supabase/migrations/20270102_order_receipts.sql)"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+          curl --fail-with-body --silent --show-error --request POST --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" --header "Content-Type: application/json" --data "$BODY"
+      - name: Deploy TELCOMFORT receipt forwarder
+        run: supabase functions deploy order-receipt --project-ref ekkvjkuzhkrqtodpywmi --no-verify-jwt --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       - name: Deploy Telegram catalog assistant
