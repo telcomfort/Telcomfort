@@ -41,7 +41,7 @@
 <button type="button" class="admin-tile" data-page="orders"><span>📦</span><b>Buyurtmalar</b></button>
 <button type="button" class="admin-tile" data-page="valuation"><span>♻️</span><b>Baholash</b></button>
 </div></section><section class="admin-page hidden" id="page-valuation"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><div class="row"><h2>Telefon baholash so‘rovlari</h2><button class="btn" id="refreshValuations" type="button">Yangilash</button></div><p class="muted">Mijoz yuborgan ma’lumot va rasmlarni ko‘ring. Taxminiy narx oralig‘ini kiriting; yakuniy narx telefon ko‘zdan kechirilgandan keyin belgilanadi.</p><div id="valuations" class="muted">So‘rovlar yuklanmoqda...</div></div></section><section class="admin-page hidden" id="page-orders"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><div class="row"><h2>Buyurtmalar va yetkazib berish</h2><button class="btn" id="refreshOrders" type="button">Yangilash</button></div><p class="muted">Mijoz to‘lov qilganini shu yerda tasdiqlang. Keyin yuk qaysi bosqichda bo‘lsa, o‘sha tugmani bosing. Mijoz kuzatuv havolasida o‘zgarishni ko‘radi.</p><div id="orders" class="muted">Buyurtmalar yuklanmoqda...</div></div></section><section class="admin-page hidden" id="page-analytics"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card analytics-card"><div class="row analytics-head"><button class="analytics-toggle" id="analyticsToggle" type="button" aria-expanded="false" aria-controls="analyticsBody"><span>Sayt statistikasi</span><span id="analyticsArrow">＋</span></button><button class="btn" id="refreshAnalytics" type="button">Yangilash</button></div><div id="analyticsBody" class="analytics-body hidden"><p class="muted">Tashriflar va telefon ko‘rilishlari. Bitta qurilma 30 daqiqada bir marta tashrif sifatida qayd etiladi.</p><div id="analyticsStats" class="muted">Statistika yuklanmoqda...</div><h3>Eng ko‘p ko‘rilgan telefonlar</h3><div id="topProducts" class="muted">Yuklanmoqda...<div style="margin-top:18px"><button class="admin-tile" id="connectTelegramBot" type="button"><span>🤖</span><b>Telegram yordamchini ulash</b><small>@telcomfort_aibot botini ishga tushirish</small></button></div></div></div></section><section class="admin-page hidden" id="page-add"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><div class="row"><h2>Mahsulot qo‘shish</h2></div><form id="productForm"><input id="editId" type="hidden"><p id="editMode" class="muted hidden">Mahsulot tahrirlanmoqda. Mavjud media saqlanadi. <button class="btn red" type="button" id="cancelEdit">Bekor qilish</button></p><div class="row"><div><label>Telefon modeli *</label><input id="name" required value="iPhone 13 Pro"></div><div><label>IMEI oxirgi 4 raqami</label><input id="imei" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="Masalan: 6789"></div></div><p id="imeiDuplicateMsg" class="muted hidden" style="color:#ff6677;margin-top:-8px">⚠️ Bu IMEI avval qo‘shilgan. Yana qo‘shishingiz mumkin.</p><div class="row"><div><label>Toifa</label><select id="category" class="tc-native-choice" aria-hidden="true" tabindex="-1"><option>iPhone</option><option>Samsung</option><option>Xiaomi</option><option>Boshqa</option></select><div class="tc-category-choice" data-select-id="category"><div class="tc-choice-buttons"><button type="button" data-value="iPhone" aria-pressed="true">I</button><button type="button" data-value="Samsung" aria-pressed="false">S</button><button type="button" data-value="Xiaomi" aria-pressed="false">X</button><button type="button" data-value="Boshqa" aria-pressed="false">B</button></div></div></div><div><label>🧠 Xotira</label><input id="storage" type="hidden" value="128GB"><div class="storage-wheel-wrap"><div class="storage-wheel" id="storageWheel" tabindex="0" aria-label="Xotira hajmini tanlang"><div class="storage-wheel-list" id="storageWheelList"></div></div><div class="storage-wheel-center"></div></div></div></div><div class="row"><div id="ramField" class="hidden"><label>⚡ Operativ xotira (RAM)</label><select id="ram"><option value="">Tanlang</option><option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB</option><option>12GB</option><option>16GB</option></select></div></div><div class="row"><div><label>📶 SIM karta</label><select id="sim_esim" class="tc-native-choice" required aria-hidden="true" tabindex="-1"><option value="1">1</option><option value="2" selected>2</option></select><div class="tc-admin-choice" data-select-id="sim_esim"><button type="button" data-value="1" aria-pressed="false">1 ta</button><button type="button" data-value="2" aria-pressed="true">2 ta</button></div></div><div><label>🔋 Batareya quvvati</label><input id="battery" value="95%" placeholder="Masalan: 95%"></div></div><div class="row"><div><label>📦 Karobka</label><select id="box_status" class="tc-native-choice" aria-hidden="true" tabindex="-1"><option>Bor</option><option value="Yo‘q" selected>Yo‘q</option></select><div class="tc-admin-choice" data-select-id="box_status"><button type="button" data-value="Bor" aria-pressed="false">Bor</button><button type="button" data-value="Yo‘q" aria-pressed="true">Yo‘q</button></div></div><div><label>🎨 Rang</label><input id="color" placeholder="Ko‘k"></div></div><div class="row"><div><label>🌍 Region</label><input id="region" value="LL/A"></div><div><label>✨ Holati</label><select id="condition"><option selected>Ideal</option><option>Yangi</option><option>O‘rta</option><option>Urilib qolgan</option></select></div></div><div class="row compact-form-row"><div><label>🤝 Narxi ($)</label><input id="price" required placeholder="$399"></div><div><label>Qo‘shimcha tavsif</label><textarea id="description" placeholder="Face ID, True Tone va boshqa tekshirilgan ma’lumotlar"></textarea></div></div><div class="row compact-form-row upload-save-row"><div><label>Rasm / video</label><input id="photo" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple></div><div class="save-column"><label>Saqlash</label><button class="btn" id="saveBtn" type="submit">Mahsulotni saqlash</button></div></div><p id="formMsg" class="muted"></p></form></div>
-</section><section class="admin-page hidden" id="page-items"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><h2 id="itemsTitle">Mahsulotlar</h2><p class="muted" id="itemsDescription">Sotuvdagi telefonlar. Kerakli telefonni tahrirlash yoki sotilgan deb belgilash mumkin.</p><input id="adminSearch" type="search" placeholder="Model yoki IMEI oxirgi 4 raqamini qidiring..." autocomplete="off"><button class="btn" id="bulkOptimizeBtn" type="button" style="margin-top:10px;width:100%">📷 Barcha telefon rasmlarini siqish</button><p class="muted" id="bulkOptimizeMsg">Asl rasmlar o‘chirilmaydi. Siqilgan nusxalar yangi manzilga saqlanadi.</p><div id="items" class="muted">Yuklanmoqda...</div></div></section></section>
+</section><section class="admin-page hidden" id="page-items"><button class="back-menu" type="button" data-back>← Menyuga qaytish</button><div class="card"><h2 id="itemsTitle">Mahsulotlar</h2><p class="muted" id="itemsDescription">Sotuvdagi telefonlar. Kerakli telefonni tahrirlash yoki sotilgan deb belgilash mumkin.</p><input id="adminSearch" type="search" placeholder="Model yoki IMEI oxirgi 4 raqamini qidiring..." autocomplete="off"><button class="btn" id="bulkOptimizeBtn" type="button" style="margin-top:10px;width:100%">📷 Rasmlarni serverda siqish</button><p class="muted" id="bulkOptimizeMsg">Server fon rejimida ishlaydi. Sahifadan chiqishingiz mumkin; asl rasmlar o‘chirilmaydi.</p><div id="items" class="muted">Yuklanmoqda...</div></div></section></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL='https://ekkvjkuzhkrqtodpywmi.supabase.co';
@@ -127,94 +127,66 @@ async function loadItems(){let data=[];let offset=0;const pageSize=500;while(tru
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function optimizeImage(file){if(!file.type.startsWith('image/')||file.type==='image/gif'||file.type==='image/svg+xml')return file;try{const bitmap=await createImageBitmap(file);if(bitmap.width<100||bitmap.height<100){console.warn('Google Merchant uchun rasm kamida 100×100 px bo‘lishi kerak:',file.name,bitmap.width,bitmap.height);bitmap.close?.();return file}const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));const width=Math.max(100,Math.round(bitmap.width*scale)),height=Math.max(100,Math.round(bitmap.height*scale));const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx){bitmap.close?.();return file}ctx.drawImage(bitmap,0,0,width,height);bitmap.close?.();let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.80));if(!blob)return file;if(blob.size>2*1024*1024){const smaller=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.68));if(smaller&&smaller.size<blob.size)blob=smaller}if(blob.size>=file.size)return file;const base=file.name.replace(/\.[^.]+$/,'')||'telcomfort-rasm';return new File([blob],base+'.webp',{type:'image/webp',lastModified:Date.now()})}catch(e){console.warn('Rasmni siqib bo‘lmadi, asl fayl yuboriladi:',e);return file}}
 function normalizeMerchantTitle(value){let s=String(value||'').trim().replace(/\s+/g,' ');const letters=s.replace(/[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ]/g,'');if(letters&&letters===letters.toUpperCase()&&letters!==letters.toLowerCase()){s=s.toLowerCase().replace(/(^|[\s-])([a-zа-яёўқғҳ])/g,(_,sep,ch)=>sep+ch.toUpperCase());s=s.replace(/\bIphone\b/gi,'iPhone').replace(/\bSamsung\b/gi,'Samsung').replace(/\bRedmi\b/gi,'Redmi').replace(/\bXiaomi\b/gi,'Xiaomi').replace(/\bGalaxy\b/gi,'Galaxy').replace(/\bPro\b/g,'Pro').replace(/\bMax\b/g,'Max').replace(/\bPlus\b/g,'Plus').replace(/\bUltra\b/g,'Ultra').replace(/\b5g\b/gi,'5G')}return s}
+let imageJobPollTimer = null;
+async function showBackgroundImageJob(jobId) {
+  const msg = $('bulkOptimizeMsg');
+  const btn = $('bulkOptimizeBtn');
+  if (imageJobPollTimer) clearTimeout(imageJobPollTimer);
+  const poll = async () => {
+    const { data: job, error } = await db.from('product_image_jobs')
+      .select('id,status,cursor,total,updated_count,skipped_count,failed_count,last_error')
+      .eq('id', jobId).maybeSingle();
+    if (error || !job) {
+      msg.textContent = 'Vazifa holatini olishda xato: ' + (error?.message || 'vazifa topilmadi');
+      btn.disabled = false;
+      return;
+    }
+    msg.textContent = 'Serverda bajarilmoqda: ' + job.cursor + ' / ' + job.total +
+      ' ta telefon · yangilandi: ' + job.updated_count +
+      ' · o‘tkazildi: ' + job.skipped_count + ' · xato: ' + job.failed_count +
+      '. Sahifadan chiqishingiz mumkin.';
+    if (job.status === 'completed') {
+      msg.textContent = 'Tugadi. Serverda tekshirildi: ' + job.total +
+        ' ta telefon · yangilandi: ' + job.updated_count +
+        ' · o‘tkazildi: ' + job.skipped_count + ' · xato: ' + job.failed_count +
+        '. Asl rasmlar o‘chirilmagan.';
+      btn.disabled = false;
+      return;
+    }
+    if (job.status === 'failed') {
+      msg.textContent = 'Serverdagi vazifa xatosi: ' + (job.last_error || 'noma’lum xato');
+      btn.disabled = false;
+      return;
+    }
+    imageJobPollTimer = setTimeout(poll, 5000);
+  };
+  await poll();
+}
 async function optimizeExistingProductImages() {
   const btn = $('bulkOptimizeBtn');
   const msg = $('bulkOptimizeMsg');
-  if (!confirm('Barcha telefonlar va sotilganlar arxividagi rasmlar tekshirilsinmi? Asl rasmlar o‘chirilmaydi.')) return;
+  if (!confirm('Rasmlarni serverda fon rejimida siqishni boshlaymizmi? Sahifadan chiqishingiz mumkin. Asl rasmlar o‘chirilmaydi.')) return;
   btn.disabled = true;
-  let done = 0, skipped = 0, failed = 0;
+  msg.textContent = 'Serverdagi vazifa tekshirilmoqda...';
   try {
-    msg.textContent = 'Telefonlar ro‘yxati olinmoqda...';
-    let products = [];
-    const pageSize = 500;
-    for (let offset = 0; ; offset += pageSize) {
-      const { data: page, error } = await db.from('products')
-        .select('id,name,image_urls,image_url')
-        .order('created_at', { ascending: true })
-        .range(offset, offset + pageSize - 1);
-      if (error) throw error;
-      products = products.concat(page || []);
-      if (!page || page.length < pageSize) break;
+    const { data: active, error: activeError } = await db.from('product_image_jobs')
+      .select('id,status').in('status', ['queued','running'])
+      .order('created_at', { ascending: true }).limit(1);
+    if (activeError) throw activeError;
+    let job = active?.[0];
+    if (!job) {
+      const { data: userData, error: userError } = await db.auth.getUser();
+      if (userError || !userData?.user) throw userError || new Error('Admin hisobi topilmadi');
+      const { data: created, error: createError } = await db.from('product_image_jobs')
+        .insert({ created_by: userData.user.id, status: 'queued' })
+        .select('id,status').single();
+      if (createError) throw createError;
+      job = created;
     }
-    const cache = new Map();
-    for (let pi = 0; pi < products.length; pi++) {
-      const p = products[pi];
-      const normalizedName = normalizeMerchantTitle(p.name);
-      let nameChanged = normalizedName !== p.name;
-      const urls = Array.isArray(p.image_urls) && p.image_urls.length
-        ? p.image_urls : (p.image_url ? [p.image_url] : []);
-      let changed = false;
-      const next = [];
-      for (const url of urls) {
-        try {
-          if (!url || !url.includes('/storage/v1/object/public/product-images/')) {
-            next.push(url);
-            skipped++;
-            continue;
-          }
-          if (cache.has(url)) {
-            const cached = await cache.get(url);
-            next.push(cached);
-            if (cached !== url) changed = true;
-            continue;
-          }
-          const task = (async () => {
-            const response = await fetch(url);
-            if (!response.ok) throw new Error('Rasmni yuklab bo‘lmadi: HTTP ' + response.status);
-            const blob = await response.blob();
-            if (!blob.type.startsWith('image/') || blob.type === 'image/gif' || blob.type === 'image/svg+xml') return url;
-            const originalName = decodeURIComponent(url.split('/').pop().split('?')[0] || 'telcomfort-rasm');
-            const source = new File([blob], originalName, { type: blob.type });
-            const optimized = await optimizeImage(source);
-            if (optimized === source || optimized.size >= source.size) return url;
-            const path = 'optimized/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.webp';
-            const { error: uploadError } = await db.storage.from('product-images').upload(path, optimized, {
-              upsert: false, contentType: 'image/webp', cacheControl: '31536000'
-            });
-            if (uploadError) throw uploadError;
-            return db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-          })();
-          cache.set(url, task);
-          const result = await task;
-          next.push(result);
-          if (result !== url) changed = true;
-          else skipped++;
-        } catch (e) {
-          failed++;
-          next.push(url);
-          console.warn('Rasm siqilmadi:', url, e);
-        }
-      }
-      if (changed || nameChanged) {
-        const updatePayload = {};
-        if (changed) { updatePayload.image_urls = next; updatePayload.image_url = next[0] || null; }
-        if (nameChanged) updatePayload.name = normalizedName;
-        const { error: updateError } = await db.from('products')
-          .update(updatePayload)
-          .eq('id', p.id);
-        if (updateError) {
-          failed++;
-          console.error('Telefon yozuvi yangilanmadi:', p.name, updateError);
-        } else {
-          done++;
-        }
-      }
-      msg.textContent = (pi + 1) + ' / ' + products.length + ' ta telefon tekshirildi · yangilandi: ' + done + ' · o‘tkazildi: ' + skipped + ' · xato: ' + failed;
-    }
-    msg.textContent = 'Tugadi. Telefonlar: ' + products.length + ' · rasmlari yangilangan: ' + done + ' · o‘tkazilgan: ' + skipped + ' · xato: ' + failed + '. Asl fayllar saqlanib qoldi.';
+    msg.textContent = 'Vazifa serverga yuborildi. Sahifadan chiqishingiz mumkin; server jarayonni davom ettiradi.';
+    await showBackgroundImageJob(job.id);
   } catch (e) {
-    msg.textContent = 'Xatolik: ' + e.message;
-  } finally {
+    msg.textContent = 'Vazifani boshlashda xato: ' + (e?.message || String(e));
     btn.disabled = false;
   }
 }
