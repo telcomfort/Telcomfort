@@ -215,21 +215,21 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 <section class="card warranty-card"><button class="warranty" id="warrantyToggle" type="button" aria-expanded="false">＋ 30 kunlik kafolat haqida</button><div class="warranty-content" id="warrantyContent" hidden>Har bir xarid qilingan telefonga <b>30 kunlik TELCOMFORT do‘kon kafolati</b> beriladi. Nosozlik yuzaga kelsa, telefon tekshirilib, kafolat shartlari va amaldagi qonunchilik asosida yechim taklif qilinadi. <a href="./return-policy/" class="warranty-link">Kafolat shartlari bilan tanishish</a>.</div></section>
 
 <details class="card customer-details" open>
-<summary class="customer-summary"><span class="step-mark">1</span><span class="summary-copy"><strong>Xaridor ma’lumotlari</strong><small>Buyurtma va yetkazib berish uchun kerak</small></span><span class="summary-state">Tahrirlash <b>⌄</b></span></summary>
+<summary class="customer-summary"><span class="step-mark">2</span><span class="summary-copy"><strong>Xaridor ma’lumotlari</strong><small>Buyurtma va yetkazib berish uchun kerak</small></span><span class="summary-state">Tahrirlash <b>⌄</b></span></summary>
 <form id="orderForm">
-<div class="form-intro"><strong>Qabul qiluvchi ma’lumotlari</strong><small>* bilan belgilangan maydonlar majburiy</small></div>
+<div class="delivery-heading"><span class="step-mark step-mark-small">1</span><div><strong>Yetkazib berish usuli</strong><small>O‘zingizga qulay variantni tanlang</small></div></div>
+<div class="delivery-options">
+<label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS bo‘limidan olish</b><small>O‘zbekiston bo‘ylab BTS bo‘limidan olib ketish. TELCOMFORT yetkazib berish xarajatini qoplaydi.</small><i>Bepul</i></span></label>
+<label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>BTS kuryeri manzilingizga olib boradi. Qo‘shimcha narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
+</div>
+<div class="notice delivery-notice"><b>Yetkazib berish haqida</b><br>BTS narxi va muddati manzilga qarab aniqlanadi. Tasdiqlanmagan narx ko‘rsatilmaydi.</div>
+<div class="form-intro" style="margin-top:17px"><strong>Qabul qiluvchi ma’lumotlari</strong><small>* bilan belgilangan maydonlar majburiy</small></div>
 <div class="field field-wide"><label for="phone">Telefon raqamingiz <em>*</em></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required><small class="field-hint">Buyurtma holati bo‘yicha siz bilan shu raqam orqali bog‘lanamiz.</small></div>
 <div class="field-grid">
 <div class="field"><label for="region">Viloyat <em>*</em></label><select id="region" autocomplete="address-level1" required><option value="">Viloyatni tanlang</option><option>Qoraqalpog‘iston Respublikasi</option><option>Toshkent shahri</option><option>Toshkent viloyati</option><option>Andijon viloyati</option><option>Namangan viloyati</option><option>Farg‘ona viloyati</option><option>Sirdaryo viloyati</option><option>Jizzax viloyati</option><option>Samarqand viloyati</option><option>Buxoro viloyati</option><option>Navoiy viloyati</option><option>Qashqadaryo viloyati</option><option>Surxondaryo viloyati</option><option>Xorazm viloyati</option></select></div>
 <div class="field"><label for="district">Shahar yoki tuman <em>*</em></label><select id="district" autocomplete="address-level2" required disabled><option value="">Avval viloyatni tanlang</option></select></div>
 </div>
 <div class="field field-wide"><label for="street">Ko‘cha va uy manzili <em>*</em></label><input id="street" autocomplete="street-address" required placeholder="Masalan: Amir Temur ko‘chasi, 12-uy"></div>
-<div class="delivery-heading"><span class="step-mark step-mark-small">2</span><div><strong>Yetkazib berish usuli</strong><small>O‘zingizga qulay variantni tanlang</small></div></div>
-<div class="delivery-options">
-<label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS bo‘limidan olish</b><small>O‘zbekiston bo‘ylab BTS bo‘limidan olib ketish. TELCOMFORT yetkazib berish xarajatini qoplaydi.</small><i>Bepul</i></span></label>
-<label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>BTS kuryeri manzilingizga olib boradi. Qo‘shimcha narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
-</div>
-<div class="notice delivery-notice"><b>Yetkazib berish haqida</b><br>BTS narxi va muddati manzilga qarab aniqlanadi. Tasdiqlanmagan narx ko‘rsatilmaydi.</div>
 <div class="privacy-note">🔒 Ma’lumotlaringiz faqat buyurtmani rasmiylashtirish va siz bilan bog‘lanish uchun ishlatiladi.</div>
 <div class="error" id="formError" role="alert">Iltimos, barcha majburiy maydonlarni to‘ldiring va manzilni tekshiring.</div>
 </form></details>
