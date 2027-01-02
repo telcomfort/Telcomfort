@@ -1249,16 +1249,29 @@ $('requestForm').onsubmit=e=>{e.preventDefault();const model=$('requestModel').v
 // TELCOMFORT bepul katalog maslahatchisi — tashqi AI/API ishlatmaydi.
 const tcAdvisor=$('tcAdvisor'),tcAdvisorBody=$('tcAdvisorBody'),tcAdvisorInput=$('tcAdvisorInput'),tcAdvisorResults=$('tcAdvisorResults');
 const tcAdvisorLaunch=$('tcAdvisorLaunch'),tcModelSearch=$('search');
+ let tcAdvisorCloseTimer=null,tcAdvisorCloseFinish=null;
  function tcOpenAdvisor(){
+  if(tcAdvisorCloseTimer){clearTimeout(tcAdvisorCloseTimer);tcAdvisorCloseTimer=null;}
+  if(tcAdvisorCloseFinish){tcAdvisor.removeEventListener('animationend',tcAdvisorCloseFinish);tcAdvisorCloseFinish=null;}
   tcAdvisor.classList.remove('tc-closing');tcAdvisor.hidden=false;
   tcAdvisor.classList.remove('tc-opening');void tcAdvisor.offsetWidth;tcAdvisor.classList.add('tc-opening');
   tcSyncAdvisorViewport();
  }
  function tcCloseAdvisor(){
   if(tcAdvisor.hidden)return;
+  if(tcAdvisorCloseTimer){clearTimeout(tcAdvisorCloseTimer);tcAdvisorCloseTimer=null;}
+  if(tcAdvisorCloseFinish)tcAdvisor.removeEventListener('animationend',tcAdvisorCloseFinish);
   tcAdvisor.classList.remove('tc-opening');tcAdvisor.classList.add('tc-closing');
-  const finish=e=>{if(e&&e.target!==tcAdvisor)return;tcAdvisor.hidden=true;tcAdvisor.classList.remove('tc-closing');tcAdvisor.removeEventListener('animationend',finish)};
-  tcAdvisor.addEventListener('animationend',finish);setTimeout(()=>finish(),230);
+  const finish=e=>{
+   if(e&&e.target!==tcAdvisor)return;
+   if(tcAdvisorCloseFinish!==finish)return;
+   tcAdvisor.hidden=true;tcAdvisor.classList.remove('tc-closing');
+   tcAdvisor.removeEventListener('animationend',finish);tcAdvisorCloseFinish=null;
+   if(tcAdvisorCloseTimer){clearTimeout(tcAdvisorCloseTimer);tcAdvisorCloseTimer=null;}
+  };
+  tcAdvisorCloseFinish=finish;
+  tcAdvisor.addEventListener('animationend',finish);
+  tcAdvisorCloseTimer=setTimeout(()=>finish(),230);
  }
  // Mobil klaviatura ochilganda Gemini oynasini ko‘rinib turgan ekran balandligiga moslash.
  function tcSyncAdvisorViewport(){
