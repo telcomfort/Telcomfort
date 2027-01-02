@@ -1381,7 +1381,7 @@ async function tcAdvisorSubmit(value){
    return;
   }
   const conversationText=tcAdvisorHistory.map(m=>m.text).join(' ').toLocaleLowerCase('uz');
-  const needsCatalog=/telefon|iphone|\\bip\\b|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model|buyurtma|buyurmoq|zakaz|sotib ol|olmoqchiman|olaman|xarid|kerak bo‘ladi/.test(conversationText);
+  const needsCatalog=/telefon|iphone|\bip\b|айфон|samsung|самсунг|xiaomi|redmi|poco|narx|budjet|batare|xotira|model|buyurtma|buyurmoq|zakaz|sotib ol|olmoqchiman|olaman|xarid|kerak bo‘ladi/.test(conversationText);
   let liveCatalog=allProducts.filter(p=>p&&p.id&&p.name&&!p.sold_at);
   if(needsCatalog){
    // Har bir telefon savolidan oldin katalogni Supabase'dan yangilaymiz.
