@@ -389,7 +389,7 @@ input:focus,select:focus{border-color:#6da9e7!important;outline:0;box-shadow:0 0
 @media(max-width:360px){.bank-apps{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head><body><main class="wrap">
-<div class="top"><div class="logo">TEL<span>COMFORT</span></div><a class="back" href="./">← Katalogga qaytish</a></div>
+<div class="top"><div class="logo">TEL<span>COMFORT</span></div><a class="back" id="backToCatalog" href="./">← Katalogga qaytish</a></div>
 <h2 style="font-size:22px;margin:8px 0">Buyurtmani rasmiylashtirish</h2><p class="muted">Ma’lumotlarni kiriting. To‘lovdan oldin savolingiz bo‘lsa, TELCOMFORT bilan bevosita bog‘laning.</p>
 <section class="card product"><img id="productImage" alt="Telefon rasmi" hidden><div><h1 id="productName">Telefon</h1><div class="price" id="productUsd">—</div><div class="uzs" id="productUzs">So‘mda hisoblanmoqda…</div><div class="bonus-line" aria-live="polite"><span>🎁 Sizning bonusingiz</span><b id="discountTotal">—</b></div><span id="originalTotal" hidden>—</span><span id="finalTotal" hidden>—</span><div class="rate" id="rateText">Ipak Yo‘li Banki kursi</div></div></section>
 <section class="card warranty-card"><button class="warranty" id="warrantyToggle" type="button" aria-expanded="false">＋ 30 kunlik kafolat haqida</button><div class="warranty-content" id="warrantyContent" hidden>Har bir xarid qilingan telefonga <b>30 kunlik TELCOMFORT do‘kon kafolati</b> beriladi. Nosozlik yuzaga kelsa, telefon tekshirilib, kafolat shartlari va amaldagi qonunchilik asosida yechim taklif qilinadi. <a href="./return-policy/" class="warranty-link">Kafolat shartlari bilan tanishish</a>.</div></section>
@@ -461,6 +461,7 @@ const SUPABASE_KEY='sb_publishable_3SpeOaCvyGuwUQCIYinyMA_cgeBk1q1';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const params=new URLSearchParams(location.search);let item={};try{item=JSON.parse(params.get('item')||'{}')}catch(e){}
 const $=id=>document.getElementById(id);
+$('backToCatalog').addEventListener('click',event=>{try{if(window.parent!==window&&typeof window.parent.tcCloseCheckout==='function'){event.preventDefault();window.parent.tcCloseCheckout();}}catch(e){}});
 $('productName').textContent=item.name||'Telefon';
 const img=$('productImage');if(item.image){img.src=item.image;img.hidden=false}
 const priceText=String(item.price||'').trim();$('productUsd').textContent=priceText||'Narx aniqlashtiriladi';
