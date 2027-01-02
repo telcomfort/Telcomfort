@@ -1421,7 +1421,7 @@ async function tcAdvisorSubmit(value){
    return hasSamsungSeries||hasVariant||shortModel||(hasBrand&&hasModelNumber);
   };
   const previousModelQuestion=[...tcAdvisorHistory.slice(0,-1)].reverse().filter(m=>m.role==='user').map(m=>m.text).find(hasSpecificPhoneModel)||'';
-  const catalogSearchText=hasSpecificPhoneModel(q)?q:(previousModelQuestion?(previousModelQuestion+' '+q):q);
+  const catalogSearchText=hasSpecificPhoneModel(q)?q:(previousModelQuestion||q);
   const rankModelSegment=segment=>{
    const tokens=segment.split(' ').filter(t=>t.length>1&&!stopPhoneWords.has(t));
    if(!tokens.length)return [];
@@ -1449,7 +1449,7 @@ async function tcAdvisorSubmit(value){
   const uniqueMatches=[...new Map(modelMatches.map(x=>[String(x.p.id),x])).values()]
    .sort((a,b)=>b.score-a.score);
   const asksSpecificModel=hasSpecificPhoneModel(catalogSearchText);
-  const catalogQuery=String(catalogSearchText||'').toLocaleLowerCase('uz');
+  const catalogQuery=String((previousModelQuestion&&!hasSpecificPhoneModel(q)?previousModelQuestion+' '+q:catalogSearchText)||'').toLocaleLowerCase('uz');
   const wantsIphone=/iphone|\bip\b|айфон/.test(catalogQuery);
   const wantsSamsung=/samsung|galaxy|самсунг/.test(catalogQuery);
   const wantsXiaomi=/xiaomi|redmi|poco/.test(catalogQuery);
@@ -1472,8 +1472,15 @@ async function tcAdvisorSubmit(value){
   });
   if(wantsCheap||maxBudget)generalCandidates.sort((a,b)=>(priceValue(a)||Infinity)-(priceValue(b)||Infinity));
   else if(wantsBattery)generalCandidates.sort((a,b)=>batteryValue(b)-batteryValue(a));
-  const selectedCatalog=uniqueMatches.length
-   ?uniqueMatches.slice(0,40).map(x=>x.p)
+  const refinedMatches=uniqueMatches.filter(x=>{
+   if(maxBudget&&(!priceValue(x.p)||priceValue(x.p)>maxBudget))return false;
+   if(wantedStorage&&!new RegExp('(?:^|\\D)'+wantedStorage+'\\s*(?:gb|гб)?','i').test(String(x.p.storage||'')+' '+x.p.name))return false;
+   return true;
+  });
+  if(wantsCheap||maxBudget)refinedMatches.sort((a,b)=>(priceValue(a.p)||Infinity)-(priceValue(b.p)||Infinity));
+  else if(wantsBattery)refinedMatches.sort((a,b)=>batteryValue(b.p)-batteryValue(a.p));
+  const selectedCatalog=refinedMatches.length
+   ?refinedMatches.slice(0,40).map(x=>x.p)
    :asksSpecificModel?[]:generalCandidates.slice(0,40);
   // Rasmlarni butun katalog uchun emas, faqat mijozga ko‘rsatiladigan mos telefonlar uchun olamiz.
   if(needsCatalog&&selectedCatalog.length){
