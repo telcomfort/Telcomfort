@@ -1400,7 +1400,7 @@ async function tcAdvisorSubmit(value){
   const currentQuestion=String(q||'').toLocaleLowerCase('uz').trim();
   const previousUserQuestions=tcAdvisorHistory.slice(0,-1).filter(m=>m.role==='user').map(m=>String(m.text||''));
   const previousUserQuestion=previousUserQuestions[previousUserQuestions.length-1]||'';
-  const phoneTopicPattern=/telefon|iphone|\\bip\\b|айфон|samsung|самсунг|galaxy|xiaomi|redmi|poco|smartfon|smartphone/i;
+  const phoneTopicPattern=/telefon|iphone|\bip\b|айфон|samsung|самсунг|galaxy|xiaomi|redmi|poco|smartfon|smartphone/i;
   const shortPhoneFollowup=/(narx|qancha|batarey|xotira|rang|holat|bormi|bor ekanmi|qaysi biri|yana variant|arzon|qimmatroq|shu telefon|o‘sha telefon|buyurtma|olaman)/i.test(currentQuestion);
   const continuesPhoneTopic=shortPhoneFollowup&&phoneTopicPattern.test(previousUserQuestion);
   const needsCatalog=phoneTopicPattern.test(currentQuestion)||continuesPhoneTopic;
