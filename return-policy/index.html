@@ -10,6 +10,8 @@
   <meta name="description" content="TELCOMFORT telefonlari uchun 30 kunlik kafolat, nosozlik bo‘yicha murojaat va xaridor huquqlari haqida tushunarli ma’lumot.">
   <style>
     *{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#18283d;font:16px/1.65 Arial,sans-serif}.wrap{width:min(760px,calc(100% - 32px));margin:36px auto}.brand{font-size:22px;font-weight:900;letter-spacing:1px;color:#1b3554}.brand span{color:#5798ed}.card{margin-top:22px;padding:clamp(20px,5vw,36px);background:#fff;border:1px solid #e2eaf4;border-radius:18px;box-shadow:0 8px 30px #233b580d}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 12px}h2{font-size:19px;margin:26px 0 8px;color:#244b77}p{margin:9px 0}ul,ol{padding-left:23px}li{margin:8px 0}.note{padding:14px 16px;border-left:4px solid #5798ed;background:#f0f6ff;border-radius:8px;margin:18px 0}.contact{margin-top:26px;padding-top:18px;border-top:1px solid #e5edf6}.contact a{color:#246fbd;text-decoration:none;font-weight:700}.back{display:inline-block;margin-top:20px;color:#286fc0;text-decoration:none;font-weight:700}small{color:#68788d}
+    .back{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 17px;border:1px solid #c9def7;border-radius:12px;background:#edf5ff;color:#205da0;text-decoration:none;font-weight:800;box-shadow:0 3px 12px #1b5da00d}
+    .back:active{transform:scale(.98)}
   </style>
 </head>
 <body>
@@ -60,7 +62,8 @@
       </div>
       <p><small>Ushbu sahifa TELCOMFORT kafolat tartibini tushuntiradi. U O‘zbekiston Respublikasining iste’molchilar huquqlarini himoya qilishga oid qonunchiligida belgilangan huquqlarni cheklamaydi.</small></p>
     </article>
-    <a class="back" href="https://telcomfort.uz/">← TELCOMFORT saytiga qaytish</a>
+    <a class="back" id="returnToCheckout" href="../checkout.html">← Buyurtmaga qaytish</a>
+    <script>(()=>{const back=document.getElementById("returnToCheckout");try{const saved=sessionStorage.getItem("tc-checkout-return");if(saved&&new URL(saved,location.href).origin===location.origin)back.href=saved;}catch(e){}back.addEventListener("click",e=>{try{const saved=sessionStorage.getItem("tc-checkout-return");if(saved&&new URL(saved,location.href).origin===location.origin){e.preventDefault();location.href=saved;}}catch(err){}});})();</script>
   </main>
 </body>
 </html>
