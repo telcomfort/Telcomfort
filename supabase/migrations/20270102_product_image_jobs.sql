@@ -17,7 +17,7 @@ create index if not exists product_image_jobs_status_created_idx
   on public.product_image_jobs (status, created_at);
 
 create unique index if not exists product_image_jobs_one_active
-  on public.product_image_jobs ((status))
+  on public.product_image_jobs ((true))
   where status in ('queued','running');
 
 alter table public.product_image_jobs enable row level security;
