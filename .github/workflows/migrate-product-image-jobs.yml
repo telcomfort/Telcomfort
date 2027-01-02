@@ -1,0 +1,27 @@
+name: Migrate TELCOMFORT image optimization jobs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/migrations/20270102_product_image_jobs.sql"
+      - ".github/workflows/migrate-product-image-jobs.yml"
+  workflow_dispatch:
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply image optimization jobs migration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -e
+          SQL="$(cat supabase/migrations/20270102_product_image_jobs.sql)"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+          curl --fail-with-body --silent --show-error --request POST \
+            --url "https://api.supabase.com/v1/projects/ekkvjkuzhkrqtodpywmi/database/query" \
+            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$BODY"
