@@ -569,11 +569,11 @@ function renderBtsPoints(){
   const radio=document.createElement('input');radio.type='radio';radio.name='btsBranch';radio.value=branch.code;radio.checked=selectedBts?.code===branch.code;
   const info=document.createElement('span');const title=document.createElement('b');title.textContent=branch.name+' · '+branch.code;const desc=document.createElement('small');const km=userGps&&Number.isFinite(branch.lat)?' · '+formatDistance(distanceKm(userGps,branch))+' taxminiy masofa':'';desc.textContent=branch.address+' · '+branch.landmark+km+' · '+branch.hours;info.append(title,desc);
   const map=document.createElement('a');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('BTS Express '+branch.code+' '+branch.name+' '+branch.address+' Uzbekistan');map.target='_blank';map.rel='noopener';map.textContent='Xarita';
-  radio.addEventListener('change',()=>{selectedBts=branch;$('btsChosenLabel').textContent=branch.name+' — '+branch.address;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+branch.name+' · '+branch.address;updatePaymentStep();});
+  radio.addEventListener('change',()=>{selectedBts=branch;$('btsChosenLabel').textContent=branch.name+' — '+branch.address;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+branch.name+' · '+branch.address;updatePaymentStep();$('btsList').hidden=true;$('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});});
   row.append(radio,info,map);holder.appendChild(row);
  });
 }
-$('btsManualSave').addEventListener('click',()=>{const name=$('btsManualName').value.trim();if(!name){alert('BTS punktining nomini kiriting.');return;}selectedBts={code:'',name,address:'',district:regionSelect.value};$('btsChosenLabel').textContent=name;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+name+' · xodim bilan tasdiqlanadi';updatePaymentStep();});
+$('btsManualSave').addEventListener('click',()=>{const name=$('btsManualName').value.trim();if(!name){alert('BTS punktining nomini kiriting.');return;}selectedBts={code:'',name,address:'',district:regionSelect.value};$('btsChosenLabel').textContent=name;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+name+' · xodim bilan tasdiqlanadi';updatePaymentStep();$('btsList').hidden=true;$('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});});
 let userGps=null;
 function distanceKm(a,b){const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lng-a.lng);const q=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));}
 function formatDistance(km){return km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km';}
