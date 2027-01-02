@@ -178,7 +178,7 @@ Deno.serve(async (request: Request) => {
     const rawProducts = Array.isArray(body?.products) ? body.products.slice(0, 40) : [];
     const latestUserText = messages[messages.length - 1]?.parts?.[0]?.text || "";
     const asksPhoneCompare = /(taqqosla|solishtir|farqini|qaysi biri yaxshi|qaysi biri kuchli|compare)/i.test(latestUserText);
-    const asksCurrentInfo = /(bugun|hozir|so‘nggi|oxirgi|yangilik|2027|kursi|valyuta|ob-havo|narxi|narxlar|qachon chiq|latest|today|current)/i.test(latestUserText);
+    const asksCurrentInfo = /(bugun|so‘nggi|oxirgi|yangilik|2027|kursi|valyuta|ob-havo|qachon chiq|latest|today|current)/i.test(latestUserText);
     const shouldUseGoogleSearch = asksPhoneCompare || (/(telefon|iphone|айфон|samsung|galaxy|xiaomi|redmi|poco|model)/i.test(latestUserText) && rawProducts.length === 0) || asksCurrentInfo;
     const products = rawProducts.map((p: any) => ({
       model: safeText(p?.model, 90),
