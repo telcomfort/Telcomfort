@@ -239,10 +239,24 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 .pc-bottom strong{text-shadow:0 1px 2px rgba(0,0,0,.2)}
 .pc-card-glint{position:absolute;z-index:1;right:15px;bottom:20px;width:54px;height:54px;border:1px solid rgba(255,255,255,.17);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,.02) 65%,transparent 68%);pointer-events:none}
 @media(max-width:390px){.app-logo{width:36px;height:36px;border-radius:10px}}
+
+/* Compact BTS point picker and rounded checkout total */
+.total-breakdown{display:grid;gap:6px;margin:10px 0 0;padding:10px 12px;border:1px solid #294b78;border-radius:12px;background:#0b1d39;font-size:13px}
+.total-line{display:flex;justify-content:space-between;gap:12px;color:#b8c9e2}.total-line.discount{color:#65e6a5}.total-line.final{padding-top:7px;border-top:1px solid #29466f;color:#fff;font-size:16px;font-weight:900}
+.bts-picker{margin-top:10px}.bts-pick-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;border:1px solid #315783;border-radius:12px;background:#10284b;color:#f2f7ff;font:inherit;font-weight:800;text-align:left;cursor:pointer}
+.bts-pick-btn small{display:block;margin-top:3px;color:#a9bddb;font-size:10px;font-weight:400}
+.bts-list{display:grid;gap:7px;margin-top:8px}.bts-list[hidden]{display:none}
+.bts-point{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #2b4c78;border-radius:11px;background:#0b1d39;color:#eff6ff}
+.bts-point input{flex:none}.bts-point span{min-width:0;flex:1}.bts-point b{display:block;font-size:12px}.bts-point small{display:block;margin-top:3px;color:#a9bddb;font-size:10px;line-height:1.35}
+.bts-point a{flex:none;color:#55bdff;font-size:11px;font-weight:800;text-decoration:none}
+.bts-selected{margin-top:7px;color:#70e4ad;font-size:11px}
+@media(max-width:480px){.total-breakdown{font-size:12px}.bts-point{padding:9px}}
+:root[data-theme="light"] .total-breakdown,:root[data-theme="light"] .bts-list .bts-point{background:#f5f9ff;border-color:#d8e5f5;color:#17365f}
+:root[data-theme="light"] .total-line{color:#60728f}:root[data-theme="light"] .total-line.final{color:#17365f;border-color:#d8e5f5}:root[data-theme="light"] .bts-pick-btn{background:#f4f8ff;border-color:#d5e3f5;color:#17365f}:root[data-theme="light"] .bts-pick-btn small,:root[data-theme="light"] .bts-point small{color:#71829a}:root[data-theme="light"] .bts-point a{color:#1768c8}
 </style></head><body><main class="wrap">
 <div class="top"><div class="logo">TEL<span>COMFORT</span></div><a class="back" href="./">← Katalogga qaytish</a></div>
 <h2 style="font-size:22px;margin:8px 0">Buyurtmani rasmiylashtirish</h2><p class="muted">Ma’lumotlarni kiriting. To‘lovdan oldin savolingiz bo‘lsa, TELCOMFORT bilan bevosita bog‘laning.</p>
-<section class="card product"><img id="productImage" alt="Telefon rasmi" hidden><div><h1 id="productName">Telefon</h1><div class="price" id="productUsd">—</div><div class="uzs" id="productUzs">So‘mda hisoblanmoqda…</div><div class="rate" id="rateText">Ipak Yo‘li Banki kursi</div></div></section>
+<section class="card product"><img id="productImage" alt="Telefon rasmi" hidden><div><h1 id="productName">Telefon</h1><div class="price" id="productUsd">—</div><div class="uzs" id="productUzs">So‘mda hisoblanmoqda…</div><div class="total-breakdown" aria-live="polite"><div class="total-line"><span>Tovar narxi</span><b id="originalTotal">—</b></div><div class="total-line discount"><span>Chegirma</span><b id="discountTotal">—</b></div><div class="total-line final"><span>Yakuniy narx</span><b id="finalTotal">—</b></div></div><div class="rate" id="rateText">Ipak Yo‘li Banki kursi</div></div></section>
 <section class="trust-panel compact-trust" aria-label="TELCOMFORT do‘koni va aloqa">
 <div class="trust-head"><span class="trust-icon">✓</span><span><strong>TELCOMFORT — real do‘kon</strong><small>Namangan Chorsu · 30 kun kafolat · BTS yetkazib berish</small></span></div>
 <div class="trust-links"><a href="tel:+998336902255">☎ Qo‘ng‘iroq</a><a href="https://maps.app.goo.gl/sc6cs11AmNdp8jqr6" target="_blank" rel="noopener">📍 Manzil</a><a href="https://t.me/zokirjon2255" target="_blank" rel="noopener">✈ Telegram</a></div>
@@ -253,8 +267,17 @@ label{color:#d9e7ff}input:not([type=radio]),select{background:#091a34;color:#f5f
 <section class="card delivery-card">
 <div class="delivery-heading delivery-main-heading"><span class="step-mark">1</span><div><strong>Yetkazib berish usuli</strong><small>O‘zingizga qulay variantni tanlang</small></div></div>
 <div class="delivery-options">
-<label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS bo‘limidan olish</b><small>O‘zbekiston bo‘ylab BTS bo‘limidan olib ketish. TELCOMFORT yetkazib berish xarajatini qoplaydi.</small><i>Bepul</i></span></label>
+<label class="choice"><input type="radio" name="delivery" value="BTS bo‘limidan olish" checked><span class="delivery-copy"><b>📦 BTS bo‘limidan olish</b><small>BTS topshirish punktigacha bepul.</small><i>Punktgacha bepul</i></span></label>
 <label class="choice"><input type="radio" name="delivery" value="Uyga yetkazish"><span class="delivery-copy"><b>🚚 Uyga yetkazish</b><small>BTS kuryeri manzilingizga olib boradi. Qo‘shimcha narx yo‘nalish bo‘yicha aniqlanadi.</small></span></label>
+</div>
+<div class="bts-picker" id="btsPicker">
+<button class="bts-pick-btn" type="button" id="btsPickToggle"><span>📍 BTS topshirish punktini tanlang<small id="btsChosenLabel">Hozircha tanlanmagan</small></span><span>⌄</span></button>
+<div class="bts-list" id="btsList" hidden>
+<p class="muted" style="margin:2px 0 4px">Rasmiy BTS filiallari. Hududingizga mos punktni tanlang.</p>
+<div id="btsPoints"></div>
+<a href="https://bts.uz/uz/nashi-ofisi" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;color:#55bdff;font-size:11px;font-weight:800">Barcha BTS filiallari ↗</a>
+</div>
+<div class="bts-selected" id="btsSelected" hidden></div>
 </div>
 <div class="notice delivery-notice"><b>Yetkazib berish haqida</b><br>BTS narxi va muddati manzilga qarab aniqlanadi. Tasdiqlanmagan narx ko‘rsatilmaydi.</div>
 </section>
@@ -306,11 +329,18 @@ const img=$('productImage');if(item.image){img.src=item.image;img.hidden=false}
 const priceText=String(item.price||'').trim();$('productUsd').textContent=priceText||'Narx aniqlashtiriladi';
 const match=priceText.match(/(?:\$\s*)?(\d+(?:[.,]\d+)?)/);const usd=match?Number(match[1].replace(',','.')):NaN;
 let USD_RATE=null;
+let ORIGINAL_UZS=null,FINAL_UZS=null,DISCOUNT_UZS=0;
+const formatUZS=n=>Math.round(n).toLocaleString('uz-UZ')+' so‘m';
+function calculateFinalPrice(amount){const step=amount<=8000000?50000:100000;return Math.floor(amount/step)*step}
 const updatePrice=()=>{
  if(Number.isFinite(usd)&&usd>0&&Number.isFinite(USD_RATE)){
-  const formatted=Math.round(usd*USD_RATE).toLocaleString('uz-UZ')+' so‘m';$('productUzs').textContent=formatted;$('paymentAmount').textContent=formatted;
+  ORIGINAL_UZS=Math.round(usd*USD_RATE);FINAL_UZS=calculateFinalPrice(ORIGINAL_UZS);DISCOUNT_UZS=ORIGINAL_UZS-FINAL_UZS;
+  $('productUzs').textContent=formatUZS(FINAL_UZS);$('paymentAmount').textContent=formatUZS(FINAL_UZS);
+  $('originalTotal').textContent=formatUZS(ORIGINAL_UZS);$('discountTotal').textContent='− '+formatUZS(DISCOUNT_UZS);$('finalTotal').textContent=formatUZS(FINAL_UZS);
  }else{
+  ORIGINAL_UZS=FINAL_UZS=null;DISCOUNT_UZS=0;
   $('productUzs').textContent='So‘mdagi narx hozircha mavjud emas';$('paymentAmount').textContent='Hozircha hisoblab bo‘lmadi';
+  $('originalTotal').textContent='—';$('discountTotal').textContent='—';$('finalTotal').textContent='—';
  }
 };
 const loadRate=async()=>{
@@ -356,6 +386,52 @@ function updateDistrictOptions(){
 }
 regionSelect.addEventListener('change',updateDistrictOptions);
 loadUzbekistanLocations();
+const btsBranches=[
+{code:'5009',name:'NAMANGAN',address:"Namangan sh., 6-MKR, G‘alaba ko‘chasi, 2-uy",landmark:"Olmos to‘yxonasi",district:"Namangan shahri",hours:"Du–Sh 09:00–22:00; Yak 09:00–20:00"},
+{code:'5014',name:'NAMANGAN LOLA',address:"Lola MFY, Boburshoh ko‘chasi, 6V-uy",landmark:"Xo‘jalik mollari bozori",district:"Namangan shahri",hours:"Du–Ju 09:00–20:00; Shan 09:00–18:00; Yak 09:00–16:00"},
+{code:'5017',name:'SARDOBA',address:"A. Navoiy ko‘chasi, 10-uy",landmark:"Olympus foto markazi yonida",district:"Namangan shahri",hours:"Du–Ju 09:00–20:00; Shan 09:00–18:00; Yak 09:00–16:00"},
+{code:'5021',name:'CHORSU',address:"Uychi ko‘chasi, 2-uy",landmark:"Chorsu mehmonxonasi",district:"Namangan shahri",hours:"Du–Ju 09:00–18:00; Shan 09:00–16:00"},
+{code:'5028',name:'GO‘ZAL',address:"Shimoliy aylanma yo‘li, 2B-uy",landmark:"Lagman House, 9 qavatli bino yonida",district:"Namangan shahri",hours:"Du–Sh 09:00–18:00; Yak dam olish"},
+{code:'5020',name:'NAMANGAN TUMAN',address:"Nurafshon ko‘chasi, 50-uy",landmark:"22-maktab qarshisida",district:"Namangan tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5025',name:'YUKSALISH',address:"Yoshlar ko‘chasi, 34/1-uy",landmark:"Ishonch yonida",district:"Davlatobod tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5007',name:'TO‘RAQO‘RG‘ON',address:"Al-Farg‘oniy ko‘chasi, 56A-uy",landmark:"Tuman prokuraturasi",district:"To‘raqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5023',name:'TO‘RAQO‘RG‘ON 2',address:"Kosonsoy ko‘chasi",landmark:"Markaziy bozor",district:"To‘raqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5008',name:'KOSONSOY',address:"Gulobod ko‘chasi",landmark:"Vatanparvar binosi",district:"Kosonsoy tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5026',name:'CHINDOVUL',address:"Uzunqishloq MFY, Qilich ko‘chasi, 24-uy",landmark:"4-poliklinika",district:"Kosonsoy tumani",hours:"Har kuni 09:00–18:00"},
+{code:'5010',name:'CHUST',address:"Ipak yo‘li ko‘chasi",landmark:"Oila Market qarshisida",district:"Chust tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5027',name:'OLMOS',address:"Bozorboshi MFY, Mustaqillik ko‘chasi",landmark:"17-maktab ro‘parasi",district:"Chust tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5011',name:'UCHQO‘RG‘ON',address:"Do‘stlik ko‘chasi, 34-uy",landmark:"Markaziy dorixona",district:"Uchqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5024',name:'QO‘G‘AY',address:"Madaniyat ko‘chasi, 27A-uy",landmark:"Bozor oldida",district:"Uchqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5012',name:'UYCHI',address:"Beruniy ko‘chasi, 213-uy",landmark:"Tuman moliya bo‘limi ro‘parasi",district:"Uychi tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5013',name:'MINGBULOQ',address:"Oybek MFY, Ozodlik ko‘chasi",landmark:"Mingbuloq IIB",district:"Mingbuloq tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5015',name:'YANGIQO‘RG‘ON',address:"Chortoq ko‘chasi, 11-uy",landmark:"Mudofaa bo‘limi qarshisi",district:"Yangiqo‘rg‘on tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5016',name:'CHORTOQ',address:"Namangan ko‘chasi, 4-uy",landmark:"Globus dorixonasi ro‘parasi",district:"Chortoq tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5018',name:'POP',address:"Shabboda ko‘chasi, 27-uy",landmark:"Milliy gvardiya qarshisida",district:"Pop tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5019',name:'NORIN',address:"Xaqqulobod, Beruniy ko‘chasi, 20-uy",landmark:"Tez yordam yonida",district:"Norin tumani",hours:"Du–Sh 09:00–18:00"},
+{code:'5022',name:'NORINKAPA',address:"Soybo‘yi MFY, Mustaqillik ko‘chasi",landmark:"40-maktab qatori",district:"Norin tumani",hours:"Du–Sh 09:00–18:00"}
+];
+let selectedBts=null;
+function renderBtsPoints(){
+ const holder=$('btsPoints');holder.innerHTML='';
+ const chosenDistrict=districtSelect.value||'';
+ const ordered=[...btsBranches].sort((a,b)=>{
+  const aMatch=chosenDistrict&&a.district.toLowerCase().includes(chosenDistrict.toLowerCase())?0:1;
+  const bMatch=chosenDistrict&&b.district.toLowerCase().includes(chosenDistrict.toLowerCase())?0:1;
+  return aMatch-bMatch;
+ });
+ ordered.forEach(branch=>{
+  const row=document.createElement('label');row.className='bts-point';
+  const radio=document.createElement('input');radio.type='radio';radio.name='btsBranch';radio.value=branch.code;radio.checked=selectedBts?.code===branch.code;
+  const info=document.createElement('span');const title=document.createElement('b');title.textContent=branch.name+' · '+branch.code;const desc=document.createElement('small');desc.textContent=branch.address+' · '+branch.landmark+' · '+branch.hours;info.append(title,desc);
+  const map=document.createElement('a');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('BTS Express '+branch.code+' '+branch.name+' '+branch.address+' Uzbekistan');map.target='_blank';map.rel='noopener';map.textContent='Xarita';
+  radio.addEventListener('change',()=>{selectedBts=branch;$('btsChosenLabel').textContent=branch.name+' — '+branch.address;$('btsSelected').hidden=false;$('btsSelected').textContent='✓ Tanlandi: '+branch.name+' · '+branch.address;});
+  row.append(radio,info,map);holder.appendChild(row);
+ });
+}
+$('btsPickToggle').addEventListener('click',()=>{const list=$('btsList');list.hidden=!list.hidden;if(!list.hidden)renderBtsPoints();});
+regionSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints()});
+districtSelect.addEventListener('change',()=>{if(!$('btsList').hidden)renderBtsPoints()});
+
 $('copyCard').onclick=async()=>{const number='9860170113100086';try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(number)}else{const field=document.createElement('textarea');field.value=number;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy failed')}$('copyCard').textContent='Nusxalandi ✓';$('copyCard').setAttribute('aria-label','Karta raqami nusxalandi')}catch(e){$('copyCard').textContent='9860 1701 1310 0086';alert('Karta raqamini qo‘lda nusxalang: 9860 1701 1310 0086')}};
 document.querySelectorAll('.bank-app[data-ios]').forEach(link=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){link.href=link.dataset.ios;}});
 const cashOption=$('cashOption'),cashDetails=$('cashDetails');
@@ -371,11 +447,12 @@ const paymentSubmit=$('paymentSubmit');paymentSubmit.addEventListener('click',()
 submit.disabled=true;submit.textContent='Buyurtma yaratilmoqda…';
 try{
  const delivery=document.querySelector('input[name="delivery"]:checked')?.value||'BTS bo‘limidan olish';
- const priceUzs=Number.isFinite(usd)&&usd>0?Math.round(usd*USD_RATE):null;
+ if(delivery==='BTS bo‘limidan olish'&&!selectedBts){$('btsList').hidden=false;$('btsPicker').scrollIntoView({behavior:'smooth',block:'center'});alert('Iltimos, BTS topshirish punktini tanlang.');submit.disabled=false;submit.textContent='Buyurtmani yuborish';return;}
+ const priceUzs=FINAL_UZS;
  const token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
  try{localStorage.setItem('tc-last-order-token',token)}catch(e){}
  const orderId=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:Number.isFinite(USD_RATE)?USD_RATE:null,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+'+phoneDigits,region,district,street,delivery,payment_confirmed:false,stage:1};
+ const order={id:orderId,tracking_token:token,product_id:item.id?String(item.id):null,product_name:item.name||'Telefon',product_price:priceText||null,price_uzs:priceUzs,usd_rate:Number.isFinite(USD_RATE)?USD_RATE:null,customer_phone:phoneDigits.length===9?'+998'+phoneDigits:'+'+phoneDigits,region,district,street,delivery:delivery==='BTS bo‘limidan olish'&&selectedBts?delivery+' — '+selectedBts.name+' ('+selectedBts.code+'), '+selectedBts.address:delivery,payment_confirmed:false,stage:1};
  const {error}=await db.from('telcomfort_orders').insert(order);
  if(error)throw error;
  const trackingUrl=new URL('./tracking.html',location.href);trackingUrl.searchParams.set('token',token);
